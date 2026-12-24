@@ -57,7 +57,7 @@ export default {
 		 * @property {boolean} inCombat
 		 */
 		inCombat() {
-			return this.enc ? this.enc === this.explore.combat : this.type === (DUNGEON || CLASH);
+			return this.enc ? this.enc === this.explore.combat : this.type === DUNGEON || this.type === CLASH;
 		},
 
 		/**

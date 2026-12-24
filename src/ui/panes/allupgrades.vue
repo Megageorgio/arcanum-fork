@@ -169,8 +169,19 @@ div.allupgrades {
 	height: 100%;
 }
 
+/* one column at the side of the sheet, several when the list has the whole width */
 div.up-list {
 	margin-bottom: 1rem;
-	overflow-x: visible;
+	columns: 11rem;
+	column-gap: 1.25rem;
+	overflow-wrap: break-word;
+}
+
+div.up-list > div {
+	break-inside: avoid;
+}
+
+div.up-list > .div-hr {
+	break-after: avoid;
 }
 </style>

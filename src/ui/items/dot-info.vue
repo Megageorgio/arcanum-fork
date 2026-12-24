@@ -75,7 +75,7 @@ export default {
 			let potencystring = "";
 			for (let a of this.dot.potencies) {
 				if (potencystring != "") potencystring = potencystring.concat(", ");
-				potencystring = potencystring.concat(game.state.getData(a).name.replace(" Potency", ""));
+				potencystring = potencystring.concat(game.state.getData(a).name.replace(" Potency", "").toTitleCase());
 			}
 			return potencystring;
 		},
@@ -84,12 +84,12 @@ export default {
 			let potencystring = "";
 			for (let a of this.dot.secondaryPotencies) {
 				if (potencystring != "") potencystring = potencystring.concat(", ");
-				potencystring = potencystring.concat(game.state.getData(a).name.replace(" Potency", ""));
+				potencystring = potencystring.concat(game.state.getData(a).name.replace(" Potency", "").toTitleCase());
 			}
 			return potencystring;
 		},
 		duration() {
-			if (this.dot.duration) return this.dot.duration + "s";
+			if (this.dot.duration) return this.dot.duration + this.$tr("s");
 			else return "♾️";
 		},
 	},
@@ -108,7 +108,7 @@ export default {
 		</div>
 		<div v-else>
 			<div v-if="name && item?.name !== name">
-				<span>{{ $tr("Name:") }} </span><span>{{ $tr(name.toString().toTitleCase()) }}</span>
+				{{ $tr("Name:") }} {{ $tr(name.toString().toTitleCase()) }}
 			</div>
 			<div>
 				<div v-if="!dot.damage && !dot.effect && !dot.mod && !name">
@@ -120,7 +120,7 @@ export default {
 			</div>
 			<div>
 				<div v-if="displayDamage(dot)">
-					<span>{{ $tr("Est. damage:") }} </span><span>{{ damage }}</span>
+					<span>{{ $tr("Est. damage:") }} {{ damage }}</span>
 					<div v-if="dot.kind">{{ $tr("Damage Type:") }} {{ $tr(dot.kind.toString().toTitleCase()) }}</div>
 					<div v-if="potencyPrimary.length > 0">{{ $tr("Primary Potencies:") }} {{ $trList(potencyPrimary) }}</div>
 					<div v-if="potencySecondary.length > 0">{{ $tr("Secondary Potencies:") }} {{ $trList(potencySecondary) }}</div>
@@ -128,12 +128,12 @@ export default {
 					<div v-if="dot.nodefense">{{ $tr("Ignores defense") }}</div>
 				</div>
 				<div v-if="displayRecovery(dot, 'healing')">
-					<span>{{ $tr("Est. healing:") }} </span><span>{{ healing }}</span>
+					<span>{{ $tr("Est. healing:") }} {{ healing }}</span>
 					<div v-if="potencyPrimary.length > 0">{{ $tr("Primary Potencies:") }} {{ $trList(potencyPrimary) }}</div>
 					<div v-if="potencySecondary.length > 0">{{ $tr("Secondary Potencies:") }} {{ $trList(potencySecondary) }}</div>
 				</div>
 				<div v-if="displayRecovery(dot, 'restore')">
-					<span>{{ $tr("Est. restoration:") }} </span><span>{{ restore }}</span>
+					<span>{{ $tr("Est. restoration:") }} {{ restore }}</span>
 					<div v-if="potencyPrimary.length > 0">{{ $tr("Primary Potencies:") }} {{ $trList(potencyPrimary) }}</div>
 					<div v-if="potencySecondary.length > 0">{{ $tr("Secondary Potencies:") }} {{ $trList(potencySecondary) }}</div>
 				</div>

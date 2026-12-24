@@ -23,6 +23,10 @@ export class DisplayItem {
 		this.isAvailable = isAvailable;
 		this.maxLength = sourceMax;
 		this.currentLength = sourceCurrent;
+		/** @property {?string} path - property path behind the name, used to translate it. */
+		this.path = null;
+		/** @property {?{path, chance, luckChance, value}} chance - parts of a chanced loot line. */
+		this.chance = null;
 	}
 
 	/**

@@ -436,7 +436,7 @@ export default {
 /* lower section */
 .lower {
 	display: flex;
-	flex-direction: row;
+	flex-flow: row wrap;
 }
 
 @media (max-width: 800px) {

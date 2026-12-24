@@ -40,7 +40,8 @@ export default {
 	<div class="potionschool" :class="[school, 'bg']" v-if="shown.length > 0">
 		<div class="schooltitle" :class="[school, 'fill']" @click="$emit('toggleOpen', school)">
 			<span>{{ isOpen ? "▼" : "▶" }}</span>
-			<span>{{ $tr(school) }}</span>
+			<!-- potions without a school are grouped under the key "undefined" -->
+			<span>{{ $tr(school === "undefined" ? "Other" : school) }}</span>
 			<span>{{ isOpen ? "▼" : "◀" }}</span>
 		</div>
 		<div class="schoolpotions" v-if="isOpen">

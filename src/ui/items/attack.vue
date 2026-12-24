@@ -8,6 +8,7 @@ import RecoveryMixin from "@/ui/items/healingMixin.js";
 import { DefaultToMaxCombatants, MaxCombatants } from "@/values/combatVars";
 import { TYP_PCT } from "@/values/consts";
 import { precise } from "@/util/format.js";
+import { describeAffected, describeCure, describeStatTarget, describeTarget } from "@/i18n/labels";
 
 export default {
 	props: ["item", "atk", "target", "attacktype", "hideDmg"],
@@ -21,35 +22,22 @@ export default {
 	methods: {
 		precise,
 		calcAffected(condition, strict, all, afflicted, targetstr = "", conditiontext = null) {
-			// Strict Targeting
-			targetstr += ", " + (strict ? "only targeting " : "prioritizing ");
+			const names = conditiontext
+				? this.$tr(conditiontext)
+				: condition
+						.filter(target => target)
+						.map(target =>
+							this.$tr(
+								(
+									game.getData(target)?.name ||
+									(target === this.attack.id && this.attack.name) ||
+									target
+								).toTitleCase(),
+							),
+						)
+						.join(", ");
 
-			// Affected / Non-affected targeting
-			targetstr += "those " + (!afflicted ? "not " : "") + "affected by ";
-
-			if (condition.length > 1) {
-				// Any / All targeting
-				if (!all !== !afflicted) targetstr += "any of ";
-				else if (all) targetstr += "all of ";
-				else targetstr += "at least one of ";
-			}
-
-			// Targets
-			if (conditiontext) {
-				targetstr += conditiontext;
-			} else
-				targetstr += condition
-					.filter(target => target)
-					.map(target =>
-						(
-							game.getData(target)?.name ||
-							(target === this.attack.id && this.attack.name) ||
-							target
-						).toTitleCase(),
-					)
-					.join(", ");
-
-			return targetstr;
+			return targetstr + describeAffected({ names, many: condition.length > 1, strict, all, afflicted });
 		},
 		tagNames(t) {
 			if (Array.isArray(t)) return t.map(this.tagNames, this);
@@ -91,21 +79,13 @@ export default {
 			return this.item.type?.toString() || "untyped";
 		},
 		cureeffects() {
-			const count = this.attack.cure.count == 999 ? "♾️" : this.attack.cure.count;
-			const word = count > 1 || count == "♾️" ? " instances of " : " instance of ";
-			let curestring = `Cures up to ${count} ${word}`;
 			let curestate = this.attack.cure.dottype;
 			if (!Array.isArray(curestate)) curestate = [curestate];
-			for (let o of curestate) {
-				curestring += (game.getData(o)?.name ?? o).toTitleCase() + ", ";
-			}
-			curestring = curestring.slice(0, -2); //remove trailing ", "
-
-			return curestring;
+			return describeCure(+this.attack.cure.count, curestate.map(o => this.$tr((game.getData(o)?.name ?? o).toTitleCase())).join(", "));
 		},
 		calcTarget() {
 			let targetstring = this.attack.targetstring || this.target || this.attack.targets || "enemy";
-			targetstring = targetstring.toTitleCase();
+			targetstring = describeTarget(targetstring);
 			if (this.attack.targetspec) {
 				let targetspec = this.attack.targetspec;
 				if (targetspec.affectedby)
@@ -128,12 +108,11 @@ export default {
 					);
 
 				if (targetspec.stat) {
-					let targetstat = game.getData(targetspec.stat).name.toTitleCase();
-					targetstring +=
-						" with " +
-						(targetspec.highest ? "highest " : "lowest ") +
-						targetstat +
-						(targetspec.usepercentage ? " percentage" : "");
+					targetstring += describeStatTarget({
+						stat: this.$tr(game.getData(targetspec.stat).name.toTitleCase()),
+						highest: targetspec.highest,
+						percentage: targetspec.usepercentage,
+					});
 				}
 			}
 			return targetstring;
@@ -159,7 +138,7 @@ export default {
 			let potencystring = "";
 			for (let a of this.attack.potencies) {
 				if (potencystring != "") potencystring = potencystring.concat(", ");
-				potencystring = potencystring.concat(game.state.getData(a).name.replace(" Potency", ""));
+				potencystring = potencystring.concat(game.state.getData(a).name.replace(" Potency", "").toTitleCase());
 			}
 
 			return potencystring;
@@ -169,7 +148,7 @@ export default {
 			let potencystring = "";
 			for (let a of this.attack.secondaryPotencies) {
 				if (potencystring != "") potencystring = potencystring.concat(", ");
-				potencystring = potencystring.concat(game.state.getData(a).name.replace(" Potency", ""));
+				potencystring = potencystring.concat(game.state.getData(a).name.replace(" Potency", "").toTitleCase());
 			}
 			return potencystring;
 		},
@@ -211,7 +190,7 @@ export default {
 					attack.cure
 				">
 				<div v-if="attack.name && attack.name !== item.name">
-					<span>{{ $tr("Name:") }} </span><span>{{ $trName(attack, attack.name.toString().toTitleCase()) }}</span>
+					{{ $tr("Name:") }} {{ $trName(attack, attack.name.toString().toTitleCase()) }}
 				</div>
 				<div v-if="attack.damagedesc && this.hideDmg">{{ $tr(attack.damagedesc) }}</div>
 				<div v-if="damage">
@@ -246,8 +225,8 @@ export default {
 
 				<div v-if="attack.nododge">{{ $tr("Cannot be dodged") }}</div>
 				<div v-if="attack.harmless">{{ $tr("Cannot be dodged") }}</div>
-				<div v-if="attack.cure">{{ $trList(cureeffects) }}</div>
-				<div v-if="attack.targets || attack.targetspec">{{ $tr("Targets:") }} {{ $tr(calcTarget) }}{{ maxTargets }}</div>
+				<div v-if="attack.cure">{{ cureeffects }}</div>
+				<div v-if="attack.targets || attack.targetspec">{{ $tr("Targets:") }} {{ calcTarget }}{{ maxTargets }}</div>
 				<div v-if="attack.only">{{ $tr("Only Affects:") }} {{ $trList(only) }}</div>
 				<div v-if="attack.summon">
 					<div class="info-sect">{{ $tr("Summons:") }}</div>

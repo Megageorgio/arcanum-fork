@@ -12,11 +12,12 @@ export default {
 	/**
 	 * @property {string} pick - slot to pick item for. (slot is Vue reserved)
 	 * @property {?string} title - name to display to user. defaults to pick.
+	 * @property {?string} label - heading of the choice dialog when the caption is already drawn by the parent.
 	 * @property {?Item[]} choices - list of items to filter. if not set, all game items are tested
 	 * for a matching slot property.
 	 * @property {?string} pickEvent - event to emit on item picked.
 	 */
-	props: ["pick", "nonetext", "title", "choices", "pickEvent", "hideEmpty", "mustPay", "canRemove"],
+	props: ["pick", "nonetext", "title", "label", "choices", "pickEvent", "hideEmpty", "mustPay", "canRemove"],
 	mixins: [ItemsBase],
 	data() {
 		return {
@@ -41,7 +42,7 @@ export default {
 					}
 				},
 				elm: this.$el,
-				title: this.title || this.pick,
+				title: this.title || this.label || this.pick,
 				mustPay: this.mustPay,
 				canRemove: this.canRemove || false,
 			});
@@ -70,3 +71,12 @@ export default {
 		</button>
 	</div>
 </template>
+
+<style scoped>
+/* names of equipped things are wrapped between words, a word is only cut if it is wider than the column */
+.task-btn {
+	max-width: min(100%, 16rem);
+	word-break: normal;
+	overflow-wrap: break-word;
+}
+</style>

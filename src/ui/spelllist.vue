@@ -19,20 +19,12 @@ export default {
 		};
 	},
 	mounted() {
-		window.addEventListener("keydown", e => {
-			if (e.key === "Shift") this.isShiftDown = true;
-		});
-
-		window.addEventListener("keyup", e => {
-			if (e.key === "Shift") this.isShiftDown = false;
-		});
-		window.addEventListener("keydown", e => {
-			if (e.key === "Control") this.isCtrlDown = true;
-		});
-
-		window.addEventListener("keyup", e => {
-			if (e.key === "Control") this.isCtrlDown = false;
-		});
+		window.addEventListener("keydown", this.onModifierKey);
+		window.addEventListener("keyup", this.onModifierKey);
+	},
+	beforeUnmount() {
+		window.removeEventListener("keydown", this.onModifierKey);
+		window.removeEventListener("keyup", this.onModifierKey);
 	},
 	computed: {
 		shortcutTip() {
@@ -77,6 +69,12 @@ export default {
 	
 	},*/
 	methods: {
+		onModifierKey(e) {
+			const down = e.type === "keydown";
+			if (e.key === "Shift") this.isShiftDown = down;
+			if (e.key === "Control") this.isCtrlDown = down;
+		},
+
 		canAdd(s) {
 			return s.level + this.craft.level <= this.maxLevels;
 		},

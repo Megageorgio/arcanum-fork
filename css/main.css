@@ -506,6 +506,13 @@ button.running {
 	font-size: 0.9em;
 }
 
+/* in a grid the column already limits the width: use all of it, long words are cut less often */
+.task-list > .task-btn,
+.upgrade-list > .task-btn {
+	max-width: calc(100% - 2 * var(--sm-gap));
+	hyphens: auto;
+}
+
 button.pursuit {
 	position: relative;
 	top: 0;

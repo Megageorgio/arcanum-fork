@@ -208,7 +208,7 @@ export default {
 
 			if (Array.isArray(only)) {
 				return this.filteredKinds.some(v => only.includes(v));
-			} else if (typeof only === "string" && filteredKinds.includes(only)) return true;
+			} else if (typeof only === "string" && this.filteredKinds.includes(only)) return true;
 			else return false;
 		},
 		canUseEnchant(enchant) {
@@ -452,6 +452,7 @@ export default {
 
 .equip-sections {
 	flex: 1;
+	min-width: 9rem;
 	padding: var(--tiny-gap);
 
 	overflow-y: auto;

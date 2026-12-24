@@ -3,7 +3,7 @@ import { precise } from "@/util/format";
 import { FP, SECONDARY_POTENCY_POWER } from "@/values/consts";
 import Char from "@/chars/char";
 import { RollOver } from "@/ui/popups/itemPopup.vue";
-import Range from "@/values/range";
+import Range, { RangeTest } from "@/values/range";
 import FValue, { HIGH_ESTIMATE_FLAG, LOW_ESTIMATE_FLAG } from "@/values/rvals/fvalue";
 import Monster from "@/items/monster";
 
@@ -59,7 +59,8 @@ export default function RecoveryMixin(itemProp = "item") {
 				}
 
 				let disp;
-				if (recovery instanceof String && RangeTest.test(recovery)) recovery = new Range(recovery);
+				if ((recovery instanceof String || typeof recovery === "string") && RangeTest.test(recovery))
+					recovery = new Range(recovery);
 				if (recovery instanceof Range) {
 					disp = recovery.instantiate();
 					disp.add(bonus);

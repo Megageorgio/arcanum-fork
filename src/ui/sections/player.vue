@@ -228,8 +228,8 @@ export default {
 <template>
 	<div class="player-view">
 		<hall v-if="hallOpen" @close="closeHall" />
-		<div>
-			<div class="stat-block">
+		<div class="sheet">
+			<div class="identity">
 				<h3 class="text-entry">
 					<input type="text" class="fld-name" v-model="wizName" />
 					<span v-if="hallUnlocked">
@@ -246,10 +246,10 @@ export default {
 				</span>
 			</div>
 			<div class="stat-block">
-				<div class="slotpick"><strong>{{ $tr("Body shape") }}</strong><slotpick pick="bodyplan" /></div>
-				<div class="slotpick"><strong>{{ $tr("Leisure") }}</strong><slotpick pick="leisure" canRemove="true" /></div>
-				<div class="slotpick"><strong>{{ $tr("Mount") }}</strong><slotpick pick="mount" canRemove="true" /></div>
-				<div class="slotpick"><strong>{{ $tr("Companion") }}</strong><slotpick pick="companion" canRemove="true" /></div>
+				<div class="slotpick"><strong>{{ $tr("Body shape") }}</strong><slotpick pick="bodyplan" label="Body shape" /></div>
+				<div class="slotpick"><strong>{{ $tr("Leisure") }}</strong><slotpick pick="leisure" label="Leisure" canRemove="true" /></div>
+				<div class="slotpick"><strong>{{ $tr("Mount") }}</strong><slotpick pick="mount" label="Mount" canRemove="true" /></div>
+				<div class="slotpick"><strong>{{ $tr("Companion") }}</strong><slotpick pick="companion" label="Companion" canRemove="true" /></div>
 			</div>
 			<h4 class="section-header">{{ $tr("Personal") }}</h4>
 			<div class="stat-block">
@@ -359,10 +359,43 @@ export default {
 </template>
 
 <style scoped>
+/* The layout follows the width of the panel, not of the window: the panel shares the row with
+   other columns and its width also depends on the font size. Nothing here has a fixed column count. */
 .player-view {
-	display: grid;
-	grid-template-columns: 78% 22%;
+	display: flex;
+	flex-flow: row wrap;
+	align-items: flex-start;
+	gap: var(--md-gap) 1rem;
 	margin: var(--md-gap);
+}
+
+/* side by side while both fit, otherwise upgrades go below and take the whole width */
+.player-view > .sheet {
+	flex: 4 1 24rem;
+	min-width: 0;
+}
+
+.player-view > .allupgrades {
+	flex: 1 1 12rem;
+	min-width: 0;
+}
+
+.identity {
+	display: flex;
+	flex-flow: row wrap;
+	align-items: center;
+	gap: 0 1rem;
+}
+
+.identity h3 {
+	flex: 2 1 14rem;
+	min-width: 0;
+}
+
+.identity > span {
+	flex: 1 1 10rem;
+	min-width: 0;
+	overflow-wrap: break-word;
 }
 
 div.player-view input[type="text"] {
@@ -385,13 +418,9 @@ div.player-view input[type="text"] {
 
 .player-view .stat-block {
 	display: grid;
-	grid-template-columns: 33.3% 33.3% 33.3%;
-	align-items: center;
-	align-content: center;
-}
-
-.stat-block h3 {
-	grid-column: 1/3;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+	align-items: start;
+	column-gap: 1.25rem;
 }
 
 button.titleConfig {
@@ -405,30 +434,29 @@ button.titleConfig::after {
 }
 
 .stat-block .slotpick {
+	min-width: 0;
 	text-align: center;
 }
 
 .stat-block .stat {
-	margin: 4px;
-	margin-left: 10%;
-	margin-right: 10%;
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin: 4px 0;
 }
 
 .stat strong {
-	float: left;
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+
+.stat strong::first-letter {
+	text-transform: uppercase;
 }
 
 .stat span {
-	float: right;
-}
-
-@media (max-width: 800px) {
-	.player-view {
-		grid-template-columns: 100%;
-	}
-
-	.player-view .stat-block {
-		grid-template-columns: 50% 50%;
-	}
+	flex: none;
+	text-align: right;
+	white-space: nowrap;
 }
 </style>

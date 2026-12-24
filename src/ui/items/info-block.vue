@@ -3,7 +3,9 @@ import Game from "@/game";
 import { FP, TYP_PCT, UNTAG } from "@/values/consts";
 
 import ItemsBase from "@/ui/itemsBase.js";
-import { CheckTypes, InfoBlock, DisplayName, ConvertPath } from "@/ui/items/infoBlock";
+import { CheckTypes, InfoBlock, DisplayName, ConvertPath, joinPath } from "@/ui/items/infoBlock";
+import { isInert } from "@/ui/items/inertEffects";
+import { describeItem, plainPath } from "@/i18n/labels";
 import { RollOver } from "@/ui/popups/itemPopup.vue";
 import Char from "@/chars/char";
 import FValue from "@/values/rvals/fvalue";
@@ -55,10 +57,7 @@ export default {
 		},
 	},
 	methods: {
-		displayValue(item) {
-			const text = item.toString();
-			return text?.startsWith(item.name) ? this.$tr(item.name) + text.slice(item.name.length) : text;
-		},
+		displayValue: describeItem,
 		precise,
 		processInfo() {
 			if (!this.info) return false;
@@ -76,6 +75,7 @@ export default {
 				if (this.text.length == Object.keys(this.items.eff).length)
 					for (let a in this.items.eff) {
 						this.items.eff[a].name = this.text[i];
+						this.items.eff[a].path = null;
 						i++;
 					}
 			}
@@ -168,13 +168,16 @@ export default {
 				let subPath = ConvertPath(basePath, lastProp, "range", pendingFunc);
 
 				const [convertedBasePath, convertedLastProp] = subPath;
-				const fullPath = convertedBasePath ? convertedBasePath + " " + convertedLastProp : convertedLastProp;
+				const fullPath = joinPath(convertedBasePath, convertedLastProp);
 				this.infos.add(fullPath, new Range(+obj.min, +obj.max), this.rate, this.checkType);
 			}
 			for (let p in obj) {
 				if (skipMinMax && (p === "min" || p === "max")) continue;
 				let sub = obj[p];
 				if (sub == null) continue;
+
+				// known promises without a working target get a note in gdata.vue instead.
+				if (isInert(p)) continue;
 
 				const newProp = (p === "self" && this.target) || p;
 
@@ -186,7 +189,7 @@ export default {
 
 				const [convertedBasePath, convertedLastProp, newPendingFunc] = subPath;
 
-				const fullPath = convertedBasePath ? convertedBasePath + " " + convertedLastProp : convertedLastProp;
+				const fullPath = joinPath(convertedBasePath, convertedLastProp);
 
 				// displayed path to subitem.
 
@@ -240,7 +243,8 @@ export default {
 		},
 
 		crawlChancedObject(obj, basePath, lastProp) {
-			const fullPath = basePath ? basePath + " " + lastProp : lastProp;
+			const path = joinPath(basePath, lastProp);
+			const fullPath = plainPath(path);
 
 			const chance = obj[TYP_PCT];
 			const luckchance = getModifiedChance(+chance.pct * 100, +this.player.luck).toPrecision(2);
@@ -254,7 +258,12 @@ export default {
 				msg = `${fullPath}: ${chance} (${luckchance}%)`;
 			}
 
-			this.infos.add(msg, true);
+			this.infos.add(msg, true, false, null, null, null, null, {
+				path,
+				chance: chance.toString(),
+				luckChance: luckchance,
+				value: valueString != 1 ? valueString : null,
+			});
 		},
 
 		isSkipLocked(val, item) {

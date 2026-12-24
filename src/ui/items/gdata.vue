@@ -30,6 +30,7 @@ import { OBSTACLE_TYPES, ATTRITION_TYPES } from "@/siege/zone";
 import { rangeIsNotZero } from "@/util/util";
 import Mod from "@/values/mods/mod";
 import { propPaths } from "@/util/objecty";
+import { inertNote, isInert } from "@/ui/items/inertEffects";
 
 export default {
 	name: "gdata",
@@ -159,6 +160,14 @@ export default {
 		sellPrice() {
 			return Game.sellPrice(this.item);
 		},
+		inertNote() {
+			return inertNote(this.item.id);
+		},
+		/** Whether something is left to list under the heading. */
+		hasMods() {
+			const mod = this.item.mod;
+			return !!mod && Object.keys(mod).some(path => !isInert(path.split(".")[0]));
+		},
 
 		nextImprove() {
 			return this.nextAt > 0 ? this.nextAt : this.nextEvery;
@@ -179,7 +188,7 @@ export default {
 					f = p;
 				}
 			}
-			return next !== Number.MAX_VALUE ? (f - dist) / f : -1;
+			return next !== Number.MAX_VALUE ? (f - next) / f : -1;
 		},
 		nextAt() {
 			let v = this.item.value;
@@ -193,6 +202,7 @@ export default {
 		},
 		tags() {
 			let tags = this.item.tags;
+			if (!tags) return "";
 			if (typeof tags === "string") tags = [tags];
 			let names = [];
 			for (var i = 0; i < tags.length; i++) {
@@ -239,7 +249,7 @@ export default {
 		spendingRate() {
 			let rate = this.item.rate.value;
 			const values = this.spending(this.item);
-			if (values.length === 0) return rate ? precise(rate, 1, 4) + "/s" : "";
+			if (values.length === 0) return rate ? precise(rate, 1, 4) + this.$tr("/s") : "";
 			else if (this.debugRateSetting) {
 				let spendingStr = `<span class="calc-text">${precise(rate, 1, 4)}(R)`;
 				values.forEach(obj => {
@@ -247,7 +257,7 @@ export default {
 						(obj.rate >= 0 ? ` + ` : ` - `) + precise(Math.abs(obj.rate), 1, 4) + `(${obj.name})`;
 					rate += obj.rate;
 				});
-				spendingStr += `</span>    ${precise(rate, 1, 4)}/s`;
+				spendingStr += `</span>    ${precise(rate, 1, 4)}${this.$tr("/s")}`;
 				return spendingStr;
 			} else {
 				return (
@@ -255,7 +265,7 @@ export default {
 						values.reduce((sumRate, obj) => sumRate + obj.rate, rate),
 						1,
 						4,
-					) + "/s"
+					) + this.$tr("/s")
 				);
 			}
 		},
@@ -526,9 +536,10 @@ export default {
 			<info :info="item.effect" :text="item.effecttext" :rate="true" :checkType="CheckTypes.FULL" />
 		</div>
 
-		<div v-if="(item.mod && Object.keys(item.mod).length) || (item.alter && Object.keys(item.alter).length)">
+		<div v-if="inertNote" class="warn-text">{{ $tr(inertNote) }}</div>
+		<div v-if="hasMods || (item.alter && Object.keys(item.alter).length)">
 			<div class="info-sect">{{ $tr("Modifications:") }}</div>
-			<info v-if="item.mod && Object.keys(item.mod).length" :info="item.mod" :text="item.modtext" />
+			<info v-if="hasMods" :info="item.mod" :text="item.modtext" />
 			<info
 				v-if="item.alter && Object.values(item.alter).length"
 				:info="item.alter"
