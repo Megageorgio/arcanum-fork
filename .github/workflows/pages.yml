@@ -1,4 +1,4 @@
-name: Publish Arcanum RU
+name: Publish Arcanum Fork
 on:
   push:
     branches: [main]

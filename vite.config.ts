@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => {
 
     return {
 
-        base: isProduction ? '/arcanum-ru/' : undefined,
+        base: isProduction ? '/arcanum-fork/' : undefined,
         plugins: [
             vue({
                 template: {

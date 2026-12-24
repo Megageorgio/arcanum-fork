@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'vite';
 
 const server = await createServer({
-    base: '/arcanum-ru/', configFile: false, appType: 'custom', optimizeDeps: { noDiscovery: true },
+    base: '/arcanum-fork/', configFile: false, appType: 'custom', optimizeDeps: { noDiscovery: true },
     server: { middlewareMode: true, hmr: false, watch: null },
 });
 try {
