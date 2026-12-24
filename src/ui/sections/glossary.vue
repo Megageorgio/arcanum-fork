@@ -70,9 +70,6 @@ export default {
 		postfilter() {
 			return this.filtered;
 		},
-		joineddesc() {
-			return this.selected.desc.join("\n");
-		},
 		tags() {
 			let tags = this.selected.tags;
 			if (typeof tags === "string") tags = [tags];
@@ -103,7 +100,7 @@ export default {
 		<div class="glossary" v-if="selected">
 			<div class="boldlarge">{{ $trName(selected, selected.name.toTitleCase() || "") }}</div>
 			<div class="tight note-text" v-if="selected.tags">{{ $trList(tags) }}</div>
-			<div class="glossdesc">{{ joineddesc || "" }}</div>
+			<div class="glossdesc">{{ $trLines(selected.desc) || "" }}</div>
 		</div>
 	</div>
 </template>

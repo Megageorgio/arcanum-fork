@@ -39,6 +39,7 @@ const server = await createServer({
 });
 const output = { log: console.log, warn: console.warn, dir: console.dir };
 console.log = console.warn = console.dir = () => {}; // the game logs a lot while loading.
+const glossary = { articles: 0, paragraphs: 0 };
 try {
     const load = file => server.ssrLoadModule(file);
     const Game = (await load('/src/game.js')).default;
@@ -352,6 +353,113 @@ try {
     assert.deepEqual([...Discoveries.path], []);
     menus.unmount();
 
+    // --- glossary: the text of every article is shown in the chosen language, line by line
+    const Glossary = (await load('/src/ui/sections/glossary.vue')).default;
+    const globalMixin = (await load('/src/globalMixin.js')).default;
+    const { setLanguage } = await load('/src/i18n/display.js');
+    const empty = { render: () => null };
+    // the template of the filter reads this, which only exists in a browser.
+    const opened = entry => ({ ...Glossary, components: { ...Glossary.components, filterbox: empty }, created() { Glossary.created.call(this); this.selected = entry; } });
+    const entities = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" };
+    const article = async (entry, lang) => {
+        setLanguage(lang);
+        const html = await renderToString(createSSRApp(opened(entry)).mixin(globalMixin));
+        const part = name => new RegExp(`<div class="${name}"[^>]*>([^<]*)</div>`).exec(html)?.[1].replace(/&(?:amp|lt|gt|quot|#39);/g, s => entities[s]);
+        return { title: part('boldlarge'), desc: part('glossdesc') };
+    };
+    const byId = id => Game.state.glossaryentries.concat(hallEntries).find(it => it.id === id);
+
+    const master = byId('gloss_master_specs');
+    assert.deepEqual(await article(master, 'en'), { title: "🛠️Master's Background", desc: [
+        "➢ You've secured an apprenticeship to a master wizard. But what sort of wizard are they?",
+        '',
+        '➢ Like many choices in Theory of Magic, you can only choose one background for your master. These choices are your chance to put your stamp on your wizard and make them truly your own. Some are very significant, and others (like this one) are fairly trivial. All of them are a chance to decide what kind of wizard you want your character to be.',
+        '',
+        '➢ Right now, you can only choose Studious Master. But depending on what you achieve, future apprentices may have more options available.',
+    ].join('\n') });
+    assert.deepEqual(await article(master, 'ru'), { title: '🛠️Прошлое наставника', desc: [
+        '➢ Вас взял в ученики опытный волшебник. Но что это за волшебник?',
+        '',
+        '➢ Как и во многих других случаях в Theory of Magic, прошлое наставника можно выбрать только один раз. Такие решения придают вашему волшебнику индивидуальность. Одни очень важны, другие, как это, почти ни на что не влияют. Но все они позволяют решить, каким волшебником станет ваш персонаж.',
+        '',
+        '➢ Пока доступен только «Учёный наставник». У будущих учеников может быть больше вариантов — всё зависит от ваших достижений.',
+    ].join('\n') });
+
+    const plainEntry = byId('gloss_hp_zero');
+    assert.equal((await article(plainEntry, 'en')).desc, [
+        '➢ You\'ve managed to reduce your maximum life to zero through penalties!',
+        '➢ Most likely, you stacked percentage penalties from equipment and upgrades until they reached -100%.',
+        '➢ You won\'t be able to adventure like this.',
+        '➢ Consider removing some of the offending equipment and perhaps choosing different enchantment or crafting options.',
+    ].join('\n'));
+    assert.equal((await article(plainEntry, 'ru')).desc, [
+        '➢ Вы умудрились снизить максимальное здоровье до нуля штрафами!',
+        '➢ Скорее всего, процентные штрафы от снаряжения и улучшений сложились до -100%.',
+        '➢ В таком состоянии в приключение не отправиться.',
+        '➢ Попробуйте снять часть снаряжения, виноватого в этом, или выберите другие чары или способы изготовления.',
+    ].join('\n'));
+
+    const articles = [...new Set(Game.state.glossaryentries.concat(hallEntries))];
+    const MARK = /^\s*(?:[➢•]\s*)?/u;
+    assert.equal(new Set(articles.map(it => it.id)).size, articles.length, 'every article is counted once');
+    const problems = [];
+    for (const it of articles) {
+        const before = JSON.stringify(it.desc);
+        const source = [it.desc].flat().join('\n');
+        const en = await article(it, 'en');
+        const ru = await article(it, 'ru');
+        assert.equal(en.desc, source, `${it.id}: English is shown as is`);
+        const [from, to] = [en.desc.split('\n'), ru.desc.split('\n')];
+        assert.equal(to.length, from.length, `${it.id}: the lines must stay`);
+        from.forEach((line, i) => {
+            const mark = MARK.exec(line)[0];
+            const [a, b] = [line.slice(mark.length), to[i].slice(mark.length)];
+            if (!line.trim()) { if (to[i] !== line) problems.push([it.id, 'blank line', to[i]]); return; }
+            glossary.paragraphs++;
+            if (!to[i].startsWith(mark)) problems.push([it.id, 'marker', line, to[i]]);
+            else if (!/[а-яё]/i.test(b)) problems.push([it.id, 'not translated', line]);
+            else if (/^\p{L}/u.test(a) && /^\p{L}/u.test(b) && /^\p{Lu}/u.test(a) !== /^\p{Lu}/u.test(b)) problems.push([it.id, 'first letter', line, to[i]]);
+        });
+        assert.equal(JSON.stringify(it.desc), before, `${it.id}: the data must not change`);
+        glossary.articles++;
+    }
+    assert.deepEqual(problems, []);
+    assert.ok(glossary.articles > 40 && glossary.paragraphs > 300);
+
+    // a line without a translation stays as written, the others are still translated.
+    const [firstLine] = master.desc;
+    const mixed = { id: 'x', name: 'missing-123', desc: [firstLine, '', '➢ missing <b>123</b> & "so on".'] };
+    assert.equal((await article(mixed, 'ru')).desc, ['➢ Вас взял в ученики опытный волшебник. Но что это за волшебник?', ...mixed.desc.slice(1)].join('\n'));
+    assert.equal((await article(mixed, 'en')).desc, mixed.desc.join('\n'));
+
+    // an open article follows the language switch. Only the server render function is built, so compile the same template.
+    const { compile } = await import('vue');
+    const sfc = fs.readFileSync(src('ui/sections/glossary.vue'), 'utf8');
+    const template = sfc.slice(sfc.indexOf('<template>') + '<template>'.length, sfc.lastIndexOf('</template>'));
+    let page;
+    const { createApp: createPage } = createRenderer({
+        createElement: () => node(null), createText: () => node(null), createComment: () => node(null),
+        insert(el, parent) { el.parent = parent; }, remove(el) { el.parent = null; },
+        setText() {}, setElementText(el, value) { el.text = value; },
+        patchProp(el, key, _, value) { if (key === 'class' && value === 'glossdesc') page = el; },
+        parentNode: el => el.parent, nextSibling: () => null,
+    });
+    const live = createPage({ ...opened(master), setup: undefined, ssrRender: undefined, render: compile(template), components: { filterbox: empty, entries: empty } });
+    live.mixin(globalMixin);
+    live.config.errorHandler = err => failures.push(err);
+    setLanguage('en');
+    live.mount(node(null));
+    const english = page.text;
+    assert.equal(english, master.desc.join('\n'));
+    setLanguage('ru');
+    await nextTick();
+    assert.equal(page.text, (await article(master, 'ru')).desc);
+    setLanguage('en');
+    await nextTick();
+    assert.equal(page.text, english);
+    assert.deepEqual(failures, []);
+    live.unmount();
+
     // --- text size
     const { textScale, setTextScale } = await load('/src/ui/discoveries/textScale.js');
     globalThis.document = { documentElement: { style: {} } };
@@ -384,4 +492,5 @@ try {
     await server.close();
 }
 console.log('OK: new marks, marks in lists, log links, recap data, reload, characters, furniture sorting, log filters, text size, hyphens');
+console.log(`OK: glossary EN/RU, ${glossary.articles} articles, ${glossary.paragraphs} paragraphs`);
 process.exit(0);
