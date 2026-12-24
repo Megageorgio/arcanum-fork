@@ -298,6 +298,29 @@ export default {
 .statbars {
 	flex: 1;
 }
+
+/* a bar too narrow for its numbers takes the next line */
+.vitals .statbars .statbar {
+	flex-wrap: wrap;
+}
+
+.vitals .statbars .statbar .name {
+	margin-inline: 0;
+	min-width: min-content;
+	overflow-wrap: break-word;
+}
+
+.vitals .statbars .statbar .name + .barspan {
+	box-sizing: border-box;
+	flex: 1 1 auto;
+	width: auto;
+	max-width: 100%;
+}
+
+.barspan :deep(.bar) {
+	contain: none;
+}
+
 .vital-consumed {
 	background-color: rgba(200, 50, 50, 0.25);
 }

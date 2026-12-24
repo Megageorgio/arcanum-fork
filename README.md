@@ -1,6 +1,6 @@
 # Arcanum Fork — Theory of Magic
 
-**[Играть на GitHub Pages](https://megageorgio.github.io/arcanum-fork/)** · [Русификация](docs/localization-ru.md) · [Исправления и аудит](docs/testing-audit-ru.md)
+**[Играть на GitHub Pages](https://megageorgio.github.io/arcanum-fork/)** · [Возможности интерфейса](docs/interface-ru.md) · [Русификация](docs/localization-ru.md) · [Исправления и аудит](docs/testing-audit-ru.md)
 
 Независимый форк [Arcanum Testing](https://gitlab.com/arcanumtesting/arcanum), версия 0.12.13.1. Выберите **Русский** в верхней панели. Для переноса прогресса с GitLab сначала экспортируйте сохранения на исходном сайте. Обновления из ветки `main` автоматически публикуются по адресу `/arcanum-fork/`.
 

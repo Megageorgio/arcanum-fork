@@ -1,0 +1,387 @@
+// Run with node scripts/check-discoveries.mjs. Marks of new items, links from the log and stored view settings.
+// Uses the real game data and logic, no browser or network.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createServer } from 'vite';
+import vue from '@vitejs/plugin-vue';
+
+const root = path.resolve(import.meta.dirname, '..');
+const src = dir => path.join(root, 'src', dir);
+
+const storage = new Map();
+let storageWorks = true;
+const guard = fn => (...args) => {
+    if (!storageWorks) throw new Error('storage is disabled');
+    return fn(...args);
+};
+globalThis.localStorage = {
+    getItem: guard(k => storage.get(k) ?? null),
+    setItem: guard((k, v) => storage.set(k, String(v))),
+    removeItem: guard(k => storage.delete(k)),
+    key: i => [...storage.keys()][i],
+    get length() { return storage.size; },
+};
+globalThis.window = globalThis;
+globalThis.indexedDB = { open: () => ({}) };
+globalThis.addEventListener ??= () => {};
+globalThis.fetch = async url => {
+    const file = path.join(root, 'data', String(url).replace(/^.*?data\//, '').replace(/\?.*$/, ''));
+    const text = fs.readFileSync(file, 'utf8');
+    return { ok: true, status: 200, json: async () => JSON.parse(text), text: async () => text };
+};
+
+const server = await createServer({
+    root, configFile: false, appType: 'custom', logLevel: 'error', plugins: [vue()],
+    optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false, watch: null },
+    resolve: { alias: { modules: src('modules'), config: src('config'), data: path.join(root, 'data'), ui: src('ui'), remote: src('remote'), '@': src('') } },
+    define: { __DEBUG: false, __CHEATS: false, __DIST: false, __CLOUD: false, __VERSION: '"check"' },
+});
+const output = { log: console.log, warn: console.warn, dir: console.dir };
+console.log = console.warn = console.dir = () => {}; // the game logs a lot while loading.
+try {
+    const load = file => server.ssrLoadModule(file);
+    const Game = (await load('/src/game.js')).default;
+    globalThis.game = Game;
+    const events = await load('/src/events.js');
+    const Events = events.default;
+    const Settings = (await load('/src/modules/settings.js')).default;
+    const Profile = (await load('/src/modules/profile.js')).default;
+    const DataLoader = (await load('/src/dataLoader.js')).default;
+    const store = await load('/src/ui/discoveries/store.js');
+    const { Discoveries, isNew, hasNew, visit, seen, targetOf, goTo, pathTo, unlockTitle, sectionTitle, recentItems, setNote } = store;
+
+    const copy = v => JSON.parse(JSON.stringify(v));
+    let settingsFile = {};
+    let writes = 0;
+    Events.listen('save-settings', () => { writes++; settingsFile = copy(Settings); });
+    const tick = (n = 1) => { while (n--) { Game.state.lastUpdate = Date.now() - 100; Game.update(); } };
+    // the same order as in index.js
+    const start = async save => {
+        await Game.load(save, Profile.getHallItems());
+        Settings.setSettings(copy(settingsFile));
+        Events.dispatch('game-loaded');
+        Profile.gameLoaded(Game);
+    };
+    const get = id => Game.state.getData(id);
+    const unlock = id => { assert.notEqual(get(id).locked, false, `${id} is already unlocked`); get(id).doUnlock(Game); };
+    // grouped messages wait for a tick without new ones.
+    const flush = () => { Events.flushBuffer(); Events.flushBuffer(); };
+    const fresh = () => Object.keys(Discoveries.data.fresh);
+
+    await DataLoader.requestData();
+    await Profile.loadHall();
+
+    // --- the starting interface is not new
+    await start(null);
+    tick(40);
+    assert.deepEqual(fresh(), []);
+    assert.deepEqual(Discoveries.data.recent, []);
+    assert.equal(hasNew('sect_main'), false);
+
+    // --- a discovery marks its tab and itself, each until it is seen
+    const task = Game.state.tasks.find(it => it.locked !== false && !it.hide && !it.locks && !it.start && !it.disabled && !it.hasTag('hall')).id;
+    unlock(task);
+    assert.ok(isNew(task) && hasNew('sect_main') && !hasNew('sect_skills'));
+    assert.equal(Game.log.items.at(-1).title, unlockTitle(get(task)), 'the title must match the log');
+    assert.equal(targetOf(Game.log.items.at(-1)).id, task);
+    visit('sect_main');
+    assert.ok(!hasNew('sect_main') && isNew(task), 'opening the tab must not clear its entries');
+    seen(task, 'someone else');
+    assert.ok(isNew(task));
+    seen(task);
+    assert.ok(!isNew(task));
+
+    // --- a link exists only while its section is open, and it only opens tabs
+    const skill = Game.state.skills.find(it => it.locked !== false && !it.hide && !it.locks && !it.start).id;
+    const skills = get('sect_skills');
+    assert.notEqual(skills.locked, false);
+    unlock(skill);
+    flush();
+    const entry = Game.log.items.at(-1);
+    assert.equal(entry.title, unlockTitle(get(skill)));
+    assert.equal(targetOf(entry), null);
+    assert.equal(goTo(get(skill)), false);
+    assert.deepEqual(Discoveries.path, []);
+    unlock('sect_skills');
+    assert.ok(hasNew('sect_skills'));
+    assert.equal(sectionTitle(' Unlocked: skills'), unlockTitle(skills));
+    assert.equal(targetOf(entry).id, skill);
+    const before = JSON.stringify(Game.state);
+    assert.equal(goTo(get(skill)), true);
+    assert.deepEqual([...Discoveries.path], ['sect_skills']);
+    assert.equal(JSON.stringify(Game.state), before, 'a link must not change the game');
+    // a section is seen once it is open, its entries are not.
+    visit('sect_skills');
+    assert.ok(isNew(skill) && !isNew('sect_skills') && !hasNew('sect_skills'));
+    seen(skill);
+    assert.ok(!isNew(skill));
+    assert.equal(pathTo(Object.values(Game.state.items).find(it => it.type === 'spell' && it.locked !== false)), null);
+    assert.equal(targetOf({ type: events.LogTypes.loot, title: entry.title }), null);
+    assert.equal(targetOf({ type: events.LogTypes.unlock, title: 'Title Earned: Waif' }), null);
+
+    // --- nothing hidden is reported
+    const count = fresh().length;
+    const recent = [...Discoveries.data.recent];
+    for (const extra of [{ hide: true }, { suppressUnlock: true }, { type: 'event' }]) {
+        Events.emit(events.EVT_UNLOCK, { id: 'x', name: 'x', type: 'task', typeName: 'task', hasTag: () => false, findTagProp: () => false, ...extra });
+    }
+    assert.equal(fresh().length, count);
+    assert.deepEqual([...Discoveries.data.recent], recent);
+
+    // --- grouped entries, both forms
+    const bundled = Object.values(Game.state.items).filter(it => it.type === 'furniture' && it.locked !== false && !it.hide && !it.locks && !it.disabled && it.findTagProp?.('bundleUnlocks') && !it.hasTag('t_infrastructure'));
+    unlock('sect_home');
+    for (const it of bundled.slice(0, 3)) unlock(it.id);
+    flush();
+    const groups = Game.log.items.filter(it => /^\d+x .*Unlocked/.test(it.title));
+    assert.ok(groups.some(it => !/Sections/.test(it.title)));
+    for (const it of groups) assert.equal(pathTo(targetOf(it))?.[0], /Sections/.test(it.title) ? undefined : 'sect_home', it.title);
+    const [a, b] = bundled.map(it => it.name);
+    assert.ok(targetOf({ type: 2, title: `2x Furnitures Unlocked: ${a}, ${b}` }));
+    assert.ok(targetOf({ type: 2, title: '2x Furnitures Unlocked', tooltipString: `${a.toTitleCase()}\n${b.toTitleCase()}` }));
+    // items from different sections have no common place.
+    assert.equal(targetOf({ type: 2, title: `2x Things Unlocked: ${a}, ${get(skill).name}` }), null);
+    assert.equal(targetOf({ type: 2, title: '2x Things Unlocked: no such thing, nor this' }), null);
+    assert.ok(hasNew('sect_home') && hasNew('sect_furniture'));
+    visit('sect_home');
+    assert.ok(!hasNew('sect_home') && hasNew('sect_furniture'));
+
+    // --- the last three discoveries and the note
+    assert.equal(Discoveries.data.recent.length, 3);
+    assert.deepEqual(recentItems().map(it => it.id), bundled.slice(0, 3).map(it => it.id).reverse());
+    setNote('n'.repeat(store.MAX_NOTE + 10));
+    assert.equal(Discoveries.data.note.length, store.MAX_NOTE);
+    setNote('after the garden: ask about runes');
+
+    // --- reload: unseen marks stay, old items get none, unsaved discoveries have not happened
+    const save = copy(Game.state);
+    assert.ok(!JSON.stringify(save).includes('ask about runes'), 'nothing is stored in the save');
+    const saved = fresh().sort();
+    assert.ok(saved.length > 0);
+    const later = Game.state.upgrades.find(it => it.locked !== false && !it.hide && !it.locks && !it.start && !it.disabled).id;
+    unlock(later);
+    assert.ok(isNew(later));
+    const pid = Discoveries.pid;
+    store.saveNow();
+    assert.ok(writes > 0);
+    await start(copy(save));
+    assert.equal(Discoveries.pid, pid);
+    assert.deepEqual(fresh().sort(), saved);
+    assert.ok(!recentItems().some(it => it.id === later));
+    assert.equal(Discoveries.data.note, 'after the garden: ask about runes');
+    assert.equal(targetOf({ type: 2, title: entry.title }), null, 'links belong to the log of one session');
+
+    // --- another character has data of its own
+    store.saveNow();
+    await start(null);
+    assert.notEqual(Discoveries.pid, pid);
+    assert.deepEqual(fresh(), []);
+    assert.equal(Discoveries.data.note, '');
+    assert.equal(settingsFile.discoveries[pid].note, 'after the garden: ask about runes');
+
+    // --- damaged data is ignored
+    settingsFile.discoveries[pid] = { fresh: { [task]: 'oops', nothing: ['sect_main'] }, recent: 'oops', note: 5 };
+    await start(copy(save));
+    assert.deepEqual(copy(Discoveries.data), { fresh: {}, recent: [], note: '' });
+
+    // --- views: the component options with a plain object instead of a rendered instance
+    const instance = (def, props = {}) => {
+        const vm = { ...props, dispatch: Events.dispatch, locked: () => false, reslocked: it => it.locked !== false };
+        for (const [k, f] of Object.entries(def.methods)) vm[k] = f.bind(vm);
+        for (const [k, c] of Object.entries(def.computed)) {
+            Object.defineProperty(vm, k, { get: (c.get ?? c).bind(vm), set: c.set?.bind(vm) });
+        }
+        return Object.assign(vm, def.data.call(vm));
+    };
+    const Furniture = (await load('/src/ui/sections/furniture.vue')).default;
+    const reopen = (props = { spaceId: 'space' }) => {
+        Settings.setSettings(copy(settingsFile));
+        return instance(Furniture, props);
+    };
+    for (const it of Game.state.furnitures) if (!it.disabled) it.locked = false;
+    const spaces = list => list.map(it => +(it.mod?.space ?? 0));
+    let table = reopen();
+    assert.deepEqual(copy(table.sort), { column: null, dir: 1 });
+    table.setFurnSort('Space');
+    const up = spaces(table.sortedViewable);
+    assert.ok(up.length > 20 && new Set(up).size > 1);
+    assert.deepEqual(up, [...up].sort((x, y) => x - y));
+    table.setFurnSort('Space');
+    assert.deepEqual([table.sortColumn, table.sortDir], ['Space', -1]);
+    assert.deepEqual(spaces(table.sortedViewable), [...up].reverse());
+    table = reopen();
+    assert.deepEqual([table.sortColumn, table.sortDir], ['Space', -1], 'both fields are stored');
+    // the domain has the same list without the space.
+    assert.deepEqual(copy(reopen({}).sort), { column: null, dir: 1 });
+    table.setFurnSort('Furnishing');
+    assert.deepEqual([table.sortColumn, table.sortDir], ['Furnishing', 1]);
+    table.chkSortDir = -1;
+    assert.deepEqual([table.sortColumn, table.sortDir], ['Furnishing', -1], 'the direction must not replace the column');
+    settingsFile.home = { sortColumn: 'oops', sortDir: 7 };
+    assert.deepEqual(copy(reopen().sort), { column: null, dir: 1 });
+
+    const Log = (await load('/src/ui/outlog.vue')).default;
+    const openLog = () => { Settings.setSettings(copy(settingsFile)); return instance(Log); };
+    const { LogTypes } = events;
+    let log = openLog();
+    for (const p in LogTypes) assert.ok(log.filter & LogTypes[p]);
+    log.changed({ checked: false, value: String(LogTypes.loot) });
+    log.changed({ checked: false, value: String(LogTypes.combat) });
+    log.changed({ checked: true, value: String(LogTypes.combat) });
+    log = openLog();
+    assert.equal(log.filter & LogTypes.loot, 0);
+    for (const p of ['event', 'unlock', 'combat']) assert.ok(log.filter & LogTypes[p], p);
+
+    // --- a mark in the menu adds no text to the label
+    const { createSSRApp } = await import('vue');
+    const { renderToString } = await import('vue/server-renderer');
+    const Menu = (await load('/src/ui/components/menu.vue')).default;
+    const menu = async () => {
+        const items = ['sect_main', 'sect_player'].map(get);
+        const app = createSSRApp(Menu, { items, modelValue: items[1] });
+        app.mixin({ methods: { $tr: s => s, $trName: (_, name) => name, itemOver() {} } });
+        return renderToString(app);
+    };
+    const text = html => html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    const plain = await menu();
+    assert.ok(!plain.includes('new-dot'));
+    unlock(later);
+    const marked = await menu();
+    assert.equal(marked.split('new-dot').length, 2);
+    assert.equal(text(marked), text(plain));
+
+    // --- entries of every list keep their marks when the tab opens, and the screen follows the store
+    const { effect } = await import('vue');
+    const all = Object.values(Game.state.items);
+    const lists = { spell: 'sect_spells', potion: 'sect_potions', locale: 'sect_raid', dungeon: 'sect_raid', clash: 'sect_raid', skill: 'sect_skills', 'Glossary entry': 'sect_glossary' };
+    const closed = it => it.locked !== false && !it.hide && !it.locks && !it.start && !it.disabled && !it.suppressUnlock;
+    for (const [type, tab] of Object.entries(lists)) {
+        const it = all.find(it => it.type === type && closed(it));
+        assert.ok(it, `no locked ${type}`);
+        let shown;
+        const watching = effect(() => { shown = isNew(it.id); });
+        assert.equal(shown, false);
+        unlock(it.id);
+        assert.ok(shown && hasNew(tab), type);
+        visit(tab);
+        assert.ok(shown && !hasNew(tab), `${type}: opening the tab must not clear its entries`);
+        seen(it.id);
+        assert.equal(shown, false, `${type}: the mark must leave the screen at once`);
+        watching.effect.stop();
+    }
+    // the glossary shows entries of the hall as well.
+    const hallEntries = Profile.hall.glossaryentries;
+    assert.ok(hallEntries.length > 0);
+    for (const it of hallEntries) assert.ok(get(it.id) === it || get(it.id)?.id === it.id, it.id);
+    const hallEntry = hallEntries.find(closed);
+    assert.ok(hallEntry, 'no locked entry in the hall');
+    hallEntry.doUnlock(Game);
+    visit('sect_glossary');
+    assert.ok(isNew(hallEntry.id));
+    seen(hallEntry.id);
+
+    // --- marks in the lists: only on visible rows, on the title while a group is closed, never twice
+    const renderList = async (file, props) => {
+        const app = createSSRApp((await load(file)).default, props);
+        app.provide('selected', null);
+        app.mixin({ methods: { $tr: s => s, $trName: (_, name) => name, itemOver() {}, emit() {} } });
+        const html = await renderToString(app);
+        return { text: text(html), marks: html.split('class="new-dot').length - 1 };
+    };
+    const pair = type => {
+        const two = all.filter(it => it.type === type && closed(it)).slice(0, 2);
+        assert.equal(two.length, 2, type);
+        for (const it of two) unlock(it.id);
+        return two;
+    };
+    for (const [file, type, prop] of [['spellschool', 'spell', 'spells'], ['potionschool', 'potion', 'potions']]) {
+        const [one, two] = pair(type);
+        const show = (isOpen, list = [one, two], more = {}) => renderList(`/src/ui/${file}.vue`, { [prop]: list, school: 'x', isOpen, ...more });
+        assert.equal((await show(true)).marks, 2, type);
+        assert.equal((await show(false)).marks, 1, `${type}: a closed group has one mark`);
+        assert.equal((await show(false, [two])).marks, 1);
+        seen(one.id);
+        assert.equal((await show(true)).marks, 1);
+        assert.equal((await show(false, [one])).marks, 0, 'a mark hidden by the filter must not be on the title');
+        if (type === 'spell') for (const isOpen of [true, false]) assert.equal((await show(isOpen, [one, two], { mode: 'scraft' })).marks, 0);
+        const marks = await show(true);
+        seen(two.id);
+        assert.deepEqual(await show(true), { text: marks.text, marks: 0 }, 'a mark adds no text');
+    }
+    const [firstSkill] = pair('skill');
+    assert.equal((await renderList('/src/ui/items/skill.vue', { skill: firstSkill })).marks, 1);
+    seen(firstSkill.id);
+    assert.equal((await renderList('/src/ui/items/skill.vue', { skill: firstSkill })).marks, 0);
+
+    const [known, news] = pair('Glossary entry');
+    const secret = all.find(it => it.type === 'Glossary entry' && closed(it));
+    seen(known.id);
+    const group = (await load('/src/ui/panes/entryGroup.vue')).default;
+    const entries = hide => renderList('/src/ui/panes/entryGroup.vue', { items: [known, news, secret], group: 'x', hide });
+    const visible = await entries({});
+    assert.equal(visible.marks, 1);
+    assert.ok(!visible.text.toLowerCase().includes(secret.name.toLowerCase()), 'locked entries stay hidden');
+    assert.equal((await entries({ [news.id]: true })).marks, 0);
+    const title = (items, isOpen = false) => group.computed.newInside.call({ isOpen, shown: items });
+    assert.deepEqual([title([known, news]), title([known]), title([known, news], true)], [true, false, false]);
+
+    // --- a link opens the nested tab too, although its menu is created on the way
+    const { createRenderer, h, nextTick, reactive } = await import('vue');
+    const node = parent => ({ parent, closest: () => null });
+    const { createApp } = createRenderer({
+        createElement: () => node(null), createText: () => node(null), createComment: () => node(null),
+        insert(el, parent) { el.parent = parent; }, remove(el) { el.parent = null; },
+        setText() {}, setElementText() {}, patchProp() {}, parentNode: el => el.parent, nextSibling: () => null,
+    });
+    // the server build has no client template, and its setup only works while rendering to a string.
+    const TestMenu = { ...Menu, setup: undefined, render() { return h('div', this.$slots[this.itemId(this.modelValue)]?.()); } };
+    const [main, home, furniture, converters] = ['sect_main', 'sect_home', 'sect_furniture', 'sect_converters'].map(get);
+    const open = reactive({ outer: 'sect_main', inner: 'sect_converters' });
+    const nested = () => h(TestMenu, { items: [furniture, converters], modelValue: get(open.inner), 'onUpdate:modelValue': it => { open.inner = it.id; } });
+    const menus = createApp({
+        render: () => h(TestMenu, { items: [main, home], modelValue: get(open.outer), 'onUpdate:modelValue': it => { open.outer = it.id; } }, { sect_home: nested }),
+    });
+    const failures = [];
+    menus.config.errorHandler = err => failures.push(err);
+    menus.mount(node(null));
+    Discoveries.path = ['sect_home', 'sect_furniture'];
+    for (let i = 0; i < 5; i++) await nextTick();
+    assert.deepEqual(failures, []);
+    assert.deepEqual(copy(open), { outer: 'sect_home', inner: 'sect_furniture' });
+    assert.deepEqual([...Discoveries.path], []);
+    menus.unmount();
+
+    // --- text size
+    const { textScale, setTextScale } = await load('/src/ui/discoveries/textScale.js');
+    globalThis.document = { documentElement: { style: {} } };
+    const { style } = document.documentElement;
+    assert.equal(textScale.value, 100);
+    setTextScale('130');
+    assert.deepEqual([textScale.value, style.fontSize, storage.get('arcanum.ui.textScale')], [130, '130%', '130']);
+    setTextScale(5000);
+    assert.deepEqual([textScale.value, style.fontSize], [100, '']);
+    storageWorks = false;
+    setTextScale(115);
+    assert.deepEqual([textScale.value, style.fontSize], [115, '115%']);
+    storageWorks = true;
+    delete globalThis.document;
+
+    // --- long Russian words
+    const { hyphenate } = await load('/src/ui/discoveries/hyphenate.js');
+    const parts = hyphenate('Самосовершенствование').split('\u00AD');
+    assert.equal(parts.join(''), 'Самосовершенствование');
+    assert.ok(parts.length > 3 && parts.every(p => /[аеёиоуыэюя]/i.test(p)), parts.join('-'));
+    assert.ok(parts[0].length > 2 && parts.at(-1).length > 2);
+    for (const same of ['Чистка конюшен', 'Self-Improvement', '', undefined]) assert.equal(hyphenate(same), same);
+    for (const dict of ['core', 'magic', 'world', 'ui']) {
+        for (const word of Object.values(JSON.parse(fs.readFileSync(src(`i18n/ru/${dict}.json`), 'utf8')))) {
+            assert.equal(hyphenate(word).replaceAll('\u00AD', ''), word.replaceAll('\u00AD', ''));
+        }
+    }
+} finally {
+    Object.assign(console, output);
+    await server.close();
+}
+console.log('OK: new marks, marks in lists, log links, recap data, reload, characters, furniture sorting, log filters, text size, hyphens');
+process.exit(0);

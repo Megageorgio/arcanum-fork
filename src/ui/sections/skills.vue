@@ -154,6 +154,17 @@ div.skills .title > span {
 	flex-wrap: wrap;
 }
 
+/* the field gets narrower instead of leaving the panel */
+.title .filter-box {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.title .filter-box :deep(input) {
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
 div.subs {
 	overflow-y: auto;
 	display: grid;

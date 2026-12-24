@@ -14,6 +14,8 @@ import TopBar from "@/ui/top-bar.vue";
 import Warn from "ui/popups/warn.vue";
 import ItemPopup, { RollOver, ItemOut } from "./popups/itemPopup.vue";
 import SettingsUI from "@/ui/popups/settings.vue";
+import { Inspect, TEXT_FIELDS, listenInspect, startInspect, stopInspect } from "@/ui/inspect/inspect.js";
+import { timeLeftText } from "@/ui/inspect/fastForward.js";
 
 import LogView from "@/ui/outlog.vue";
 
@@ -30,12 +32,6 @@ import { precise } from "@/util/format.js";
  * @const {number} SAVE_TIME  - time in seconds between auto-saves.
  */
 const SAVE_TIME = 30;
-
-/**
- * @const {string} TEXT_FIELDS - elements which use key presses for text.
- */
-const TEXT_FIELDS =
-	"textarea, [contenteditable], input:not([type=checkbox], [type=radio], [type=button], [type=range], [type=file])";
 
 const SAVE_MSG =
 	"As you currently own the Wizard hall, exporting the character file will not allow you to bring any hall progression over. Are you sure you want to export only the character data?";
@@ -91,6 +87,9 @@ export default {
 			togSettings: false,
 			// toggle activity manager
 			togActivities: false,
+			// copy of the setting: settings themselves are not reactive.
+			speedupFactor: Settings.get("speedupFactor"),
+			inspect: Inspect,
 		};
 	},
 
@@ -128,7 +127,11 @@ export default {
 		this.listen("show-register", this.onShowRegister, this);
 		this.listen("show-login", this.onShowLogin, this);
 	},
+	mounted() {
+		this.endInspect = listenInspect(() => this.$refs.inspect);
+	},
 	beforeUnmount() {
+		this.endInspect();
 		ItemOut();
 		this.endRepeater();
 
@@ -148,6 +151,7 @@ export default {
 
 		gameLoaded() {
 			this.state = Game.state;
+			this.speedupFactor = Settings.get("speedupFactor");
 
 			let curview = Settings.get("curview") || "sect_main";
 			this.section = this.state.sections.find(v => v.id === curview);
@@ -198,7 +202,7 @@ export default {
 			if (setting === "autosave") {
 				if (val) this.startAutoSave();
 				else this.stopAutoSave();
-			}
+			} else if (setting === "speedupFactor") this.speedupFactor = val;
 		},
 
 		onShowLogin() {
@@ -318,6 +322,11 @@ export default {
 			this.timed = false;
 			this.debugTimer.length = 0;
 		},
+		toggleInspect() {
+			if (this.inspect.active) stopInspect();
+			else startInspect(this.$refs.inspect);
+		},
+		closeCard: stopInspect,
 		handleTurboModeChange() {
 			Game.isInTurboMode.value = !Game.isInTurboMode.value;
 		},
@@ -335,6 +344,7 @@ export default {
 				let num = Number(e.code.slice(-1));
 
 				if (e.altKey) {
+					if (Inspect.active) return;
 					let oldid = Game.state.currentSpellLoadout;
 
 					let newloadout = Game.state.spellLoadouts.items[num - 1];
@@ -345,6 +355,7 @@ export default {
 				} else if (
 					e.shiftKey &&
 					RollOver.item &&
+					!Array.isArray(RollOver.item) &&
 					RollOver.item.type !== ENCOUNTER &&
 					RollOver.item.type !== WIZARD_CLASS
 				) {
@@ -356,8 +367,16 @@ export default {
 			}
 		},
 
-		doQuickslot(it) {
-			Game.tryItem(it.slotTarget(Game));
+		/**
+		 * Use a quickslot the same way as the button of its item, warning included.
+		 * Nothing is used while inspecting or before the player has answered an open question.
+		 * @param {QuickSlot} slot
+		 */
+		doQuickslot(slot) {
+			if (Inspect.active || this.$refs.warn.item) return;
+			const it = slot?.slotTarget(Game);
+			if (!it || !Game.canUse(it)) return;
+			this.onItem(it);
 		},
 
 		onEquip(it, inv) {
@@ -406,6 +425,7 @@ export default {
 			} else this.dispatch("save-file", e);
 		},
 		onItem(item) {
+			if (!item) return;
 			if (item.warn) {
 				//&& !Settings.getSubVar('nowarn', item.id)) {
 
@@ -471,6 +491,13 @@ export default {
 			return this.state.resources.concat(this.hall.resources);
 		},
 
+		/** How long the stored time lasts at the chosen speed. */
+		turboLeft() {
+			return timeLeftText(this.state.getData("offlinetime").valueOf(), this.speedupFactor, this.$tr);
+		},
+		inspectTip() {
+			return "Inspect: presses show descriptions and use nothing until the card is closed. On a keyboard, I pins the description under the pointer and Esc closes it.";
+		},
 		turboButton() {
 			return {
 				backgroundColor: Game.isInTurboMode.value ? "green" : "",
@@ -484,17 +511,31 @@ export default {
 </script>
 
 <template>
-	<div class="full" @mouseover.capture.stop="itemOut($event)">
+	<div class="full" :class="{ inspecting: inspect.active }" @mouseover.capture.stop="itemOut($event)">
 		<devconsole />
 		<topbar @open-settings="togSettings = true">
 			<template #center>
 				<button
 					type="button"
+					ref="inspect"
+					class="inspect-btn"
+					v-if="state"
+					data-inspect-pass
+					:class="{ on: inspect.active }"
+					:aria-pressed="inspect.active"
+					:aria-label="$tr('Inspect')"
+					@mouseenter.capture.stop="itemOver($event, inspectTip)"
+					@click="toggleInspect">
+					?
+				</button>
+				<button
+					type="button"
+					class="turbo-btn"
 					v-if="state"
 					@mouseenter.capture.stop="itemOver($event, 'Use stored time to speed up the game')"
 					@click="handleTurboModeChange"
 					:style="turboButton">
-					{{ $tr("Fast-forward") }}
+					{{ $tr("Fast-forward") }}<small v-if="turboLeft">{{ turboLeft }}</small>
 				</button>
 				<span class="load-message" v-if="!state">{{ $tr("LOADING DATA...") }}</span>
 				<span class="load-error" v-if="displayError">{{ $tr("ERROR") }} {{ displayError }}</span>
@@ -503,7 +544,7 @@ export default {
 		</topbar>
 
 		<!-- popups -->
-		<itempopup />
+		<itempopup @close="closeCard" />
 		<warn ref="warn" @confirmed="onConfirmed" />
 		<choice />
 		<register v-if="Profile.CLOUD && togRegister" @close="togRegister = false" />
@@ -589,6 +630,52 @@ export default {
 html[lang="ru"] #vueRoot * {
 	text-transform: none;
 }
+
+/* Names stored in lower case. In English every word of these labels is capitalized, in Russian only the first. */
+html[lang="ru"]
+	#vueRoot
+	:is(
+		.item-name,
+		.lg-name,
+		.task-btn,
+		.groupTitle > span,
+		.skill span,
+		.schooltitle > span,
+		.home-furniture td.name,
+		.home-furniture th,
+		.minions .rez,
+		.quickslot .container > div,
+		.res-strip .cell-name,
+		.res-strip .row-name,
+		.res-strip .group-name
+	)::first-letter {
+	text-transform: uppercase;
+}
+
+/* A flex box has no first letter to style: keep the name centred without it. */
+html[lang="ru"] #vueRoot .inventory .item-name {
+	display: block;
+	align-content: center;
+}
+
+/* Disabled controls get no presses. While inspecting, the element around them takes the press instead. */
+.full.inspecting :disabled,
+.full.inspecting :disabled * {
+	pointer-events: none;
+}
+
+.full.inspecting,
+.full.inspecting * {
+	cursor: help;
+}
+
+/* some touch browsers only send clicks to elements which look clickable */
+@media (hover: none) {
+	.full.inspecting,
+	.full.inspecting * {
+		cursor: pointer;
+	}
+}
 </style>
 
 <style scoped>
@@ -599,6 +686,35 @@ div.full {
 	min-width: 50vw;
 	max-height: 100vh;
 	height: 100vh;
+}
+
+.inspect-btn {
+	flex: 0 0 auto;
+	min-width: 2.5em;
+	font-weight: bold;
+}
+
+.inspect-btn.on {
+	border: 2px solid currentColor;
+}
+
+.turbo-btn {
+	flex: 0 0 auto;
+}
+
+.turbo-btn small {
+	display: block;
+	text-transform: none;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 800px), (hover: none) {
+	.inspect-btn,
+	.turbo-btn {
+		min-width: 44px;
+		min-height: 44px;
+	}
 }
 
 div.game-mid div.main-tasks {

@@ -113,8 +113,10 @@ export class InfoBlock {
 		return curItem?.[p] || curItem || (RollOver.context?.getData(p, false) ?? Game.getData(p));
 	}
 
-	constructor() {
+	/** @param {boolean} [price=false] - the values are paid once, so lines remember what has to be paid. */
+	constructor(price = false) {
 		this.results = {};
+		this.price = price;
 	}
 
 	clear() {
@@ -126,6 +128,8 @@ export class InfoBlock {
 	 * @param {?object} chance - parts of a chanced loot line, see DisplayItem.
 	 */
 	add(itemName, value, isRate = false, checkType = null, ref = null, testfunc = null, itemRef = null, chance = null) {
+		// what the game compares, before the sign is changed for display.
+		const amount = value;
 		if (ref && ref.reverseDisplay) value = -value;
 
 		// results are keyed and summed by the English label, the path is only kept to translate it.
@@ -142,10 +146,10 @@ export class InfoBlock {
 				if (checkType === CheckTypes.NEED && ref.fillsRequire instanceof Function)
 					isAvailable &&= ref.fillsRequire(ctx);
 				if (checkType === CheckTypes.COST && ref.canPay instanceof Function && !(ref.isRecipe || ref.instanced))
-					isAvailable &&= ref.canPay(value);
+					isAvailable &&= ref.canPay(amount);
 				if (checkType === CheckTypes.COST && (ref.isRecipe || ref.instanced)) {
 					let CheckObj = {};
-					CheckObj[ref.id] = value;
+					CheckObj[ref.id] = amount;
 					isAvailable &&= Game.canPay(CheckObj);
 				}
 				if (checkType === CheckTypes.FULL && ref.maxed instanceof Function) isAvailable &&= !ref.maxed();
@@ -162,10 +166,13 @@ export class InfoBlock {
 				const item = new DisplayItem(itemName, value, isRate, isAvailable, maxLength, currLength);
 				item.path = path;
 				item.chance = chance;
+				if (this.price && checkType === CheckTypes.COST && ref && toRaw(ctx) === Game) item.price = { ref, amount };
 				this.results[itemName] = item;
 			}
 		} else {
 			cur.add(value);
+			// lines with the same name are summed. The sum is only a price if it is paid with the same thing.
+			if (cur.price) cur.price = cur.price.ref === ref ? { ref, amount: +cur.price.amount + +amount } : null;
 		}
 	}
 }

@@ -7,6 +7,11 @@ import ItemsBase from "@/ui/itemsBase";
 
 import FilterBox from "@/ui/components/filterbox.vue";
 import { HOME } from "@/values/consts";
+import { isNew, seen } from "@/ui/discoveries/store.js";
+import { hyphenate } from "@/ui/discoveries/hyphenate.js";
+import NewDot from "@/ui/discoveries/newDot.vue";
+
+const SORT_COLUMNS = ["Space", "Furnishing"];
 
 /**
  * @emits sell
@@ -16,6 +21,7 @@ export default {
 	mixins: [ItemsBase],
 	components: {
 		filterbox: FilterBox,
+		"new-dot": NewDot,
 	},
 	emits: ["mouseEnter"],
 	data() {
@@ -31,8 +37,8 @@ export default {
 			showOwned: opts.hasOwnProperty("showOwned") ? opts.showOwned : true,
 			showUnowned: opts.hasOwnProperty("showUnowned") ? opts.showUnowned : true,
 			showBlocked: opts.hasOwnProperty("showBlocked") ? opts.showBlocked : true,
-			sortColumn: null,
-			sortDir: 1,
+			sortColumn: SORT_COLUMNS.includes(opts.sortColumn) ? opts.sortColumn : null,
+			sortDir: opts.sortDir === -1 ? -1 : 1,
 
 			/**
 			 * @property {Item[]} filtered - items after text-search filtering.
@@ -46,6 +52,9 @@ export default {
 			return Math.floor(Game.state.getData(this.spaceId).free()) <= 0;
 		},
 		precise,
+		isNew,
+		seen,
+		hyphenate,
 		searchIt(it, target) {
 			const groups = target.split("|");
 			for (let i = 0; i < groups.length; i++) {
@@ -115,11 +124,9 @@ export default {
 			return false;
 		},
 		setFurnSort(column) {
-			if (this.sortColumn == column) this.sortDir = this.sortDir * -1;
-			else {
-				this.sortColumn = column;
-				this.sortDir = 1;
-			}
+			this.chkSortDir = this.sort.column == column ? this.sort.dir * -1 : 1;
+			this.chkSortMode = column;
+			this.dispatch("save-settings");
 		},
 	},
 	computed: {
@@ -169,8 +176,16 @@ export default {
 				return this.sortDir;
 			},
 			set(v) {
-				this.sortColumn = Settings.setSubVar(HOME, "sortDir", v);
+				this.sortDir = Settings.setSubVar(HOME, "sortDir", v);
 			},
+		},
+
+		/**
+		 * The choice is shared by all lists of furniture, but not all of them show the space.
+		 */
+		sort() {
+			if (this.sortColumn == "Space" && !this.space) return { column: null, dir: 1 };
+			return { column: this.sortColumn, dir: this.sortDir };
 		},
 
 		homesAvail() {
@@ -214,10 +229,11 @@ export default {
 
 		sortedViewable() {
 			let s = Game.state;
+			const { column, dir } = this.sort;
 			let list = [...this.viewable];
 
 			list = list.sort((a, b) => {
-				if (this.sortColumn == "Space") {
+				if (column == "Space") {
 					let v = (s.typeCost(a.mod, this.spaceId) ?? 0) - (s.typeCost(b.mod, this.spaceId) ?? 0);
 					if (v !== 0) return v;
 					return a.name < b.name ? -1 : 1;
@@ -228,7 +244,7 @@ export default {
 							? -1
 							: 1;
 			});
-			if (this.sortDir == -1) list = list.reverse();
+			if (dir == -1) list = list.reverse();
 			return list;
 		},
 	},
@@ -282,41 +298,54 @@ export default {
 							{{ $trName(space, space.name) }}
 							<button
 								type="button"
-								:class="{ stop: sortColumn == 'Space', sortbutton: true }"
+								:class="{ stop: sort.column == 'Space', sortbutton: true }"
 								@click="setFurnSort('Space')"
-								:textContent="sortColumn == 'Space' ? (sortDir > 0 ? '↑' : '↓') : '↑↓'"></button>
+								:textContent="sort.column == 'Space' ? (sort.dir > 0 ? '↑' : '↓') : '↑↓'"></button>
 						</th>
 
 						<th class="nameheader">
 							{{ $tr("Furnishing") }}
 							<button
 								type="button"
-								:class="{ stop: sortColumn == 'Furnishing', sortbutton: true }"
+								:class="{ stop: sort.column == 'Furnishing', sortbutton: true }"
 								@click="setFurnSort('Furnishing')"
-								:textContent="sortColumn == 'Furnishing' ? (sortDir > 0 ? '↑' : '↓') : '↑↓'"></button>
+								:textContent="sort.column == 'Furnishing' ? (sort.dir > 0 ? '↑' : '↓') : '↑↓'"></button>
 						</th>
 
-						<th>{{ $tr("Owned") }}</th>
+						<th class="countheader">{{ $tr("Owned") }}</th>
 						<th />
 						<th />
 					</tr>
 				</thead>
 				<tbody>
-					<tr v-for="it in filtered" :key="it.id" @mouseenter.capture.stop="itemOver($event, it)">
+					<tr
+						v-for="it in filtered"
+						:key="it.id"
+						@focusin="seen(it.id)"
+						@mouseenter.capture.stop="
+							itemOver($event, it);
+							seen(it.id);
+						">
 						<td class="space" v-if="space">{{ it.cost[spaceId] || it.mod[spaceId] }}</td>
 
 						<template v-if="typeof it.max !== 'undefined'">
-							<td class="name">{{ $trName(it, it.name) }}</td>
+							<td class="name">
+								{{ hyphenate($trName(it, it.name)) }}<new-dot v-if="isNew(it.id)" :id="it.id" />
+							</td>
 							<td class="count">{{ it.value.valueOf() }}/{{ precise(it.max.valueOf(), 1, 1) }}</td>
 						</template>
 
 						<template v-else-if="it.repeat == true">
-							<td class="name">{{ $trName(it, it.name) }}</td>
+							<td class="name">
+								{{ hyphenate($trName(it, it.name)) }}<new-dot v-if="isNew(it.id)" :id="it.id" />
+							</td>
 							<td class="count">{{ it.value.valueOf() }}/∞</td>
 						</template>
 
 						<template v-else>
-							<td class="name">{{ $trName(it, it.name) }}</td>
+							<td class="name">
+								{{ hyphenate($trName(it, it.name)) }}<new-dot v-if="isNew(it.id)" :id="it.id" />
+							</td>
 							<td class="count">{{ it.value.valueOf() }}/1</td>
 						</template>
 
@@ -350,6 +379,13 @@ span.space {
 	margin: 0px var(--lg-gap);
 }
 
+/* a checkbox stays on the same line as its label */
+span.opt {
+	display: inline-block;
+	white-space: nowrap;
+	margin-right: var(--sm-gap);
+}
+
 span.sm {
 	margin: var(--sm-gap);
 }
@@ -359,6 +395,7 @@ div.top {
 }
 
 div.home-furniture {
+	container-type: inline-size;
 	width: 100%;
 	overflow-y: auto;
 	height: 100%;
@@ -370,6 +407,8 @@ div.furniture-wrapper {
 	width: 100%;
 	overflow-y: auto;
 	height: 100%;
+	/* in a low panel everything scrolls together instead of hiding the list */
+	min-height: 14rem;
 	flex-direction: column;
 	margin-bottom: var(--md-gap);
 }
@@ -415,14 +454,15 @@ div.furniture-wrapper {
 	font-size: 0.75em;
 }
 
+/* numbers end at the same edge, so that their digits line up */
 table .count,
-table .space {
-	min-width: 6em;
-	text-align: center;
-}
+table .countheader,
+table .space,
 table .spaceheader {
 	min-width: 6em;
-	text-align: center;
+	padding-right: 1em;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
 }
 table .name {
 	padding: 0 var(--md-gap) 0 0.9rem;
@@ -435,17 +475,103 @@ table .nameheader {
 	text-align: center;
 }
 
-@media (max-width: 800px) {
+/* takes no width, so that it never goes to a line of its own */
+table .name .new-dot {
+	margin-right: -0.8rem;
+}
+
+/* depends on the panel and the text size, not on the window */
+@container (max-width: 30rem) {
+	div.top .filter-box {
+		display: flex;
+		align-items: center;
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	div.top .filter-box :deep(input) {
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+
+	/* by class, because the list of the domain has no space column */
+	.home-furniture table tbody tr > .name {
+		flex-basis: 40%;
+	}
+
+	.home-furniture table tbody tr > .count {
+		flex-basis: 20%;
+	}
+
+	/* long titles must not run into the next column */
+	.home-furniture table thead tr {
+		flex-wrap: wrap;
+		gap: var(--sm-gap) var(--md-gap);
+	}
+
+	.home-furniture table thead tr > *:nth-child(n) {
+		flex: 0 1 auto;
+		padding: 0;
+		text-align: left;
+	}
+
+	.home-furniture table th {
+		font-size: 0.85em;
+		overflow-wrap: anywhere;
+	}
+
+	/* the list scrolls together with the filters */
+	div.furniture-wrapper {
+		height: auto;
+		min-height: 0;
+		overflow: visible;
+	}
+
 	table .count,
+	table .countheader,
 	table .space,
 	table .spaceheader {
 		min-width: 0;
+		padding-right: var(--sm-gap);
 	}
 
 	table .name,
 	table .nameheader {
 		min-width: 0;
 		padding-left: var(--sm-gap);
+	}
+}
+
+/* too narrow for one line: the count and the buttons go below the name */
+@container (max-width: 23rem) {
+	.home-furniture table tbody tr {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto auto;
+		gap: var(--sm-gap);
+	}
+
+	.home-furniture table td.space {
+		grid-area: 1 / 1;
+		width: 2rem;
+		margin: 0;
+	}
+
+	.home-furniture table td.name {
+		grid-area: 1 / 2 / 2 / 5;
+		overflow-wrap: anywhere;
+	}
+
+	.home-furniture table td.count {
+		grid-area: 2 / 2;
+		align-self: center;
+	}
+
+	.home-furniture table td.count + td {
+		grid-area: 2 / 3;
+	}
+
+	.home-furniture table td.count + td + td {
+		grid-area: 2 / 4;
 	}
 }
 

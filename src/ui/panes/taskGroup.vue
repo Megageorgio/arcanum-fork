@@ -2,6 +2,8 @@
 import game from "@/game";
 import settings from "@/modules/settings";
 import upgrades from "@/ui/panes/upgrades.vue";
+import { isNew } from "@/ui/discoveries/store.js";
+import NewDot from "@/ui/discoveries/newDot.vue";
 import { computed, ref, watchEffect } from "vue";
 
 const props = defineProps(["id", "group", "preventClick"]);
@@ -18,6 +20,7 @@ const prop = computed(() => {
 const id = computed(() => `taskGroup_${props.id}_${game.state.pid}`);
 
 const isOpen = ref(true);
+const newInside = computed(() => !isOpen.value && prop.value.items.some(it => isNew(it.id)));
 
 watchEffect(() => {
 	isOpen.value = settings.getSubVar(id.value, prop.value.key) ?? true;
@@ -32,7 +35,7 @@ function toggle() {
 	<div class="taskgroup">
 		<div class="titlebar" @click="toggle">
 			<span class="arrows">{{ isOpen ? "▼" : "▶" }}</span>
-			<span>{{ $tr(prop.title) }}</span>
+			<span>{{ $tr(prop.title) }}<NewDot v-if="newInside" /></span>
 			<span>{{ isOpen ? "▼" : "◄" }}</span>
 		</div>
 		<div v-if="isOpen">

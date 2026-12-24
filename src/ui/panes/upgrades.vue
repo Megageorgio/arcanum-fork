@@ -6,6 +6,9 @@ import CurvedMod from "@/values/mods/curvedmod.js";
 import RangedMod from "@/values/mods/rangedmod.js";
 import AtMod from "@/values/mods/atmod.js";
 import Mod from "@/values/mods/mod.js";
+import { isNew, seen } from "@/ui/discoveries/store.js";
+import { hyphenate } from "@/ui/discoveries/hyphenate.js";
+import NewDot from "@/ui/discoveries/newDot.vue";
 
 export default {
 	/**
@@ -13,6 +16,7 @@ export default {
 	 */
 	props: ["items", "preventClick"],
 	mixins: [ItemsBase, UIMixin],
+	components: { "new-dot": NewDot },
 	data() {
 		let ops = Settings.getSubVars("main");
 		if (!ops.favourite) ops.favourite = {};
@@ -22,6 +26,9 @@ export default {
 		};
 	},
 	methods: {
+		isNew,
+		seen,
+		hyphenate,
 		clickHandler(it) {
 			if (!this.preventClick && it.canUse()) {
 				// config : inConfig from task, value in uiMixin.js
@@ -70,8 +77,13 @@ export default {
 			type="button"
 			:class="getStyle(it)"
 			@click="clickHandler(it)"
-			@mouseenter.capture.stop="itemOver($event, it)">
-			{{ it.actname ? $tr(it.actname) : $trName(it) }}{{ hasMaxedMod(it) }}{{ favStar(it) }}
+			@focus="seen(it.id)"
+			@mouseenter.capture.stop="
+				itemOver($event, it);
+				seen(it.id);
+			">
+			{{ hyphenate(it.actname ? $tr(it.actname) : $trName(it)) }}{{ hasMaxedMod(it) }}{{ favStar(it) }}
+			<new-dot v-if="isNew(it.id)" :id="it.id" class="corner" />
 		</button>
 	</div>
 </template>
@@ -79,5 +91,13 @@ export default {
 <style scoped>
 button {
 	width: 100%;
+	position: relative;
+}
+
+.corner {
+	position: absolute;
+	top: 0.2rem;
+	right: 0.2rem;
+	margin: 0;
 }
 </style>

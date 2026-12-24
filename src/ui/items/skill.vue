@@ -2,6 +2,8 @@
 import ItemsBase from "@/ui/itemsBase.js";
 import Progress from "@/ui/components/progbar.vue";
 import { toLarge } from "@/util/format";
+import { isNew, seen } from "@/ui/discoveries/store.js";
+import NewDot from "@/ui/discoveries/newDot.vue";
 
 export default {
 	/**
@@ -11,6 +13,11 @@ export default {
 	mixins: [ItemsBase],
 	components: {
 		bar: Progress,
+		"new-dot": NewDot,
+	},
+	methods: {
+		isNew,
+		seen,
 	},
 	computed: {
 		rate() {
@@ -28,8 +35,14 @@ export default {
 
 <template>
 	<div class="skill fade-in">
-		<span class="separate" @mouseenter.capture.stop="itemOver($event, skill)">
-			<span>{{ $trName(skill, skill.name) }}</span>
+		<span
+			class="separate"
+			@focusin="seen(skill.id)"
+			@mouseenter.capture.stop="
+				itemOver($event, skill);
+				seen(skill.id);
+			">
+			<span>{{ $trName(skill, skill.name) }}<new-dot v-if="isNew(skill.id)" :id="skill.id" class="before" /></span>
 
 			<div class="flex-row" v-if="skill.owned">
 				<div class="flex-col">
@@ -90,6 +103,35 @@ export default {
 	overflow: visible;
 	line-clamp: 2;
 	-webkit-line-clamp: 2;
+}
+
+.skill .separate > span:first-child {
+	position: relative;
+}
+
+/* the level and the button go below the name only when its longest word leaves no room for them.
+   skills.vue clears the inline grid style to measure unwrapped rows, so wrapping waits until the columns are set */
+[style*="grid-template-columns"] > .skill .separate:has(> .flex-row) {
+	/* the padding of the row and the margin of the button */
+	--spare: calc(var(--md-gap) + 0.75 * var(--sm-gap));
+	flex-wrap: wrap;
+	width: calc(100% + var(--spare));
+}
+
+/* keeps the button off the padding while there is room, and gives the padding up before the row wraps */
+[style*="grid-template-columns"] > .skill .separate:has(> .flex-row)::after {
+	content: "";
+	flex: 1000 1 0;
+	max-width: var(--spare);
+}
+
+[style*="grid-template-columns"] > .skill .separate:has(> .flex-row) > span:first-child {
+	flex: 1 1 min-content;
+	max-width: calc(100% - var(--spare));
+}
+
+[style*="grid-template-columns"] > .skill .separate > .flex-row {
+	margin-left: auto;
 }
 
 .skill .separate span:nth-child(2) {

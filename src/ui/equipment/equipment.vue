@@ -11,6 +11,7 @@ export default {
 	components: {
 		equipmentItem: defineAsyncComponent(() => import("../equipment/equipmentItem.vue")),
 		enchantingItem: defineAsyncComponent(() => import("../equipment/enchantingSlot.vue")),
+		compareDialog: defineAsyncComponent(() => import("@/ui/safeguards/compareDialog.vue")),
 	},
 	data() {
 		return {
@@ -20,6 +21,7 @@ export default {
 			enchantingMode: null,
 			enchantingTarget: null,
 			filteredKinds: [],
+			comparing: null,
 		};
 	},
 	computed: {
@@ -241,6 +243,9 @@ export default {
 					if (!this.enchantingMode) this.filteredKinds = [];
 					this.enchantingMode = true;
 					break;
+				case "compare":
+					this.comparing = item;
+					break;
 				case "craft":
 					this.emit(CRAFT_ITEM, item);
 					break;
@@ -389,6 +394,7 @@ export default {
 				</div>
 			</template>
 		</div>
+		<compareDialog v-if="comparing" :item="comparing" @close="comparing = null" />
 	</div>
 </template>
 

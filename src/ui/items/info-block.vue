@@ -16,6 +16,7 @@ import { getModifiedChance } from "@/util/util";
 import progbar from "ui/components/progbar.vue";
 import settings from "modules/settings.js";
 import Range from "@/values/range";
+import { shortage, showAmount } from "@/ui/resources/limits.js";
 
 /** Regex to check if a string is a function. Note: does not process newlines, have to be removed manually. */
 const FunctionRegex = /^function *\w+\( *(?<params>[^\)]+) *\) *{ *return +(?<body>.*)}$/;
@@ -30,11 +31,12 @@ const GdataIdRegex = /g\.(?<id>\w+)(?!\.)/g;
  *
  * @property {boolean} rate - info items are 'rate' per-second items.
  * @property {boolean} checkType - enable unlock and cost checks.
+ * @property {boolean} price - items are paid once: tell how much is missing.
  * @property {boolean} require
  * @property {string?} text - override item display text.
  */
 export default {
-	props: ["title", "info", "text", "rate", "checkType", "target", "require", "separate", "itemRef"],
+	props: ["title", "info", "text", "rate", "checkType", "target", "require", "separate", "itemRef", "price"],
 	mixins: [ItemsBase],
 	components: {
 		ResourceText,
@@ -44,6 +46,7 @@ export default {
 	},
 	beforeCreate() {
 		this.infos = new InfoBlock();
+		this.showAmount = showAmount;
 		this.player = Game.state.player;
 		this.CheckTypes = CheckTypes;
 	},
@@ -65,6 +68,7 @@ export default {
 			if (!this.info) return false;
 
 			this.infos.clear();
+			this.infos.price = Boolean(this.price);
 			this.subTitle = null;
 
 			this.item = RollOver.item;
@@ -85,6 +89,10 @@ export default {
 			if (Object.keys(this.items).length > 1) return true;
 			if (Object.keys(this.items.eff).length > 0) return true;
 			return false;
+		},
+
+		lack(v) {
+			return v.price ? shortage(v.price.ref, v.price.amount) : null;
 		},
 
 		/**
@@ -338,6 +346,14 @@ export default {
 									}})
 								</span>
 							</span>
+							<span class="lack" v-for="l in [lack(v)].filter(Boolean)" :key="v.name"
+								>{{ $tr("Short by") }} {{ showAmount(l.missing)
+								}}<template v-if="l.limit">
+									· {{ $tr("limit") }} {{ showAmount(l.limit.max) }}, {{ $tr("needed") }}
+									{{ showAmount(l.limit.needed) }} ({{ $tr("below by") }}
+									{{ showAmount(l.limit.below) }})</template
+								></span
+							>
 						</span>
 					</div>
 				</template>
@@ -368,6 +384,12 @@ hr {
 
 .failed.full {
 	color: slategrey;
+}
+
+.lack {
+	display: block;
+	padding-left: var(--md-gap);
+	font-size: 0.9em;
 }
 
 .replacetext {

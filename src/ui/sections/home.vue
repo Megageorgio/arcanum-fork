@@ -103,10 +103,14 @@ export default {
 
 <style scoped>
 div.home-view {
+	container-type: inline-size;
 	display: flex;
 	height: 100%;
 	width: 100%;
-	flex-flow: row nowrap;
+	/* the furniture goes below the home when there is no room beside it */
+	flex-flow: row wrap;
+	align-content: flex-start;
+	overflow-y: auto;
 	padding-left: 1rem;
 	padding-right: 1rem;
 }
@@ -135,8 +139,8 @@ div.home-view .content {
 	display: flex;
 	overflow-y: hidden;
 	height: 100%;
-	flex-direction: row;
-	width: 100%;
+	flex: 1 1 20rem;
+	min-width: 0;
 	padding-top: var(--tiny-gap);
 }
 
@@ -151,7 +155,7 @@ div.pick-slots {
 
 @media (max-width: 800px) {
 	div.home-view {
-		flex-direction: column;
+		flex-flow: column nowrap;
 		padding: 0 var(--sm-gap);
 	}
 
@@ -164,6 +168,25 @@ div.pick-slots {
 		flex: 0 0 auto;
 		flex-flow: row wrap;
 		margin: 0;
+	}
+}
+
+/* one above the other: the whole section scrolls, without a second scrollbar inside */
+@container (max-width: 28rem) {
+	div.home-view .content {
+		flex: none;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+
+	div.home-mid div.home-furniture {
+		height: auto;
+		overflow: visible;
+	}
+
+	div.home-view div.content div.home-mid :deep(.menu-content) {
+		overflow: visible;
 	}
 }
 </style>

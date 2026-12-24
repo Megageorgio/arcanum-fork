@@ -7,6 +7,11 @@ import DataLoader from "@/dataLoader";
 
 import Main from "ui/main.vue";
 import globalMixin from "@/globalMixin";
+import ImportDialog from "ui/safeguards/importDialog.vue";
+import { HALL } from "ui/safeguards/saveFile.js";
+import { confirmImport, isImporting, openSaveFile } from "ui/safeguards/saveImport.js";
+
+const copyJSON = data => JSON.parse(JSON.stringify(data));
 
 if (__DIST) {
 	console.log = function () {};
@@ -54,9 +59,12 @@ const vm = createApp({
 		this.listen("login-changed", this.onLoginChanged, this);
 		//this.listen( 'try-register', this.tryRegister, this );
 
-		DataLoader.requestData()
+		/** @property {Promise} ready - first load of the game. */
+		this.ready = DataLoader.requestData()
 			.then(() => this.loadHall())
 			.catch(err => this.onError(err));
+		/** @property {?Promise} saving - last save. */
+		this.saving = null;
 	},
 	methods: {
 		onError(err) {
@@ -84,7 +92,7 @@ const vm = createApp({
 
 			console.log("loading hall type: " + type);
 			this.dispatch("pause");
-			Profile.loadHall(type).then(() => this.loadSave());
+			return Profile.loadHall(type).then(() => this.loadSave());
 		},
 
 		doStat(evt, val) {},
@@ -103,15 +111,17 @@ const vm = createApp({
 
 		/**
 		 * Load the save for the active wizard.
+		 * @returns {Promise<boolean>} true if the game runs.
 		 */
 		async loadSave() {
 			try {
 				this.dispatch("pause");
 
 				let data = await Profile.loadActive();
-				this.setStateJSON(data);
+				return await this.setStateJSON(data);
 			} catch (e) {
 				console.error(e.message + "\n" + e.stack);
+				return false;
 			}
 		},
 
@@ -184,10 +194,10 @@ const vm = createApp({
 		async hallFile(e) {
 			if (!e) return;
 
-			this.save(); // save game first.
-
 			try {
 				e.preventDefault();
+
+				await this.save(); // save game first.
 
 				if (this.hallLink) URL.revokeObjectURL(this.hallLink);
 
@@ -219,52 +229,71 @@ const vm = createApp({
 		},
 
 		/**
-		 * Load file from data.
-		 * @param {*} files
+		 * Show the contents of a save file. It is loaded only after the player confirms.
+		 * @param {FileList|File[]} files
 		 */
 		loadFile(files) {
-			const file = files[0];
-			if (!file) return;
+			openSaveFile(files?.[0]);
+		},
 
-			this.dispatch("pause");
+		/**
+		 * Load the file shown to the player.
+		 */
+		loadConfirmed() {
+			return confirmImport({
+				ready: () => this.ready,
+				pause: () => this.dispatch("pause"),
+				unpause: () => this.dispatch("unpause"),
+				backup: this.copyProgress,
+				load: (type, data) => (type === HALL ? this.setHallJSON(data) : this.setStateJSON(data)),
+			});
+		},
 
-			const reader = new FileReader();
-			reader.onload = e => {
-				try {
-					let data = JSON.parse(e.target.result);
-					if (data.type === "hall") {
-						this.setHallJSON(data);
-					} else {
-						this.setStateJSON(data);
-					}
-				} catch (err) {
-					console.error(err.message + "\n" + err.stack);
-				}
-			};
-			reader.readAsText(file);
+		/**
+		 * Copy of the current progress in the form of a save file.
+		 * @param {string} type - type of the file which is going to replace the progress.
+		 * @returns {Promise<?object>} null if no game is running.
+		 */
+		async copyProgress(type) {
+			// a save which has already started must not end after the file is loaded.
+			await this.saving;
+			if (!this.game.loaded) return null;
+
+			const wizard = copyJSON(this.game.state);
+			if (type !== HALL) return wizard;
+
+			// other wizards are in the storage, the current one may be newer than its last save.
+			const hall = copyJSON(await Profile.getHallSave());
+			hall.chars = hall.chars.filter(c => c && c.pid !== wizard.pid);
+			hall.chars.push(wizard);
+			return hall;
 		},
 
 		/**
 		 * Set JSON for complete hall-file with all associated wizards.
 		 * @param {object} data
+		 * @returns {Promise<boolean>} true if the game runs.
 		 */
 		async setHallJSON(data) {
 			await Profile.setHallSave(data);
-			this.loadHall(); // load the hall data back. bit wasteful but organized.
+			return this.loadHall(); // load the hall data back. bit wasteful but organized.
 		},
 
 		/**
 		 * Set wizard-state game data in the form of a json
 		 * text string.
 		 * @param {object} obj - raw game data.
+		 * @returns {Promise<boolean>} true if the game runs.
 		 */
-		setStateJSON(obj = null) {
+		async setStateJSON(obj = null) {
 			try {
 				this.renderKey++;
 
-				this.game.load(obj, Profile.getHallItems()).then(this.gameLoaded, err => this.onError(err));
+				this.gameLoaded(await this.game.load(obj, Profile.getHallItems()));
+				return true;
 			} catch (err) {
 				this.onError(err);
+				return false;
 			}
 		},
 
@@ -272,13 +301,17 @@ const vm = createApp({
 			this.save();
 		},
 
-		async save() {
-			if (!this.game.loaded) return;
+		save() {
+			// the progress which is being replaced must not overwrite the loaded file.
+			if (!this.game.loaded || isImporting()) return;
+			return (this.saving = this.writeSave());
+		},
 
+		async writeSave() {
 			const charsave = await Profile.saveActive(this.game.state);
 
 			if (charsave) {
-				Profile.saveHall();
+				await Profile.saveHall();
 			} else {
 				console.warn("ERR ON SAVE. NO SAVE.");
 				alert(this.$tr("ERR ON SAVE. NO SAVE."));
@@ -300,7 +333,8 @@ const vm = createApp({
 		},
 	},
 	render() {
-		return h(Main, { key: this.renderKey });
+		// the dialog stays while the game is rendered again.
+		return [h(Main, { key: this.renderKey }), h(ImportDialog, { key: "import", onConfirm: this.loadConfirmed })];
 	},
 });
 

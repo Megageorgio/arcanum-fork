@@ -64,7 +64,7 @@ export default {
 </script>
 
 <template>
-	<div class="popup" v-if="item">
+	<div class="popup warn" v-if="item" data-inspect-pass>
 		<div v-if="typeof item === 'string'">
 			<div>{{ $tr(item) }}</div>
 			<div v-if="!nomsg">{{ $tr(msg) }}</div>
@@ -87,6 +87,11 @@ export default {
 </template>
 
 <style scoped>
+/* a question is always above a pinned description */
+div.popup.warn {
+	z-index: 30002;
+}
+
 div.skip {
 	margin-top: 1em;
 	font-size: 0.9em;

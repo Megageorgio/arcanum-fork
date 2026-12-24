@@ -26,12 +26,15 @@ export default {
 		fileSelect(e) {
 			e.stopPropagation();
 			e.preventDefault();
-			this.dispatch("load-file", e.target.files);
+			const files = [...e.target.files];
+			// choosing the same file again must work too.
+			e.target.value = "";
+			this.dispatch("load-file", files);
 		},
 		fileDrop(e) {
 			e.stopPropagation();
 			e.preventDefault();
-			e.target.classList.remove("hilite");
+			e.currentTarget.classList.remove("hilite");
 			const dt = e.dataTransfer;
 			this.dispatch("load-file", dt.files);
 		},

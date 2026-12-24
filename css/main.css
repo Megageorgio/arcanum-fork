@@ -59,8 +59,7 @@
 	--header-background-color: #3a3a3a;
 	--background-color: #1a1a1a;
 	--button-text-color: #fff;
-	--task-button-text-color: #aaa;
-	--task-button-border-color: #fff;
+	--task-button-text-color: #d7dadc;
 	--task-btn-color: #6b450f;
 	--separator-color: #555;
 	--odd-list-color: #222;
@@ -168,6 +167,18 @@ button {
 	outline: none;
 }
 
+/* the size browsers give to controls, but following the text size chosen in the settings */
+button,
+input,
+select,
+textarea {
+	font-size: 0.8333rem;
+}
+
+button:focus-visible {
+	outline: 1px solid currentColor;
+}
+
 input[type="button"]:enabled:active,
 button:enabled:active,
 .hilite {
@@ -188,7 +199,7 @@ button.disabled:active,
 .task-btn.disabled:hover,
 .task-btn.disabled:active,
 .text-button:disabled {
-	color: #999;
+	color: #6c6c6c;
 	border-color: #999;
 	background-color: unset;
 }
@@ -230,7 +241,7 @@ div.popup-close {
 .darkmode .task-btn.disabled:hover,
 .darkmode .task-btn.disabled:active,
 .darkmode .text-button:disabled {
-	color: #444;
+	color: #858585;
 	border-color: #444;
 	background-color: #111;
 }
@@ -387,6 +398,35 @@ ul {
 	text-align: right;
 }
 
+.num-align,
+.bar-text {
+	font-variant-numeric: tabular-nums;
+}
+
+/* a button inside text which only shows another section */
+button.link,
+.darkmode button.link {
+	display: inline;
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: none;
+	color: inherit;
+	font-family: inherit;
+	font-size: inherit;
+	text-align: left;
+	text-decoration: underline;
+	text-decoration-color: var(--quiet-text-color);
+	text-underline-offset: 0.15em;
+	cursor: pointer;
+}
+
+button.link:hover,
+.darkmode button.link:hover {
+	background: none;
+	text-decoration-color: currentColor;
+}
+
 div.div-hr {
 	background: var(--header-background-color);
 	padding: var(--sm-gap);
@@ -489,8 +529,8 @@ div.running {
 }
 
 button.running {
-	outline: 1.6px dashed #000;
-	outline-offset: 4px;
+	outline: 2px solid currentColor;
+	outline-offset: 1px;
 }
 
 .task-btn {
@@ -554,10 +594,6 @@ button.add {
 button.remove {
 	border-color: #f7755e;
 	border-radius: 1;
-}
-
-body.darkmode button.task-btn.running {
-	border: 2px dashed var(--task-button-border-color);
 }
 
 body.darkmode button.task-btn {
@@ -726,6 +762,65 @@ div.stamina-bar {
 	font-size: 1.1em;
 	cursor: pointer;
 	margin: var(--tiny-gap) var(--md-gap);
+}
+
+/* fingers need more room than a mouse */
+@media (max-width: 800px), (hover: none) {
+	button,
+	input[type="button"],
+	input[type="text"],
+	input[type="number"],
+	select,
+	.task-btn,
+	.compact .task-btn {
+		min-height: 44px;
+	}
+
+	button,
+	input[type="button"] {
+		min-width: 44px;
+	}
+
+	button.link,
+	.darkmode button.link {
+		display: inline-block;
+		padding: var(--sm-gap) 0;
+	}
+
+	.menu-items {
+		margin: 0;
+	}
+
+	.menu-item {
+		margin: 0 var(--sm-gap);
+	}
+
+	.menu-item > span {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		min-height: 44px;
+	}
+
+	.titlebar,
+	.groupTitle {
+		min-height: 44px;
+		align-items: center;
+	}
+
+	input[type="checkbox"] {
+		width: 1.4rem;
+		height: 1.4rem;
+		vertical-align: middle;
+	}
+
+	.settings label,
+	.opt label,
+	.checks label {
+		display: inline-block;
+		line-height: 44px;
+	}
 }
 
 div.top {

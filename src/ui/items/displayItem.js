@@ -27,6 +27,8 @@ export class DisplayItem {
 		this.path = null;
 		/** @property {?{path, chance, luckChance, value}} chance - parts of a chanced loot line. */
 		this.chance = null;
+		/** @property {?{ref, amount}} price - what has to be paid once, and with what. */
+		this.price = null;
 	}
 
 	/**

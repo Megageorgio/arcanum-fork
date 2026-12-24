@@ -1,6 +1,8 @@
 <script>
 import ItemsBase from "ui/itemsBase";
 import Game from "@/game";
+import { isNew, seen } from "@/ui/discoveries/store.js";
+import NewDot from "@/ui/discoveries/newDot.vue";
 
 import { TRY_BUY } from "@/events";
 export default {
@@ -21,13 +23,21 @@ export default {
 		},
 	},
 	mixins: [ItemsBase],
+	components: { "new-dot": NewDot },
 	emits: ["toggleOpen"],
 	created() {
 		this.game = Game;
 	},
+	methods: {
+		isNew,
+		seen,
+	},
 	computed: {
 		shown() {
 			return this.potions;
+		},
+		newInside() {
+			return !this.isOpen && this.shown.some(it => isNew(it.id));
 		},
 		BUY() {
 			return TRY_BUY;
@@ -41,13 +51,21 @@ export default {
 		<div class="schooltitle" :class="[school, 'fill']" @click="$emit('toggleOpen', school)">
 			<span>{{ isOpen ? "▼" : "▶" }}</span>
 			<!-- potions without a school are grouped under the key "undefined" -->
-			<span>{{ $tr(school === "undefined" ? "Other" : school) }}</span>
+			<span>{{ $tr(school === "undefined" ? "Other" : school) }}<new-dot v-if="newInside" /></span>
 			<span>{{ isOpen ? "▼" : "◀" }}</span>
 		</div>
 		<div class="schoolpotions" v-if="isOpen">
 			<template v-for="s in shown">
-				<div class="potion" @mouseenter.capture.stop="itemOver($event, s)">
-					<span>{{ $trName(s, s.name.toTitleCase()) }}</span>
+				<div
+					class="potion"
+					@focusin="seen(s.id)"
+					@mouseenter.capture.stop="
+						itemOver($event, s);
+						seen(s.id);
+					">
+					<span>
+						{{ $trName(s, s.name.toTitleCase()) }}<new-dot v-if="isNew(s.id)" :id="s.id" :key="s.id" class="before" />
+					</span>
 					<div>
 
 				<button
@@ -115,6 +133,10 @@ export default {
 	display: grid;
 	grid-template-columns: 60% 35%;
 	margin-left: 5%;
+}
+
+.potion > span {
+	position: relative;
 }
 
 .potion span {

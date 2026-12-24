@@ -4,6 +4,7 @@ import FilterBox from "@/ui/components/filterbox.vue";
 import { searchRegex } from "@/util/search";
 import { USE } from "@/events";
 import { canTarget } from "@/values/consts";
+import SellDialog from "@/ui/safeguards/sellDialog.vue";
 
 export default {
 	/**
@@ -17,6 +18,7 @@ export default {
 	data() {
 		return {
 			filtered: null,
+			confirmSell: false,
 			cols: 1,
 		};
 	},
@@ -38,6 +40,7 @@ export default {
 	},
 	components: {
 		filterbox: FilterBox,
+		sellDialog: SellDialog,
 	},
 	methods: {
 		resize() {
@@ -48,12 +51,14 @@ export default {
 				this.cols = 1;
 			}
 		},
-		sellAll() {
-			const items = this.filtered; // this.inv.removeAll();
-			for (let i = items.length - 1; i >= 0; i--) {
-				this.emit("sell", items[i], this.inv, items[i].count);
+		/**
+		 * Sell the items the player has agreed to sell.
+		 * @param {{item:Item, count:number}[]} lines
+		 */
+		sellAll(lines) {
+			for (let i = lines.length - 1; i >= 0; i--) {
+				this.emit("sell", lines[i].item, this.inv, lines[i].count);
 			}
-			//this.$refs.filter.clear();
 		},
 
 		count(count) {
@@ -115,6 +120,16 @@ export default {
 			return items;
 		},
 
+		listed() {
+			return (this.nosearch ? this.baseItems : this.filtered) ?? [];
+		},
+		/** The button must not promise to sell items which are not in the list. */
+		sellLabel() {
+			if (this.listed.length === this.inv.items.length) return this.$tr("Sell All");
+			const count = this.listed.reduce((sum, it) => sum + Math.max(1, Math.floor(it.count) || 1), 0);
+			return `${this.$tr("Sell Shown")} (${count})`;
+		},
+
 		playerInv() {
 			return this.inv === Game.state.inventory;
 		},
@@ -131,7 +146,9 @@ export default {
 			<filterbox ref="filter" v-if="!nosearch" v-model="filtered" :prop="searchIt" :items="baseItems" />
 			<span v-if="!selecting && !combat">
 				<span v-if="inv.max > 0">{{ inv.items.length + " / " + Math.floor(inv.max.value) + " " + $tr("Used") }}</span>
-				<button type="button" v-if="inv.count > 0" @click="sellAll">{{ $tr("Sell All") }}</button>
+				<button type="button" v-if="inv.count > 0" :disabled="!listed.length" @click="confirmSell = true">
+					{{ sellLabel }}
+				</button>
 			</span>
 		</span>
 
@@ -202,6 +219,8 @@ export default {
 		</div>
 
 		<div v-if="playerFull" class="warn-text">{{ $tr("Inventory Full") }}</div>
+
+		<sellDialog v-if="confirmSell" :items="listed" @sell="sellAll" @close="confirmSell = false" />
 	</div>
 </template>
 

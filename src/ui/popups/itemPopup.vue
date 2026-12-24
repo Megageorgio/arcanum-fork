@@ -10,6 +10,7 @@ import TagSet from "@/composites/tagset";
 import { TYP_FUNC, TYP_PCT, TYP_RANGE } from "@/values/consts";
 import RevStat from "@/items/revStat";
 import { HIGH_ESTIMATE_FLAG, LOW_ESTIMATE_FLAG } from "@/values/rvals/fvalue";
+import ItemActions from "@/ui/inspect/itemActions.vue";
 /**
  * Information about current rollover object.
  */
@@ -19,10 +20,13 @@ export const RollOver = reactive({
 	title: null,
 	source: null,
 	text: null,
+	// a pinned card ignores the pointer until it is closed. The number tells one pinned card from the next.
+	pinned: 0,
 	consumedResources: new Set(),
 	producedResources: new Set(),
 	bothResources: new Set(),
 });
+let pins = 0;
 
 // Determine the sign of an effect value: +1 positive, -1 negative, 0 ambiguous.
 // After data parsing, plain numbers become Stat objects, strings become FValues or Ranges.
@@ -120,7 +124,7 @@ function setupResourceLists(item) {
 }
 
 export const ItemOver = (evt, it, { source = Game.player, title = "", log = false } = {}) => {
-	if (!it) return;
+	if (!it || RollOver.pinned) return;
 	const next = {};
 	if (it instanceof Object) next.item = it;
 	else next.text = it.toString();
@@ -149,10 +153,24 @@ export const ItemOver = (evt, it, { source = Game.player, title = "", log = fals
 	Object.assign(RollOver, next);
 };
 
+/**
+ * Pin the current card.
+ * @returns {boolean} false if there is no card.
+ */
+export const PinItem = () => {
+	if (RollOver.item == null && RollOver.text == null) return false;
+	RollOver.pinned = ++pins;
+	return true;
+};
+
+/**
+ * @param {?Event} event - without an event the card is closed even if it is pinned.
+ */
 export const ItemOut = event => {
-	if (event && event.target === RollOver.elm) {
+	if (event && (RollOver.pinned || event.target === RollOver.elm)) {
 		return;
 	}
+	RollOver.pinned = 0;
 	RollOver.item = null;
 	RollOver.elm = null;
 	RollOver.source = null;
@@ -164,58 +182,127 @@ export const ItemOut = event => {
 	RollOver.bothResources = new Set();
 };
 
-const COLUMN_WIDTH = 280;
-const MIN_FONT_SIZE = 0.6;
+/** Width of a column in rem: it grows together with the text. */
+const COLUMN_WIDTH = 17.5;
+const EDGE = 4;
 
 /**
  * This fixes "Tooltip too long" by applying a column style to any window that's a bit too tall.
- * If the screen has no room for enough columns, the text is made smaller until everything is visible.
+ * The text always keeps its size. If the screen has no room for enough columns, the card is cut
+ * and tells how to pin it: a pinned card has a single column and scrolls.
  * @param {HTMLElement} popup
+ * @param {boolean} pinned
  */
-function fitPopup(popup) {
+function fitPopup(popup, pinned) {
 	const style = popup.style;
+	const width = COLUMN_WIDTH * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
+	popup.classList.remove("cut");
 	// The reason for the default setters, is that without them, the popup gets an incorrect size.
 	style.left = style.top = "0px";
-	style.fontSize = "";
+	style.maxHeight = "";
 	style.columnCount = style.columnWidth = "auto";
-	style.maxWidth = COLUMN_WIDTH + "px";
-	if (popup.getBoundingClientRect().height < window.innerHeight * 0.85) return;
+	style.maxWidth = width + "px";
+	if (pinned || popup.getBoundingClientRect().height < window.innerHeight * 0.85) return;
 
-	const maxCols = Math.max(1, Math.floor(window.innerWidth / (COLUMN_WIDTH + 20)));
+	const maxCols = Math.max(1, Math.floor(window.innerWidth / (width + 20)));
 	const fits = () => popup.scrollHeight <= popup.clientHeight + 1 && popup.scrollWidth <= popup.clientWidth + 1;
-	for (let size = 1; size >= MIN_FONT_SIZE; size -= 0.1) {
-		style.fontSize = size + "em";
-		for (let cols = 1; cols <= maxCols; cols++) {
-			style.columnWidth = cols > 1 ? COLUMN_WIDTH + "px" : "auto";
-			style.columnCount = cols > 1 ? cols : "auto";
-			style.maxWidth = cols > 1 ? cols * (COLUMN_WIDTH + 20) + "px" : COLUMN_WIDTH + "px";
-			if (fits()) return;
-		}
+	for (let cols = 1; cols <= maxCols; cols++) {
+		style.columnWidth = cols > 1 ? width + "px" : "auto";
+		style.columnCount = cols > 1 ? cols : "auto";
+		style.maxWidth = cols > 1 ? cols * (width + 20) + "px" : width + "px";
+		if (fits()) return;
 	}
+	popup.classList.add("cut");
 }
 
 /**
  * Box for displaying item information.
  */
 export default {
+	emits: ["close"],
 	data() {
 		return RollOver;
 	},
+	created() {
+		// number of the pinned card which already has its place.
+		this.placed = 0;
+		this.returnFocus = null;
+		this.onResize = () => {
+			if (this.pinned) this.place();
+		};
+	},
+	mounted() {
+		window.addEventListener("resize", this.onResize);
+	},
+	beforeUnmount() {
+		window.removeEventListener("resize", this.onResize);
+	},
 
 	updated() {
-		// waiting for width to change before reposition.
-		if (this.item || this.text) {
-			fitPopup(this.$el);
-			// the size is final only now, so the position must be calculated last.
-			positionAt(this.$el, this.elm);
+		if (this.pinned) {
+			// a pinned card must not move while it is read.
+			if (this.placed !== this.pinned) this.pinCard();
+			return;
 		}
+		if (this.placed) this.unpinCard();
+		// waiting for width to change before reposition.
+		if (this.item || this.text) this.place();
 	},
-	components: { gdata: ItemView },
+	methods: {
+		isArray: Array.isArray,
+		place() {
+			const popup = this.$el;
+			const { left, top } = popup.style;
+			fitPopup(popup, Boolean(this.pinned));
+			// the size is final only now, so the position must be calculated last.
+			if (this.elm.isConnected) positionAt(popup, this.elm);
+			else {
+				// the element is gone, for example a sold item: stay in place.
+				popup.style.left = Math.max(EDGE, Math.min(parseFloat(left), window.innerWidth - popup.offsetWidth - EDGE)) + "px";
+				popup.style.top = Math.max(EDGE, Math.min(parseFloat(top), window.innerHeight - popup.offsetHeight - EDGE)) + "px";
+			}
+			// contents may grow later. They scroll instead of leaving the screen.
+			if (this.pinned) popup.style.maxHeight = window.innerHeight - parseFloat(popup.style.top) - EDGE + "px";
+		},
+		pinCard() {
+			const active = document.activeElement;
+			if (!this.placed) this.returnFocus = active;
+			this.placed = this.pinned;
+			this.place();
+			this.$el.scrollTop = 0;
+			// arrows and Page Down scroll the card.
+			this.$el.focus({ preventScroll: true });
+		},
+		unpinCard() {
+			this.placed = 0;
+			const active = document.activeElement;
+			if (this.returnFocus?.isConnected && (!active || active === document.body || this.$el.contains(active)))
+				this.returnFocus.focus({ preventScroll: true });
+			this.returnFocus = null;
+		},
+	},
+	components: { gdata: ItemView, itemActions: ItemActions },
 };
 </script>
 
 <template>
-	<div class="item-popup" v-show="item != null || text != null">
+	<div
+		class="item-popup"
+		:class="{ pinned }"
+		v-show="item != null || text != null"
+		data-inspect-pass
+		tabindex="-1"
+		:role="pinned ? 'dialog' : 'tooltip'"
+		:aria-label="pinned ? $tr('Description') : null">
+		<button
+			type="button"
+			class="card-close"
+			v-if="pinned"
+			:aria-label="$tr('Close')"
+			:title="$tr('Close')"
+			@click="$emit('close')">
+			X
+		</button>
 		<div class="popup-content">
 			<div v-if="title" class="pop-title">{{ $tr(title) }}</div>
 			<template v-if="Array.isArray(item)">
@@ -228,6 +315,11 @@ export default {
 				<div style="white-space: pre-line">{{ log ? $trLog(text) : $trLines(text) }}</div>
 			</template>
 		</div>
+		<itemActions v-if="pinned && item && !isArray(item)" :item="item" />
+		<div class="cut-note" v-if="!pinned">
+			<span class="keys">{{ $tr("Press I to pin and scroll") }}</span>
+			<span class="touch">{{ $tr("Press ? above to pin and scroll") }}</span>
+		</div>
 	</div>
 </template>
 
@@ -235,6 +327,65 @@ export default {
 .item-popup {
 	background-color: var(--odd-list-color);
 	z-index: 30001;
+	outline: none;
+}
+
+.item-popup.pinned {
+	pointer-events: auto;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	max-height: 85%;
+	width: max-content;
+	min-width: min(17.5rem, calc(100vw - 8px));
+	border-style: double;
+	border-width: 4px;
+}
+
+.card-close {
+	float: right;
+	position: sticky;
+	top: 2px;
+	z-index: 1;
+	min-width: 44px;
+	min-height: 44px;
+	margin: 2px;
+}
+
+.cut-note {
+	display: none;
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: var(--sm-gap) var(--md-gap);
+	background-color: var(--odd-list-color);
+	border-top: 1px solid var(--separator-color);
+	font-weight: bold;
+}
+
+.cut .cut-note {
+	display: block;
+}
+
+.cut-note .touch {
+	display: none;
+}
+
+@media (hover: none) {
+	.cut-note .keys {
+		display: none;
+	}
+
+	.cut-note .touch {
+		display: inline;
+	}
+}
+
+/* leave a part of the game visible behind the card */
+@media (max-width: 800px) {
+	.item-popup.pinned {
+		max-height: 65%;
+	}
 }
 
 div.pop-title {

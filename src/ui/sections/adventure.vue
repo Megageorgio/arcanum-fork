@@ -11,6 +11,8 @@ import Explore from "@/ui/items/explore.vue";
 import { LOG_COMBAT } from "@/events";
 import { EXPLORE, DUNGEON, LOCALE, CLASH } from "@/values/consts";
 import { defineAsyncComponent } from "vue";
+import { isNew, seen } from "@/ui/discoveries/store.js";
+import NewDot from "@/ui/discoveries/newDot.vue";
 
 const MAX_ITEMS = 7;
 
@@ -42,8 +44,11 @@ export default {
 		filterbox: FilterBox,
 		inv: defineAsyncComponent(() => import(/* webpackChunkName: "inv-ui" */ "./inventory.vue")),
 		slotpick: SlotPick,
+		"new-dot": NewDot,
 	},
 	methods: {
+		isNew,
+		seen,
 		searchIt(it, t) {
 			const regex = searchRegex(t);
 			if (regex.test(it.name)) return true;
@@ -216,10 +221,16 @@ export default {
 				<div class="locale" v-for="d in filtered" :key="d.id">
 					<span class="separate">
 						<!-- EVENT MUST BE ON OUTER SPAN - CHROME -->
-						<span @mouseenter.capture.stop="itemOver($event, d)">
+						<span
+							@focusin="seen(d.id)"
+							@mouseenter.capture.stop="
+								itemOver($event, d);
+								seen(d.id);
+							">
 							<span>{{ $tr(d.sname, d.sname.toString().toTitleCase()) }}</span>
 							<button type="button" class="raid-btn" :disabled="!game.canRun(d)" @click="emit('task', d)">
 								{{ $tr("Enter") }}
+								<new-dot v-if="isNew(d.id)" :id="d.id" class="corner" />
 							</button>
 						</span>
 						<span class="sym">{{ d.sym }}</span>
@@ -249,6 +260,17 @@ export default {
 </template>
 
 <style scoped>
+.raid-btn {
+	position: relative;
+}
+
+.corner {
+	position: absolute;
+	top: -0.2rem;
+	right: -0.2rem;
+	margin: 0;
+}
+
 .sym {
 	align-self: center;
 }

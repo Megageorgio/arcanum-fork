@@ -1,5 +1,7 @@
 <script>
 import { hintsEnabled, setHintsEnabled } from "@/visuals/resourceHints.js";
+import { TEXT_SCALES, setTextScale, textScale } from "@/ui/discoveries/textScale.js";
+import Recap from "@/ui/discoveries/recap.vue";
 import Settings from "modules/settings";
 import { centerX } from "@/ui/popups/popups";
 import tasks from "ui/sections/tasks.vue";
@@ -18,6 +20,7 @@ export default {
 		"vue-menu": Menu,
 		resources,
 		tasks,
+		recap: Recap,
 	},
 	emits: ["close-settings"],
 
@@ -27,6 +30,7 @@ export default {
 
 		return {
 			psection: null,
+			showRecap: false,
 			sCompactMode: vars.compactMode,
 			sDarkMode: vars.darkMode,
 			sSmoothBars: vars.smoothBars,
@@ -44,6 +48,7 @@ export default {
 	},
 
 	created() {
+		this.TEXT_SCALES = TEXT_SCALES;
 		this.psection = Game.state.sections.find(v => v.id === "sect_settings_main");
 		for (let p in Settings.vars) {
 			this.dispatch("setting", p, Settings.vars[p]);
@@ -61,6 +66,7 @@ export default {
 
 	computed: {
 		resourceHints: { get: () => hintsEnabled.value, set: setHintsEnabled },
+		textScale: { get: () => textScale.value, set: setTextScale },
 		menuItems() {
 			return Game.state.sections.filter(it => it.parent === "settings");
 		},
@@ -173,6 +179,12 @@ export default {
 					<input type="checkbox" :id="elmId('resource-hints')" v-model="resourceHints" />
 				</div>
 				<div>
+					<label :for="elmId('text-size')">{{ $tr("Text size") }}</label>
+					<select :id="elmId('text-size')" class="text-size" v-model.number="textScale">
+						<option v-for="size in TEXT_SCALES" :key="size" :value="size">{{ size }}%</option>
+					</select>
+				</div>
+				<div>
 					<label :for="elmId('compact-mode')">{{ $tr("Compact Mode") }}</label>
 					<input type="checkbox" :id="elmId('compact-mode')" v-model="compactMode" />
 				</div>
@@ -194,6 +206,11 @@ export default {
 						{{ $tr("Periodically save game to storage. Game is saved to Browser storage by default.") }}
 					</div>
 				</div>
+				<!-- the log has the same button, but on narrow screens it is far away -->
+				<div>
+					<button type="button" @click="showRecap = true">{{ $tr("Where I left off") }}</button>
+					<recap v-if="showRecap" @close="showRecap = false" @go="close" />
+				</div>
 			</template>
 			<template #sect_settings_extra>
 				<h3>{{ $tr("Tooltip Stats") }}</h3>
@@ -201,7 +218,7 @@ export default {
 					<label :for="elmId('debug-rate')">{{ $tr("Expand Resource Rate") }}</label>
 					<input type="checkbox" :id="elmId('debug-rate')" v-model="debugRate" />
 					<div class="calc-text">
-						{{ $tr("Show calculated resource income from modified rate R, converters C, running tasks T, and buffs B.") }}
+						{{ $tr("List all known sources of a resource's change per second, without shortening the list.") }}
 					</div>
 				</div>
 				<div>
@@ -269,6 +286,10 @@ export default {
 hr {
 	width: 100%;
 	flex-shrink: 0;
+}
+
+.text-size {
+	margin-left: var(--sm-gap);
 }
 
 .menu-content > h3 {

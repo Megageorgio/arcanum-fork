@@ -1,5 +1,6 @@
 <script>
 import Game from "@/game";
+import { wornLike } from "@/ui/safeguards/worn.js";
 export default {
 	props: ["item", "loot", "craft", "enchant"],
 	emits: ["action"],
@@ -21,6 +22,9 @@ export default {
 		},
 		canEquip() {
 			return Game.canEquip(this.item);
+		},
+		canCompare() {
+			return this.item.equippable && wornLike(Game.state.equip, this.item).length > 0;
 		},
 		canUse() {
 			return Game.canUse(this.item);
@@ -69,6 +73,9 @@ export default {
 						{{ $tr("Use") }}
 					</button>
 				</template>
+				<button class="item-action" v-if="canCompare()" @click="$emit('action', 'compare')">
+					{{ $tr("Compare") }}
+				</button>
 				<button class="item-action" @click="$emit('action', 'sell', 1)">{{ $tr("Sell") }}</button>
 				<button class="item-action" v-if="item.count > 1" @click="$emit('action', 'sell', item.count)">
 					{{ $tr("Sell All") }}

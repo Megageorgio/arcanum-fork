@@ -3,6 +3,7 @@ import UIMixin from "ui/uiMixin";
 import Settings from "modules/settings";
 
 import ItemGroup from "ui/panes/itemGroup.vue";
+import ResourceStrip from "@/ui/resources/resourceStrip.vue";
 
 export default {
 	/**
@@ -25,6 +26,7 @@ export default {
 	},
 	components: {
 		group: ItemGroup,
+		resourceStrip: ResourceStrip,
 	},
 	computed: {
 		hideTip() {
@@ -55,7 +57,8 @@ export default {
 </script>
 
 <template>
-	<div class="res-list">
+	<resourceStrip :items="items" :hide="hide" />
+	<div class="res-list" ref="hidables">
 		<div class="config">
 			<button
 				type="button"

@@ -2,6 +2,7 @@
 import Game from "@/game.js";
 import { HALT_TASK, STOP_ALL } from "@/events";
 import { HOBBIES, GOALS, TASK } from "@/values/consts";
+import { GOAL_TIP, HOBBY_TIP } from "@/ui/inspect/marks.js";
 
 export default {
 	props: ["runner"],
@@ -9,6 +10,8 @@ export default {
 		this.game = Game;
 		this.STOP_ALL = STOP_ALL;
 		this.TASK = TASK;
+		this.GOAL_TIP = GOAL_TIP;
+		this.HOBBY_TIP = HOBBY_TIP;
 		this.autofocus = false;
 	},
 	computed: {
@@ -99,31 +102,32 @@ export default {
 		</div>
 
 		<div class="running">
-			<div
-				class="relative"
-				v-for="v of runner.actives"
-				:key="v.id"
-				@mouseenter.capture.stop="itemOver($event, v)">
-				<button type="button" class="stop" @click="halt(v)">&nbsp;X&nbsp;</button>
+			<div class="relative active" v-for="v of runner.actives" :key="v.id">
+				<!-- the outer element would hide the descriptions of the buttons inside, so the task has its own -->
+				<span class="run-task" @mouseenter.capture.stop="itemOver($event, v)">
+					<button type="button" class="stop" @click="halt(v)">&nbsp;X&nbsp;</button>
 
-				<span>{{ taskStr(v) }}</span>
-				<span v-if="v.type === 'skill'"> {{ levelStr(v) }}</span>
+					<span>{{ taskStr(v) }}</span>
+					<span v-if="v.type === 'skill'"> {{ levelStr(v) }}</span>
+				</span>
 
 				<button
 					type="button"
-					v
 					v-if="runner.canGoal(v)"
-					:class="['goal', goals.includes(runner.baseTask(v)) ? 'current' : '']"
+					:class="['mark', 'goal', goals.includes(runner.baseTask(v)) ? 'current' : '']"
+					:aria-pressed="goals.includes(runner.baseTask(v))"
+					@mouseenter.capture.stop="itemOver($event, GOAL_TIP)"
 					@click="runner.toggleGoal(v)">
-					G
+					{{ $tr("Goal") }}
 				</button>
 				<button
 					type="button"
-					v
 					v-if="runner.canPursuit(v)"
-					:class="['pursuit', hobbies.includes(runner.baseTask(v)) ? 'current' : '']"
+					:class="['mark', 'pursuit', hobbies.includes(runner.baseTask(v)) ? 'current' : '']"
+					:aria-pressed="hobbies.includes(runner.baseTask(v))"
+					@mouseenter.capture.stop="itemOver($event, HOBBY_TIP)"
 					@click="runner.togglePursuit(v)">
-					H
+					{{ $tr("Hobby") }}
 				</button>
 			</div>
 
@@ -157,6 +161,31 @@ export default {
 
 .running .relative {
 	position: relative;
+}
+
+.running .active {
+	display: flex;
+	flex-flow: row wrap;
+	align-items: center;
+}
+
+.run-task {
+	flex: 1 1 9em;
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+
+.mark {
+	flex: 0 0 auto;
+	font-size: 0.8em;
+}
+
+@media (max-width: 800px), (hover: none) {
+	.mark,
+	.running .stop {
+		min-width: 44px;
+		min-height: 44px;
+	}
 }
 
 .highlighted {

@@ -32,6 +32,8 @@ import { rangeIsNotZero } from "@/util/util";
 import Mod from "@/values/mods/mod";
 import { propPaths } from "@/util/objecty";
 import { inertNote, isInert } from "@/ui/items/inertEffects";
+import RateSources from "@/ui/resources/rateSources.vue";
+import { isFull } from "@/ui/resources/limits.js";
 
 export default {
 	name: "gdata",
@@ -43,12 +45,14 @@ export default {
 		attack: Attack,
 		dot: Dot,
 		summon: Summon,
+		rateSources: RateSources,
 	},
 	methods: {
 		precise,
 		formatNumber,
 		rangeIsNotZero,
 		propPaths,
+		isFull,
 		/**
 		 * Convert tag strings into viewable format.
 		 * @param {string|string[]} t
@@ -248,31 +252,17 @@ export default {
 				return this.item.timer;
 			}
 		},
-		spendingRate() {
-			let rate = this.item.rate.value;
-			const values = this.spending(this.item);
-			if (values.length === 0) return rate ? precise(rate, 1, 4) + this.$tr("/s") : "";
-			else if (this.debugRateSetting) {
-				let spendingStr = `<span class="calc-text">${precise(rate, 1, 4)}(R)`;
-				values.forEach(obj => {
-					spendingStr +=
-						(obj.rate >= 0 ? ` + ` : ` - `) + precise(Math.abs(obj.rate), 1, 4) + `(${obj.name})`;
-					rate += obj.rate;
-				});
-				spendingStr += `</span>    ${precise(rate, 1, 4)}${this.$tr("/s")}`;
-				return spendingStr;
-			} else {
-				return (
-					precise(
-						values.reduce((sumRate, obj) => sumRate + obj.rate, rate),
-						1,
-						4,
-					) + this.$tr("/s")
-				);
-			}
-		},
 		debugRateSetting() {
 			return settings.get("debugRate");
+		},
+		/** While resting, the downtime rate is a part of the total. */
+		exploring() {
+			return Game.state.explore.running;
+		},
+		/** The cost of an activity in progress is already paid. */
+		costPaid() {
+			const { length, perpetual, exp, paid } = this.item;
+			return (length > 0 || perpetual > 0) && (Boolean(paid) || +exp > 0);
 		},
 		itemSlot() {
 			let slot = Game.getData(this.item.slot);
@@ -309,6 +299,7 @@ export default {
 						formatNumber(Math.floor(item.current)) +
 						(formatNumber(item.max) ? " / " + formatNumber(item.max.value) : "")
 					}}
+					<template v-if="isFull(item)">· {{ $tr("Full") }}</template>
 				</span>
 				<span v-else-if="item.type === 'furniture'">
 					{{ $tr("max:") }} {{ item.max ? formatNumber(item.max.value) : item.repeat ? "&infin;" : 1 }}
@@ -337,11 +328,11 @@ export default {
 		<div class="tight note-text" v-if="item.tags || item.hands">
 			<span v-if="item.hands > 1">{{ $tr("Two-Handed") }} </span>{{ $trList(tags) }}
 		</div>
-		<span
-			class="flex-right"
+		<rateSources
+			:item="item"
+			:all="debugRateSetting"
 			v-if="
 				item.rate &&
-				(item.rate.value != 0 || item.convert || debugRateSetting) &&
 				!(
 					item.type == 'task' ||
 					item.type == 'encounter' ||
@@ -351,10 +342,8 @@ export default {
 					item.type == 'locale' ||
 					item.type == 'spell'
 				)
-			"
-			v-html="spendingRate">
-		</span>
-		<span class="flex-right" v-if="item.restrate"> {{ restrate }}{{ $tr("/s (Downtime)") }} </span>
+			" />
+		<span class="flex-right" v-if="item.restrate && exploring"> {{ restrate }}{{ $tr("/s (Downtime)") }} </span>
 		<span
 			class="flex-right"
 			v-if="
@@ -492,8 +481,8 @@ export default {
 			:text="item.needtext"
 			:checkType="CheckTypes.NEED"
 			:itemRef="item" />
-		<info v-if="item.buy && !item.owned" :info="item.buy" :checkType="CheckTypes.COST" :title='$tr("Purchase Cost")' />
-		<info v-if="item.cost" :info="item.cost" :checkType="CheckTypes.COST" :title='$tr("Cost")' />
+		<info v-if="item.buy && !item.owned" :info="item.buy" :checkType="CheckTypes.COST" :price="true" :title='$tr("Purchase Cost")' />
+		<info v-if="item.cost" :info="item.cost" :checkType="CheckTypes.COST" :price="!costPaid" :title='$tr("Cost")' />
 		<info
 			v-if="
 				(item.sell || item.instanced || item.type === 'furniture') &&

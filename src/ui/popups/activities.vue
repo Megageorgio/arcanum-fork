@@ -2,6 +2,7 @@
 import Game from "@/game";
 import settings from "@/modules/settings";
 import { centerXY, positionAt } from "@/ui/popups/popups.js";
+import { GOAL_TIP, HOBBY_TIP, TO_GOALS_TIP, TO_HOBBIES_TIP } from "@/ui/inspect/marks.js";
 
 /**
  * Popup Activities Manager.
@@ -16,6 +17,9 @@ export default {
 			activeKey: 0,
 			waitKey: 0,
 		};
+	},
+	created() {
+		Object.assign(this, { GOAL_TIP, HOBBY_TIP, TO_GOALS_TIP, TO_HOBBIES_TIP });
 	},
 	mounted() {
 		if (this.elm) positionAt(this.$el, this.elm, 0);
@@ -109,16 +113,20 @@ export default {
 				<button
 					type="button"
 					v-if="runner.canPursuit(t)"
-					:class="['pursuit', hobbies.includes(runner.baseTask(t)) ? 'current' : '']"
+					:class="['mark', 'pursuit', hobbies.includes(runner.baseTask(t)) ? 'current' : '']"
+					:aria-pressed="hobbies.includes(runner.baseTask(t))"
+					@mouseenter.capture.stop="itemOver($event, HOBBY_TIP)"
 					@click="runner.togglePursuit(t)">
-					H
+					{{ $tr("Hobby") }}
 				</button>
 				<button
 					type="button"
 					v-if="runner.canGoal(t)"
-					:class="['goal', goals.includes(runner.baseTask(t)) ? 'current' : '']"
+					:class="['mark', 'goal', goals.includes(runner.baseTask(t)) ? 'current' : '']"
+					:aria-pressed="goals.includes(runner.baseTask(t))"
+					@mouseenter.capture.stop="itemOver($event, GOAL_TIP)"
 					@click="runner.toggleGoal(t)">
-					G
+					{{ $tr("Goal") }}
 				</button>
 				<div v-if="actives.length > 1">
 					<button type="button" @click="moveActive(t, -1)" :disabled="ind === 0">↑</button>
@@ -141,9 +149,10 @@ export default {
 					<button
 						type="button"
 						v-if="runner.hobbies.max > 0"
-						:class="['pursuit', hobbies.includes(runner.baseTask(t)) ? 'current' : '']"
+						:class="['mark', 'pursuit', hobbies.includes(runner.baseTask(t)) ? 'current' : '']"
+						@mouseenter.capture.stop="itemOver($event, TO_HOBBIES_TIP)"
 						@click="removeGoal(t) + runner.togglePursuit(t)">
-						H
+						{{ $tr("Hobby") }}
 					</button>
 					<div v-if="goals.length > 1">
 						<button type="button" @click="moveGoal(t, -1)" :disabled="ind === 0">↑</button>
@@ -166,9 +175,10 @@ export default {
 					<button
 						type="button"
 						v-if="runner.goals.max > 0"
-						:class="['goal', goals.includes(runner.baseTask(t)) ? 'current' : '']"
+						:class="['mark', 'goal', goals.includes(runner.baseTask(t)) ? 'current' : '']"
+						@mouseenter.capture.stop="itemOver($event, TO_GOALS_TIP)"
 						@click="removePursuit(t) + runner.toggleGoal(t)">
-						G
+						{{ $tr("Goal") }}
 					</button>
 					<div v-if="hobbies.length > 1">
 						<button type="button" @click="movePursuit(t, -1)" :disabled="ind === 0">↑</button>
@@ -195,16 +205,20 @@ export default {
 					<button
 						type="button"
 						v-if="runner.canPursuit(t)"
-						:class="['pursuit', hobbies.includes(runner.baseTask(t)) ? 'current' : '']"
+						:class="['mark', 'pursuit', hobbies.includes(runner.baseTask(t)) ? 'current' : '']"
+						:aria-pressed="hobbies.includes(runner.baseTask(t))"
+						@mouseenter.capture.stop="itemOver($event, HOBBY_TIP)"
 						@click="runner.togglePursuit(t)">
-						H
+						{{ $tr("Hobby") }}
 					</button>
 					<button
 						type="button"
 						v-if="runner.canGoal(t)"
-						:class="['goal', goals.includes(runner.baseTask(t)) ? 'current' : '']"
+						:class="['mark', 'goal', goals.includes(runner.baseTask(t)) ? 'current' : '']"
+						:aria-pressed="goals.includes(runner.baseTask(t))"
+						@mouseenter.capture.stop="itemOver($event, GOAL_TIP)"
 						@click="runner.toggleGoal(t)">
-						G
+						{{ $tr("Goal") }}
 					</button>
 					<div v-if="waiting.length > 1">
 						<button type="button" @click="moveWaiting(t, 1)" :disabled="ind === 0">↑</button>
@@ -235,6 +249,8 @@ div.section {
 
 div.task-info {
 	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
 	width: 90%;
 	margin: var(--sm-gap) 0;
 }
@@ -244,10 +260,21 @@ button.stop {
 }
 
 span.task-name {
-	flex-grow: 1;
+	flex: 1 1 9em;
 	min-width: 0;
 	overflow-wrap: break-word;
-	vertical-align: center;
+}
+
+.mark {
+	flex: 0 0 auto;
+	font-size: 0.8em;
+}
+
+@media (max-width: 800px), (hover: none) {
+	.mark {
+		min-width: 44px;
+		min-height: 44px;
+	}
 }
 
 div.section header {

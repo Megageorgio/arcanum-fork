@@ -1,6 +1,8 @@
 <script>
 import ItemsBase from "ui/itemsBase";
 import { formatNumber } from "@/util/format";
+import { isNew, seen } from "@/ui/discoveries/store.js";
+import NewDot from "@/ui/discoveries/newDot.vue";
 export default {
 	/**
 	 * @property {string} group - displayed group name.
@@ -8,10 +10,13 @@ export default {
 	 */
 	props: ["items", "group", "hide"],
 	mixins: [ItemsBase],
+	components: { "new-dot": NewDot },
 	emits: ["update:modelValue"],
 	inject: ["selected"],
 	methods: {
 		formatNumber: formatNumber,
+		isNew,
+		seen,
 	},
 	data() {
 		return {
@@ -29,6 +34,9 @@ export default {
 
 			return a;
 		},
+		newInside() {
+			return !this.isOpen && this.shown.some(it => isNew(it.id));
+		},
 	},
 };
 </script>
@@ -36,13 +44,18 @@ export default {
 <template>
 	<div v-if="shown.length > 0">
 		<div class="groupTitle separate" @click="isOpen = !isOpen">
-			<span>{{ $tr(group) }}</span>
+			<span>{{ $tr(group) }}<new-dot v-if="newInside" /></span>
 			<span class="arrows">{{ isOpen ? "▼" : "▲" }}</span>
 		</div>
 		<div v-if="isOpen" class="gloss-items">
 			<div class="rsrc separate hidable gloss-item" v-for="it in shown" :data-key="it.id" :key="it.id">
-				<span v-if="it != selected" @click="selected = it">
-					<u>{{ $trName(it, it.name.toTitleCase()) }}</u>
+				<span
+					v-if="it != selected"
+					@click="
+						selected = it;
+						seen(it.id);
+					">
+					<u>{{ $trName(it, it.name.toTitleCase()) }}</u><new-dot v-if="isNew(it.id)" :id="it.id" />
 				</span>
 				<span v-else>{{ $trName(it, it.name.toTitleCase()) }}</span>
 			</div>

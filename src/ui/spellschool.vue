@@ -2,6 +2,8 @@
 import ItemsBase from "ui/itemsBase";
 import { formatNumber } from "@/util/format";
 import Game from "@/game";
+import { isNew, seen } from "@/ui/discoveries/store.js";
+import NewDot from "@/ui/discoveries/newDot.vue";
 
 export default {
 	props: {
@@ -21,16 +23,25 @@ export default {
 		},
 	},
 	mixins: [ItemsBase],
+	components: { "new-dot": NewDot },
 	emits: ["toggleOpen"],
 	created() {
 		this.game = Game;
 	},
 	methods: {
 		formatNumber: formatNumber,
+		seen,
+		/** The marks belong to the list of spells, not to its copy for crafting. */
+		marked(it) {
+			return this.mode !== "scraft" && isNew(it.id);
+		},
 	},
 	computed: {
 		shown() {
 			return this.mode === "scraft" ? this.spells.filter(it => !it.hasTag("t_nospellcraft")) : this.spells;
+		},
+		newInside() {
+			return !this.isOpen && this.shown.some(this.marked);
 		},
 		list() {
 			return Game.state.spelllist;
@@ -46,13 +57,21 @@ export default {
 	<div class="spellschool" :class="[school, 'bg']" v-if="shown.length > 0">
 		<div class="schooltitle" :class="[school, 'fill']" @click="$emit('toggleOpen', school)">
 			<span>{{ isOpen ? "▼" : "▶" }}</span>
-			<span>{{ $tr(school) }}</span>
+			<span>{{ $tr(school) }}<new-dot v-if="newInside" /></span>
 			<span>{{ isOpen ? "▼" : "◀" }}</span>
 		</div>
 		<div class="schoolspells" v-if="isOpen">
 			<template v-for="s in shown">
-				<div class="spell" @mouseenter.capture.stop="itemOver($event, s)">
-					<span>{{ $trName(s, s.name.toTitleCase()) }}</span>
+				<div
+					class="spell"
+					@focusin="seen(s.id)"
+					@mouseenter.capture.stop="
+						itemOver($event, s);
+						seen(s.id);
+					">
+					<span>
+						{{ $trName(s, s.name.toTitleCase()) }}<new-dot v-if="marked(s)" :id="s.id" :key="s.id" class="before" />
+					</span>
 					<div>
 						<button
 							v-if="s.owned && !(mode === 'scraft')"
@@ -132,6 +151,10 @@ export default {
 	display: grid;
 	grid-template-columns: 60% 35%;
 	margin-left: 5%;
+}
+
+.spell > span {
+	position: relative;
 }
 
 .spell span {
