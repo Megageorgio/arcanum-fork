@@ -13,7 +13,7 @@ export default {
 			return Profile.hasHall();
 		},
 		VERSION() {
-			return __VERSION;
+			return __VERSION.replace(/^unstable /, "fork by m ");
 		},
 	},
 	created() {
@@ -80,7 +80,6 @@ export default {
 				<option value="en" lang="en">English</option>
 				<option value="ru" lang="ru">Русский</option>
 			</select>
-			<a class="item" href="https://mathiashjelm.gitlab.io/arcanum/" target="_blank">{{ $tr("Stable") }}</a>
 			<a class="item" href="https://discord.gg/bCABC96" target="_blank">Discord</a>
 			<a class="item" href="https://www.reddit.com/r/wizrobe/" target="_blank">Reddit</a>
 			<span class="vers item">{{ VERSION }}</span>
