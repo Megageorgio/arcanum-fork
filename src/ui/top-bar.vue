@@ -1,9 +1,14 @@
 <script>
 import Profile from "modules/profile";
 import LoginStatus from "@/ui/components/loginStatus.vue";
+import { language, setLanguage } from "@/i18n/display";
 
 export default {
 	computed: {
+		selectedLanguage: {
+			get: () => language.value,
+			set: setLanguage,
+		},
 		hasHall() {
 			return Profile.hasHall();
 		},
@@ -48,11 +53,11 @@ export default {
 	<div class="top-bar">
 		<span class="load-opts">
 			<login v-if="Profile.CLOUD" />
-			<button type="button" @click="dispatch('save')">Save</button>
-			<button type="button" @click="dispatch('load')">Load</button>
-			<button type="button" @click="emit('save-file-check', $event)">Get Save</button>
+			<button type="button" @click="dispatch('save')">{{ $tr("Save") }}</button>
+			<button type="button" @click="dispatch('load')">{{ $tr("Load") }}</button>
+			<button type="button" @click="emit('save-file-check', $event)">{{ $tr("Get Save") }}</button>
 			<button type="button" v-if="hasHall" class="text-button" @click="dispatch('hall-file', $event)">
-				Hall Save
+				{{ $tr("Hall Save") }}
 			</button>
 			<!--<input type="file" name="[File]" accept="text/json" @change="fileDrop">-->
 			<button
@@ -63,7 +68,7 @@ export default {
 				@dragover="fileDrag"
 				@dragleave.capture.stop="dragOut"
 				name="[Load Save]">
-				[Load Save]
+				{{ $tr("[Load Save]") }}
 			</button>
 			<input ref="fileInput" type="file" @change="fileSelect" accept="text/json text/*" />
 		</span>
@@ -71,11 +76,15 @@ export default {
 			<slot name="center"></slot>
 		</span>
 		<span class="link-bar">
-			<a class="item" href="https://mathiashjelm.gitlab.io/arcanum/" target="_blank">Stable</a>
+			<select v-model="selectedLanguage" class="language" :aria-label='$tr("Language")' :title='$tr("Language")'>
+				<option value="en" lang="en">English</option>
+				<option value="ru" lang="ru">Русский</option>
+			</select>
+			<a class="item" href="https://mathiashjelm.gitlab.io/arcanum/" target="_blank">{{ $tr("Stable") }}</a>
 			<a class="item" href="https://discord.gg/bCABC96" target="_blank">Discord</a>
 			<a class="item" href="https://www.reddit.com/r/wizrobe/" target="_blank">Reddit</a>
 			<span class="vers item">{{ VERSION }}</span>
-			<button type="button" class="text-button item" @click="$emit('open-settings')">&#9881;</button>
+			<button type="button" class="text-button item" @click="$emit('open-settings')" :aria-label='$tr("Settings")' :title='$tr("Settings")'>&#9881;</button>
 		</span>
 	</div>
 </template>
@@ -106,24 +115,36 @@ export default {
 	justify-self: flex-end;
 	margin-left: var(--md-gap);
 	text-transform: capitalize;
-	width: 55%;
+	flex: 1 1 auto;
 }
 
 .top-bar .link-bar {
 	display: flex;
 	flex-flow: row nowrap;
 	justify-content: flex-end;
-	flex-grow: 1;
+	flex: 0 0 auto;
 	align-items: center;
-	overflow-x: hidden;
-	overflow-y: visible;
 	font-size: 0.9em;
-	width: 20%;
 }
 
 .link-bar .item {
 	padding-left: 0.65em;
 	padding-right: 0.65em;
+}
+
+.language {
+	min-width: 6rem;
+}
+
+@media (max-width: 760px) {
+	.link-bar a.item,
+	.link-bar .vers {
+		display: none;
+	}
+
+	.top-bar .load-opts {
+		width: auto;
+	}
 }
 
 input[type="file"] {

@@ -42,14 +42,14 @@ export default {
 		</div>
 		<div v-else>
 			<div v-if="percent">
-				<div>Chance to summon: {{ percent }}</div>
+				<div>{{ $tr("Chance to summon:") }} {{ percent }}</div>
 			</div>
 			<div v-if="summoncondition">
-				<div>Conditional: {{ summoncondition }}</div>
+				<div>{{ $tr("Conditional:") }} {{ $tr(summoncondition) }}</div>
 			</div>
-			<div>Name: {{ itemName }}{{ count }}</div>
-			<div>Max: {{ cap }}</div>
-			<div v-if="keep">Instead of summoning, creates a permanent minion.</div>
+			<div>{{ $tr("Name:") }} {{ $tr(itemName) }}{{ count }}</div>
+			<div>{{ $tr("Max:") }} {{ cap }}</div>
+			<div v-if="keep">{{ $tr("Instead of summoning, creates a permanent minion.") }}</div>
 		</div>
 	</div>
 </template>

@@ -131,15 +131,15 @@ export default {
 		</div>
 		<!-- anything not a table is a headache -->
 		<div class="statbars" :style="getStyle">
-			<div class="category-label">Body</div>
+			<div class="category-label">{{ $tr("Body") }}</div>
 			<div class="hidable statbar" data-key="hp" v-show="show(hp)" :class="vitalClass('hp')">
-				<span class="name">life</span>
+				<span class="name">{{ $tr("life") }}</span>
 				<span class="barspan">
 					<progbar type="hp" :value="hp.valueOf()" :max="hp.max.value" @mouseenter="itemOver($event, hp)" />
 				</span>
 			</div>
 			<div class="hidable statbar" data-key="barrier" v-show="showBarrier" :class="vitalClass('barrier')">
-				<span class="name">barrier</span>
+				<span class="name">{{ $tr("barrier") }}</span>
 				<span class="barspan">
 					<progbar
 						type="barrier"
@@ -149,7 +149,7 @@ export default {
 				</span>
 			</div>
 			<div class="hidable statbar" data-key="stamina" v-show="show(stamina)" :class="vitalClass('stamina')">
-				<span class="name">Stamina</span>
+				<span class="name">{{ $tr("Stamina") }}</span>
 				<span class="barspan">
 					<progbar
 						type="stamina"
@@ -159,7 +159,7 @@ export default {
 				</span>
 			</div>
 			<div class="hidable statbar" data-key="vigor" v-show="show(vigor)" :class="vitalClass('vigor')">
-				<span class="name">vigor</span>
+				<span class="name">{{ $tr("vigor") }}</span>
 				<span class="barspan">
 					<progbar
 						type="vigor"
@@ -168,9 +168,9 @@ export default {
 						@mouseenter="itemOver($event, vigor)" />
 				</span>
 			</div>
-			<div class="category-label" v-show="labelManas">Prismatic Energies</div>
+			<div class="category-label" v-show="labelManas">{{ $tr("Prismatic Energies") }}</div>
 			<div class="hidable statbar" data-key="mana" v-show="showMana" :class="vitalClass('mana')">
-				<span class="name">mana</span>
+				<span class="name">{{ $tr("mana") }}</span>
 				<span class="barspan">
 					<progbar
 						type="mana"
@@ -179,14 +179,14 @@ export default {
 						@mouseenter="itemOver($event, mana)" />
 				</span>
 			</div>
-			<div class="subcategory-label" v-show="labelManaElemental">Elemental</div>
+			<div class="subcategory-label" v-show="labelManaElemental">{{ $tr("Elemental") }}</div>
 			<div
 				class="hidable statbar fade-in"
 				v-for="it in visManaElementList"
 				:key="it.key"
 				:data-key="it.id"
 				:class="vitalClass(it.id)">
-				<span class="name">{{ it.name }}</span>
+				<span class="name">{{ $trName(it, it.name) }}</span>
 				<span class="barspan">
 					<progbar
 						:value="it.valueOf()"
@@ -196,14 +196,14 @@ export default {
 						@mouseenter="itemOver($event, it)" />
 				</span>
 			</div>
-			<div class="subcategory-label" v-show="labelManaPrimal">Primal</div>
+			<div class="subcategory-label" v-show="labelManaPrimal">{{ $tr("Primal") }}</div>
 			<div
 				class="hidable statbar fade-in"
 				v-for="it in visManaPrimalList"
 				:key="it.key"
 				:data-key="it.id"
 				:class="vitalClass(it.id)">
-				<span class="name">{{ it.name }}</span>
+				<span class="name">{{ $trName(it, it.name) }}</span>
 				<span class="barspan">
 					<progbar
 						:value="it.valueOf()"
@@ -213,14 +213,14 @@ export default {
 						@mouseenter="itemOver($event, it)" />
 				</span>
 			</div>
-			<div class="category-label" v-show="labelManaFundamental">Fundamental Energies</div>
+			<div class="category-label" v-show="labelManaFundamental">{{ $tr("Fundamental Energies") }}</div>
 			<div
 				class="hidable statbar fade-in"
 				v-for="it in visManaFundamentalList"
 				:key="it.key"
 				:data-key="it.id"
 				:class="vitalClass(it.id)">
-				<span class="name">{{ it.name }}</span>
+				<span class="name">{{ $trName(it, it.name) }}</span>
 				<span class="barspan">
 					<progbar
 						:value="it.valueOf()"
@@ -230,14 +230,14 @@ export default {
 						@mouseenter="itemOver($event, it)" />
 				</span>
 			</div>
-			<div class="category-label" v-show="labelSpecialMenace">Specialties & Menaces</div>
+			<div class="category-label" v-show="labelSpecialMenace">{{ $tr("Specialties & Menaces") }}</div>
 			<div
 				class="hidable statbar fade-in"
 				v-for="it in visSpecials"
 				:key="it.key"
 				:data-key="it.id"
 				:class="vitalClass(it.id)">
-				<span class="name">{{ it.name }}</span>
+				<span class="name">{{ $trName(it, it.name) }}</span>
 				<span class="barspan">
 					<progbar
 						:value="it.valueOf()"
@@ -253,7 +253,7 @@ export default {
 				:key="it.key"
 				:data-key="it.id"
 				:class="vitalClass(it.id)">
-				<span class="name">{{ it.name }}</span>
+				<span class="name">{{ $trName(it, it.name) }}</span>
 				<span class="barspan">
 					<progbar
 						:value="it.valueOf()"

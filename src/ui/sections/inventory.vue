@@ -129,8 +129,8 @@ export default {
 		<span class="top">
 			<filterbox ref="filter" v-if="!nosearch" v-model="filtered" :prop="searchIt" :items="baseItems" />
 			<span v-if="!selecting && !combat">
-				<span v-if="inv.max > 0">{{ inv.items.length + " / " + Math.floor(inv.max.value) + " Used" }}</span>
-				<button type="button" v-if="inv.count > 0" @click="sellAll">Sell All</button>
+				<span v-if="inv.max > 0">{{ inv.items.length + " / " + Math.floor(inv.max.value) + " " + $tr("Used") }}</span>
+				<button type="button" v-if="inv.count > 0" @click="sellAll">{{ $tr("Sell All") }}</button>
 			</span>
 		</span>
 
@@ -141,12 +141,12 @@ export default {
 				class="item separate"
 				:key="it.id">
 				<span class="item-name" @mouseenter.capture.stop="itemOver($event, it)">
-					{{ it.name + count(it.count) }}
+					{{ $trName(it) + count(it.count) }}
 				</span>
 
 				<div class="item-buttons">
 					<template v-if="selecting">
-						<button type="button" class="item-action" @click="onselect(it)">Select</button>
+						<button type="button" class="item-action" @click="onselect(it)">{{ $tr("Select") }}</button>
 					</template>
 					<template v-else-if="combat">
 						<button
@@ -156,7 +156,7 @@ export default {
 							class="item-action"
 							@mouseenter.capture.stop="itemOver($event, it)"
 							@click="emit(USE, it, inv)">
-							Use
+							{{ $tr("Use") }}
 						</button>
 					</template>
 					<template v-else>
@@ -165,7 +165,7 @@ export default {
 							v-if="it.equippable && canEquip(it)"
 							class="item-action"
 							@click="emit('equip', it, inv)">
-							Equip
+							{{ $tr("Equip") }}
 						</button>
 						<button
 							type="button"
@@ -174,10 +174,10 @@ export default {
 							class="item-action"
 							@mouseenter.capture.stop="itemOver($event, it)"
 							@click="emit(USE, it, inv)">
-							Use
+							{{ $tr("Use") }}
 						</button>
 						<button type="button" v-if="take && canAdd(it)" class="item-action" @click="onTake(it)">
-							Take
+							{{ $tr("Take") }}
 						</button>
 
 						<button
@@ -185,7 +185,7 @@ export default {
 							class="item-action"
 							@click="emit('sell', it, inv)"
 							@mouseenter.capture.stop="itemOver($event, it)">
-							Sell
+							{{ $tr("Sell") }}
 						</button>
 						<button
 							type="button"
@@ -193,14 +193,14 @@ export default {
 							class="item-action"
 							@click="emit('sell', it, inv, it.count)"
 							@mouseenter.capture.stop="itemOver($event, it)">
-							Sell All
+							{{ $tr("Sell All") }}
 						</button>
 					</template>
 				</div>
 			</div>
 		</div>
 
-		<div v-if="playerFull" class="warn-text">Inventory Full</div>
+		<div v-if="playerFull" class="warn-text">{{ $tr("Inventory Full") }}</div>
 	</div>
 </template>
 

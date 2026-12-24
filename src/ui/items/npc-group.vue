@@ -22,10 +22,10 @@ export default {
 
 <template>
 	<div class="npc-group">
-		<span class="title" v-if="label">{{ label }}</span>
+		<span class="title" v-if="label">{{ $tr(label) }}</span>
 		<div v-for="p in npcs" :key="p.id">
 			<span class="name-span">
-				<span @mouseenter.capture.stop="itemOver($event, p)">{{ p.name.toTitleCase() }}</span>
+				<span @mouseenter.capture.stop="itemOver($event, p)">{{ $trName(p, p.name.toTitleCase()) }}</span>
 				<dots class="inline" mini="true" :dots="this.combatDots(p)" :char="p" />
 			</span>
 			<bar :char="p" @mouseenter.capture.stop="itemOver($event, p)" />

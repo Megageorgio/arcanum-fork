@@ -163,62 +163,59 @@ export default {
 		<vue-menu class="game-mid" :items="menuItems" v-model="psection">
 			<template #sect_settings_main>
 				<div>
-					<label :for="elmId('dark-mode')">Dark Mode</label>
+					<label :for="elmId('dark-mode')">{{ $tr("Dark Mode") }}</label>
 					<input type="checkbox" :id="elmId('dark-mode')" v-model="darkMode" />
 				</div>
 				<div>
-					<label :for="elmId('compact-mode')">Compact Mode</label>
+					<label :for="elmId('compact-mode')">{{ $tr("Compact Mode") }}</label>
 					<input type="checkbox" :id="elmId('compact-mode')" v-model="compactMode" />
 				</div>
 				<div>
-					<label :for="elmId('smooth-bars')">Smooth bars</label>
+					<label :for="elmId('smooth-bars')">{{ $tr("Smooth bars") }}</label>
 					<input type="checkbox" :id="elmId('smooth-bars')" v-model="smoothBars" />
 				</div>
 				<div>
-					<label :for="elmId('highlight-resources')">Resource highlights</label>
+					<label :for="elmId('highlight-resources')">{{ $tr("Resource highlights") }}</label>
 					<input type="checkbox" :id="elmId('highlight-resources')" v-model="highlightResources" />
 					<div class="calc-text">
-						Highlight consumed and produces resources when hovering over consumers/producers.
+						{{ $tr("Highlight consumed and produces resources when hovering over consumers/producers.") }}
 					</div>
 				</div>
 				<div>
-					<label :for="elmId('auto-save')">Auto-Save</label>
+					<label :for="elmId('auto-save')">{{ $tr("Auto-Save") }}</label>
 					<input type="checkbox" :id="elmId('auto-save')" v-model="autosave" />
 					<div class="calc-text">
-						Periodically save game to storage. Game is saved to Browser storage by default.
+						{{ $tr("Periodically save game to storage. Game is saved to Browser storage by default.") }}
 					</div>
 				</div>
 			</template>
 			<template #sect_settings_extra>
-				<h3>Tooltip Stats</h3>
+				<h3>{{ $tr("Tooltip Stats") }}</h3>
 				<div>
-					<label :for="elmId('debug-rate')">Expand Resource Rate</label>
+					<label :for="elmId('debug-rate')">{{ $tr("Expand Resource Rate") }}</label>
 					<input type="checkbox" :id="elmId('debug-rate')" v-model="debugRate" />
 					<div class="calc-text">
-						Show calculated resource income from modified rate R, converters C, running tasks T, and buffs
-						B.
+						{{ $tr("Show calculated resource income from modified rate R, converters C, running tasks T, and buffs B.") }}
 					</div>
 				</div>
 				<div>
-					<label :for="elmId('total-rate')">Display total task effects</label>
+					<label :for="elmId('total-rate')">{{ $tr("Display total task effects") }}</label>
 					<input type="checkbox" :id="elmId('total-rate')" v-model="totalRate" />
 					<div class="calc-text">
-						Shows remaining costs to pay and resources to acquire until next completion (for tasks with
-						completion time of more than 1 second)
+						{{ $tr("Shows remaining costs to pay and resources to acquire until next completion (for tasks with completion time of more than 1 second)") }}
 					</div>
 				</div>
-				<h3>Gameplay adjustments</h3>
+				<h3>{{ $tr("Gameplay adjustments") }}</h3>
 				<div>
-					<label :for="elmId('ensure-max')">Maximized efficiency mode</label>
+					<label :for="elmId('ensure-max')">{{ $tr("Maximized efficiency mode") }}</label>
 					<input type="checkbox" :id="elmId('ensure-max')" v-model="ensureMaxProduction" />
 					<div class="calc-text">
-						Actions will only be performed if their outputs can be fully collected<br />
-						Warning! This can prevent you from fully filling your resources to max, but will prevent
-						wastefully underpoducing.
+						{{ $tr("Actions will only be performed if their outputs can be fully collected") }}<br />
+						{{ $tr("Warning! This can prevent you from fully filling your resources to max, but will prevent wastefully underpoducing.") }}
 					</div>
 				</div>
 				<div>
-					<label :for="elmId('speedup-factor')">Fastforward speed</label>
+					<label :for="elmId('speedup-factor')">{{ $tr("Fastforward speed") }}</label>
 					<input
 						type="number"
 						min="1"
@@ -227,8 +224,7 @@ export default {
 						:id="elmId('speedup-factor')"
 						v-model="speedupFactor" />
 					<div class="calc-text">
-						Speedup factor for fast-forward feature. It is not recommended to set it above 25, depending on
-						your PC performance.
+						{{ $tr("Speedup factor for fast-forward feature. It is not recommended to set it above 25, depending on your PC performance.") }}
 					</div>
 				</div>
 			</template>
@@ -237,11 +233,11 @@ export default {
 
 		<div class="buttons">
 			<span>
-				<confirm @confirm="dispatch('reset')">Wipe Wizard</confirm>
-				<confirm @confirm="dispatch('resetHall')">Wipe Hall Save</confirm>
+				<confirm @confirm="dispatch('reset')">{{ $tr("Wipe Wizard") }}</confirm>
+				<confirm @confirm="dispatch('resetHall')">{{ $tr("Wipe Hall Save") }}</confirm>
 			</span>
 
-			<button type="button" class="close" @click="close">Close</button>
+			<button type="button" class="close" @click="close">{{ $tr("Close") }}</button>
 		</div>
 	</div>
 </template>

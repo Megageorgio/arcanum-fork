@@ -46,33 +46,33 @@ export default {
 	<div class="spellschool" :class="[school, 'bg']" v-if="shown.length > 0">
 		<div class="schooltitle" :class="[school, 'fill']" @click="$emit('toggleOpen', school)">
 			<span>{{ isOpen ? "▼" : "▶" }}</span>
-			<span>{{ school }}</span>
+			<span>{{ $tr(school) }}</span>
 			<span>{{ isOpen ? "▼" : "◀" }}</span>
 		</div>
 		<div class="schoolspells" v-if="isOpen">
 			<template v-for="s in shown">
 				<div class="spell" @mouseenter.capture.stop="itemOver($event, s)">
-					<span>{{ s.name.toTitleCase() }}</span>
+					<span>{{ $trName(s, s.name.toTitleCase()) }}</span>
 					<div>
 						<button
 							v-if="s.owned && !(mode === 'scraft')"
 							@click="emit('spell', s)"
 							:disabled="!s.canUse(game)"
 							class="spellButton">
-							Cast
+							{{ $tr("Cast") }}
 						</button>
 						<button
 							v-else-if="!s.owned"
 							@click="emit('buy', s)"
 							:disabled="!s.canBuy(game)"
 							class="spellButton">
-							Learn
+							{{ $tr("Learn") }}
 						</button>
 						<button
 							v-if="s.owned && list.canAdd(s) && list.max.value > 0 && !(mode === 'scraft') && !s.hasTag('t_nomemorize')"
 							@click="list.add(s)"
 							class="spellButton">
-							Memorize
+							{{ $tr("Memorize") }}
 						</button>
 						<button
 							v-if="s.owned && mode === 'scraft'"

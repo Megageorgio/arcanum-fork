@@ -262,7 +262,7 @@ export default {
 	<div class="equipment">
 		<div class="slots" v-if="enchantingMode">
 			<div class="slots-title">
-				🌟Enchants🌟
+				{{ $tr("🌟Enchants🌟") }}
 				<button type="button" @click="toggleEnchantingMode">🧙🏻</button>
 			</div>
 			<equipmentItem
@@ -272,7 +272,7 @@ export default {
 				@action="(...params) => onAction(null, enchantingTarget, ...params)" />
 			<div v-for="enchant in filteredEnchants" @mouseenter.capture.stop="itemOver($event, enchant)">
 				<div class="title">
-					{{ enchant.name.toTitleCase() }}
+					{{ $trName(enchant, enchant.name.toTitleCase()) }}
 					<button type="button" :disabled="!canUseEnchant(enchant)" @click="onEnchant(enchant)">
 						{{ enchant.buy && !enchant.owned ? "🔒" : "🌟" }}
 					</button>
@@ -281,15 +281,15 @@ export default {
 		</div>
 		<div class="slots" v-else>
 			<div class="slots-title">
-				🧙🏻Equipment🧙🏻
+				{{ $tr("🧙🏻Equipment🧙🏻") }}
 				<button type="button" v-if="!locked(sections.enchanting)" @click="toggleEnchantingMode">🌟</button>
 			</div>
 			<div class="slot" v-for="slot in slots">
 				<div class="title">
-					{{ slotTitle(slot) }}
+					{{ $tr(slotTitle(slot)) }}
 					<button type="button" @click="selectSlot(slot)">{{ slot == selectedSlot ? "<" : ">" }}</button>
 				</div>
-				<div v-if="slot.item.length == 0 && slot.emptyDesc">{{ slot.emptyDesc }}</div>
+				<div v-if="slot.item.length == 0 && slot.emptyDesc">{{ $tr(slot.emptyDesc) }}</div>
 				<div
 					class="slot-item"
 					v-for="it in slot.item"
@@ -298,50 +298,50 @@ export default {
 					<button type="button" class="remove" :disabled="!canEmpty(it)" @click="emit('unequip', slot, it)">
 						X
 					</button>
-					<span class="item-name">{{ it.name.toTitleCase() }}</span>
+					<span class="item-name">{{ $trName(it, it.name.toTitleCase()) }}</span>
 				</div>
 			</div>
 		</div>
 		<div class="equip-sections">
 			<template v-if="enchantingMode">
 				<div class="section-title">
-					Enchanting.
+					{{ $tr("Enchanting.") }}
 					<button type="button" :disabled="enchantSlots.count == 0" @click="toggleEnchantingTask">
-						{{ runner.has(enchantSlots) ? "Pause" : "Resume" }}
+						{{ $tr(runner.has(enchantSlots) ? "Pause" : "Resume") }}
 					</button>
 				</div>
-				<div class="note-text">Enchantment levels on an Item cannot exceed Item's enchant slots.</div>
+				<div class="note-text">{{ $tr("Enchantment levels on an Item cannot exceed Item's enchant slots.") }}</div>
 				<div class="checkboxes">
 					<div class="category" v-for="(p, k) in enchantingKinds" :key="k">
 						<input type="checkbox" :value="p" :id="elmId('chk' + k)" v-model="filteredKinds" />
-						<label :for="elmId('chk' + k)">{{ p.replace("t_", "") }}</label>
+						<label :for="elmId('chk' + k)">{{ $tr(p.replace("t_", "")) }}</label>
 					</div>
 				</div>
 			</template>
 			<template v-else-if="!locked(sections.crafting)">
 				<div class="section-title">
-					Crafting: {{ this.selectedSlot ? this.selectedSlot.name : "Select slot" }}
+					{{ $tr("Crafting:") }} {{ selectedSlot ? $trName(selectedSlot) : $tr("Select slot") }}
 				</div>
 				<div v-if="selectedSlot" style="border-top: 1px solid var(--separator-color)">
-					Template:
+					{{ $tr("Template:") }}
 					<button
 						v-for="item in protoItems"
 						@click="selectProtoItem(item)"
 						:class="styleProtoItem(item)"
 						:disabled="isProtoItemCompatible(item)"
 						@mouseenter.capture.stop="itemOver($event, item)">
-						{{ item.name }}
+						{{ $trName(item, item.name) }}
 					</button>
 				</div>
 				<div v-if="selectedSlot" style="border-top: 1px solid var(--separator-color)">
-					Materials:
+					{{ $tr("Materials:") }}
 					<button
 						v-for="material in baseMaterials"
 						@click="selectMaterial(material)"
 						:class="styleMaterial(material)"
 						:disabled="isMaterialCompatible(material)"
 						@mouseenter.capture.stop="itemOver($event, material)">
-						{{ material.name }}
+						{{ $trName(material, material.name) }}
 					</button>
 				</div>
 				<div class="inventory" v-if="previewItem">
@@ -352,9 +352,9 @@ export default {
 				</div>
 			</template>
 			<div style="text-align: center; border-top: 1px solid var(--separator-color)">
-				Inventory
+				{{ $tr("Inventory") }}
 				<span v-if="inventory.max > 0">
-					- {{ inventory.items.length + " / " + Math.floor(inventory.max) + " Used" }}
+					- {{ inventory.items.length + " / " + Math.floor(inventory.max) + " " + $tr("Used") }}
 				</span>
 			</div>
 			<div class="inventory">
@@ -365,9 +365,9 @@ export default {
 			</div>
 			<template v-if="!locked(sections.enchanting) && (enchantingMode || enchantSlots.count > 0)">
 				<div style="text-align: center; border-top: 1px solid var(--separator-color)">
-					Enchanting
+					{{ $tr("Enchanting") }}
 					<span v-if="enchantSlots.max > 0">
-						- {{ enchantSlots.items.length + " / " + Math.floor(enchantSlots.max) + " Used" }}
+						- {{ enchantSlots.items.length + " / " + Math.floor(enchantSlots.max) + " " + $tr("Used") }}
 					</span>
 				</div>
 				<div class="inventory">
@@ -378,7 +378,7 @@ export default {
 						@action="(...params) => onAction(enchantSlots, slot.target, ...params)" /></div
 			></template>
 			<template v-if="!locked(sections.loot) && !enchantingMode">
-				<div style="text-align: center; border-top: 1px solid var(--separator-color)">Loot</div>
+				<div style="text-align: center; border-top: 1px solid var(--separator-color)">{{ $tr("Loot") }}</div>
 				<div class="inventory" style="border-bottom: 1px solid var(--separator-color)">
 					<equipmentItem
 						v-for="item in filteredDrops"

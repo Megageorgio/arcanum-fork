@@ -95,17 +95,17 @@ export default {
 		<div class="separate">
 			<div class="flex-col">
 				<div @mouseenter.capture.stop="itemOver($event, hall.prestige)">
-					Hall Prestige: {{ formatNumber(prestige) }}
+					{{ $tr("Hall Prestige:") }} {{ formatNumber(prestige) }}
 				</div>
 				<div v-if="probedepth.valueOf()" @mouseenter.capture.stop="itemOver($event, probedepth)">
-					Dimensions probed: {{ formatNumber(probedepth.valueOf()) }}
+					{{ $tr("Dimensions probed:") }} {{ formatNumber(probedepth.valueOf()) }}
 				</div>
 			</div>
 
 			<div class="header">
 				<input class="fld-name text-entry" type="text" v-model="hallName" />
 				<div class="text-button">
-					<a href="" @click.self.prevent="dispatch('hall-file', $event)" type="text/json">Hall Save</a>
+					<a href="" @click.self.prevent="dispatch('hall-file', $event)" type="text/json">{{ $tr("Hall Save") }}</a>
 				</div>
 			</div>
 			<div></div>

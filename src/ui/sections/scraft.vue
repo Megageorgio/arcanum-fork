@@ -342,7 +342,7 @@ export default {
 <template>
 	<div class="spellcraft">
 		<div class="userspells">
-			<div>Custom Spells: {{ Math.floor(userSpells.used) + " / " + Math.floor(userSpells.max.value) }}</div>
+			<div>{{ $tr("Custom Spells:") }} {{ Math.floor(userSpells.used) + " / " + Math.floor(userSpells.max.value) }}</div>
 			<div class="custSpellList">
 				<div v-for="c in userSpells.items" :key="c.id" @mouseenter.capture.stop="itemOver($event, c)">
 					<span class="text-entry">
@@ -356,7 +356,7 @@ export default {
 			<div class="spellControls">
 				<div class="inputgroup">
 					<filterbox v-model="spellsBySearch" :prop="searchSpell" :items="spellsByLevel" />
-					<label class="level-lbl" :for="elmId('level')">Level</label>
+					<label class="level-lbl" :for="elmId('level')">{{ $tr("Level") }}</label>
 					<input class="level" :id="elmId('level')" type="number" v-model="minLevel" min="0" size="5" />
 				</div>
 				<div class="keywordcontainer">
@@ -367,19 +367,19 @@ export default {
 						v-if="showKeywords"
 						:style="{ 'min-width': Object.keys(arr).length * 9 + '%' }">
 						<div class="keytitle">
-							<b>{{ gr }}</b>
+							<b>{{ $tr(gr) }}</b>
 						</div>
 						<div class="keywordgroup">
 							<div class="checks" v-for="(_, k) in arr" :key="k">
 								<input type="checkbox" :value="k" :id="elmId('chk' + k)" v-model="varKeywords" />
-								<label :for="elmId('chk' + k)">{{ k.toTitleCase() }}</label>
+								<label :for="elmId('chk' + k)">{{ $tr(k.toTitleCase()) }}</label>
 							</div>
 						</div>
 					</div>
 				</div>
 				<div class="buttongroup">
-					<button type="button" @click="toggleKeywords">Keywords</button>
-					<button type="button" @click="toggleAllSchools">Toggle Schools</button>
+					<button type="button" @click="toggleKeywords">{{ $tr("Keywords") }}</button>
+					<button type="button" @click="toggleAllSchools">{{ $tr("Toggle Schools") }}</button>
 				</div>
 				<div class="bottom">
 					<div class="spellbook">
@@ -400,10 +400,10 @@ export default {
 						<input class="fld-name" :id="elmId('spName')" type="text" v-model="craft.name" />
 					</div>
 					<span @mouseenter.capture.stop="itemOver($event, this.prelimSpell())">
-						<button type="button" @click="create" :disabled="!canCraft">Craft</button>
+						<button type="button" @click="create" :disabled="!canCraft">{{ $tr("Craft") }}</button>
 					</span>
 					<span class="warn-text" v-if="scraftlist.used >= scraftlist.max">
-						You are at your power limit.
+						{{ $tr("You are at your power limit.") }}
 					</span>
 				</div>
 				<spelllist class="spelllist" :list="scraftlist" />

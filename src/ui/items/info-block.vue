@@ -55,6 +55,10 @@ export default {
 		},
 	},
 	methods: {
+		displayValue(item) {
+			const text = item.toString();
+			return text?.startsWith(item.name) ? this.$tr(item.name) + text.slice(item.name.length) : text;
+		},
 		precise,
 		processInfo() {
 			if (!this.info) return false;
@@ -286,15 +290,15 @@ export default {
 	<div v-if="processInfo()" class="info-block">
 		<div v-if="title" class="note-text">
 			<hr />
-			{{ title }}
+			{{ $tr(title) }}
 		</div>
 		<div>
-			<div v-if="subTitle" class="note-text">{{ subTitle }}</div>
+			<div v-if="subTitle" class="note-text">{{ $tr(subTitle) }}</div>
 			<div :class="subTitle ? 'info-subsubsect' : ''">
 				<template v-if="text && !Array.isArray(text)">
 					<span class="replacetext" :class="{ failed: !isAvailable, full: checkType === CheckTypes.FULL }">
-						{{ text }}
-						<span v-if="!isAvailable && checkType === CheckTypes.FULL">(Full)</span>
+						{{ $trLines(text) }}
+						<span v-if="!isAvailable && checkType === CheckTypes.FULL">{{ $tr("(Full)") }}</span>
 					</span>
 				</template>
 				<template v-else>
@@ -302,14 +306,14 @@ export default {
 						<span
 							v-if="v.toString() != null && v != undefined"
 							:class="{ failed: !v.isAvailable, full: checkType === CheckTypes.FULL }">
-							{{ v.toString() }}
+							{{ displayValue(v) }}
 							<span
 								v-if="
 									!v.isAvailable &&
 									(Math.abs(v.value) > 0 || typeof v.value.toString() == 'string') &&
 									checkType === CheckTypes.FULL
 								"
-								>(Full)</span
+								>{{ $tr("(Full)") }}</span
 							>
 							<span v-if="totalRateSetting && v.isRate && v.maxLength" class="calc-text">
 								<span v-if="v.value.type === 'range'">
@@ -327,11 +331,11 @@ export default {
 					</div>
 				</template>
 				<div v-if="items.dot">
-					<div class="info-sect">Applies:</div>
+					<div class="info-sect">{{ $tr("Applies:") }}</div>
 					<dot :dot="items.dot" :target="target" :item="item" />
 				</div>
 				<div v-if="items.attack">
-					<div class="info-sect">Attack</div>
+					<div class="info-sect">{{ $tr("Attack") }}</div>
 					<attack
 						:item="item"
 						:atk="items.attack"

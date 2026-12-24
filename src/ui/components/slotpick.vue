@@ -59,14 +59,14 @@ export default {
 
 <template>
 	<div v-if="!hideEmpty || avail.length > 0">
-		<span v-if="title">{{ title }}:</span>
+		<span v-if="title">{{ $tr(title) }}:</span>
 		<button
 			type="button"
 			class="task-btn"
 			@mouseenter.capture.stop="itemOver($event, cur)"
 			@click="select"
 			:disabled="!avail.length > 0">
-			{{ cur ? cur.name : nonetext ? nonetext : "None" }}
+			{{ cur ? $trName(cur) : $tr(nonetext || "None") }}
 		</button>
 	</div>
 </template>

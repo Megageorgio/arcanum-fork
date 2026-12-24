@@ -48,7 +48,7 @@ export default {
 	<div class="invader" @mouseenter.capture.stop="itemOver($event, invader)">
 		<div class="name-div">
 			<span class="name-span">
-				<span>{{ invader.name.toTitleCase() }} </span>
+				<span>{{ $trName(invader, invader.name.toTitleCase()) }} </span>
 			</span>
 		</div>
 		<div v-if="obstacle">

@@ -28,13 +28,13 @@ export default {
 
 <template>
 	<div class="name-div" @mouseenter.capture.stop="itemOver($event, zone)">
-		<span class="name-span">{{ zone.name.toTitleCase() }}</span>
+		<span class="name-span">{{ $trName(zone, zone.name.toTitleCase()) }}</span>
 	</div>
 	<div v-if="isGroup">
 		<div class="zone">
 			<div class="zone-info" @mouseenter.capture.stop="itemOver($event, zone)">
 				<div v-if="conditions && Object.values(conditions.first).length" class="zone-info">
-					<div class="header">Conditions applied to invaders here</div>
+					<div class="header">{{ $tr("Conditions applied to invaders here") }}</div>
 					<info :info="conditions" />
 				</div>
 			</div>
@@ -47,11 +47,11 @@ export default {
 	<div v-else class="zone">
 		<div class="zone-info" @mouseenter.capture.stop="itemOver($event, zone)">
 			<div class="info-table">
-				<div class="label">{{ zone.obstacle.toTitleCase() }} required:</div>
+				<div class="label">{{ $tr(zone.obstacle.toTitleCase()) }} {{ $tr("required:") }}</div>
 				<div class="value">{{ precise(zone.length) }}</div>
 			</div>
 			<div v-if="conditions && Object.values(conditions).length">
-				<div class="header">Conditions applied to invaders here</div>
+				<div class="header">{{ $tr("Conditions applied to invaders here") }}</div>
 				<info :info="conditions" />
 			</div>
 		</div>

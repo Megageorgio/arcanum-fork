@@ -37,19 +37,19 @@ export default {
 
 <template>
 	<div class="item" @mouseenter.capture.stop="itemOver($event, item)">
-		<div class="item-name">{{ title }}</div>
+		<div class="item-name">{{ $tr(title) }}</div>
 		<div class="item-actions">
 			<template v-if="craft">
-				<button class="item-action" :disabled="!canCraft()" @click="$emit('action', 'craft')">Craft</button>
-				<span v-if="!canTake()">Full inventory!</span>
+				<button class="item-action" :disabled="!canCraft()" @click="$emit('action', 'craft')">{{ $tr("Craft") }}</button>
+				<span v-if="!canTake()">{{ $tr("Full inventory!") }}</span>
 			</template>
 			<template v-else-if="enchant">
 				<button class="item-action" @click="$emit('action', 'enchant')">X</button>
-				<span v-if="!canEnchant()">Full!</span>
+				<span v-if="!canEnchant()">{{ $tr("Full!") }}</span>
 			</template>
 			<template v-else>
 				<button class="item-action" v-if="loot" :disabled="!canTake()" @click="$emit('action', 'take')">
-					Take
+					{{ $tr("Take") }}
 				</button>
 				<template v-else>
 					<button
@@ -57,21 +57,21 @@ export default {
 						v-if="item.equippable"
 						:disabled="!canEquip()"
 						@click="$emit('action', 'equip')">
-						Equip
+						{{ $tr("Equip") }}
 					</button>
 					<button
 						class="item-action"
 						v-if="!enchantingLocked && item.enchants && item.enchants.max > 0"
 						@click="$emit('action', 'enchant')">
-						Enchant
+						{{ $tr("Enchant") }}
 					</button>
 					<button class="item-action" v-if="item.use" :disabled="!canUse()" @click="$emit('action', 'use')">
-						Use
+						{{ $tr("Use") }}
 					</button>
 				</template>
-				<button class="item-action" @click="$emit('action', 'sell', 1)">Sell</button>
+				<button class="item-action" @click="$emit('action', 'sell', 1)">{{ $tr("Sell") }}</button>
 				<button class="item-action" v-if="item.count > 1" @click="$emit('action', 'sell', item.count)">
-					Sell All
+					{{ $tr("Sell All") }}
 				</button>
 			</template>
 		</div>

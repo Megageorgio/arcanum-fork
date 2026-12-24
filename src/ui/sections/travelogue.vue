@@ -219,34 +219,34 @@ export default {
 		<filterbox v-model="filtered" :prop="searchIt" :items="allItems" :min-items="5" :defFunc="fixIt" />
 		<span class="chkSites" @mouseenter.capture.stop="itemOver($event, solTip)">
 			<input :id="elmId('showSites')" type="checkbox" v-model="fltLearn" />
-			<label :for="elmId('showSites')">Sites of Learning</label>
+			<label :for="elmId('showSites')">{{ $tr("Sites of Learning") }}</label>
 		</span>
 		<span
 			v-if="hasLockedEncounter"
 			class="chkSites"
 			@mouseenter.capture.stop="itemOver($event, lockTip)">
 			<input :id="elmId('showLocked')" type="checkbox" v-model="showLocked" />
-			<label :for="elmId('showLocked')">Locked</label>
+			<label :for="elmId('showLocked')">{{ $tr("Locked") }}</label>
 		</span>
 	</div>
 	<div class="travelogue">
-		<span class="header">Encounters</span>
-		<span class="header" @mouseenter.capture.stop="itemOver($event, clearTip)">Clear Time</span>
-		<span class="header">Visits</span>
-		<span class="header">Learned</span>
+		<span class="header">{{ $tr("Encounters") }}</span>
+		<span class="header" @mouseenter.capture.stop="itemOver($event, clearTip)">{{ $tr("Clear Time") }}</span>
+		<span class="header">{{ $tr("Visits") }}</span>
+		<span class="header">{{ $tr("Learned") }}</span>
 		<template v-for="b in filtered" :key="b.locale.id">
 			<div class="locale">
 				<span @mouseenter.capture.stop="itemOver($event, b.locale)">
-					{{ b.locale.name.toTitleCase() }}
+					{{ $trName(b.locale, b.locale.name.toTitleCase()) }}
 				</span>
 			</div>
 			<span>{{ b.locale.tags?.includes("site_of_learning") && hasMaxedMods(b.locale) ? "✓" : "" }} </span>
 			<template v-for="c in b.encs" :key="c.id">
 				<span class="encounter" :class="locked(c) ? 'lock' : ''" @mouseenter.capture.stop="itemOver($event, c)">
-					{{ c.name.toTitleCase() }}
+					{{ $trName(c, c.name.toTitleCase()) }}
 				</span>
 				<span>
-					{{ formatNumber(c.length / c.rate.value, 1, false) + "s" }}
+					{{ formatNumber(c.length / c.rate.value, 1, false) + $tr("s") }}
 				</span>
 				<span>
 					{{ Math.floor(c.value) }}

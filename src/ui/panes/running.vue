@@ -39,7 +39,7 @@ export default {
 	},
 	methods: {
 		taskStr(a) {
-			return (a.verb || a.name.toTitleCase()) + (a.length ? " " + Math.floor(a.percent()) + "%" : "");
+			return (a.verb ? this.$tr(a.verb) : this.$trName(a, a.name.toTitleCase())) + (a.length ? " " + Math.floor(a.percent()) + "%" : "");
 		},
 		levelStr(a) {
 			return " (" + Math.floor(a.valueOf()) + "/" + Math.floor(a.max.valueOf()) + ")";
@@ -69,7 +69,7 @@ export default {
 <template>
 	<div>
 		<div class="separate-run">
-			<button type="button" class="btn-sm" @click="emit(STOP_ALL)">Stop All</button>
+			<button type="button" class="btn-sm" @click="emit(STOP_ALL)">{{ $tr("Stop All") }}</button>
 			<button
 				type="button"
 				class="btn-sm"
@@ -79,7 +79,7 @@ export default {
 				@mousedown="autofocusSwitch(true)"
 				@mouseup="autofocusSwitch(false)"
 				@click="emit(TASK, focus)">
-				Focus
+				{{ $tr("button.Focus", "Focus") }}
 			</button>
 			<button
 				type="button"
@@ -89,7 +89,7 @@ export default {
 				id="auto"
 				:disabled="!focus.canUse"
 				:class="{ highlighted: highlightAutoFocus }">
-				Auto Focus
+				{{ $tr("Auto Focus") }}
 			</button>
 			<button
 				type="button"
@@ -129,7 +129,7 @@ export default {
 
 			<div class="relative" v-for="n in Math.max(Math.floor(runner.max - runner.actives.length), 0)">
 				<button type="button" class="stop" disabled>&nbsp;X&nbsp;</button>
-				<span>Idle</span>
+				<span>{{ $tr("Idle") }}</span>
 			</div>
 		</div>
 	</div>

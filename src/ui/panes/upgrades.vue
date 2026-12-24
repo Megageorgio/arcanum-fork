@@ -71,7 +71,7 @@ export default {
 			:class="getStyle(it)"
 			@click="clickHandler(it)"
 			@mouseenter.capture.stop="itemOver($event, it)">
-			{{ it.actname || it.name }}{{ hasMaxedMod(it) }}{{ favStar(it) }}
+			{{ it.actname ? $tr(it.actname) : $trName(it) }}{{ hasMaxedMod(it) }}{{ favStar(it) }}
 		</button>
 	</div>
 </template>

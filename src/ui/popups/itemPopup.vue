@@ -119,7 +119,7 @@ function setupResourceLists(item) {
 	return { consumed: consumed, produced: produced, both: both };
 }
 
-export const ItemOver = (evt, it, { source = Game.player, title = "" } = {}) => {
+export const ItemOver = (evt, it, { source = Game.player, title = "", log = false } = {}) => {
 	if (!it) return;
 	const next = {};
 	if (it instanceof Object) next.item = it;
@@ -137,6 +137,7 @@ export const ItemOver = (evt, it, { source = Game.player, title = "" } = {}) => 
 	}
 
 	next.title = title;
+	next.log = log;
 	const highlightResources = settings.getSubVars("highlightResources");
 	const res =
 		it && highlightResources
@@ -200,15 +201,15 @@ export default {
 <template>
 	<div class="item-popup" v-show="item != null || text != null">
 		<div class="popup-content">
-			<div v-if="title" class="pop-title">{{ title }}</div>
+			<div v-if="title" class="pop-title">{{ $tr(title) }}</div>
 			<template v-if="Array.isArray(item)">
-				<div v-for="t in item" :key="t">{{ t.toString() }}</div>
+				<div v-for="t in item" :key="t">{{ $tr(t.toString()) }}</div>
 			</template>
 			<template v-else>
 				<gdata v-if="item" :item="item" />
 			</template>
 			<template v-if="text">
-				<div style="white-space: pre-line">{{ text }}</div>
+				<div style="white-space: pre-line">{{ log ? $trLog(text) : $trLines(text) }}</div>
 			</template>
 		</div>
 	</div>

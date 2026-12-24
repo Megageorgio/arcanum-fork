@@ -100,8 +100,8 @@ export default {
 			<entries :items="postfilter" />
 		</div>
 		<div class="glossary" v-if="selected">
-			<div class="boldlarge">{{ selected.name.toTitleCase() || "" }}</div>
-			<div class="tight note-text" v-if="selected.tags">{{ tags }}</div>
+			<div class="boldlarge">{{ $trName(selected, selected.name.toTitleCase() || "") }}</div>
+			<div class="tight note-text" v-if="selected.tags">{{ $trList(tags) }}</div>
 			<div class="glossdesc">{{ joineddesc || "" }}</div>
 		</div>
 	</div>

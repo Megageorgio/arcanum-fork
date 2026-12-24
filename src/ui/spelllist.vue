@@ -137,14 +137,14 @@ export default {
 				</select>
 			</div>
 			<span class="warn-text" v-if="spellLoadouts.items.length > topTier">
-				At your limit of {{ topTier + 1 }} spell lists.
+				{{ $tr("At your limit of") }} {{ topTier + 1 }} {{ $tr("spell lists.") }}
 			</span>
 			<div v-if="!(spellLoadouts.items.length > topTier)">
-				<button type="button" @click="create(true)">Copy List</button>
-				<button @click="create(null)">New List</button>
+				<button type="button" @click="create(true)">{{ $tr("Copy List") }}</button>
+				<button @click="create(null)">{{ $tr("New List") }}</button>
 			</div>
 
-			<span class="hint">You can press Alt+{Num} to change lists as well.</span>
+			<span class="hint">{{ $tr("You can press Alt+{Num} to change lists as well.") }}</span>
 
 			<div v-for="(l, index) in spellLoadouts.items" class="custom" :key="'l' + index">
 				<span class="text-entry">
@@ -174,12 +174,12 @@ export default {
 			</div>
 		</div>
 
-		<div><button type="button" @click="list.removeAll()">Clear all spells</button></div>
+		<div><button type="button" @click="list.removeAll()">{{ $tr("Clear all spells") }}</button></div>
 
 		<span class="maxlevels">
 			<button type="button" @mouseenter.capture.stop="itemOver($event, shortcutTip)">?</button>
-			Max Levels: {{ list.used + " / " + Math.floor(list.max.value) }}
-			<div class="warn-text note-text" v-if="list.full()">Spelllist is Full</div>
+			{{ $tr("Max Levels:") }} {{ list.used + " / " + Math.floor(list.max.value) }}
+			<div class="warn-text note-text" v-if="list.full()">{{ $tr("Spelllist is Full") }}</div>
 		</span>
 
 		<div v-for="(it, ind) in list.items" :key="ind" @mouseenter.capture.stop="itemOver($event, it)">
@@ -194,7 +194,7 @@ export default {
 				↓
 			</button>
 			<button type="button" class="stop" @click="list.removeAt(ind)">X</button>
-			<span>{{ it.name.toTitleCase() }}</span>
+			<span>{{ $trName(it, it.name.toTitleCase()) }}</span>
 		</div>
 	</div>
 </template>

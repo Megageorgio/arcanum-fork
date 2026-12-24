@@ -73,7 +73,7 @@ export default {
 		},
 
 		encName() {
-			return this.enc ? this.enc.name.toTitleCase() : "&nbsp;";
+			return this.enc ? this.$trName(this.enc, this.enc.name.toTitleCase()) : "&nbsp;";
 		},
 		encProg() {
 			return this.enc ? this.enc.exp.valueOf() : 0;
@@ -91,13 +91,13 @@ export default {
 <template>
 	<div class="explore">
 		<span class="active-title">
-			<span>{{ explore.name.toTitleCase() }}</span>
+			<span>{{ $trName(explore, explore.name.toTitleCase()) }}</span>
 			<button
 				type="button"
 				class="raid-btn"
 				@click="emit(HALT_TASK, explore.locale)"
 				@mouseenter.capture.stop="itemOver($event, explore.locale)">
-				Flee
+				{{ $tr("Flee") }}
 			</button>
 		</span>
 
@@ -113,13 +113,13 @@ export default {
 		<template v-else>
 			<div @mouseenter.capture.stop="encOver($event)">
 				<span class="name" v-html="encName"></span>
-				<div class="desc" v-html="joinedtext(encDesc)"></div>
+				<div class="desc" v-html="$trLines(encDesc)"></div>
 				<progbar :value="encProg" :max="encLen" />
 			</div>
 
 			<div class="stressors">
 				<div class="stress" v-for="s in stressors" :key="s.id" @mouseenter.capture.stop="itemOver($event, s)">
-					<span>{{ s.name.toTitleCase() }}</span>
+					<span>{{ $trName(s, s.name.toTitleCase()) }}</span>
 					<progbar :value="s.value.valueOf()" :max="s.max.value" />
 				</div>
 			</div>

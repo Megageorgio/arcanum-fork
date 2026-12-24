@@ -242,44 +242,44 @@ export default {
 						type="button"
 						class="titleConfig"
 						@click="pickTitle($event)"></button>
-					<strong>Title: {{ title }}</strong>
+					<strong>{{ $tr("Title:") }} {{ $tr(title) }}</strong>
 				</span>
 			</div>
 			<div class="stat-block">
-				<div class="slotpick"><strong>Body shape</strong><slotpick pick="bodyplan" /></div>
-				<div class="slotpick"><strong>Leisure</strong><slotpick pick="leisure" canRemove="true" /></div>
-				<div class="slotpick"><strong>Mount</strong><slotpick pick="mount" canRemove="true" /></div>
-				<div class="slotpick"><strong>Companion</strong><slotpick pick="companion" canRemove="true" /></div>
+				<div class="slotpick"><strong>{{ $tr("Body shape") }}</strong><slotpick pick="bodyplan" /></div>
+				<div class="slotpick"><strong>{{ $tr("Leisure") }}</strong><slotpick pick="leisure" canRemove="true" /></div>
+				<div class="slotpick"><strong>{{ $tr("Mount") }}</strong><slotpick pick="mount" canRemove="true" /></div>
+				<div class="slotpick"><strong>{{ $tr("Companion") }}</strong><slotpick pick="companion" canRemove="true" /></div>
 			</div>
-			<h4 class="section-header">Personal</h4>
+			<h4 class="section-header">{{ $tr("Personal") }}</h4>
 			<div class="stat-block">
 				<div class="stat">
-					<strong>Level<br />Experience</strong>
+					<strong>{{ $tr("Level") }}<br />{{ $tr("Experience") }}</strong>
 					<span>{{ level }}<br />{{ exp }} / {{ next }}</span>
 				</div>
 				<div class="stat">
-					<strong>Virtue<br />Evil</strong>
+					<strong>{{ $tr("Virtue") }}<br />{{ $tr("Evil") }}</strong>
 					<span>
 						{{ Math.floor(player.virtue.valueOf()) }}<br />{{ Math.floor(player.evilamt.valueOf()) }}
 					</span>
 				</div>
 				<div class="stat" @mouseenter.capture.stop="itemOver($event, notorietyTip)">
-					<strong>Notoriety:</strong>
+					<strong>{{ $tr("Notoriety:") }}</strong>
 					<span>{{ Math.floor(player.fame.valueOf()) }}</span>
 				</div>
 			</div>
-			<h4 class="section-header">Combat</h4>
+			<h4 class="section-header">{{ $tr("Combat") }}</h4>
 			<div class="stat-block">
 				<div class="stat" @mouseenter.capture.stop="itemOver($event, defenseTip)">
-					<strong>Defense:</strong>
+					<strong>{{ $tr("Defense:") }}</strong>
 					<span>{{ defense }} ({{ (100 - 100 * player.getDefenseMultiplier()).toFixed(1) }}%)</span>
 				</div>
 				<div class="stat" @mouseenter.capture.stop="itemOver($event, dodgeTip)">
-					<strong>Dodge:</strong>
+					<strong>{{ $tr("Dodge:") }}</strong>
 					<span>{{ dodge }} ({{ (100 * player.getDodgeChance()).toFixed(1) }}%)</span>
 				</div>
 				<div class="stat" v-if="thorns > 0" @mouseenter.capture.stop="itemOver($event, thornsTip)">
-					<strong>Thorns:</strong>
+					<strong>{{ $tr("Thorns:") }}</strong>
 					<span>{{ thorns }}</span>
 				</div>
 				<!--
@@ -289,63 +289,63 @@ export default {
 				</div>
 				-->
 				<div class="stat" @mouseenter.capture.stop="itemOver($event, hitTip)">
-					<strong>Hit Bonus:</strong>
+					<strong>{{ $tr("Hit Bonus:") }}</strong>
 					<span>{{ precise(tohit) }}</span>
 				</div>
 				<div class="stat" @mouseenter.capture.stop="itemOver($event, delay)">
-					<strong>Speed:</strong>
+					<strong>{{ $tr("Speed:") }}</strong>
 					<span>{{ speed }}</span>
 				</div>
 				<div class="stat" @mouseenter.capture.stop="itemOver($event, luckTip)">
-					<strong>Luck:</strong>
+					<strong>{{ $tr("Luck:") }}</strong>
 					<span>{{ luck }}</span>
 				</div>
 				<div v-if="chainhit > 0">
 					<div class="stat" @mouseenter.capture.stop="itemOver($event, chainhitTip)">
-						<strong>Extra Attacks:</strong>
+						<strong>{{ $tr("Extra Attacks:") }}</strong>
 						<span>{{ chainhit }}</span>
 					</div>
 				</div>
 				<div v-if="chaincast > 0">
 					<div class="stat" @mouseenter.capture.stop="itemOver($event, chaincastTip)">
-						<strong>Extra Spell Casts:</strong>
+						<strong>{{ $tr("Extra Spell Casts:") }}</strong>
 						<span>{{ chaincast }}</span>
 					</div>
 				</div>
 			</div>
 			<div>
-				<h4 class="section-header">Global Potencies</h4>
+				<h4 class="section-header">{{ $tr("Global Potencies") }}</h4>
 				<div class="stat-block">
 					<template v-for="(r, k) in globalPotencies" :key="k">
 						<div class="stat">
-							<strong>{{ r.name }}</strong>
+							<strong>{{ $trName(r, r.name) }}</strong>
 							<span>{{ precise(r.value) }}%</span>
 						</div>
 					</template>
 				</div>
-				<h4 class="section-header">Potencies</h4>
+				<h4 class="section-header">{{ $tr("Potencies") }}</h4>
 				<div class="stat-block">
 					<template v-for="(r, k) in schoolPotencies" :key="k">
 						<div class="stat">
-							<strong>{{ r.name }}</strong>
+							<strong>{{ $trName(r, r.name) }}</strong>
 							<span>{{ precise(r.value) }}%</span>
 						</div>
 					</template>
 				</div>
-				<h4 class="section-header">Status Negation</h4>
+				<h4 class="section-header">{{ $tr("Status Negation") }}</h4>
 				<div class="stat-block">
 					<template v-for="(r, k) in player.negate" :key="k">
 						<div class="stat">
-							<strong>{{ k.toString().toTitleCase() }}</strong>
+							<strong>{{ $tr(k.toString().toTitleCase()) }}</strong>
 							<span>{{ floor(r.value) }}%</span>
 						</div>
 					</template>
 				</div>
-				<h4 class="section-header">Resists</h4>
+				<h4 class="section-header">{{ $tr("Resists") }}</h4>
 				<div class="stat-block">
 					<template v-for="(r, k) in orderedResist" :key="k">
 						<div class="stat">
-							<strong>{{ k.toString().toTitleCase() }}</strong>
+							<strong>{{ $tr(k.toString().toTitleCase()) }}</strong>
 							<span>
 								{{ floor(r) }} ({{ (100 - 100 * player.getResistMultiplier(k)).toFixed(1) }}%)
 							</span>

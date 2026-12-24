@@ -50,7 +50,7 @@ export default {
 
 <template>
 	<div :class="[this.smallbar ? 'small' : '', 'container']" @mouseenter.capture="this.$emit('mouseenter', $event)">
-		<label v-if="label" :for="elmId('bar')">{{ label }}&nbsp;</label>
+		<label v-if="label" :for="elmId('bar')">{{ $tr(label) }}&nbsp;</label>
 		<div class="bar" :id="elmId('bar')" :style="barStyle">
 			<div :class="['barfill', type]" :style="style">
 				<span class="bar-text" v-if="!hideStats && this.shownValue != ''">

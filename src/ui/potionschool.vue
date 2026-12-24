@@ -40,13 +40,13 @@ export default {
 	<div class="potionschool" :class="[school, 'bg']" v-if="shown.length > 0">
 		<div class="schooltitle" :class="[school, 'fill']" @click="$emit('toggleOpen', school)">
 			<span>{{ isOpen ? "▼" : "▶" }}</span>
-			<span>{{ school }}</span>
+			<span>{{ $tr(school) }}</span>
 			<span>{{ isOpen ? "▼" : "◀" }}</span>
 		</div>
 		<div class="schoolpotions" v-if="isOpen">
 			<template v-for="s in shown">
 				<div class="potion" @mouseenter.capture.stop="itemOver($event, s)">
-					<span>{{ s.name.toTitleCase() }}</span>
+					<span>{{ $trName(s, s.name.toTitleCase()) }}</span>
 					<div>
 
 				<button
@@ -61,7 +61,7 @@ export default {
 					type="button"
 					:disabled="!s.canUse() || (game.state.inventory.full() && !game.state.inventory.findMatch(s))"
 					@click="emit('craft', s)">
-					Brew
+					{{ $tr("Brew") }}
 				</button>
 					</div>
 				</div>

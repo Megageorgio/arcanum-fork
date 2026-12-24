@@ -23,21 +23,21 @@ export default {
 
 <template>
 	<div class="enchant-slots">
-		<span>{{ Math.floor(eslots.used) }} / {{ Math.floor(eslots.max) }} Enchanting Power used. </span>
+		<span>{{ Math.floor(eslots.used) }} / {{ Math.floor(eslots.max) }} {{ $tr("Enchanting Power used.") }} </span>
 		<div class="enchant-slot" v-for="s in eslots.items" :key="s.id">
 			<span class="enchant-desc">
-				<span>Level {{ s.item.level }}</span>
+				<span>{{ $tr("Level") }} {{ s.item.level }}</span>
 				<span class="item-name" @mouseenter.capture.stop="itemOver($event, s.target)">
-					{{ s.target.name.toTitleCase() }}
+					{{ $trName(s.target, s.target.name.toTitleCase()) }}
 				</span>
 				<span class="enchant-name" @mouseenter.capture.stop="itemOver($event, s.item)">
-					{{ s.item.name.toTitleCase() }}
+					{{ $trName(s.item, s.item.name.toTitleCase()) }}
 				</span>
 			</span>
 			<span>{{ s.percent() + "%" }}</span>
 
 			<button type="button" class="btn-take" :disabled="!canTake(s)" @click="onTake(s)">
-				{{ s.done ? "take" : "cancel" }}
+				{{ $tr(s.done ? "take" : "cancel") }}
 			</button>
 		</div>
 	</div>

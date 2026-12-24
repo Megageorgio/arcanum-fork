@@ -66,22 +66,22 @@ export default {
 <template>
 	<div class="popup" v-if="item">
 		<div v-if="typeof item === 'string'">
-			<div>{{ item }}</div>
-			<div v-if="!nomsg">{{ msg }}</div>
+			<div>{{ $tr(item) }}</div>
+			<div v-if="!nomsg">{{ $tr(msg) }}</div>
 		</div>
 		<div v-else>
-			<div class="log-title">{{ item.name.toString().toTitleCase() }}</div>
-			<div>{{ item.desc }}</div>
-			<div v-if="!nomsg">{{ msg }}</div>
+			<div class="log-title">{{ $trName(item, item.name.toString().toTitleCase()) }}</div>
+			<div>{{ $trLines(item.desc) }}</div>
+			<div v-if="!nomsg">{{ $tr(msg) }}</div>
 			<div class="skip">
-				<label :for="elmId('nowarn')">Skip Warning</label>
+				<label :for="elmId('nowarn')">{{ $tr("Skip Warning") }}</label>
 				<input type="checkbox" v-model="nowarn" :id="elmId('nowarn')" />
 			</div>
 		</div>
 
 		<div>
-			<button type="button" @click="confirm">Confirm</button>
-			<button type="button" @click="cancel">Cancel</button>
+			<button type="button" @click="confirm">{{ $tr("Confirm") }}</button>
+			<button type="button" @click="cancel">{{ $tr("Cancel") }}</button>
 		</div>
 	</div>
 </template>

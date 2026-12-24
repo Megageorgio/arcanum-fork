@@ -486,10 +486,10 @@ export default {
 					@mouseenter.capture.stop="itemOver($event, 'Use stored time to speed up the game')"
 					@click="handleTurboModeChange"
 					:style="turboButton">
-					Fast-forward
+					{{ $tr("Fast-forward") }}
 				</button>
-				<span class="load-message" v-if="!state">LOADING DATA...</span>
-				<span class="load-error" v-if="displayError">ERROR {{ displayError }}</span>
+				<span class="load-message" v-if="!state">{{ $tr("LOADING DATA...") }}</span>
+				<span class="load-error" v-if="displayError">{{ $tr("ERROR") }} {{ displayError }}</span>
 				<dots v-if="state" :dots="playerDots" />
 			</template>
 		</topbar>
@@ -505,7 +505,7 @@ export default {
 		<!-- end popups -->
 
 		<span class="load-message" v-if="displayError">
-			Please try refreshing the page few times. If problem persists, you can seek help through Discord.
+			{{ $tr("Please try refreshing the page few times. If problem persists, you can seek help through Discord.") }}
 		</span>
 		<div v-if="state" class="game-main">
 			<resources :items="mergedresources" />
@@ -575,6 +575,13 @@ export default {
 		<quickbar v-if="state" class="bot-bar" :bars="state.bars" />
 	</div>
 </template>
+
+<style>
+/* Russian labels already have their intended case. */
+html[lang="ru"] #vueRoot * {
+	text-transform: none;
+}
+</style>
 
 <style scoped>
 div.full {

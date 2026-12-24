@@ -47,12 +47,12 @@ export default {
 
 <template>
 	<div class="popup">
-		<div v-if="err">{{ err }}</div>
+		<div v-if="err">{{ $tr(err) }}</div>
 		<div v-if="!sent">
 			<input type="email" placeholder="email@email.com" v-model="email" />
-			<input type="password" placeholder="password" v-model="pw" />
-			<input type="submit" value="register" @click="register" />
-			<button type="button" @click="$emit('close')">cancel</button>
+			<input type="password" :placeholder='$tr("password")' v-model="pw" />
+			<input type="submit" :value='$tr("register")' @click="register" />
+			<button type="button" @click="$emit('close')">{{ $tr("cancel") }}</button>
 		</div>
 	</div>
 </template>

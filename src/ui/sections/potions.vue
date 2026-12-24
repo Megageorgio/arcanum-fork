@@ -302,7 +302,7 @@ export default {
 			<div class="inputgroup">
 				<filterbox v-model="potionsBySearch" :prop="searchPotion" :items="potionsByLevel" />
 
-				<label class="level-lbl" :for="elmId('level')">Level</label>
+				<label class="level-lbl" :for="elmId('level')">{{ $tr("Level") }}</label>
 				<input class="level" :id="elmId('level')" type="number" v-model="minLevel" min="0" size="5" />
 			</div>
 
@@ -314,20 +314,20 @@ export default {
 					v-if="showKeywords"
 					:style="{ 'min-width': Object.keys(arr).length * 9 + '%' }">
 					<div class="keytitle">
-						<b>{{ gr }}</b>
+						<b>{{ $tr(gr) }}</b>
 					</div>
 					<div class="keywordgroup">
 						<div class="checks" v-for="(_, k) in arr" :key="k">
 							<input type="checkbox" :value="k" :id="elmId('chk' + k)" v-model="varKeywords" />
-							<label :for="elmId('chk' + k)">{{ k.toTitleCase() }}</label>
+							<label :for="elmId('chk' + k)">{{ $tr(k.toTitleCase()) }}</label>
 						</div>
 					</div>
 				</div>
 			</div>
 
 			<div class="buttongroup">
-				<button type="button" @click="toggleKeywords">Keywords</button>
-				<button type="button" @click="toggleAllSchools">Toggle Schools</button>
+				<button type="button" @click="toggleKeywords">{{ $tr("Keywords") }}</button>
+				<button type="button" @click="toggleAllSchools">{{ $tr("Toggle Schools") }}</button>
 			</div>
 			<!-- <div class="checks" v-for="(p, k) in allSchools" :key="k">
 				<input type="checkbox" :value="k" :id="elmId('chk' + k)" v-model="viewSchools" />

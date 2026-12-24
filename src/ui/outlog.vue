@@ -59,7 +59,7 @@ export default {
 <template>
 	<div class="log-view">
 		<div class="top-span">
-			<button type="button" class="inline btn-sm" @click="clearLog">Clear</button>
+			<button type="button" class="inline btn-sm" @click="clearLog">{{ $tr("Clear") }}</button>
 			<!--<button type="button" class="text-button" @click="doOptions">&#9881;</button>-->
 			<span class="checks">
 				<span v-for="(p, k) in LogTypes" :key="k">
@@ -69,7 +69,7 @@ export default {
 						:id="elmId(k)"
 						:checked="filter & p"
 						@change="changed($event.target)" />
-					<label :for="elmId(k)">{{ k.toString().toTitleCase() }}</label>
+					<label :for="elmId(k)">{{ $tr(k.toString().toTitleCase()) }}</label>
 				</span>
 			</span>
 
@@ -81,11 +81,11 @@ export default {
 				class="log-item"
 				v-for="(it, i) in visItems"
 				:key="i"
-				@mouseenter.capture.stop="itemOver($event, it?.tooltipString?.length ? it.tooltipString : '')">
+				@mouseenter.capture.stop="itemOver($event, it?.tooltipString?.length ? it.tooltipString : '', { log: true })">
 				<div>
-					<span v-if="it.title" class="log-title item-name">{{ it.title }}</span>
+					<span v-if="it.title" class="log-title item-name">{{ $trLog(it.title) }}</span>
 				</div>
-				<span class="log-text">{{ it.text }}</span>
+				<span class="log-text">{{ $trLog(it.text) }}</span>
 				<span class="num-align" v-if="it.count > 1">(x{{ it.count }})</span>
 			</div>
 		</div>

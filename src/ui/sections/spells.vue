@@ -363,15 +363,15 @@ export default {
 			<div class="inputgroup">
 				<filterbox v-model="spellsBySearch" :prop="searchSpell" :items="spellsByLevel" />
 
-				<label class="level-lbl" :for="elmId('level')">Level</label>
+				<label class="level-lbl" :for="elmId('level')">{{ $tr("Level") }}</label>
 				<input class="level" :id="elmId('level')" type="number" v-model="minLevel" min="0" size="5" />
 				<div class="checkboxes">
 					<input :id="elmId('showLearned')" type="checkbox" v-model="learnedSpells" />
-					<label :for="elmId('showLearned')">Show learned</label>
+					<label :for="elmId('showLearned')">{{ $tr("Show learned") }}</label>
 				</div>
 				<div class="checkboxes">
 					<input :id="elmId('showUnlearned')" type="checkbox" v-model="unlearnedSpells" />
-					<label :for="elmId('showUnlearned')">Show unlearned</label>
+					<label :for="elmId('showUnlearned')">{{ $tr("Show unlearned") }}</label>
 				</div>
 			</div>
 
@@ -383,21 +383,21 @@ export default {
 					v-if="showKeywords"
 					:style="{ 'min-width': Object.keys(arr).length * 9 + '%' }">
 					<div class="keytitle">
-						<b>{{ gr }}</b>
+						<b>{{ $tr(gr) }}</b>
 					</div>
 					<div class="keywordgroup">
 						<div class="checks" v-for="(_, k) in arr" :key="k">
 							<input type="checkbox" :value="k" :id="elmId('chk' + k)" v-model="varKeywords" />
-							<label :for="elmId('chk' + k)">{{ k.toTitleCase() }}</label>
+							<label :for="elmId('chk' + k)">{{ $tr(k.toTitleCase()) }}</label>
 						</div>
 					</div>
 				</div>
 			</div>
 
 			<div class="buttongroup">
-				<button type="button" @click="toggleShow">Memorized</button>
-				<button type="button" @click="toggleKeywords">Keywords</button>
-				<button type="button" @click="toggleAllSchools">Toggle Schools</button>
+				<button type="button" @click="toggleShow">{{ $tr("Memorized") }}</button>
+				<button type="button" @click="toggleKeywords">{{ $tr("Keywords") }}</button>
+				<button type="button" @click="toggleAllSchools">{{ $tr("Toggle Schools") }}</button>
 			</div>
 			<!-- <div class="checks" v-for="(p, k) in allSchools" :key="k">
 				<input type="checkbox" :value="k" :id="elmId('chk' + k)" v-model="viewSchools" />

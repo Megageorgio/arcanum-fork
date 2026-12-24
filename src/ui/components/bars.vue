@@ -46,7 +46,7 @@ export default {
 	<!-- anything not table is a headache -->
 	<div class="statbars">
 		<div class="hidable statbar" v-for="it in itemList" :key="it.key" :data-key="it.id">
-			<span class="name">{{ it.name.toTitleCase() }}</span>
+			<span class="name">{{ $trName(it, it.name.toTitleCase()) }}</span>
 			<span class="barspan">
 				<progbar
 					:value="it.valueOf()"

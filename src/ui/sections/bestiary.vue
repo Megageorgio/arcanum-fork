@@ -137,26 +137,26 @@ export default {
 		<filterbox v-model="filtered" :prop="searchIt" :items="allItems" />
 		<span class="chkSummons" v-if="tab === 'Monsters'">
 			<input :id="elmId('showSummons')" type="checkbox" v-model="fltSummon" />
-			<label :for="elmId('showSummons')">Only Summons</label>
+			<label :for="elmId('showSummons')">{{ $tr("Only Summons") }}</label>
 		</span>
 	</div>
 	<div class="bestiary">
 		<div class="char-list">
 			<table class="bestiary">
 				<tr>
-					<th class="table-head" @click="setSort('name')">Creature</th>
-					<th class="table-head" @click="setSort('level')">Level</th>
-					<th class="table-head" @click="setSort('value')">Slain</th>
-					<th v-if="tab === 'Monsters'" class="table-head" @click="setSort('hp')">Hp</th>
+					<th class="table-head" @click="setSort('name')">{{ $tr("Creature") }}</th>
+					<th class="table-head" @click="setSort('level')">{{ $tr("Level") }}</th>
+					<th class="table-head" @click="setSort('value')">{{ $tr("Slain") }}</th>
+					<th v-if="tab === 'Monsters'" class="table-head" @click="setSort('hp')">{{ $tr("Hp") }}</th>
 				</tr>
 				<tr v-for="m in sorted" :key="m.id" @mouseenter.capture.stop="itemOver($event, m)">
-					<th class="lg-name">{{ m.name.toTitleCase() + isSummon(m) }}</th>
+					<th class="lg-name">{{ $trName(m, m.name.toTitleCase()) + isSummon(m) }}</th>
 					<td class="num-align">{{ Math.floor(m.level) }}</td>
 					<td class="num-align">{{ Math.floor(m.value) }}</td>
 					<td v-if="tab === 'Monsters'" class="num-align">{{ Math.floor(m.hp) }}</td>
 
 					<td v-if="canShowBuy(m)">
-						<button type="button" @click="tryUse(m)" :disabled="!canBuy(m)">Buy</button>
+						<button type="button" @click="tryUse(m)" :disabled="!canBuy(m)">{{ $tr("Buy") }}</button>
 					</td>
 				</tr>
 			</table>

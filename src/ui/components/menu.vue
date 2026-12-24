@@ -35,9 +35,9 @@ export default {
 					@click="setActive(it)"
 					:key="itemTitle(it)"
 					@mouseenter.capture.stop="popups ? itemOver($event, it) : null">
-					<u> {{ itemTitle(it) }} </u>
+					<u> {{ $trName(it, itemTitle(it)) }} </u>
 				</span>
-				<span v-else :key="'selected' + itemTitle(it)"> {{ itemTitle(it) }} </span>
+				<span v-else :key="'selected' + itemTitle(it)"> {{ $trName(it, itemTitle(it)) }} </span>
 			</div>
 		</div>
 

@@ -128,20 +128,20 @@ export default {
 <template>
 	<div class="allupgrades">
 		<div class="up-list">
-			<div v-if="classes.length != 0" class="div-hr">Classes</div>
+			<div v-if="classes.length != 0" class="div-hr">{{ $tr("Classes") }}</div>
 			<div v-for="it in classes" :key="it.id" @mouseenter.capture.stop="itemOver($event, it)">
-				{{ it.name.toTitleCase() + count(it) }}
+				{{ $trName(it, it.name.toTitleCase()) + count(it) }}
 			</div>
-			<div v-if="tiers.length != 0" class="div-hr">Tiers</div>
+			<div v-if="tiers.length != 0" class="div-hr">{{ $tr("Tiers") }}</div>
 			<div v-for="it in tiers" :key="it.id" @mouseenter.capture.stop="itemOver($event, it)">
-				{{ it.name.toTitleCase() + count(it) }}
+				{{ $trName(it, it.name.toTitleCase()) + count(it) }}
 			</div>
-			<div v-if="morals.length != 0" class="div-hr">Morality</div>
+			<div v-if="morals.length != 0" class="div-hr">{{ $tr("Morality") }}</div>
 			<div v-for="it in morals" :key="it.id" @mouseenter.capture.stop="itemOver($event, it)">
-				{{ it.name.toTitleCase() + count(it) }}
+				{{ $trName(it, it.name.toTitleCase()) + count(it) }}
 			</div>
 			<div v-if="possessions.length != 0" class="div-hr">
-				Upgrades
+				{{ $tr("Upgrades") }}
 				<button
 					@mouseenter.capture.stop="itemOver($event, searchTip)"
 					v-if="!showFilter"
@@ -152,11 +152,11 @@ export default {
 				<filterbox v-else v-model="filtered" :prop="searchIt" :items="possessions" />
 			</div>
 			<div v-for="it in displayList" :key="it.id" @mouseenter.capture.stop="itemOver($event, it)">
-				{{ it.name.toTitleCase() + count(it) }}
+				{{ $trName(it, it.name.toTitleCase()) + count(it) }}
 			</div>
-			<div v-if="hallUpgrades.length != 0" class="div-hr">Hall Upgrades</div>
+			<div v-if="hallUpgrades.length != 0" class="div-hr">{{ $tr("Hall Upgrades") }}</div>
 			<div v-for="it in hallUpgrades" :key="it.id" @mouseenter.capture.stop="itemOver($event, it)">
-				{{ it.name.toTitleCase() + count(it) }}
+				{{ $trName(it, it.name.toTitleCase()) + count(it) }}
 			</div>
 		</div>
 	</div>

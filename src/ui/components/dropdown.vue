@@ -72,12 +72,12 @@ export default {
 </script>
 <template>
 	<div class="dropdown">
-		<label class="form-label" v-if="label" :for="elmId('sel')">{{ label }}</label>
+		<label class="form-label" v-if="label" :for="elmId('sel')">{{ $tr(label) }}</label>
 		<br />
 		<input
 			v-if="this.searchable"
 			type="text"
-			placeholder="Search..."
+			:placeholder='$tr("Search...")'
 			v-model="inputData"
 			id="SearchInput"
 			:disabled="this.options.length <= 0" />
@@ -88,10 +88,10 @@ export default {
 			:key="options"
 			:disabled="this.options.length <= 0">
 			<option v-if="disabled" disabled :value="disabledValue">
-				{{ disabled }}
+				{{ $tr(disabled) }}
 			</option>
 			<option v-for="(t, ind) in filterOptions" :value="val(t)" :key="ind">
-				{{ text(t) }}
+				{{ $tr(text(t)) }}
 			</option>
 		</select>
 	</div>

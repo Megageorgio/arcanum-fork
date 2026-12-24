@@ -280,7 +280,7 @@ const vm = createApp({
 				Profile.saveHall();
 			} else {
 				console.warn("ERR ON SAVE. NO SAVE.");
-				alert("ERR ON SAVE. NO SAVE.");
+				alert(this.$tr("ERR ON SAVE. NO SAVE."));
 			}
 		},
 

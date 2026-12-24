@@ -57,10 +57,6 @@ export default {
 			if (typeof t === "string" && t.substring(0, 2) === "t_") return t.slice(2).toTitleCase();
 			return t.toTitleCase();
 		},
-		joinedtext(t) {
-			if (Array.isArray(t)) return t.join("\n");
-			else return t;
-		},
 		formatTime(millis) {
 			if (millis < 0) millis = 0;
 			let hr = Math.floor(millis / 3600000);
@@ -294,7 +290,7 @@ export default {
 	<div class="item-info">
 		<!-- Begin upper section of tooltip -->
 		<span class="separate">
-			<span class="item-name">{{ name.toString().toTitleCase() }}</span>
+			<span class="item-name">{{ item.sname ? $tr(item.sname, name.toString().toTitleCase()) : $trName(item, name.toString().toTitleCase()) }}</span>
 			<span>
 				<span v-if="item.type === 'resource' || item.type === 'stat'">
 					{{
@@ -303,7 +299,7 @@ export default {
 					}}
 				</span>
 				<span v-else-if="item.type === 'furniture'">
-					max: {{ item.max ? formatNumber(item.max.value) : item.repeat ? "&infin;" : 1 }}
+					{{ $tr("max:") }} {{ item.max ? formatNumber(item.max.value) : item.repeat ? "&infin;" : 1 }}
 				</span>
 				<span v-else-if="item.type === 'upgrade' || item.type === 'task'">
 					<br />
@@ -327,7 +323,7 @@ export default {
 		</span>
 
 		<div class="tight note-text" v-if="item.tags || item.hands">
-			<span v-if="item.hands > 1">Two-Handed </span>{{ tags }}
+			<span v-if="item.hands > 1">{{ $tr("Two-Handed") }} </span>{{ $trList(tags) }}
 		</div>
 		<span
 			class="flex-right"
@@ -346,7 +342,7 @@ export default {
 			"
 			v-html="spendingRate">
 		</span>
-		<span class="flex-right" v-if="item.restrate"> {{ restrate }}/s (Downtime) </span>
+		<span class="flex-right" v-if="item.restrate"> {{ restrate }}{{ $tr("/s (Downtime)") }} </span>
 		<span
 			class="flex-right"
 			v-if="
@@ -355,59 +351,59 @@ export default {
 				item.length > 0 &&
 				(item.type == 'task' || item.type == 'encounter')
 			">
-			Completion rate: {{ precise(item.rate.value * 100) }}%
+			{{ $tr("Completion rate:") }} {{ precise(item.rate.value * 100) }}%
 		</span>
 		<div>
 			<span class="separate">
-				<span v-if="item.showLevel">Level: {{ item.showLevel() }}</span>
-				<span v-else-if="item.level && item.type === 'encounter'">Length: {{ item.length }} </span>
-				<span v-else-if="item.level">Level: {{ item.level }}</span>
+				<span v-if="item.showLevel">{{ $tr("Level:") }} {{ item.showLevel() }}</span>
+				<span v-else-if="item.level && item.type === 'encounter'">{{ $tr("Length:") }} {{ item.length }} </span>
+				<span v-else-if="item.level">{{ $tr("Level:") }} {{ item.level }}</span>
 
 				<span v-if="item.slot && item.type !== 'armor' && item.type !== 'weapon'"
-					>Slot: {{ item.slot.toString().toTitleCase() }}</span
+					>{{ $tr("Slot:") }} {{ $tr(item.slot.toString().toTitleCase()) }}</span
 				>
-				<span v-else-if="item.slot">Slot: {{ itemSlot }}</span>
+				<span v-else-if="item.slot">{{ $tr("Slot:") }} {{ $tr(itemSlot) }}</span>
 				<span v-if="item.kind && (item.type === 'monster' || item.type === 'npc' || item.type === 'invader')">
-					Kind: {{ item.kind.toTitleCase() }}
+					{{ $tr("Kind:") }} {{ $tr(item.kind.toTitleCase()) }}
 				</span>
 			</span>
 			<span class="separate">
-				<span v-if="item.regen && item.type !== 'player'">Regen: {{ item.regen }}</span>
-				<span v-if="item.recharge && item.type !== 'player'">Recharge: {{ item.recharge }}</span>
+				<span v-if="item.regen && item.type !== 'player'">{{ $tr("Regen:") }} {{ item.regen }}</span>
+				<span v-if="item.recharge && item.type !== 'player'">{{ $tr("Recharge:") }} {{ item.recharge }}</span>
 			</span>
 
 			<span v-if="item.enchants && item.enchants.max > 0">
-				Enchant Levels: {{ item.enchants.value }} / {{ item.enchants.max }}
+				{{ $tr("Enchant Levels:") }} {{ item.enchants.value }} / {{ item.enchants.max }}
 			</span>
 
 			<span v-if="item.at && nextAt > 0" class="note-text">
-				Next Improvement: {{ Math.round((100 * item.value) / nextAt) + "%" }}
+				{{ $tr("Next Improvement:") }} {{ Math.round((100 * item.value) / nextAt) + "%" }}
 			</span>
 			<span v-else-if="item.every && nextEvery >= 0" class="note-text">
-				Next Improvement: {{ Math.round(100 * nextEvery) + "%" }}
+				{{ $tr("Next Improvement:") }} {{ Math.round(100 * nextEvery) + "%" }}
 			</span>
 
 			<div v-if="item.cd || cdRemain > 0" class="note-text">
-				Cooldown: {{ cdRemain > 0 ? cdRemain.toFixed(2) + "Left" : item.cd + "s" }}
+				{{ $tr("Cooldown:") }} {{ cdRemain > 0 ? cdRemain.toFixed(2) + $tr(" Left", "Left") : item.cd + $tr("s") }}
 			</div>
-			<div v-if="cdtags" class="note-text">Shares cooldown with: {{ cdtags }}</div>
-			<div v-if="item.exclude" class="note-text">Cannot be used with: {{ this.exclude(item.exclude) }}</div>
+			<div v-if="cdtags" class="note-text">{{ $tr("Shares cooldown with:") }} {{ $trList(cdtags) }}</div>
+			<div v-if="item.exclude" class="note-text">{{ $tr("Cannot be used with:") }} {{ $trList(this.exclude(item.exclude)) }}</div>
 			<div v-if="+item.dist && item.type !== 'player' && item.type !== 'npc' && item.type !== 'monster'">
-				Distance: {{ item.dist }}
+				{{ $tr("Distance:") }} {{ item.dist }}
 			</div>
-			<div v-if="+item.armor">Armor: {{ item.armor }}</div>
-			<div v-if="+item.evasion">Evasion: {{ item.evasion }}</div>
-			<div v-if="+item.shield">Shield: {{ item.shield }}</div>
-			<div v-if="+item.damage && (!item.attack || item.attack.damage !== item.damage)">Base damage: {{ damage }}</div>
-			<div v-if="+item.healing && (!item.attack || item.attack.healing !== item.healing)">Healing: {{ healing }}</div>
-			<div v-if="+item.restore && (!item.attack || item.attack.restore !== item.restore)">Restoration: {{ restore }}</div>
+			<div v-if="+item.armor">{{ $tr("Armor:") }} {{ item.armor }}</div>
+			<div v-if="+item.evasion">{{ $tr("Evasion:") }} {{ item.evasion }}</div>
+			<div v-if="+item.shield">{{ $tr("Shield:") }} {{ item.shield }}</div>
+			<div v-if="+item.damage && (!item.attack || item.attack.damage !== item.damage)">{{ $tr("Base damage:") }} {{ damage }}</div>
+			<div v-if="+item.healing && (!item.attack || item.attack.healing !== item.healing)">{{ $tr("Healing:") }} {{ healing }}</div>
+			<div v-if="+item.restore && (!item.attack || item.attack.restore !== item.restore)">{{ $tr("Restoration:") }} {{ restore }}</div>
 
-			<div class="item-desc" v-if="item.desc">{{ joinedtext(item.desc) }}</div>
-			<div class="item-extdesc" v-if="item.extdesc">{{ joinedtext(item.extdesc) }}</div>
+			<div class="item-desc" v-if="item.desc">{{ $trLines(item.desc) }}</div>
+			<div class="item-extdesc" v-if="item.extdesc">{{ $trLines(item.extdesc) }}</div>
 		</div>
 
 		<span v-if="item.length > 0 && item.type === 'task'">
-			Completion time: {{ formatTime(((item.length - item.exp) * 1000) / item.rate) }}
+			{{ $tr("Completion time:") }} {{ formatTime(((item.length - item.exp) * 1000) / item.rate) }}
 		</span>
 		<!-- End of upper section of tooltip -->
 		<div v-if="item.type === 'invader' || item.type === 'invadertype'">
@@ -415,77 +411,77 @@ export default {
 			<div v-for="attr in attritionTypes">
 				<div v-if="item.resilience[attr]">
 					<div v-if="item.resilience[attr].max >= 0">
-						{{ attr.toTitleCase() }}: {{ precise(item.resilience[attr]) }}/
+						{{ $tr(attr.toTitleCase()) }}: {{ precise(item.resilience[attr]) }}/
 						{{ precise(item.resilience[attr].max) }}
 						<span v-if="rangeIsNotZero(item.attrition[attr])">
-							&nbsp;(loses {{ item.attrition[attr].toString() }}/s)
+							{{ $tr("(loses") }} {{ item.attrition[attr].toString() }}{{ $tr("/s)") }}
 						</span>
 					</div>
-					<div v-else-if="item.resilience[attr].max < 0">{{ attr.toTitleCase() }}: Unaffected</div>
-					<div v-else>{{ attr.toTitleCase() }}: {{ precise(item.resilience[attr]) }}</div>
+					<div v-else-if="item.resilience[attr].max < 0">{{ $tr(attr.toTitleCase()) }}{{ $tr(": Unaffected") }}</div>
+					<div v-else>{{ $tr(attr.toTitleCase()) }}: {{ precise(item.resilience[attr]) }}</div>
 				</div>
 			</div>
 			<hr />
 			<div v-for="obst in obstacleTypes">
-				<div v-if="item.rates[obst].max <= 0">{{ obst.toTitleCase() }}: Unhindered</div>
+				<div v-if="item.rates[obst].max <= 0">{{ $tr(obst.toTitleCase()) }}{{ $tr(": Unhindered") }}</div>
 				<div v-else-if="item.zone?.length > 0 && item.zone.obstacle === obst">
-					{{ obst.toTitleCase() }}: {{ precise(item.progress) }}/{{ precise(item.zone.length) }} ({{
+					{{ $tr(obst.toTitleCase()) }}: {{ precise(item.progress) }}/{{ precise(item.zone.length) }} ({{
 						item.rates[obst].toString()
-					}}/s)
+					}}{{ $tr("/s)") }}
 				</div>
-				<div v-else>{{ obst.toTitleCase() }}: {{ item.rates[obst].toString() }}/s</div>
+				<div v-else>{{ $tr(obst.toTitleCase()) }}: {{ item.rates[obst].toString() }}{{ $tr("/s") }}</div>
 			</div>
 			<div v-if="item.spawns">
-				<div class="info-sect">Spawns with</div>
-				<div v-for="spawn of Object.keys(item.spawns)">{{ nameFromId(spawn) }} (x{{ item.spawns[spawn] }})</div>
+				<div class="info-sect">{{ $tr("Spawns with") }}</div>
+				<div v-for="spawn of Object.keys(item.spawns)">{{ $tr(nameFromId(spawn)) }} (x{{ item.spawns[spawn] }})</div>
 			</div>
 			<div v-if="item.onSpawn?.result || item.onSpawn?.dot">
-				<div class="info-sect">On spawn</div>
+				<div class="info-sect">{{ $tr("On spawn") }}</div>
 				<info v-if="item.onSpawn.result" :info="item.onSpawn.result" :checkType="CheckTypes.FULL" />
-				<div v-if="item.onSpawn.dot" class="info-subsect">Applies</div>
+				<div v-if="item.onSpawn.dot" class="info-subsect">{{ $tr("Applies") }}</div>
 				<dot v-if="item.onSpawn.dot" :dot="item.onSpawn.dot" :item="item" />
 			</div>
 			<div v-if="item.onRaid?.result || item.onRaid?.dot">
-				<div class="info-sect">On raid</div>
+				<div class="info-sect">{{ $tr("On raid") }}</div>
 				<info v-if="item.onRaid.result" :info="item.onRaid.result" :checkType="CheckTypes.FULL" />
-				<div v-if="item.onRaid.dot" class="info-subsect">Applies</div>
+				<div v-if="item.onRaid.dot" class="info-subsect">{{ $tr("Applies") }}</div>
 				<dot v-if="item.onRaid.dot" :dot="item.onRaid.dot" :item="item" />
 			</div>
 			<div v-if="item.onDefeat?.result || item.onDefeat?.dot">
-				<div class="info-sect">On defeat</div>
+				<div class="info-sect">{{ $tr("On defeat") }}</div>
 				<info v-if="item.onDefeat.result" :info="item.onDefeat.result" :checkType="CheckTypes.FULL" />
-				<div v-if="item.onDefeat.dot" class="info-subsect">Applies</div>
+				<div v-if="item.onDefeat.dot" class="info-subsect">{{ $tr("Applies") }}</div>
 				<dot v-if="item.onDefeat.dot" :dot="item.onDefeat.dot" :item="item" />
 			</div>
 			<div v-if="conditionSummaryObject">
-				<div class="info-sect">Currently applied conditions</div>
+				<div class="info-sect">{{ $tr("Currently applied conditions") }}</div>
 				<info :info="conditionSummaryObject"></info>
 			</div>
 		</div>
 		<div v-if="item.type === 'zone'">
 			<hr />
-			<div>{{ item.obstacle.toTitleCase() }} required: {{ precise(item.length) }}</div>
+			<div>{{ $tr(item.obstacle.toTitleCase()) }} {{ $tr("required:") }} {{ precise(item.length) }}</div>
 		</div>
 		<div v-if="item.siegemod && propPaths(item.siegemod).length">
-			<div class="info-sect">Modifications While Invading:</div>
+			<div class="info-sect">{{ $tr("Modifications While Invading:") }}</div>
 			<info :info="item.siegemod" />
 		</div>
 		<div v-if="item.conditions && propPaths(item.conditions).length > 0">
-			<div class="info-sect">Applies to invaders here</div>
+			<div class="info-sect">{{ $tr("Applies to invaders here") }}</div>
 			<info :info="item.conditions" />
 		</div>
 
-		<div v-if="item.freeaction">Using this does not take up an action</div>
+		<div v-if="item.freeaction">{{ $tr("Using this does not take up an action") }}</div>
 		<info
 			v-if="item.need"
-			title="Need"
+			:title='$tr("Need")'
 			:require="true"
 			:info="item.need"
 			:text="item.needtext"
 			:checkType="CheckTypes.NEED"
 			:itemRef="item" />
-		<info v-if="item.buy && !item.owned" :info="item.buy" :checkType="CheckTypes.COST" title="Purchase Cost" />
-		<info v-if="item.cost" :info="item.cost" :checkType="CheckTypes.COST" title="Cost" />
+		<info v-if="item.buy && !item.owned" :info="item.buy" :checkType="CheckTypes.COST" :title='$tr("Purchase Cost")' />
+		<info v-if="item.cost" :info="item.cost" :checkType="CheckTypes.COST" :title='$tr("Cost")' />
 		<info
 			v-if="
 				(item.sell || item.instanced || item.type === 'furniture') &&
@@ -494,44 +490,44 @@ export default {
 			"
 			:info="sellPrice"
 			:checkType="CheckTypes.FULL"
-			title="Sell" />
-		<info v-if="item.run" :info="item.run" :checkType="CheckTypes.COST" title="Progress Cost" rate="true" />
+			:title='$tr("Sell")' />
+		<info v-if="item.run" :info="item.run" :checkType="CheckTypes.COST" :title='$tr("Progress Cost")' rate="true" />
 		<div v-if="item.attack">
-			<div class="info-sect">Attack</div>
+			<div class="info-sect">{{ $tr("Attack") }}</div>
 			<attack :item="item" class="info-subsubsect" />
 		</div>
 		<div v-for="attackType in attacksList">
 			<div v-if="item[attackType]">
 				<div v-if="item[attackType].name">
-					<div class="info-sect">{{ attackDescriptions[attackType] }}</div>
+					<div class="info-sect">{{ $tr(attackDescriptions[attackType]) }}</div>
 					<attack :item="item" :attacktype="attackType" class="info-subsubsect" />
 				</div>
 			</div>
 		</div>
 		<div v-if="item.conditiontext">
-			<div class="info-sect">Has a conditional effect:</div>
+			<div class="info-sect">{{ $tr("Has a conditional effect:") }}</div>
 			<div :class="{ failed: !item.conditionstatus }">
-				{{ item.conditiontext }}
+				{{ $tr(item.conditiontext) }}
 			</div>
 		</div>
 		<div v-if="item.removedot">
-			<div>This dot will be removed</div>
+			<div>{{ $tr("This dot will be removed") }}</div>
 		</div>
 		<div v-if="item.conditional?.onSuccess">
-			<div class="info-subsect">When condition is met</div>
+			<div class="info-subsect">{{ $tr("When condition is met") }}</div>
 			<dot :dot="item.conditional.onSuccess" :item="item" />
 		</div>
 		<div v-if="item.conditional?.onFailure">
-			<div class="info-subsect">When condition is not met</div>
+			<div class="info-subsect">{{ $tr("When condition is not met") }}</div>
 			<dot :dot="item.conditional.onFailure" :item="item" />
 		</div>
 		<div v-if="item.effect">
-			<div class="info-sect">Effects:</div>
+			<div class="info-sect">{{ $tr("Effects:") }}</div>
 			<info :info="item.effect" :text="item.effecttext" :rate="true" :checkType="CheckTypes.FULL" />
 		</div>
 
 		<div v-if="(item.mod && Object.keys(item.mod).length) || (item.alter && Object.keys(item.alter).length)">
-			<div class="info-sect">Modifications:</div>
+			<div class="info-sect">{{ $tr("Modifications:") }}</div>
 			<info v-if="item.mod && Object.keys(item.mod).length" :info="item.mod" :text="item.modtext" />
 			<info
 				v-if="item.alter && Object.values(item.alter).length"
@@ -541,17 +537,17 @@ export default {
 		</div>
 		<div v-if="item.convert">
 			<div v-if="!item.convert.singular" class="info-sect">
-				Conversion per {{ name.toString().toTitleCase() }}
+				{{ $tr("Conversion per") }} {{ item.sname ? $tr(item.sname, name.toString().toTitleCase()) : $trName(item, name.toString().toTitleCase()) }}
 			</div>
 			<div v-if="item.convert.singular" class="info-sect">
-				Constant conversion for {{ name.toString().toTitleCase() }}
+				{{ $tr("Constant conversion for") }} {{ item.sname ? $tr(item.sname, name.toString().toTitleCase()) : $trName(item, name.toString().toTitleCase()) }}
 			</div>
-			<div class="info-sect">Input:</div>
+			<div class="info-sect">{{ $tr("Input:") }}</div>
 			<info
 				:info="item.convert.input"
 				:rate="item.perpetual > 0 || item.length > 0"
 				:checkType="CheckTypes.COST" />
-			<div class="info-sect">Output:</div>
+			<div class="info-sect">{{ $tr("Output:") }}</div>
 			<info
 				v-if="item.convert.output.effect && Object.values(item.convert.output.effect).length"
 				:info="item.convert.output.effect"
@@ -562,70 +558,70 @@ export default {
 				:info="item.convert.output.mod" />
 		</div>
 		<div v-if="item.summon">
-			<div class="info-sect">Summons:</div>
+			<div class="info-sect">{{ $tr("Summons:") }}</div>
 			<summon :item="item" class="info-subsubsect" />
 		</div>
 		<div v-if="item.resurrect">
-			<div class="info-sect">Resurrects:</div>
-			<div v-if="item.resurrect.only">Only: {{ this.only(item.resurrect.only) }}</div>
-			<div v-if="item.resurrect.maxlevel">Up to level {{ item.resurrect.maxlevel }}</div>
-			<div>Up to {{ item.resurrect.count || 1 }} minions per cast</div>
+			<div class="info-sect">{{ $tr("Resurrects:") }}</div>
+			<div v-if="item.resurrect.only">{{ $tr("Only:") }} {{ $trList(this.only(item.resurrect.only)) }}</div>
+			<div v-if="item.resurrect.maxlevel">{{ $tr("Up to level") }} {{ item.resurrect.maxlevel }}</div>
+			<div>{{ $tr("Up to") }} {{ item.resurrect.count || 1 }} {{ $tr("minions per cast") }}</div>
 		</div>
 		<div v-if="item.once">
-			<div class="info-sect">On First Completion:</div>
+			<div class="info-sect">{{ $tr("On First Completion:") }}</div>
 			<info :info="item.once" :checkType="CheckTypes.FULL" />
 			<div v-if="item.once.loot">
-				<div class="info-sect">Loot:</div>
+				<div class="info-sect">{{ $tr("Loot:") }}</div>
 				<info :info="item.once.loot" :checkType="CheckTypes.FULL" />
 			</div>
 		</div>
 		<div v-if="item.result">
-			<div class="info-sect">Results:</div>
+			<div class="info-sect">{{ $tr("Results:") }}</div>
 			<info :info="item.resulttext || item.result" :checkType="CheckTypes.FULL" />
 		</div>
 		<div>
 			<div v-if="item.loot">
-				<div class="info-sect">Loot:</div>
-				<div v-if="item.type === CONST.MONSTER && !+item.value">Kill to discover</div>
-				<div v-else-if="item.type === CONST.ENCOUNTER && !+item.value">Complete to discover</div>
-				<div v-else-if="item.controller === CONST.EXPLORE && !+item.value">Complete to discover</div>
+				<div class="info-sect">{{ $tr("Loot:") }}</div>
+				<div v-if="item.type === CONST.MONSTER && !+item.value">{{ $tr("Kill to discover") }}</div>
+				<div v-else-if="item.type === CONST.ENCOUNTER && !+item.value">{{ $tr("Complete to discover") }}</div>
+				<div v-else-if="item.controller === CONST.EXPLORE && !+item.value">{{ $tr("Complete to discover") }}</div>
 				<info v-else :info="item.loottext || item.loot" :checkType="CheckTypes.FULL" />
 			</div>
 		</div>
 
 		<div v-if="item.use">
-			<div class="info-sect">When used:</div>
+			<div class="info-sect">{{ $tr("When used:") }}</div>
 			<div class="info-subsubsect">
 				<info :info="item.use" :separate="true" />
 			</div>
 		</div>
 
 		<div v-if="item.runmod && Object.values(item.runmod).length">
-			<div class="info-sect">Modifications While Progressing:</div>
+			<div class="info-sect">{{ $tr("Modifications While Progressing:") }}</div>
 			<info :info="item.runmod" />
 		</div>
 
 		<div v-if="item.dot">
-			<div class="info-sect">Buffs:</div>
+			<div class="info-sect">{{ $tr("Buffs:") }}</div>
 			<dot :dot="item.dot" :item="item" class="info-subsubsect" />
 		</div>
 
 		<div v-if="item.lock">
-			<div class="info-sect">Locks:</div>
+			<div class="info-sect">{{ $tr("Locks:") }}</div>
 			<info :info="item.lock" />
 		</div>
 
 		<div v-if="item.disable">
-			<div class="info-sect">Disables:</div>
+			<div class="info-sect">{{ $tr("Disables:") }}</div>
 			<info :info="item.disable" />
 		</div>
 
 		<div v-if="item.enable">
-			<div class="info-sect">Enables:</div>
+			<div class="info-sect">{{ $tr("Enables:") }}</div>
 			<info :info="item.enable" />
 		</div>
 
-		<div class="note-text" v-if="item.flavor">{{ joinedtext(item.flavor) }}</div>
+		<div class="note-text" v-if="item.flavor">{{ $trLines(item.flavor) }}</div>
 	</div>
 </template>
 

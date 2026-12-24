@@ -23,7 +23,7 @@ export default {
 			@mouseenter.capture.stop="itemOver($event, d, { source: char })">
 			<span v-if="!d.perm">{{ Math.ceil(d.duration) }}</span>
 			<span v-else-if="mini">∞</span>
-			<span v-if="!mini"><br />{{ mini ? abbr(d) : d.name }}</span>
+			<span v-if="!mini"><br />{{ mini ? abbr(d) : $trName(d) }}</span>
 		</div>
 	</div>
 </template>

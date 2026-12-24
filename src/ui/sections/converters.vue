@@ -81,39 +81,39 @@ export default {
 
 <template>
 	<div class="converters" ref="conv-anchor">
-		<span><strong>Converters</strong></span>
-		<div>Displays all converters, their inputs, and their output effects.</div>
-		<div>Does not display "mod" outputs.</div>
+		<span><strong>{{ $tr("Converters") }}</strong></span>
+		<div>{{ $tr("Displays all converters, their inputs, and their output effects.") }}</div>
+		<div>{{ $tr("Does not display \"mod\" outputs.") }}</div>
 		<div class="conv-list">
 			<table v-for="(list, title) in allSections">
 				<tr>
-					<th colspan="4">{{ title.toTitleCase() }}</th>
+					<th colspan="4">{{ $tr(title.toTitleCase()) }}</th>
 				</tr>
 				<tr>
-					<th>Converter</th>
-					<th>Total Inputs</th>
-					<th>Total Outputs</th>
-					<th>Converter Status</th>
+					<th>{{ $tr("Converter") }}</th>
+					<th>{{ $tr("Total Inputs") }}</th>
+					<th>{{ $tr("Total Outputs") }}</th>
+					<th>{{ $tr("Converter Status") }}</th>
 				</tr>
 				<tr v-for="it in list" :key="it.id" @mouseenter.capture.stop="itemOver($event, it)">
-					<td>{{ it.name.toTitleCase() + count(it) }}</td>
+					<td>{{ $trName(it, it.name.toTitleCase()) + count(it) }}</td>
 					<td>
 						<div
 							v-for="(value, key) in strip(it.convert.input)"
 							:class="{ failed: !canAfford({ [key]: value }, it.convert.singular ? 1 : it.value) }">
-							{{ precise(value * (it.convert.singular ? 1 : it.value), 4) }} {{ lookup(key) }}
+							{{ precise(value * (it.convert.singular ? 1 : it.value), 4) }} {{ $tr(lookup(key)) }}
 						</div>
 					</td>
 					<td>
 						<div
 							v-for="(value, key) in strip(it.convert.output.effect)"
 							:class="{ full: cantFill(key, value, it.convert.output.effect) }">
-							{{ precise(value * (it.convert.singular ? 1 : it.value), 4) }} {{ lookup(key) }}
+							{{ precise(value * (it.convert.singular ? 1 : it.value), 4) }} {{ $tr(lookup(key)) }}
 						</div>
 					</td>
 					<td>
-						<div v-if="isFull(it)">Not running - output full</div>
-						<div v-else-if="isEmpty(it)">Not running - input missing</div>
+						<div v-if="isFull(it)">{{ $tr("Not running - output full") }}</div>
+						<div v-else-if="isEmpty(it)">{{ $tr("Not running - input missing") }}</div>
 					</td>
 				</tr>
 			</table>

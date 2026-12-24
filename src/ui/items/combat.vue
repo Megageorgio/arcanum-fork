@@ -12,8 +12,8 @@ export default {
 
 <template>
 	<div class="combat">
-		<npc-group class="group" :npcs="combat.allies" label="Allies" />
-		<npc-group class="group" :npcs="combat.enemies" label="Enemies" />
+		<npc-group class="group" :npcs="combat.allies" :label='$tr("Allies")' />
+		<npc-group class="group" :npcs="combat.enemies" :label='$tr("Enemies")' />
 	</div>
 </template>
 

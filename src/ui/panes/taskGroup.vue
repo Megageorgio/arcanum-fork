@@ -32,7 +32,7 @@ function toggle() {
 	<div class="taskgroup">
 		<div class="titlebar" @click="toggle">
 			<span class="arrows">{{ isOpen ? "▼" : "▶" }}</span>
-			<span>{{ prop.title }}</span>
+			<span>{{ $tr(prop.title) }}</span>
 			<span>{{ isOpen ? "▼" : "◄" }}</span>
 		</div>
 		<div v-if="isOpen">

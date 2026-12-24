@@ -41,10 +41,10 @@ export default {
 				:key="it.id"
 				@mouseenter.capture.stop="itemOver($event, it)"
 				@click="clickHandler(it)">
-				{{ it.name }}
+				{{ $trName(it, it.name) }}
 			</button>
 		</div>
-		<span>Maxed upgrades :</span>
+		<span>{{ $tr("Maxed upgrades :") }}</span>
 		<div class="upgrades">
 			<button
 				type="button"
@@ -59,7 +59,7 @@ export default {
 				v-for="up in hallUpgrades"
 				:key="up.id + '.maxed'"
 				@mouseenter.capture.stop="itemOver($event, up)">
-				{{ up.name }}
+				{{ $trName(up, up.name) }}
 			</button>
 		</div>
 	</div>

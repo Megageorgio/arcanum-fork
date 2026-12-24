@@ -29,18 +29,18 @@ export default {
 <template>
 	<div class="skill fade-in">
 		<span class="separate" @mouseenter.capture.stop="itemOver($event, skill)">
-			<span>{{ skill.name }}</span>
+			<span>{{ $trName(skill, skill.name) }}</span>
 
 			<div class="flex-row" v-if="skill.owned">
 				<div class="flex-col">
-					<span>Level</span>
+					<span>{{ $tr("Level") }}</span>
 					<span>
 						{{ Math.floor(skill.valueOf()) + "/" + (Math.trunc(skill.max.valueOf() * 10) / 10).toFixed(1) }}
 					</span>
 				</div>
 
 				<button type="button" class="train-btn" @click="$emit('train', skill)" :disabled="!skill.canUse()">
-					{{ active ? "Stop" : "Train" }}
+					{{ $tr(active ? "Stop" : "Train") }}
 				</button>
 			</div>
 
@@ -51,7 +51,7 @@ export default {
 
 		<div v-if="skill.owned">
 			<bar :value="skill.exp" :max="skill.length" hide-stats="true" />
-			exp: {{ exp + " / " + length }}
+			{{ $tr("exp:") }} {{ exp + " / " + length }}
 		</div>
 	</div>
 </template>

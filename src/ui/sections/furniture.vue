@@ -241,36 +241,36 @@ export default {
 			<span>
 				<span class="opt">
 					<input :id="elmId('showMax')" type="checkbox" v-model="chkShowMax" />
-					<label :for="elmId('showMax')">Maxed</label>
+					<label :for="elmId('showMax')">{{ $tr("Maxed") }}</label>
 				</span>
 
 				<span class="opt">
 					<input :id="elmId('showOwn')" type="checkbox" v-model="chkShowOwned" />
-					<label :for="elmId('showOwn')">Owned</label>
+					<label :for="elmId('showOwn')">{{ $tr("Owned") }}</label>
 				</span>
 
 				<span class="opt">
 					<input :id="elmId('showUnowned')" type="checkbox" v-model="chkShowUnowned" />
-					<label :for="elmId('showUnowned')">Unowned</label>
+					<label :for="elmId('showUnowned')">{{ $tr("Unowned") }}</label>
 				</span>
 
 				<span class="opt">
 					<input :id="elmId('showBlock')" type="checkbox" v-model="chkShowBlocked" />
-					<label :for="elmId('showBlock')">Blocked</label>
+					<label :for="elmId('showBlock')">{{ $tr("Blocked") }}</label>
 				</span>
 			</span>
 
 			<filterbox class="inline" v-model="filtered" :prop="searchIt" :items="sortedViewable" />
 
 			<span class="space" v-if="space">
-				{{ space.name }}: {{ Math.floor(space.free()) }} / {{ Math.floor(space.max.value) }}
+				{{ $trName(space, space.name) }}: {{ Math.floor(space.free()) }} / {{ Math.floor(space.max.value) }}
 			</span>
 		</div>
 
 		<div class="warn-text" style="text-align: center" v-if="empty()">
-			No space remaining. Sell items or find a new Home.
+			{{ $tr("No space remaining. Sell items or find a new Home.") }}
 			<span v-if="homesAvail.length > 0">
-				If your max gold is not enough to buy a new home, free space for more chests.
+				{{ $tr("If your max gold is not enough to buy a new home, free space for more chests.") }}
 			</span>
 		</div>
 
@@ -279,7 +279,7 @@ export default {
 				<thead>
 					<tr>
 						<th class="spaceheader" v-if="space">
-							{{ space.name }}
+							{{ $trName(space, space.name) }}
 							<button
 								type="button"
 								:class="{ stop: sortColumn == 'Space', sortbutton: true }"
@@ -288,7 +288,7 @@ export default {
 						</th>
 
 						<th class="nameheader">
-							Furnishing
+							{{ $tr("Furnishing") }}
 							<button
 								type="button"
 								:class="{ stop: sortColumn == 'Furnishing', sortbutton: true }"
@@ -296,7 +296,7 @@ export default {
 								:textContent="sortColumn == 'Furnishing' ? (sortDir > 0 ? '↑' : '↓') : '↑↓'"></button>
 						</th>
 
-						<th>Owned</th>
+						<th>{{ $tr("Owned") }}</th>
 						<th />
 						<th />
 					</tr>
@@ -306,35 +306,35 @@ export default {
 						<td class="space" v-if="space">{{ it.cost[spaceId] || it.mod[spaceId] }}</td>
 
 						<template v-if="typeof it.max !== 'undefined'">
-							<td class="name">{{ it.name }}</td>
+							<td class="name">{{ $trName(it, it.name) }}</td>
 							<td class="count">{{ it.value.valueOf() }}/{{ precise(it.max.valueOf(), 1, 1) }}</td>
 						</template>
 
 						<template v-else-if="it.repeat == true">
-							<td class="name">{{ it.name }}</td>
+							<td class="name">{{ $trName(it, it.name) }}</td>
 							<td class="count">{{ it.value.valueOf() }}/∞</td>
 						</template>
 
 						<template v-else>
-							<td class="name">{{ it.name }}</td>
+							<td class="name">{{ $trName(it, it.name) }}</td>
 							<td class="count">{{ it.value.valueOf() }}/1</td>
 						</template>
 
 						<td>
-							<span v-if="it.maxed()" class="sm">Max</span>
+							<span v-if="it.maxed()" class="sm">{{ $tr("Max") }}</span>
 							<button
 								v-else
 								type="button"
 								:disabled="!it.canUse()"
 								class="buy-btn"
 								@click="emit('upgrade', it)">
-								Buy
+								{{ $tr("Buy") }}
 							</button>
 						</td>
 
 						<td>
 							<button type="button" :disabled="it.value <= 0" class="sell-btn" @click="emit('sell', it)">
-								Sell
+								{{ $tr("Sell") }}
 							</button>
 						</td>
 					</tr>

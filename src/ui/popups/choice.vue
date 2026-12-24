@@ -130,7 +130,7 @@ export default {
 <template>
 	<div class="popup" v-if="choices != null && choices.length > 0">
 		<div class="content">
-			<span class="title" v-if="title">{{ title }}</span>
+			<span class="title" v-if="title">{{ $tr(title) }}</span>
 
 			<div class="items">
 				<!--			:disabled="!strings&&!slottable(it)||(mustPay&&cantPay(it))"-->
@@ -142,12 +142,12 @@ export default {
 					:key="strings ? it : it.id"
 					@mouseenter.capture.stop="!strings ? itemOver($event, it) : ''"
 					@click="choose(it)">
-					{{ strings ? it : it.name }}
+					{{ strings ? $tr(it) : $trName(it) }}
 				</button>
-				<button type="button" class="task-btn" v-if="canRemove" @click="choose(false)">None</button>
+				<button type="button" class="task-btn" v-if="canRemove" @click="choose(false)">{{ $tr("None") }}</button>
 			</div>
 
-			<button type="button" class="close-btn" @click="cancel">Cancel</button>
+			<button type="button" class="close-btn" @click="cancel">{{ $tr("Cancel") }}</button>
 		</div>
 	</div>
 </template>

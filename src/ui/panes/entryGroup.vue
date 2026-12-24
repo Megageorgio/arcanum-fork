@@ -36,15 +36,15 @@ export default {
 <template>
 	<div v-if="shown.length > 0">
 		<div class="groupTitle separate" @click="isOpen = !isOpen">
-			<span>{{ group }}</span>
+			<span>{{ $tr(group) }}</span>
 			<span class="arrows">{{ isOpen ? "▼" : "▲" }}</span>
 		</div>
 		<div v-if="isOpen" class="gloss-items">
 			<div class="rsrc separate hidable gloss-item" v-for="it in shown" :data-key="it.id" :key="it.id">
 				<span v-if="it != selected" @click="selected = it">
-					<u>{{ it.name.toTitleCase() }}</u>
+					<u>{{ $trName(it, it.name.toTitleCase()) }}</u>
 				</span>
-				<span v-else>{{ it.name.toTitleCase() }}</span>
+				<span v-else>{{ $trName(it, it.name.toTitleCase()) }}</span>
 			</div>
 		</div>
 	</div>

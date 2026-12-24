@@ -41,8 +41,8 @@ export default {
 	</div>
 	<div class="quickbar" v-else>
 		<p class="info-text">
-			Roll-over Item and hold {Shift} + {Number} to assign quickslot.<br />
-			Press {Number} again to use quickslot Item.
+			{{ $tr("Roll-over Item and hold {Shift} + {Number} to assign quickslot.") }}<br />
+			{{ $tr("Press {Number} again to use quickslot Item.") }}
 		</p>
 	</div>
 </template>

@@ -98,7 +98,7 @@ export default {
 
 <template>
 	<div class="dot">
-		<div v-if="title" class="note-text">{{ title }}:</div>
+		<div v-if="title" class="note-text">{{ $tr(title) }}:</div>
 
 		<div v-if="Array.isArray(dot)">
 			<div v-for="(dots, idx) in dot" :key="'dot-' + idx">
@@ -108,70 +108,70 @@ export default {
 		</div>
 		<div v-else>
 			<div v-if="name && item?.name !== name">
-				<span>Name: </span><span>{{ name.toString().toTitleCase() }}</span>
+				<span>{{ $tr("Name:") }} </span><span>{{ $tr(name.toString().toTitleCase()) }}</span>
 			</div>
 			<div>
 				<div v-if="!dot.damage && !dot.effect && !dot.mod && !name">
-					<div v-if="dot.id">Id: {{ dot.id.toString().toTitleCase() }}</div>
+					<div v-if="dot.id">{{ $tr("Id:") }} {{ dot.id.toString().toTitleCase() }}</div>
 				</div>
 			</div>
 			<div v-if="percent">
-				<div>Chance to apply: {{ percent }}</div>
+				<div>{{ $tr("Chance to apply:") }} {{ percent }}</div>
 			</div>
 			<div>
 				<div v-if="displayDamage(dot)">
-					<span>Est. damage: </span><span>{{ damage }}</span>
-					<div v-if="dot.kind">Damage Type: {{ dot.kind.toString().toTitleCase() }}</div>
-					<div v-if="potencyPrimary.length > 0">Primary Potencies: {{ potencyPrimary }}</div>
-					<div v-if="potencySecondary.length > 0">Secondary Potencies: {{ potencySecondary }}</div>
-					<div v-if="dot.leech">Returns {{ leech }} of damage as healing</div>
-					<div v-if="dot.nodefense">Ignores defense</div>
+					<span>{{ $tr("Est. damage:") }} </span><span>{{ damage }}</span>
+					<div v-if="dot.kind">{{ $tr("Damage Type:") }} {{ $tr(dot.kind.toString().toTitleCase()) }}</div>
+					<div v-if="potencyPrimary.length > 0">{{ $tr("Primary Potencies:") }} {{ $trList(potencyPrimary) }}</div>
+					<div v-if="potencySecondary.length > 0">{{ $tr("Secondary Potencies:") }} {{ $trList(potencySecondary) }}</div>
+					<div v-if="dot.leech">{{ $tr("Returns") }} {{ leech }} {{ $tr("of damage as healing") }}</div>
+					<div v-if="dot.nodefense">{{ $tr("Ignores defense") }}</div>
 				</div>
 				<div v-if="displayRecovery(dot, 'healing')">
-					<span>Est. healing: </span><span>{{ healing }}</span>
-					<div v-if="potencyPrimary.length > 0">Primary Potencies: {{ potencyPrimary }}</div>
-					<div v-if="potencySecondary.length > 0">Secondary Potencies: {{ potencySecondary }}</div>
+					<span>{{ $tr("Est. healing:") }} </span><span>{{ healing }}</span>
+					<div v-if="potencyPrimary.length > 0">{{ $tr("Primary Potencies:") }} {{ $trList(potencyPrimary) }}</div>
+					<div v-if="potencySecondary.length > 0">{{ $tr("Secondary Potencies:") }} {{ $trList(potencySecondary) }}</div>
 				</div>
 				<div v-if="displayRecovery(dot, 'restore')">
-					<span>Est. restoration: </span><span>{{ restore }}</span>
-					<div v-if="potencyPrimary.length > 0">Primary Potencies: {{ potencyPrimary }}</div>
-					<div v-if="potencySecondary.length > 0">Secondary Potencies: {{ potencySecondary }}</div>
+					<span>{{ $tr("Est. restoration:") }} </span><span>{{ restore }}</span>
+					<div v-if="potencyPrimary.length > 0">{{ $tr("Primary Potencies:") }} {{ $trList(potencyPrimary) }}</div>
+					<div v-if="potencySecondary.length > 0">{{ $tr("Secondary Potencies:") }} {{ $trList(potencySecondary) }}</div>
 				</div>
-				<div>Duration: {{ duration }}</div>
+				<div>{{ $tr("Duration:") }} {{ duration }}</div>
 			</div>
 			<div v-if="dot.conditiontext">
-				<div class="info-sect">Has a conditional effect:</div>
+				<div class="info-sect">{{ $tr("Has a conditional effect:") }}</div>
 				<div>
-					{{ dot.conditiontext }}
+					{{ $tr(dot.conditiontext) }}
 				</div>
 			</div>
 			<div v-if="dot.removedot">
-				<div>This dot will be removed</div>
+				<div>{{ $tr("This dot will be removed") }}</div>
 			</div>
 			<div v-if="dot.conditional?.onSuccess">
-				<div class="info-subsect">When condition is met</div>
+				<div class="info-subsect">{{ $tr("When condition is met") }}</div>
 				<dot-info :dot="dot.conditional.onSuccess" :item="this.item" :target="this.target" />
 			</div>
 			<div v-if="dot.conditional?.onFailure">
-				<div class="info-subsect">When condition is not met</div>
+				<div class="info-subsect">{{ $tr("When condition is not met") }}</div>
 				<dot-info :dot="dot.conditional.onFailure" :item="this.item" :target="this.target" />
 			</div>
 			<div v-if="dot.effect">
-				<div class="info-sect">Effects</div>
+				<div class="info-sect">{{ $tr("Effects") }}</div>
 				<info :info="dot.effect" rate="true" />
 			</div>
 			<div v-if="dot.summon">
-				<div class="info-sect">Summons</div>
+				<div class="info-sect">{{ $tr("Summons") }}</div>
 				<Summon :item="dot" class="info-subsubsect" />
 			</div>
 			<div v-if="dot.mod">
-				<div class="info-sect">Modifications</div>
+				<div class="info-sect">{{ $tr("Modifications") }}</div>
 				<info v-if="this.target === 'allies'" :info="dot.mod" :target="'friendly allies'" />
 				<info v-else :info="dot.mod" :target="this.target" />
 			</div>
 			<div v-for="attackType in attacksList">
 				<div v-if="dot[attackType]">
-					<div class="info-sect">{{ attackDescriptions[attackType] }}</div>
+					<div class="info-sect">{{ $tr(attackDescriptions[attackType]) }}</div>
 					<attack :item="dot" :attacktype="attackType" class="info-subsubsect" />
 				</div>
 			</div>

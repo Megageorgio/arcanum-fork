@@ -43,11 +43,11 @@ export default {
 
 <template>
 	<span class="my-span" v-if="confirming">
-		<button type="button" @click="confirmClick">{{ btnConfirm }}</button>
-		<button type="button" @click="cancelClick">{{ btnCancel }}</button>
+		<button type="button" @click="confirmClick">{{ $tr(btnConfirm) }}</button>
+		<button type="button" @click="cancelClick">{{ $tr(btnCancel) }}</button>
 	</span>
 	<span v-else class="my-span">
-		<button type="button" @click="mainClick"><slot>Delete</slot></button>
+		<button type="button" @click="mainClick"><slot>{{ $tr("Delete") }}</slot></button>
 	</span>
 </template>
 

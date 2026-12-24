@@ -39,15 +39,15 @@ export default {
 		<div>
 			<table>
 				<tr>
-					<td>name</td>
+					<td>{{ $tr("name") }}</td>
 					<th class="text-entry"><input class="fld-name" type="text" v-model="char.name" /></th>
 				</tr>
 				<tr>
-					<td>level</td>
+					<td>{{ $tr("level") }}</td>
 					<th>{{ level }}</th>
 				</tr>
 				<tr>
-					<td>exp</td>
+					<td>{{ $tr("exp") }}</td>
 					<th>{{ exp }} / {{ next }}</th>
 				</tr>
 			</table>

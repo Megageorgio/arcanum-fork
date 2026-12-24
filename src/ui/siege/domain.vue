@@ -124,18 +124,18 @@ export default {
 <template>
 	<div class="domain">
 		<div v-if="zones.length == 0">
-			<span>No Zones Yet - please report seeing this message in the Discord</span>
+			<span>{{ $tr("No Zones Yet - please report seeing this message in the Discord") }}</span>
 		</div>
 		<div v-else>
 			<div style="margin: 5px">
-				<div style="text-align: center">Siege Overview</div>
+				<div style="text-align: center">{{ $tr("Siege Overview") }}</div>
 				<div class="heat-flex">
 					<div v-for="heat in heatMap" class="heat-zone" :style="{ flexGrow: heat.size }">
 						<div
 							class="heat-zone-name"
 							style="height: 33%"
 							@mouseenter.capture.stop="heat.group ? itemOver($event, heat.group) : null">
-							{{ heat.group?.name.toTitleCase() }}
+							{{ $trName(heat.group, heat.group?.name.toTitleCase()) }}
 						</div>
 
 						<div class="heat-flex">
@@ -143,14 +143,14 @@ export default {
 								<div
 									class="heat-zone-name"
 									@mouseenter.capture.stop="subheat.zone?.id ? itemOver($event, subheat.zone) : null">
-									{{ subheat.zone.name.toTitleCase() }}
+									{{ $trName(subheat.zone, subheat.zone.name.toTitleCase()) }}
 								</div>
 								<div class="heat-flex">
 									<div
 										class="heat-element"
 										:class="subheat.obstacle"
 										:style="{ flexGrow: subheat.size }">
-										<div style="text-align: center">{{ subheat.obstacle.toTitleCase() }}</div>
+										<div style="text-align: center">{{ $tr(subheat.obstacle.toTitleCase()) }}</div>
 									</div>
 									<div
 										v-for="body in subheat.bodies"
@@ -174,12 +174,12 @@ export default {
 			</div>
 			<div class="domain-header">
 				<div v-if="dangerValue > 0">
-					<span class="spawn-timer">Time to next spawn: {{ precise(state.siege.timeRemaining, 1) }} s</span>
+					<span class="spawn-timer">{{ $tr("Time to next spawn:") }} {{ precise(state.siege.timeRemaining, 1) }} {{ $tr("s") }}</span>
 					<br />
-					<span>Danger Level: {{ dangerValue }}</span>
+					<span>{{ $tr("Danger Level:") }} {{ dangerValue }}</span>
 				</div>
 				<div v-else>
-					<span>For now, you are safe.</span>
+					<span>{{ $tr("For now, you are safe.") }}</span>
 				</div>
 				<dots v-if="siegeDots.length" :dots="siegeDots" />
 			</div>

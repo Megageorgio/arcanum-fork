@@ -77,20 +77,20 @@ export default {
 	<div class="minions">
 		<filterbox v-model="filtered" :items="this.minions.items" :min-items="10" />
 
-		<div v-if="inExplore" class="warn-text">Cannot change active minions while adventuring</div>
+		<div v-if="inExplore" class="warn-text">{{ $tr("Cannot change active minions while adventuring") }}</div>
 		<div class="minion-title">
-			<span>Owned Minions: {{ minions.count + " / " + Math.floor(minions.max) }}</span>
-			<span>Minions Levels: {{ Math.floor(allies.used) + " / " + Math.floor(allies.max.value) }}</span>
+			<span>{{ $tr("Owned Minions:") }} {{ minions.count + " / " + Math.floor(minions.max) }}</span>
+			<span>{{ $tr("Minions Levels:") }} {{ Math.floor(allies.used) + " / " + Math.floor(allies.max.value) }}</span>
 		</div>
 
 		<div class="char-list">
 			<table>
 				<tr>
-					<th>Order</th>
-					<th>Creature</th>
-					<th class="num-align">Level</th>
-					<th class="num-align">Life & Barrier</th>
-					<th>Actions</th>
+					<th>{{ $tr("Order") }}</th>
+					<th>{{ $tr("Creature") }}</th>
+					<th class="num-align">{{ $tr("Level") }}</th>
+					<th class="num-align">{{ $tr("Life & Barrier") }}</th>
+					<th>{{ $tr("Actions") }}</th>
 				</tr>
 				<tr
 					class="char-row"
@@ -114,25 +114,25 @@ export default {
 						↓
 					</button>
 					<th><input class="fld-name" type="text" v-model="b.name" /></th>
-					<td class="num-align">Lvl.{{ b.level }}</td>
+					<td class="num-align">{{ $tr("Lvl.") }}{{ b.level }}</td>
 					<td class="num-align">
 						<div>{{ toNum(b.hp) }} / {{ toNum(b.hp.max) }}</div>
 						<div v-if="b.barrier.max > 0">{{ toNum(b.barrier) }} / {{ toNum(b.barrier.max) }}</div>
 					</td>
 
 					<td v-if="!b.alive">
-						<span>Dead</span>
+						<span>{{ $tr("Dead") }}</span>
 					</td>
 					<td v-else>
 						<button type="button" v-if="b.active" @click="toggleActive(b)" :disabled="inExplore">
-							Rest
+							{{ $tr("Rest") }}
 						</button>
 						<button
 							v-else
 							type="button"
 							@click="toggleActive(b)"
 							:disabled="inExplore || !allies.canAdd(b)">
-							Activate
+							{{ $tr("Activate") }}
 						</button>
 					</td>
 					<td v-if="!b.alive">
@@ -144,11 +144,11 @@ export default {
 							:key="r.id"
 							:disabled="!r.canUse()"
 							@click="useRez(r, b)">
-							{{ r.name }}
+							{{ $trName(r, r.name) }}
 						</button>
 					</td>
 					<td>
-						<confirm @confirm="dismiss(b)">{{ "Dismiss" }}</confirm>
+						<confirm @confirm="dismiss(b)">{{ $tr("Dismiss") }}</confirm>
 					</td>
 				</tr>
 			</table>

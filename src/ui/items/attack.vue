@@ -196,7 +196,7 @@ export default {
 		</div>
 		<div v-else>
 			<div v-if="percent">
-				<div>Chance to perform: {{ percent }}</div>
+				<div>{{ $tr("Chance to perform:") }} {{ percent }}</div>
 			</div>
 			<div
 				v-if="
@@ -211,63 +211,63 @@ export default {
 					attack.cure
 				">
 				<div v-if="attack.name && attack.name !== item.name">
-					<span>Name: </span><span>{{ attack.name.toString().toTitleCase() }}</span>
+					<span>{{ $tr("Name:") }} </span><span>{{ $trName(attack, attack.name.toString().toTitleCase()) }}</span>
 				</div>
-				<div v-if="attack.damagedesc && this.hideDmg">{{ attack.damagedesc }}</div>
+				<div v-if="attack.damagedesc && this.hideDmg">{{ $tr(attack.damagedesc) }}</div>
 				<div v-if="damage">
 					<div v-if="!this.hideDmg" class="damage">
-						Est. damage: {{ damage }}<span v-if="bonus">{{ bonus }}</span>
+						{{ $tr("Est. damage:") }} {{ damage }}<span v-if="bonus">{{ bonus }}</span>
 					</div>
-					<div v-if="attack.repeathits">Total hits: {{ attack.repeathits }}</div>
-					<div v-if="attack.kind">Damage Type: {{ attack.kind.toString().toTitleCase() }}</div>
-					<div v-if="potencyPrimary.length > 0">Primary Potencies: {{ potencyPrimary }}</div>
-					<div v-if="potencySecondary.length > 0">Secondary Potencies: {{ potencySecondary }}</div>
-					<div v-if="attack.leech">Returns {{ leech }} of damage as healing</div>
-					<div v-if="attack.nodefense">Ignores defense</div>
-					<div v-if="attack.unreflectable">Ignores retaliation effects</div>
-					<div v-if="hitBonus">Hit Bonus: {{ precise(hitBonus) }}</div>
+					<div v-if="attack.repeathits">{{ $tr("Total hits:") }} {{ attack.repeathits }}</div>
+					<div v-if="attack.kind">{{ $tr("Damage Type:") }} {{ $tr(attack.kind.toString().toTitleCase()) }}</div>
+					<div v-if="potencyPrimary.length > 0">{{ $tr("Primary Potencies:") }} {{ $trList(potencyPrimary) }}</div>
+					<div v-if="potencySecondary.length > 0">{{ $tr("Secondary Potencies:") }} {{ $trList(potencySecondary) }}</div>
+					<div v-if="attack.leech">{{ $tr("Returns") }} {{ leech }} {{ $tr("of damage as healing") }}</div>
+					<div v-if="attack.nodefense">{{ $tr("Ignores defense") }}</div>
+					<div v-if="attack.unreflectable">{{ $tr("Ignores retaliation effects") }}</div>
+					<div v-if="hitBonus">{{ $tr("Hit Bonus:") }} {{ precise(hitBonus) }}</div>
 				</div>
 
 				<div v-if="healing">
 					<div v-if="!this.hideDmg" class="damage">
-						Est. healing: {{ healing }}<span v-if="bonus">{{ bonus }}</span>
+						{{ $tr("Est. healing:") }} {{ healing }}<span v-if="bonus">{{ bonus }}</span>
 					</div>
-					<div v-if="potencyPrimary.length > 0">Primary Potencies: {{ potencyPrimary }}</div>
-					<div v-if="potencySecondary.length > 0">Secondary Potencies: {{ potencySecondary }}</div>
+					<div v-if="potencyPrimary.length > 0">{{ $tr("Primary Potencies:") }} {{ $trList(potencyPrimary) }}</div>
+					<div v-if="potencySecondary.length > 0">{{ $tr("Secondary Potencies:") }} {{ $trList(potencySecondary) }}</div>
 				</div>
 
 				<div v-if="restore">
 					<div v-if="!this.hideDmg" class="damage">
-						Est. restoration: {{ restore }}<span v-if="bonus">{{ bonus }}</span>
+						{{ $tr("Est. restoration:") }} {{ restore }}<span v-if="bonus">{{ bonus }}</span>
 					</div>
-					<div v-if="potencyPrimary.length > 0">Primary Potencies: {{ potencyPrimary }}</div>
-					<div v-if="potencySecondary.length > 0">Secondary Potencies: {{ potencySecondary }}</div>
+					<div v-if="potencyPrimary.length > 0">{{ $tr("Primary Potencies:") }} {{ $trList(potencyPrimary) }}</div>
+					<div v-if="potencySecondary.length > 0">{{ $tr("Secondary Potencies:") }} {{ $trList(potencySecondary) }}</div>
 				</div>
 
-				<div v-if="attack.nododge">Cannot be dodged</div>
-				<div v-if="attack.harmless">Cannot be dodged</div>
-				<div v-if="attack.cure">{{ cureeffects }}</div>
-				<div v-if="attack.targets || attack.targetspec">Targets: {{ calcTarget }}{{ maxTargets }}</div>
-				<div v-if="attack.only">Only Affects: {{ only }}</div>
+				<div v-if="attack.nododge">{{ $tr("Cannot be dodged") }}</div>
+				<div v-if="attack.harmless">{{ $tr("Cannot be dodged") }}</div>
+				<div v-if="attack.cure">{{ $trList(cureeffects) }}</div>
+				<div v-if="attack.targets || attack.targetspec">{{ $tr("Targets:") }} {{ $tr(calcTarget) }}{{ maxTargets }}</div>
+				<div v-if="attack.only">{{ $tr("Only Affects:") }} {{ $trList(only) }}</div>
 				<div v-if="attack.summon">
-					<div class="info-sect">Summons:</div>
+					<div class="info-sect">{{ $tr("Summons:") }}</div>
 					<summon :item="item" :smn="attack.summon" class="info-subsubsect" />
 				</div>
-				<div v-if="attack.result" class="info-sect">Results:</div>
+				<div v-if="attack.result" class="info-sect">{{ $tr("Results:") }}</div>
 				<info v-if="attack.result" :info="attack.result" :target="shortTarget" />
-				<div v-if="attack.acquire" class="info-sect">Produces:</div>
+				<div v-if="attack.acquire" class="info-sect">{{ $tr("Produces:") }}</div>
 				<info v-if="attack.acquire" :info="attack.acquire" :target="shortTarget" />
 			</div>
 
 			<div v-if="attack.hits">
 				<div v-for="(hit, idx) in attack.hits" :key="'hit-' + idx">
-					<div class="info-sect">Attack hit</div>
+					<div class="info-sect">{{ $tr("Attack hit") }}</div>
 					<attack :item="item" :atk="hit" :hideDmg="this.hideDmg" class="info-subsubsect" />
 				</div>
 			</div>
 
 			<div v-if="attack.dot">
-				<div class="info-sect">Applies</div>
+				<div class="info-sect">{{ $tr("Applies") }}</div>
 				<dot
 					:dot="attack.dot"
 					:item="attack"

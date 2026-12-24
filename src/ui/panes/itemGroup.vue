@@ -51,7 +51,7 @@ export default {
 <template>
 	<div v-if="shown.length > 0">
 		<div class="groupTitle separate" @click="isOpen = !isOpen">
-			<span>{{ group }}</span>
+			<span>{{ $tr(group) }}</span>
 			<span class="arrows">{{ isOpen ? "▼" : "▲" }}</span>
 		</div>
 		<div v-if="isOpen">
@@ -62,7 +62,7 @@ export default {
 				:key="it.id"
 				:class="resourceClass(it.id)"
 				@mouseenter.capture.stop="itemOver($event, it)">
-				<span class="item-name">{{ it.name }}</span>
+				<span class="item-name">{{ $trName(it, it.name) }}</span>
 				<span class="num-align">
 					{{
 						formatNumber(it.value.value > 0 ? Math.floor(it.value.value) : 0) +

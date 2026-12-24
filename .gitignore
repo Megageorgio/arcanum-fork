@@ -11,3 +11,5 @@ arcanum.zip
 .DS_Store
 pnpm-lock.yaml
 node_modules
+__pycache__/
+.scratch/
