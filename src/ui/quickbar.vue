@@ -1,7 +1,21 @@
 <script>
+import { ref } from "vue";
 import Game from "@/game";
 import { abbr } from "@/util/format";
 import Settings from "modules/settings";
+import { STORAGE_PREFIX } from "@/storageScope.js";
+
+// A browser preference, like the text size: the same for all characters and never part of a save.
+const storageKey = STORAGE_PREFIX + "arcanum.ui.quickbar";
+
+function initialHidden() {
+	try {
+		return globalThis.localStorage.getItem(storageKey) === "hidden";
+	} catch {
+		return false;
+	}
+}
+const barHidden = ref(initialHidden());
 
 /**
  * Bar for quick-use items.
@@ -14,6 +28,8 @@ export default {
 			clearing: false,
 			// whether the help of an empty bar is shown on a small screen.
 			open: Settings.getSubVar("quickbar", "open") === true,
+			// whether only the button which brings the bar back is shown. Number keys work either way.
+			hidden: barHidden,
 		};
 	},
 	watch: {
@@ -29,6 +45,16 @@ export default {
 		},
 		toggleOpen() {
 			this.open = Settings.setSubVar("quickbar", "open", !this.open);
+		},
+		toggleBar() {
+			this.hidden = !this.hidden;
+			// the bar must not come back with taps which clear slots.
+			this.clearing = false;
+			try {
+				globalThis.localStorage.setItem(storageKey, this.hidden ? "hidden" : "shown");
+			} catch {
+				// The bar still hides when storage is disabled.
+			}
 		},
 	},
 	computed: {
@@ -46,45 +72,61 @@ export default {
 </script>
 
 <template>
-	<div class="quickbar" :class="{ clearing }" v-if="hasItems">
-		<div
-			class="quickslot"
-			v-for="(it, i) in slots"
-			:key="i"
-			:class="['fill', it.item?.school ?? 'gray', it.item == null ? 'empty' : '']">
+	<div class="quickbar" :class="{ clearing, none: !hasItems, collapsed: hidden }">
+		<template v-if="!hidden && hasItems">
 			<div
-				v-if="it.item != null"
-				@click="press(it, i)"
-				@mouseenter.capture.stop="itemOver($event, it.item || it)"
-				class="container">
-				<div>{{ abbr(it) }}</div>
-				<div class="remove" :title="$tr('Clear slot')" @click.stop="bar.clear(i)" />
+				class="quickslot"
+				v-for="(it, i) in slots"
+				:key="i"
+				:class="['fill', it.item?.school ?? 'gray', it.item == null ? 'empty' : '']">
+				<div
+					v-if="it.item != null"
+					@click="press(it, i)"
+					@mouseenter.capture.stop="itemOver($event, it.item || it)"
+					class="container">
+					<div>{{ abbr(it) }}</div>
+					<div class="remove" :title="$tr('Clear slot')" @click.stop="bar.clear(i)" />
+				</div>
+				<div class="container" v-else>{{ i != 9 ? i + 1 : 0 }}</div>
 			</div>
-			<div class="container" v-else>{{ i != 9 ? i + 1 : 0 }}</div>
-		</div>
-		<button
-			type="button"
-			class="clear-mode"
-			:class="{ on: clearing }"
-			:aria-pressed="clearing"
-			:aria-label="$tr('Clear slots')"
-			:title="$tr('Clear slots')"
-			@click="clearing = !clearing">
-			X
-		</button>
-	</div>
-	<div class="quickbar none" v-else>
-		<p class="info-text keys">
-			{{ $tr("Roll-over Item and hold {Shift} + {Number} to assign quickslot.") }}<br />
-			{{ $tr("Press {Number} again to use quickslot Item.") }}
-		</p>
-		<div class="touch">
-			<button type="button" class="open-help" data-inspect-pass :aria-expanded="open" @click="toggleOpen">
-				{{ $tr("Quick slots are empty") }} {{ open ? "▼" : "▶" }}
-			</button>
-			<p class="info-text" v-if="open">
-				{{ $tr("Press ? above and choose an action or an item. Its card has buttons for the quick slots.") }}
+		</template>
+		<template v-else-if="!hidden">
+			<p class="info-text keys">
+				{{ $tr("Roll-over Item and hold Shift + Number to assign quickslot.") }}<br />
+				{{ $tr("Press Number again to use quickslot Item.") }}
 			</p>
+			<div class="touch">
+				<button type="button" class="open-help" data-inspect-pass :aria-expanded="open" @click="toggleOpen">
+					{{ $tr("Quick slots are empty") }} {{ open ? "▼" : "▶" }}
+				</button>
+				<p class="info-text" v-if="open">
+					{{ $tr("Press ? above and choose an action or an item. Its card has buttons for the quick slots.") }}
+				</p>
+			</div>
+		</template>
+		<div class="controls">
+			<button
+				v-if="hasItems && !hidden"
+				type="button"
+				class="clear-mode"
+				:class="{ on: clearing }"
+				:aria-pressed="clearing"
+				:aria-label="$tr('Clear slots')"
+				:title="$tr('Clear slots')"
+				@click="clearing = !clearing">
+				X
+			</button>
+			<!-- the same button in both states, so it keeps the keyboard focus -->
+			<button
+				type="button"
+				class="toggle-bar"
+				data-inspect-pass
+				:aria-expanded="!hidden"
+				:aria-label="$tr(hidden ? 'Show quick slots' : 'Hide quick slots')"
+				:title="hidden ? null : $tr('Hide quick slots')"
+				@click="toggleBar">
+				{{ $tr(hidden ? "Show quick slots" : "Hide") }}
+			</button>
 		</div>
 	</div>
 </template>
@@ -99,9 +141,28 @@ export default {
 	z-index: 50;
 	margin: 0;
 }
+/* only the button is left, the game gets the rest of the height */
+.quickbar.collapsed {
+	flex-basis: auto;
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+.controls {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	margin-left: auto;
+}
+
+.toggle-bar {
+	margin: 0 0 0 var(--sm-gap);
+	white-space: nowrap;
+}
+
 .quickslot {
-	/* all ten fit into a narrow window */
-	min-width: min(2em, calc(10% - 2 * var(--sm-gap)));
+	/* all ten fit into a narrow window, with the button beside them */
+	min-width: min(2em, calc((100% - 5.5rem) / 10 - 2 * var(--sm-gap)));
 	min-height: 2em;
 	cursor: pointer;
 	text-transform: capitalize;
@@ -181,7 +242,7 @@ export default {
 	}
 
 	.quickbar.none {
-		display: block;
+		flex-wrap: nowrap;
 	}
 
 	.keys {
@@ -190,6 +251,12 @@ export default {
 
 	.touch {
 		display: block;
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.quickbar.none .controls {
+		align-self: flex-start;
 	}
 
 	.open-help {
@@ -205,7 +272,7 @@ export default {
 
 	.quickslot {
 		display: flex;
-		flex: 0 0 calc((100% - 44px) / 5 - 0.5em);
+		flex: 0 0 calc((100% - 44px - 5rem) / 5 - 0.5em);
 		min-width: 44px;
 		min-height: 44px;
 		margin: var(--tiny-gap);
@@ -227,7 +294,7 @@ export default {
 		display: block;
 		flex: 0 0 44px;
 		min-height: 44px;
-		margin: var(--tiny-gap) 0 var(--tiny-gap) auto;
+		margin: var(--tiny-gap) 0;
 	}
 
 	.info-text {

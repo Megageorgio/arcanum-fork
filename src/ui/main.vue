@@ -734,6 +734,11 @@ div.bot-bar {
 	padding: var(--md-gap);
 }
 
+/* the height of the hidden bar goes to the game */
+.full:has(> .bot-bar.collapsed) .game-main {
+	max-height: none;
+}
+
 span.load-message {
 	padding: var(--md-gap) var(--md-gap) var(--md-gap);
 }

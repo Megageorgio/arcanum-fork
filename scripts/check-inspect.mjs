@@ -286,6 +286,64 @@ try {
     Game.state.bars.active.slots.forEach((_, i) => Game.state.bars.active.clear(i));
     assert.match(await render(Quickbar, { bars: Game.state.bars }), /open-help/);
 
+    // --- hiding the whole bar: a browser preference which touches neither the slots nor the settings of the character
+    const barView = component => {
+        const view = reactive({ ...component.data(), bar: bars.active, emit: (...a) => emitted.push(a) });
+        for (const name in component.methods) view[name] = component.methods[name];
+        return view;
+    };
+    const barHtml = component => render(component, { bars });
+    const slotIds = () => bars.active.slots.map(s => s.item?.id ?? null);
+    const settings = JSON.stringify(Settings);
+    emitted.length = used.length = 0;
+    let view = barView(Quickbar);
+    assert.equal(view.hidden, false, 'shown at first and when storage is blocked');
+    let html = await barHtml(Quickbar);
+    assert.match(html, /open-help/);
+    assert.match(html, /class="toggle-bar"[^>]*aria-expanded="true"[^>]*aria-label="Hide quick slots"[^>]*>\s*Hide\s*</);
+    assert.doesNotMatch(html, /[{}]/, 'no markers in the hint');
+    view.toggleBar();
+    html = await barHtml(Quickbar);
+    assert.match(html, /class="toggle-bar"[^>]*aria-expanded="false"[^>]*aria-label="Show quick slots"[^>]*>\s*Show quick slots\s*</);
+    assert.equal(html.match(/<button/g).length, 1, 'an empty bar leaves only the button which brings it back');
+    assert.doesNotMatch(html, /info-text|quickslot/);
+    view.toggleBar();
+    assert.match(await barHtml(Quickbar), /open-help/, 'works without storage');
+
+    actions.toggleSlot(task, 1);
+    actions.toggleSlot(danger, 2);
+    actions.toggleSlot(other, 0);
+    const assigned = slotIds();
+    assert.deepEqual(assigned.filter(Boolean), ['clean stables', 'danger', 'chores']);
+    const prefs = new Map([['save', 'untouched']]);
+    globalThis.localStorage.getItem = k => prefs.get(k) ?? null;
+    globalThis.localStorage.setItem = (k, v) => prefs.set(k, v);
+    view.clearing = true;
+    view.toggleBar();
+    assert.equal(view.clearing, false, 'taps do not clear slots after the bar is hidden');
+    html = await barHtml(Quickbar);
+    assert.equal(html.match(/<button/g).length, 1);
+    assert.doesNotMatch(html, /quickslot|clear-mode/);
+    assert.deepEqual(slotIds(), assigned, 'the slots stay');
+    digit(1);
+    assert.deepEqual(used, ['clean stables'], 'number keys work while the bar is hidden');
+    assert.deepEqual([...prefs], [['save', 'untouched'], ['arcanum.ui.quickbar', 'hidden']]);
+
+    const Reloaded = await load('/src/ui/quickbar.vue?check=reload'); // a new copy of the module, as after a reload
+    assert.notEqual(Reloaded, Quickbar);
+    view = barView(Reloaded);
+    assert.equal(view.hidden, true, 'remembered');
+    assert.doesNotMatch(await barHtml(Reloaded), /quickslot/);
+    view.toggleBar();
+    html = await barHtml(Reloaded);
+    assert.equal(html.match(/class="[^"]*\bquickslot\b/g).length, 10);
+    assert.match(html, /clear-mode/);
+    assert.deepEqual(slotIds(), assigned);
+    assert.equal(barView(await load('/src/ui/quickbar.vue?check=shown')).hidden, false);
+    assert.deepEqual([...prefs], [['save', 'untouched'], ['arcanum.ui.quickbar', 'shown']]);
+    assert.equal(JSON.stringify(Settings), settings);
+    assert.deepEqual([emitted, used], [[], ['clean stables']], 'hiding uses nothing');
+
     const marks = { goals: { includes: () => false }, hobbies: { includes: () => true } };
     Game.state.getData = Game.getData = id => marks[id] ?? { locked: true, canUse: false, running: false, canRun: () => true };
     const running = await render(await load('/src/ui/panes/running.vue'), {
@@ -313,4 +371,4 @@ try {
     Object.assign(console, { log, warn });
     await server.close();
 }
-console.log('OK: quick slots and warnings, favourites, inspect mode, pinned card, fast-forward time');
+console.log('OK: quick slots and warnings, hiding the bar, favourites, inspect mode, pinned card, fast-forward time');

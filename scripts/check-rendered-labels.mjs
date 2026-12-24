@@ -16,7 +16,7 @@ try {
     const pinned = page.locator('.item-popup.pinned');
     const selected = ['.statbar .name', '.rsrc .item-name', '.category-label', '.top-bar button',
         '.menu-item', '.groupTitle > span:first-child', '.settings label', '.log-view .checks label', '.main-tasks .div-hs', '.player-view .section-header', '.player-view .slotpick strong',
-        '.settings .menu-content button', '.log-view .top-span > button', '.quickbar .info-text', '.quickbar .open-help',
+        '.settings .menu-content button', '.log-view .top-span > button', '.quickbar .info-text', '.quickbar .open-help', '.quickbar .toggle-bar',
         '.item-popup .item-name', '.item-popup .info-sect', '.item-actions .label', '.item-actions .favourite',
         '.res-strip .cell-name', '.res-strip .note', '.res-strip .group-name', '.res-strip .row-name', '.res-strip .row-amount small'];
     // The lang attribute changes before the labels do. Wait until their text and places stay the same for several frames.
@@ -155,8 +155,99 @@ try {
     await gold.filter({ hasNotText: '0/5' }).waitFor();
     assert.equal(await gold.innerText(), '2/5');
     assert.match(await cell.innerText(), /2$/);
+
+    // Hiding the bar of quick slots: empty and filled, on all sizes, after a reload.
+    const toggleBar = page.locator('.quickbar .toggle-bar');
+    const slots = page.locator('.quickbar .quickslot');
+    const height = selector => page.locator(selector).evaluate(el => el.getBoundingClientRect().height);
+    const hideBar = async () => {
+        assert.equal(await toggleBar.getAttribute('aria-expanded'), 'true');
+        assert.equal(await toggleBar.getAttribute('aria-label'), 'Скрыть быстрые ячейки');
+        const [bar, main] = [await height('.quickbar'), await height('.game-main')];
+        await toggleBar.click();
+        await page.locator('.quickbar .toggle-bar[aria-expanded="false"]').waitFor();
+        assert.equal(await toggleBar.innerText(), 'Показать быстрые ячейки');
+        assert.equal(await page.locator('.quickbar button').count(), 1);
+        const freed = bar - await height('.quickbar');
+        assert.ok(freed > 0, `the bar takes less height: ${freed}`);
+        assert.ok(await height('.game-main') - main >= freed - 1, 'the game gets this height');
+    };
+    // From the keyboard. The button stays the same element and keeps the focus.
+    const showBar = async () => {
+        await toggleBar.focus();
+        await page.keyboard.press('Enter');
+        await page.locator('.quickbar .toggle-bar[aria-expanded="true"]').waitFor();
+        assert.ok(await toggleBar.evaluate(el => el === document.activeElement));
+    };
+    const fits = async size => {
+        const wide = await page.evaluate(() => ['html', '.full', '.quickbar'].map(s => document.querySelector(s))
+            .filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className || el.tagName));
+        assert.deepEqual(wide, [], `horizontal scroll: ${size}`);
+        const box = await toggleBar.boundingBox();
+        assert.ok(box.x >= 0 && box.x + box.width <= page.viewportSize().width + 1, `button on the screen: ${size}`);
+        if (page.viewportSize().width <= 800) assert.ok(box.width >= 44 && box.height >= 44, `touch target: ${size}`);
+    };
+    const everySize = async () => {
+        for (const [width, tall] of [[390, 844], [1024, 768], [1440, 900]]) {
+            await page.setViewportSize({ width, height: tall });
+            for (const scale of ['', '130%']) {
+                await page.evaluate(s => { document.documentElement.style.fontSize = s; }, scale);
+                for (const lang of ['en', 'ru']) {
+                    await language(lang);
+                    await fits(`${width} ${scale} ${lang}`);
+                }
+                await hideBar();
+                for (const lang of ['en', 'ru']) {
+                    await language(lang);
+                    await fits(`${width} ${scale} ${lang}, hidden`);
+                }
+                await showBar();
+            }
+        }
+        await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+    };
+    await everySize();
+    assert.match((await compare())['.quickbar .info-text'][0], /Shift \+ цифру/);
+    await hideBar();
+    await compare();
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await toggleBar.waitFor();
+    assert.equal(await toggleBar.getAttribute('aria-expanded'), 'false', 'remembered');
+    // The open tab is stored only together with other settings, so the character tab may open again.
+    await page.locator('.menu-item > span').first().click();
+    await task.waitFor();
+    await inspect.click();
+    await pinned.waitFor();
+    await showBar(); // also while inspecting
+    await task.click();
+    await card.locator('.item-actions .slots button').nth(2).click();
+    await closeCard();
+    assert.equal(await slots.count(), 10);
+    const filled = await slots.nth(2).innerText();
+    assert.match(filled, /\p{L}/u);
+    const owned = await gold.innerText();
+    await everySize();
+    assert.equal(await slots.nth(2).innerText(), filled);
+    assert.equal(await gold.innerText(), owned, 'hiding uses nothing');
+
+    // Hiding the bar also ends the mode in which taps clear slots.
+    await page.setViewportSize({ width: 390, height: 844 });
+    const clearMode = page.locator('.quickbar .clear-mode');
+    await clearMode.click();
+    assert.equal(await clearMode.getAttribute('aria-pressed'), 'true');
+    await hideBar();
+    await showBar();
+    assert.equal(await clearMode.getAttribute('aria-pressed'), 'false');
+    await hideBar();
+    await page.locator('.top-bar .load-opts button').first().click();
+    await page.waitForFunction(() => Object.keys(localStorage).some(k => k.includes('chars/') && localStorage[k].includes('[null,null,"cleanstables"')));
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await toggleBar.waitFor();
+    assert.equal(await toggleBar.getAttribute('aria-expanded'), 'false');
+    await showBar();
+    assert.equal(await slots.nth(2).innerText(), filled, 'the slot is still there after a reload');
     assert.deepEqual(errors, []);
-    console.log('OK: inspecting without use, pinned card, resource strip and list');
+    console.log('OK: inspecting without use, pinned card, resource strip and list, hiding the bar of quick slots');
 } finally {
     await browser?.close();
     await new Promise(resolve => server.httpServer.close(resolve));
