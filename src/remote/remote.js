@@ -13,15 +13,8 @@ window.firebase = firebase;
  */
 const USER_SAVES = "usersaves";
 
-const Config = {
-	apiKey: "AIzaSyDa2Qj2VQvTzhG0MwzxS-IhQy9LYpCgrRM",
-	authDomain: "theory-of-magic-49589.firebaseapp.com",
-	databaseURL: "https://theory-of-magic-49589.firebaseio.com",
-	projectId: "theory-of-magic-49589",
-	storageBucket: "theory-of-magic-49589.appspot.com",
-	messagingSenderId: "347528879664",
-	appId: "1:347528879664:web:1ba41f1286d54923e317f5",
-};
+// Optional legacy Firebase client. Pages uses local saves only.
+const Config = import.meta.env.VITE_FIREBASE_CONFIG;
 
 /**
  * Remote management using Google Firebase.
@@ -35,7 +28,7 @@ export const FBRemote = {
 	},
 
 	init() {
-		firebase.initializeApp(Config);
+		firebase.initializeApp(JSON.parse(Config));
 		this.auth = firebase.auth();
 
 		this.auth.onAuthStateChanged(user => {
@@ -132,4 +125,4 @@ export const FBRemote = {
 	},
 };
 
-FBRemote.init();
+if (Config) FBRemote.init();
