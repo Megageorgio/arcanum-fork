@@ -475,6 +475,113 @@ try {
     storageWorks = true;
     delete globalThis.document;
 
+    // --- hidden panels: a preference of the browser which only changes the view
+    const PANELS_KEY = 'arcanum.ui.hiddenPanels';
+    const { PANELS, panels, setPanel, showAllPanels, allShown } = await load('/src/ui/panels/panels.js');
+    const panelIds = Object.keys(PANELS);
+    const reloaded = async tag => copy((await load(`/src/ui/panels/panels.js?check=${tag}`)).panels); // a new copy of the module, as after a reload
+    const everything = { resources: true, vitals: true, log: true, strip: true };
+    assert.equal(storage.has(PANELS_KEY), false);
+    assert.deepEqual(copy(panels), everything, 'everything is shown at first');
+    for (const id of panelIds) {
+        setPanel(id, false);
+        assert.deepEqual(copy(panels), { ...everything, [id]: false }, 'each panel on its own');
+        assert.deepEqual(await reloaded(id), { ...everything, [id]: false }, 'remembered at once');
+        assert.equal(allShown(), false);
+        setPanel(id, true);
+    }
+    assert.ok(allShown());
+    setPanel('quickbar', false);
+    assert.deepEqual(copy(panels), everything, 'only known panels');
+    storage.set(PANELS_KEY, '{"log":0} nothing log');
+    assert.deepEqual(await reloaded('damaged'), { ...everything, log: false });
+    storageWorks = false;
+    assert.deepEqual(await reloaded('blocked'), everything);
+    setPanel('log', false);
+    assert.equal(panels.log, false, 'works without storage');
+    showAllPanels();
+    assert.deepEqual(copy(panels), everything);
+    storageWorks = true;
+
+    // the views themselves, with the real translations. The narrow strip needs a narrow screen.
+    globalThis.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
+    const view = async (file, props) => {
+        const def = (await load(file)).default;
+        // the bars use "this" in their template, which the server build does not have.
+        const components = { ...def.components, ...(def.components?.progbar && { progbar: { ssrRender() {} } }) };
+        return renderToString(createSSRApp({ ...def, components }, props).mixin(globalMixin));
+    };
+    const views = async () => ({
+        list: await view('/src/ui/panes/resources.vue', { items: Game.state.resources.slice() }),
+        vitals: await view('/src/ui/panes/vitals.vue', { state: Game.state }),
+        log: await view('/src/ui/outlog.vue'),
+    });
+    /** Whether the element with this class is there, and whether it is shown. */
+    const state = (html, name) => {
+        const tag = new RegExp(`<div[^>]*class="(?:[^"]* )?${name}(?: [^"]*)?"[^>]*>`).exec(html)?.[0];
+        return tag ? (/display:\s*none/.test(tag) ? 'hidden' : 'shown') : 'absent';
+    };
+    const layout = html => ({
+        resources: state(html.list, 'res-list'), strip: state(html.list, 'res-strip'), bars: state(html.vitals, 'statbars'),
+        vitals: state(html.vitals, 'vitals'), stop: state(html.vitals, 'separate-run'), tasks: state(html.vitals, 'running'), log: state(html.log, 'log-view'),
+    });
+    const usual = { resources: 'shown', strip: 'shown', bars: 'shown', vitals: 'shown', stop: 'shown', tasks: 'shown', log: 'shown' };
+    // the settings are the same as in the game, whichever views were opened before.
+    const usualViews = await views();
+    assert.deepEqual(layout(usualViews), usual);
+    assert.ok(!usualViews.vitals.includes('run-only'));
+    // in development a comment beside the root element would make it a fragment, and hiding single entries needs the element.
+    assert.match(usualViews.vitals, /^<div/);
+    const [gameBefore, settingsBefore, logBefore] = [JSON.stringify(Game.state), JSON.stringify(Settings.vars), Game.log.items.length];
+    const saves = () => [...storage].filter(([k]) => k !== PANELS_KEY);
+    const savesBefore = copy(saves());
+    const changes = { resources: { resources: 'hidden' }, vitals: { bars: 'hidden' }, log: { log: 'hidden' }, strip: { strip: 'absent' } };
+    for (const id of panelIds) {
+        setPanel(id, false);
+        assert.deepEqual(layout(await views()), { ...usual, ...changes[id] }, id);
+        setPanel(id, true);
+    }
+    for (const id of panelIds) setPanel(id, false);
+    const bareViews = await views();
+    assert.deepEqual(layout(bareViews), Object.assign({}, usual, ...Object.values(changes)), 'running tasks and their buttons always stay');
+    assert.match(bareViews.vitals, /class="[^"]*run-only/);
+    assert.match(text(bareViews.vitals), /Stop All/);
+    // hidden is not removed, and new messages still arrive.
+    assert.equal(text(bareViews.log), text(usualViews.log));
+    Game.log.log('panel check', 'written while hidden', LogTypes.event);
+    assert.equal(Game.log.items.length, logBefore + 1);
+    assert.match(await view('/src/ui/outlog.vue'), /written while hidden/);
+    assert.equal(JSON.stringify(Game.state), gameBefore, 'the game does not change');
+    assert.equal(JSON.stringify(Settings.vars), settingsBefore, 'filters, pins and groups do not change');
+    assert.deepEqual(copy(saves()), savesBefore, 'saves do not change');
+
+    // the room of hidden panels goes to the section.
+    const { panelClass } = (await load('/src/ui/main.vue')).default.computed;
+    const classes = () => Object.entries(panelClass.call({ panels })).filter(([, on]) => on).map(([name]) => name);
+    assert.deepEqual(classes(), ['no-vitals', 'fewer', 'bare']);
+    setPanel('vitals', true);
+    assert.deepEqual(classes(), ['fewer']);
+
+    // the choices in the settings.
+    const choices = async lang => {
+        setLanguage(lang);
+        const html = await view('/src/ui/panels/panelSettings.vue');
+        return {
+            names: [...html.matchAll(/<label for="([^"]*)"[^>]*>([^<]*)<\/label>\s*<input[^>]*id="([^"]*)"/g)].map(([, a, name, b]) => { assert.equal(a, b); return name; }),
+            on: [...html.matchAll(/<input[^>]*>/g)].map(([tag]) => / checked/.test(tag)),
+            reset: !/<button[^>]* disabled/.test(html), button: /<button[^>]*>([^<]*)</.exec(html)[1].trim(),
+        };
+    };
+    assert.deepEqual(await choices('en'), { names: ['Resources', 'Vitals', 'Log', 'Top row on narrow screens'], on: [false, true, false, false], reset: true, button: 'Show all panels' });
+    assert.deepEqual(await choices('ru'), { names: ['Ресурсы', 'Показатели', 'Журнал', 'Верхняя строка на узком экране'], on: [false, true, false, false], reset: true, button: 'Показать все панели' });
+    showAllPanels();
+    const back = await choices('en');
+    assert.deepEqual([back.on, back.reset], [[true, true, true, true], false]);
+    assert.deepEqual(classes(), []);
+    assert.deepEqual(await reloaded('restored'), everything);
+    assert.deepEqual(layout(await views()), usual);
+    delete globalThis.matchMedia;
+
     // --- long Russian words
     const { hyphenate } = await load('/src/ui/discoveries/hyphenate.js');
     const parts = hyphenate('Самосовершенствование').split('\u00AD');
@@ -491,6 +598,6 @@ try {
     Object.assign(console, output);
     await server.close();
 }
-console.log('OK: new marks, marks in lists, log links, recap data, reload, characters, furniture sorting, log filters, text size, hyphens');
+console.log('OK: new marks, marks in lists, log links, recap data, reload, characters, furniture sorting, log filters, text size, hidden panels, hyphens');
 console.log(`OK: glossary EN/RU, ${glossary.articles} articles, ${glossary.paragraphs} paragraphs`);
 process.exit(0);

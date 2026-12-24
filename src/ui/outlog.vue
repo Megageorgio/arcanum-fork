@@ -4,6 +4,7 @@ import Game from "@/game";
 import Settings from "modules/settings";
 import { goTo, sectionTitle, targetOf } from "@/ui/discoveries/store.js";
 import Recap from "@/ui/discoveries/recap.vue";
+import { panels } from "@/ui/panels/panels.js";
 
 /** Settings key. The types which are turned off are stored, so a new type is visible at first. */
 const LOG = "log";
@@ -26,6 +27,7 @@ export default {
 			filter: filter,
 			showOptions: false,
 			showRecap: false,
+			panels,
 
 			/**
 			 * @property {string[]} exclude - types to exclude.
@@ -73,7 +75,7 @@ export default {
 </script>
 
 <template>
-	<div class="log-view">
+	<div class="log-view" v-show="panels.log">
 		<div class="top-span">
 			<button type="button" class="inline btn-sm" @click="clearLog">{{ $tr("Clear") }}</button>
 			<button type="button" class="inline btn-sm" data-inspect-pass @click="showRecap = true">

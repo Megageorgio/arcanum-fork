@@ -5,6 +5,7 @@ import { formatNumber } from "@/util/format";
 import { ResourceText } from "@/visuals/resourceHints.js";
 import { Inspect } from "@/ui/inspect/inspect.js";
 import { textScale } from "@/ui/discoveries/textScale.js";
+import { panels } from "@/ui/panels/panels.js";
 import { isFull } from "./limits.js";
 import { MAX_PINS, loadPins, togglePin } from "./pins.js";
 
@@ -39,6 +40,7 @@ export default {
 		return {
 			narrow: false,
 			open: false,
+			panels,
 			pins: loadPins(Game.state.pid),
 		};
 	},
@@ -58,6 +60,12 @@ export default {
 	},
 	beforeUnmount() {
 		this.media?.removeEventListener("change", this.onMedia);
+	},
+	watch: {
+		// the list must not come back open above the game.
+		"panels.strip"() {
+			this.open = false;
+		},
 	},
 	computed: {
 		vitals() {
@@ -137,7 +145,7 @@ export default {
 </script>
 
 <template>
-	<div class="res-strip" v-if="narrow" @keydown.esc="close">
+	<div class="res-strip" v-if="narrow && panels.strip" @keydown.esc="close">
 		<div class="cells" @click="toggle">
 			<div
 				class="cell"

@@ -616,5 +616,12 @@
   "stopped": "остановлено",
   "Latest discoveries": "Последние открытия",
   "Note for this character": "Заметка для этого персонажа",
-  "Text size": "Размер текста"
+  "Text size": "Размер текста",
+  "Panels": "Панели",
+  "Resources": "Ресурсы",
+  "Vitals": "Показатели",
+  "Log": "Журнал",
+  "Top row on narrow screens": "Верхняя строка на узком экране",
+  "Hiding a panel clears nothing. Without vitals, current activities stay below the open section.": "При скрытии ничего не стирается. Без показателей текущие занятия остаются под открытым разделом.",
+  "Show all panels": "Показать все панели"
 }

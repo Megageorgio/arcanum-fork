@@ -4,6 +4,7 @@ import Settings from "modules/settings";
 
 import ItemGroup from "ui/panes/itemGroup.vue";
 import ResourceStrip from "@/ui/resources/resourceStrip.vue";
+import { panels } from "@/ui/panels/panels.js";
 
 export default {
 	/**
@@ -22,6 +23,7 @@ export default {
 			 */
 			groups: null,
 			hide: ops.hide,
+			panels,
 		};
 	},
 	components: {
@@ -58,7 +60,7 @@ export default {
 
 <template>
 	<resourceStrip :items="items" :hide="hide" />
-	<div class="res-list" ref="hidables">
+	<div class="res-list" ref="hidables" v-show="panels.resources">
 		<div class="config">
 			<button
 				type="button"

@@ -2,6 +2,7 @@
 import { hintsEnabled, setHintsEnabled } from "@/visuals/resourceHints.js";
 import { TEXT_SCALES, setTextScale, textScale } from "@/ui/discoveries/textScale.js";
 import Recap from "@/ui/discoveries/recap.vue";
+import PanelSettings from "@/ui/panels/panelSettings.vue";
 import Settings from "modules/settings";
 import { centerX } from "@/ui/popups/popups";
 import tasks from "ui/sections/tasks.vue";
@@ -21,6 +22,7 @@ export default {
 		resources,
 		tasks,
 		recap: Recap,
+		"panel-settings": PanelSettings,
 	},
 	emits: ["close-settings"],
 
@@ -206,6 +208,7 @@ export default {
 						{{ $tr("Periodically save game to storage. Game is saved to Browser storage by default.") }}
 					</div>
 				</div>
+				<panel-settings />
 				<!-- the log has the same button, but on narrow screens it is far away -->
 				<div>
 					<button type="button" @click="showRecap = true">{{ $tr("Where I left off") }}</button>

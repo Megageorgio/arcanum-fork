@@ -9,6 +9,7 @@ import UIMixin from "@/ui/uiMixin";
 import ItemBase from "@/ui/itemsBase";
 import BackgroundSpecials from "@/ui/panes/backgroundSpecials";
 import { RollOver } from "ui/popups/itemPopup.vue";
+import { panels } from "@/ui/panels/panels.js";
 
 /**
  * Player vital bars.
@@ -27,6 +28,7 @@ export default {
 
 		return {
 			hide: ops.hide,
+			panels,
 		};
 	},
 	computed: {
@@ -122,9 +124,9 @@ export default {
 </script>
 
 <template>
-	<div class="vitals">
-		<running :runner="state.runner" />
-		<div class="config">
+	<div class="vitals" :class="{ 'run-only': !panels.vitals }">
+		<running class="run" :runner="state.runner" />
+		<div class="config" v-show="panels.vitals">
 			<button
 				type="button"
 				ref="btnHides"
@@ -132,7 +134,7 @@ export default {
 				@mouseenter.capture.stop="itemOver($event, hideTip)"></button>
 		</div>
 		<!-- anything not a table is a headache -->
-		<div class="statbars" :style="getStyle">
+		<div class="statbars" v-show="panels.vitals" :style="getStyle">
 			<div class="category-label">{{ $tr("Body") }}</div>
 			<div class="hidable statbar" data-key="hp" v-show="show(hp)" :class="vitalClass('hp')">
 				<span class="name"><ResourceText resource="hp" :text='$tr("life")' /></span>
@@ -282,6 +284,42 @@ export default {
 .compact .vitals {
 	font-size: 0.9em;
 	width: 18rem;
+}
+
+/* without the bars, the running tasks stay as a low row: see .no-vitals in main.vue */
+.vitals.run-only {
+	width: auto;
+}
+
+.run-only .run {
+	display: flex;
+	flex-flow: row wrap;
+	align-items: flex-start;
+}
+
+.run-only .run :deep(.separate-run) {
+	flex: 0 1 auto;
+}
+
+/* equal columns: a changing percentage must not move the buttons */
+.run-only .run :deep(.running) {
+	flex: 1 1 16rem;
+	min-width: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+
+/* on narrow screens the whole page scrolls instead */
+@media not all and (max-width: 800px) {
+	/* the row grows upwards, so its buttons keep to the bottom edge, which does not move */
+	.run-only .run {
+		flex-wrap: wrap-reverse;
+	}
+
+	.run-only .run :deep(.running) {
+		max-height: 25vh;
+		overflow-y: auto;
+	}
 }
 
 .category-label {

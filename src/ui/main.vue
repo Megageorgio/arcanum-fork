@@ -18,6 +18,7 @@ import { Inspect, TEXT_FIELDS, listenInspect, startInspect, stopInspect } from "
 import { timeLeftText } from "@/ui/inspect/fastForward.js";
 
 import LogView from "@/ui/outlog.vue";
+import { panels } from "@/ui/panels/panels.js";
 
 import Settings from "modules/settings";
 import Cheats from "@/debug/cheats";
@@ -90,6 +91,7 @@ export default {
 			// copy of the setting: settings themselves are not reactive.
 			speedupFactor: Settings.get("speedupFactor"),
 			inspect: Inspect,
+			panels,
 		};
 	},
 
@@ -503,6 +505,15 @@ export default {
 				backgroundColor: Game.isInTurboMode.value ? "green" : "",
 			};
 		},
+		/** Hidden panels give their room to the section. */
+		panelClass() {
+			const { resources, vitals, log } = this.panels;
+			return {
+				"no-vitals": !vitals,
+				fewer: !resources || !vitals || !log,
+				bare: !resources && !vitals && !log,
+			};
+		},
 		playerDots() {
 			return this.state.player.dots.filter(dot => !dot.siege);
 		},
@@ -556,7 +567,7 @@ export default {
 		<span class="load-message" v-if="displayError">
 			{{ $tr("Please try refreshing the page few times. If problem persists, you can seek help through Discord.") }}
 		</span>
-		<div v-if="state" class="game-main">
+		<div v-if="state" class="game-main" :class="panelClass">
 			<resources :items="mergedresources" />
 			<vue-menu class="game-mid" :items="menuItems" v-model="section">
 				<template #sect_main>
@@ -737,6 +748,47 @@ div.bot-bar {
 /* the height of the hidden bar goes to the game */
 .full:has(> .bot-bar.collapsed) .game-main {
 	max-height: none;
+}
+
+/* without vitals the running tasks are a low row under the section, between the other two columns */
+@media not all and (max-width: 800px) {
+	div.full div.game-main.no-vitals {
+		display: grid;
+		grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr) auto;
+	}
+
+	.no-vitals > :deep(.res-list) {
+		grid-area: 1 / 1 / 3 / 2;
+	}
+
+	.no-vitals > .game-mid {
+		grid-area: 1 / 2 / 2 / 3;
+	}
+
+	.no-vitals > .vitals {
+		grid-area: 2 / 2 / 3 / 3;
+		border-top: 1px solid var(--separator-color);
+		border-left: 1px solid var(--separator-color);
+		border-right: 1px solid var(--separator-color);
+	}
+
+	.no-vitals > .log-view {
+		grid-area: 1 / 3 / 3 / 4;
+		width: clamp(8em, 20vw, 14em);
+	}
+}
+
+/* stacked panels: the section takes the height which is left */
+@media (max-width: 800px) {
+	div.full div.game-main.fewer > div.game-mid {
+		flex-grow: 1;
+	}
+
+	div.full div.game-main.bare > div.game-mid {
+		flex: 1 1 0;
+		height: auto;
+		min-height: 60%;
+	}
 }
 
 span.load-message {
