@@ -1,3 +1,11 @@
+# Arcanum: Theory of Magic — RU / EN
+
+**[Играть на GitHub Pages](https://megageorgio.github.io/arcanum-ru/)** · [Русификация](docs/localization-ru.md) · [Исправления и аудит](docs/testing-audit-ru.md)
+
+Независимый форк [Arcanum Testing](https://gitlab.com/arcanumtesting/arcanum), версия 0.12.13.1. Выберите **Русский** в верхней панели. Для переноса прогресса с GitLab сначала экспортируйте сохранения на исходном сайте. Обновления из ветки `main` автоматически публикуются по адресу `/arcanum-ru/`.
+
+Original game by Justin Lacy and [contributors](CONTRIBUTORS), distributed under the [MIT license](LICENSE).
+
 # To play or modify the game
 
 Check out this [guide](https://discord.com/channels/622495527485046805/625963167817793566) on discord for instructions on how to get the game running locally, or use the following guide below.

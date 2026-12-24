@@ -1,3 +1,4 @@
+import { STORAGE_PREFIX } from "../../storageScope.js";
 const HALL_STORE = "hall";
 const CHAR_STORE = "chars";
 
@@ -19,7 +20,7 @@ const createStore = (db, storeName) => {
 
 const openDb = () => {
 	return new Promise((res, rej) => {
-		const openRequest = window.indexedDB.open("arcanum", DB_VERSION);
+		const openRequest = window.indexedDB.open(STORAGE_PREFIX + "arcanum", DB_VERSION);
 		openRequest.onerror = e => {
 			console.warn(`IndexDB failed to open database`);
 			rej(`failed to open database: ${e.data}`);

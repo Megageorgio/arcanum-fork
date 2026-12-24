@@ -1,5 +1,6 @@
+import { STORAGE_PREFIX } from "../../storageScope.js";
 const HALL_FILE = "hall";
-const SETTINGS_DIR = "settings/";
+const SETTINGS_DIR = STORAGE_PREFIX + "settings/";
 
 const Remote = null;
 

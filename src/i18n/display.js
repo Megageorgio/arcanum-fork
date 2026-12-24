@@ -1,3 +1,4 @@
+import { STORAGE_PREFIX } from "../storageScope.js";
 import { ref, readonly } from "vue";
 import core from "./ru/core.json";
 import world from "./ru/world.json";
@@ -5,7 +6,7 @@ import magic from "./ru/magic.json";
 import ui from "./ru/ui.json";
 
 // A display preference, independent of the Hall, wizard and game settings.
-const storageKey = "arcanum.ui.language";
+const storageKey = STORAGE_PREFIX + "arcanum.ui.language";
 function initialLanguage() {
 	try {
 		return globalThis.localStorage.getItem(storageKey) === "ru" ? "ru" : "en";

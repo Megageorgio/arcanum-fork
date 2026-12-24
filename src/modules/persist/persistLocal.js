@@ -1,3 +1,4 @@
+import { STORAGE_PREFIX } from "../../storageScope.js";
 /**
  * window.localStorage is deprecated due to size limitations.
  * Should only be used as a fallback.
@@ -5,7 +6,7 @@
  * @returns
  */
 export const useLocalStorage = persist => {
-	const SAVE_DIR = "";
+	const SAVE_DIR = STORAGE_PREFIX;
 	const CHARS_DIR = "chars/";
 
 	return persist.addLoader({
@@ -15,11 +16,18 @@ export const useLocalStorage = persist => {
 		 * Clear all stored data.
 		 */
 		clearAll() {
-			window.localStorage.clear();
+			const storage = window.localStorage;
+			// GitHub Pages projects share one origin with the owner's homepage.
+			for (let i = storage.length - 1; i >= 0; i--) {
+				const key = storage.key(i);
+				if (key === this.hallLoc("hall") || key.startsWith(SAVE_DIR + CHARS_DIR) || key.startsWith(SAVE_DIR + "settings//")) {
+					storage.removeItem(key);
+				}
+			}
 		},
 
 		deleteChar(charid) {
-			window.localStorage.setItem(this.charLoc(charid), null);
+			window.localStorage.removeItem(this.charLoc(charid));
 		},
 
 		saveChar(data, charid) {

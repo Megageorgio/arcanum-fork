@@ -1,0 +1,46 @@
+name: Publish Arcanum RU
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arcanum-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python3 scripts/catalog.py --strict
+      - run: node scripts/check-i18n.mjs
+      - run: node scripts/check-testing-fixes.mjs
+      - run: node scripts/check-pages-storage.mjs
+      - run: npm run build
+      - run: cp LICENSE dev/LICENSE.txt
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dev
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
