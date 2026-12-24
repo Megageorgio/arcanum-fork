@@ -1,0 +1,28 @@
+/* Use lighter ink than the matching bar fills on dark surfaces. Do not mask cost warnings. */
+.resource-ink { color: var(--ink-dark); }
+.lightmode .resource-ink { color: var(--ink-light); }
+.failed .resource-ink { color: inherit; }
+.resource-label > svg {
+    display: inline-block;
+    vertical-align: -0.13em;
+    width: 1em;
+    height: 1em;
+    margin-inline-end: 0.28em;
+    pointer-events: none;
+}
+.statbars .statbar .name:has(.resource-label) {
+    flex: 0 0 min(9em, 55%);
+    padding-inline: 0.2em;
+    display: flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+}
+.statbars .statbar .name:has(.resource-label) + .barspan {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.rsrc .resource-label, .statbar .resource-label { display: inline-flex; align-items: center; }
+.rsrc .resource-label > svg, .statbar .resource-label > svg { flex: 0 0 1em; }
+.rsrc:has(.resource-label) { flex-wrap: wrap; }
+.rsrc:has(.resource-label) .num-align { margin-inline-start: auto; }
+.rsrc .item-name:has(.resource-label) { min-width: min-content; }

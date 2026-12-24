@@ -1,4 +1,5 @@
 <script>
+import { ResourceText } from "@/visuals/resourceHints.js";
 import Game from "@/game";
 import { FP, TYP_PCT, UNTAG } from "@/values/consts";
 
@@ -36,6 +37,7 @@ export default {
 	props: ["title", "info", "text", "rate", "checkType", "target", "require", "separate", "itemRef"],
 	mixins: [ItemsBase],
 	components: {
+		ResourceText,
 		progbar,
 		dot: defineAsyncComponent(() => import("./dot-info.vue")),
 		attack: defineAsyncComponent(() => import("./attack.vue")),
@@ -315,7 +317,7 @@ export default {
 						<span
 							v-if="v.toString() != null && v != undefined"
 							:class="{ failed: !v.isAvailable, full: checkType === CheckTypes.FULL }">
-							{{ displayValue(v) }}
+							<ResourceText :label="v.name" :text="displayValue(v)" />
 							<span
 								v-if="
 									!v.isAvailable &&

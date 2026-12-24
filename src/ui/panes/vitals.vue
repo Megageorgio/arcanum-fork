@@ -1,4 +1,5 @@
 <script>
+import { ResourceText } from "@/visuals/resourceHints.js";
 import ProgBar from "ui/components/progbar.vue";
 import Running from "@/ui/panes/running.vue";
 //import Mood from '@/ui/panes/items/mood.vue';
@@ -16,6 +17,7 @@ export default {
 	props: ["state"],
 	mixins: [ItemBase, UIMixin, BackgroundSpecials],
 	components: {
+		ResourceText,
 		progbar: ProgBar,
 		running: Running,
 	},
@@ -133,13 +135,13 @@ export default {
 		<div class="statbars" :style="getStyle">
 			<div class="category-label">{{ $tr("Body") }}</div>
 			<div class="hidable statbar" data-key="hp" v-show="show(hp)" :class="vitalClass('hp')">
-				<span class="name">{{ $tr("life") }}</span>
+				<span class="name"><ResourceText resource="hp" :text='$tr("life")' /></span>
 				<span class="barspan">
 					<progbar type="hp" :value="hp.valueOf()" :max="hp.max.value" @mouseenter="itemOver($event, hp)" />
 				</span>
 			</div>
 			<div class="hidable statbar" data-key="barrier" v-show="showBarrier" :class="vitalClass('barrier')">
-				<span class="name">{{ $tr("barrier") }}</span>
+				<span class="name"><ResourceText resource="barrier" :text='$tr("barrier")' /></span>
 				<span class="barspan">
 					<progbar
 						type="barrier"
@@ -149,7 +151,7 @@ export default {
 				</span>
 			</div>
 			<div class="hidable statbar" data-key="stamina" v-show="show(stamina)" :class="vitalClass('stamina')">
-				<span class="name">{{ $tr("Stamina") }}</span>
+				<span class="name"><ResourceText resource="stamina" :text='$tr("Stamina")' /></span>
 				<span class="barspan">
 					<progbar
 						type="stamina"
@@ -159,7 +161,7 @@ export default {
 				</span>
 			</div>
 			<div class="hidable statbar" data-key="vigor" v-show="show(vigor)" :class="vitalClass('vigor')">
-				<span class="name">{{ $tr("vigor") }}</span>
+				<span class="name"><ResourceText resource="vigor" :text='$tr("vigor")' /></span>
 				<span class="barspan">
 					<progbar
 						type="vigor"
@@ -170,7 +172,7 @@ export default {
 			</div>
 			<div class="category-label" v-show="labelManas">{{ $tr("Prismatic Energies") }}</div>
 			<div class="hidable statbar" data-key="mana" v-show="showMana" :class="vitalClass('mana')">
-				<span class="name">{{ $tr("mana") }}</span>
+				<span class="name"><ResourceText resource="mana" :text='$tr("mana")' /></span>
 				<span class="barspan">
 					<progbar
 						type="mana"

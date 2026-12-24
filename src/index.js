@@ -1,3 +1,4 @@
+import "./visuals/resourceHints.css";
 import { createApp, h } from "vue";
 import Game from "@/game";
 import Events from "@/events";

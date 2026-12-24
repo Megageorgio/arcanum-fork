@@ -1,8 +1,10 @@
 <script>
+import { ResourceText } from "@/visuals/resourceHints.js";
 import ItemsBase from "ui/itemsBase";
 import { formatNumber } from "@/util/format";
 import { RollOver } from "ui/popups/itemPopup.vue";
 export default {
+	components: { ResourceText },
 	/**
 	 * @property {string} group - displayed group name.
 	 * @property {object<string,boolean>} - elements to hide.
@@ -62,7 +64,7 @@ export default {
 				:key="it.id"
 				:class="resourceClass(it.id)"
 				@mouseenter.capture.stop="itemOver($event, it)">
-				<span class="item-name">{{ $trName(it, it.name) }}</span>
+				<span class="item-name"><ResourceText :resource="it.id" :text="$trName(it, it.name)" /></span>
 				<span class="num-align">
 					{{
 						formatNumber(it.value.value > 0 ? Math.floor(it.value.value) : 0) +

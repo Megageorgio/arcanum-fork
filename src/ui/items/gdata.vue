@@ -1,4 +1,5 @@
 <script>
+import { ResourceText } from "@/visuals/resourceHints.js";
 import Game from "@/game";
 import Attack from "@/ui/items/attack.vue";
 import DamageMixin from "@/ui/items/damageMixin.js";
@@ -37,6 +38,7 @@ export default {
 	props: ["item"],
 	mixins: [ItemsBase, DamageMixin(), RecoveryMixin()],
 	components: {
+		ResourceText,
 		info: InfoBlock,
 		attack: Attack,
 		dot: Dot,
@@ -408,8 +410,8 @@ export default {
 			<div v-if="+item.healing && (!item.attack || item.attack.healing !== item.healing)">{{ $tr("Healing:") }} {{ healing }}</div>
 			<div v-if="+item.restore && (!item.attack || item.attack.restore !== item.restore)">{{ $tr("Restoration:") }} {{ restore }}</div>
 
-			<div class="item-desc" v-if="item.desc">{{ $trLines(item.desc) }}</div>
-			<div class="item-extdesc" v-if="item.extdesc">{{ $trLines(item.extdesc) }}</div>
+			<div class="item-desc" v-if="item.desc"><ResourceText :text="$trLines(item.desc)" /></div>
+			<div class="item-extdesc" v-if="item.extdesc"><ResourceText :text="$trLines(item.extdesc)" /></div>
 		</div>
 
 		<span v-if="item.length > 0 && item.type === 'task'">

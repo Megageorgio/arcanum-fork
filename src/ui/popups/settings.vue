@@ -1,4 +1,5 @@
 <script>
+import { hintsEnabled, setHintsEnabled } from "@/visuals/resourceHints.js";
 import Settings from "modules/settings";
 import { centerX } from "@/ui/popups/popups";
 import tasks from "ui/sections/tasks.vue";
@@ -59,6 +60,7 @@ export default {
 	},
 
 	computed: {
+		resourceHints: { get: () => hintsEnabled.value, set: setHintsEnabled },
 		menuItems() {
 			return Game.state.sections.filter(it => it.parent === "settings");
 		},
@@ -165,6 +167,10 @@ export default {
 				<div>
 					<label :for="elmId('dark-mode')">{{ $tr("Dark Mode") }}</label>
 					<input type="checkbox" :id="elmId('dark-mode')" v-model="darkMode" />
+				</div>
+				<div>
+					<label :for="elmId('resource-hints')">{{ $tr("Resource icons and colors") }}</label>
+					<input type="checkbox" :id="elmId('resource-hints')" v-model="resourceHints" />
 				</div>
 				<div>
 					<label :for="elmId('compact-mode')">{{ $tr("Compact Mode") }}</label>
