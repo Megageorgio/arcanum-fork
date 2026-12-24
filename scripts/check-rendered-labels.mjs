@@ -12,23 +12,51 @@ try {
     const errors = [];
     page.on('pageerror', err => errors.push(err.message));
     await page.goto('http://127.0.0.1:4193/arcanum-fork/', { waitUntil: 'domcontentloaded' });
+    const card = page.locator('.item-popup');
+    const pinned = page.locator('.item-popup.pinned');
+    const selected = ['.statbar .name', '.rsrc .item-name', '.category-label', '.top-bar button',
+        '.menu-item', '.groupTitle > span:first-child', '.settings label', '.log-view .checks label', '.main-tasks .div-hs', '.player-view .section-header', '.player-view .slotpick strong',
+        '.settings .menu-content button', '.log-view .top-span > button', '.quickbar .info-text', '.quickbar .open-help',
+        '.item-popup .item-name', '.item-popup .info-sect', '.item-actions .label', '.item-actions .favourite',
+        '.res-strip .cell-name', '.res-strip .note', '.res-strip .group-name', '.res-strip .row-name', '.res-strip .row-amount small'];
+    // The lang attribute changes before the labels do. Wait until their text and places stay the same for several frames.
+    const settle = async () => {
+        const state = await page.evaluateHandle(() => ({ last: '', same: 0 }));
+        await page.waitForFunction(({ state, selected }) => {
+            const now = JSON.stringify([...document.querySelectorAll(selected.join(', '))].map(el => {
+                const { x, y, width, height } = el.getBoundingClientRect();
+                return [el.innerText, x, y, width, height];
+            }));
+            state.same = now === state.last ? state.same + 1 : 0;
+            state.last = now;
+            return state.same >= 5;
+        }, { state, selected }, { polling: 'raf', timeout: 10000 });
+        await state.dispose();
+    };
+    // A language can change the height of the top bar, and the list of resources then moves under a still pointer
+    // and opens a description. The corner of the top bar never moves and has no description.
+    const parkPointer = async () => {
+        await page.mouse.move(0, 0);
+        // A pinned card ignores the pointer and must stay.
+        if (await pinned.count() === 0) await card.waitFor({ state: 'hidden' });
+    };
     const select = page.locator('select.language');
     const language = async value => {
         await select.selectOption(value);
         await page.locator(`html[lang="${value}"]`).waitFor();
+        await settle();
     };
     // innerText, not textContent: it includes the English CSS text-transform.
-    const read = () => page.evaluate(() => {
-        const selected = ['.statbar .name', '.rsrc .item-name', '.category-label', '.top-bar button',
-            '.menu-item', '.groupTitle > span:first-child', '.settings label', '.log-view .checks label', '.main-tasks .div-hs', '.player-view .section-header', '.player-view .slotpick strong'];
+    const read = () => page.evaluate(selected => {
         const groups = {};
         for (const selector of selected) {
             groups[selector] = [...document.querySelectorAll(selector)]
                 .filter(el => el.getClientRects().length > 0).map(el => el.innerText.trim());
         }
         return groups;
-    });
+    }, selected);
     async function compare() {
+        await parkPointer();
         await language('en');
         const en = await read();
         await language('ru');
@@ -52,13 +80,83 @@ try {
     const ru = await compare();
     assert.deepEqual(ru['.statbar .name'].slice(0, 3), ['Здоровье', 'Выносливость', 'Бодрость']);
     assert.ok(ru['.rsrc .item-name'].includes('Золото'));
+
+    // Inspecting pins the description of a task and does not use the task.
+    const inspect = page.locator('.inspect-btn');
+    const task = page.locator('.main-tasks [data-key="cleanstables"]');
+    const gold = page.locator('.rsrc[data-key="gold"] .num-align');
+    // The pointer rests on plain text, so that no other description opens once the card is closed.
+    const closeCard = async () => {
+        await page.locator('.top-bar .vers').hover();
+        await page.keyboard.press('Escape');
+        await card.waitFor({ state: 'hidden' });
+        assert.equal(await pinned.count(), 0);
+        assert.equal(await inspect.getAttribute('aria-pressed'), 'false');
+    };
+    assert.equal(await gold.innerText(), '0/5');
+    assert.equal(await inspect.getAttribute('aria-label'), 'Осмотр');
+    await inspect.click();
+    await pinned.waitFor();
+    assert.equal(await inspect.getAttribute('aria-pressed'), 'true');
+    assert.match(await card.innerText(), /Выберите что угодно на экране, чтобы увидеть описание\./);
+    await task.click();
+    await card.locator('.item-actions').waitFor();
+    const described = await compare();
+    assert.equal(described['.item-popup .item-name'][0], 'Чистить конюшни');
+    assert.deepEqual(described['.item-actions .label'], ['Поместить в быструю ячейку']);
+    assert.deepEqual(described['.item-actions .favourite'], ['Добавить в избранное']);
+    assert.equal(await card.getAttribute('aria-label'), 'Описание');
+    assert.equal(await gold.innerText(), '0/5');
+    await closeCard();
+    // The same card, pinned from the keyboard.
+    await task.hover();
+    await card.locator('.item-name').first().waitFor();
+    await page.keyboard.press('i');
+    await pinned.locator('.item-actions').waitFor();
+    await closeCard();
+
     await page.locator('.menu-item > span').filter({hasText: 'Персонаж'}).first().click();
     await page.locator('.player-view').waitFor();
     assert.ok((await compare())['.player-view .slotpick strong'].length >= 3);
     await page.locator('.top-bar .link-bar button').click();
     await page.locator('.settings label').first().waitFor();
     assert.ok((await compare())['.settings label'].length >= 5);
+    await page.locator('.settings .buttons .close').click();
+    await page.locator('.settings').waitFor({ state: 'detached' });
+    await page.locator('.menu-item > span').first().click();
+    await task.waitFor();
+
+    // A narrow screen: the strip on top, the list of all resources and a resource picked from it.
+    await page.setViewportSize({ width: 390, height: 844 });
+    const strip = page.locator('.res-strip');
+    const toggle = strip.locator('.toggle');
+    const list = strip.locator('.all');
+    await toggle.waitFor();
+    assert.equal(await toggle.getAttribute('aria-label'), 'Все ресурсы');
+    assert.equal(await list.count(), 0);
+    await toggle.click();
+    await list.waitFor();
+    const narrow = await compare();
+    assert.deepEqual(narrow['.res-strip .cell-name'].slice(0, 3), ['Здоровье', 'Выносливость', 'Бодрость']);
+    assert.deepEqual(narrow['.res-strip .note'], ['Показано сверху: 0/4']);
+    assert.ok(narrow['.res-strip .row-name'].includes('Золото'));
+    assert.ok(narrow['.res-strip .row-amount small'].includes('Полно'));
+    assert.match(narrow['.quickbar .open-help'][0], /^Быстрые ячейки пусты/);
+    await list.getByLabel('Показано сверху: Золото', { exact: true }).check();
+    const cell = strip.locator('.cell').filter({ hasText: 'Золото' });
+    await cell.waitFor();
+    await page.keyboard.press('Escape');
+    await list.waitFor({ state: 'detached' });
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+
+    // One normal press gives 2.5 gold, shown as 2. If inspecting had used the task, this would show 5.
+    assert.equal(await gold.innerText(), '0/5');
+    await task.click();
+    await gold.filter({ hasNotText: '0/5' }).waitFor();
+    assert.equal(await gold.innerText(), '2/5');
+    assert.match(await cell.innerText(), /2$/);
     assert.deepEqual(errors, []);
+    console.log('OK: inspecting without use, pinned card, resource strip and list');
 } finally {
     await browser?.close();
     await new Promise(resolve => server.httpServer.close(resolve));
