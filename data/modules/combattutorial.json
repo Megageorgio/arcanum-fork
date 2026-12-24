@@ -1,0 +1,248 @@
+{
+	"module": "combat_tutorial",
+	"sym": "⚔️",
+	"data": {
+		"rares": [
+			{
+				"id": "trainingdagger",
+				"name": "dagger",
+				"desc": "A plain looking wooden dagger.",
+				"unique": true,
+				"level": 1,
+				"tags": "t_slash,t_martial,t_dagger,t_training",
+				"type": "weapon",
+				"slot": "mainhand",
+				"material": "mat_martial_wood",
+				"damage": 1,
+				"enchants": 1,
+				"attack": {
+					"kind": "slash",
+					"tohit": 1,
+					"damage": "1~2",
+					"potencies": ["slashdmg", "physdmg"]
+				}
+			},
+			{
+				"id": "trainingdart",
+				"name": "homing dart",
+				"desc": "This should hit anything.",
+				"unique": true,
+				"level": 1,
+				"enchants": 1,
+				"type": "weapon",
+				"slot": "mainhand",
+				"material": "mat_martial_wood",
+				"damage": 1,
+				"tags": "t_martial,t_pierce,t_dart,t_training",
+				"attack": {
+					"kind": "pierce",
+					"harmless": true,
+					"damage": 1,
+					"potencies": ["piercedmg", "physdmg"]
+				}
+			},
+			{
+				"id": "traininghammer",
+				"name": "hammer",
+				"unique": true,
+				"level": 1,
+				"enchants": 1,
+				"tags": "t_martial,t_blunt,t_warhammer,t_training",
+				"type": "weapon",
+				"slot": "mainhand",
+				"material": "mat_martial_wood",
+				"damage": 1,
+				"attack": {
+					"kind": "blunt",
+					"tohit": -2,
+					"damage": "2~3",
+					"potencies": ["bluntdmg", "physdmg", "hammerdmg"]
+				}
+			}
+		],
+		"dungeons": [
+			{
+				"id": "traininggrounds",
+				"name": "training grounds",
+				"desc": "A sign on the entrance advises crafting a weapon first, even if it's a wooden training weapon.",
+				"title": "Certified",
+				"tags": "t_starterarea",
+				"dist": 1,
+				"length": 5,
+				"require": "job_adventuring",
+				"boss": {
+					"1": "stddummy",
+					"2": "noweapondummy",
+					"3": "weapondummy",
+					"4": "armorydummy",
+					"5": "instructor"
+				}
+			}
+		],
+		"monsters": [
+			{
+				"id": "stddummy",
+				"name": "Dummy",
+				"desc": "Even fists would do.",
+				"noproc": true,
+				"level": 0,
+				"speed": -10,
+				"hp": 10,
+				"attack": {
+					"log": {
+						"name": "Hit me!",
+						"desc": "Harder, HARDER I said. Spells will help."
+					}
+				}
+			},
+			{
+				"id": "noweapondummy",
+				"name": "Hard Dummy",
+				"desc": "Use the wrong attack, and you have to start over again.",
+				"noproc": true,
+				"level": 0,
+				"speed": -10,
+				"hp": 5,
+				"onSummon": {
+					"targets": "self",
+					"dot": {
+						"id": "harddummy_immune",
+						"name": "Training Restrictions",
+						"harmless": true,
+						"mod": {
+							"self.immune.all": 1,
+							"self.vulnerable.mana": 1,
+							"self.negate.bleed": 100
+						}
+					}
+				},
+				"attack": {
+					"log": {
+						"name": "Spells",
+						"desc": "Cast magic missile. From the Spells tab, bind it to a quickslot or memorize it."
+					}
+				}
+			},
+			{
+				"id": "weapondummy",
+				"name": "Spellabsorber",
+				"desc": "No spells allowed- use a weapon for this guy.",
+				"noproc": true,
+				"level": 0,
+				"hp": 5,
+				"regen": 0.25,
+				"onSummon": {
+					"dot": {
+						"id": "silence",
+						"name": "No Spells Allowed",
+						"harmless": true,
+						"kind": "silence",
+						"duration": 3
+					}
+				},
+				"attack": {
+					"hits": [
+						{
+							"log": {
+								"name": "Use a weapon",
+								"desc": "From the Equipment tab, find a weapon and equip it. If you don't have one, click main hand to craft one."
+							}
+						},
+						{
+							"dot": {
+								"id": "silence",
+								"name": "No Spells Allowed",
+								"harmless": true,
+								"kind": "silence",
+								"duration": 3
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "armorydummy",
+				"name": "Armored Dummy",
+				"desc": "No spells allowed either- use the right weapon.",
+				"noproc": true,
+				"dodge": -30,
+				"hp": 10,
+				"defense": 20,
+				"onSummon": {
+					"hits": [
+						{
+							"targets": "self",
+							"dot": {
+								"id": "armorydummyresists",
+								"name": "Dummy Armor",
+								"harmless": true,
+								"mod": {
+									"self.resist.slash": 500,
+									"self.resist.pierce": 500,
+									"self.resist.blunt": -50
+								}
+							}
+						},
+						{
+							"dot": {
+								"id": "silence",
+								"name": "No Spells Allowed",
+								"harmless": true,
+								"kind": "silence",
+								"duration": 3
+							}
+						}
+					]
+				},
+				"attack": {
+					"hits": [
+						{
+							"log": {
+								"name": "Use a hammer",
+								"desc": "Any weapon might do, but a hammer works best against this iron chunk."
+							}
+						},
+						{
+							"dot": {
+								"id": "silence",
+								"name": "No Spells Allowed",
+								"harmless": true,
+								"kind": "silence",
+								"duration": 3
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "instructor",
+				"name": "Instructor",
+				"desc": "Is he toying with you?",
+				"noproc": true,
+				"level": 1,
+				"dodge": 4,
+				"hp": 50,
+				"speed": 3,
+				"attack": {
+					"name": "mockery",
+					"damage": "0~2",
+					"type": "slash",
+					"log": [
+						{
+							"%": "10%",
+							"desc": "Having a spell in memorized and a weapon in hand is most effective."
+						},
+						{
+							"%": "10%",
+							"desc": "Casting spells manually makes for an easy combat."
+						},
+						{
+							"%": "10%",
+							"desc": "Memorizing a good combination of buffs and attack spells increases survivability."
+						}
+					]
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,794 @@
+{
+	"module": "pyromancer",
+	"author": "regallion",
+	"email": "",
+	"git": "",
+	"data": {
+		"tags": [
+			{
+				"id": "t_pyromancy",
+				"name": "Pyromancy"
+			},
+			{
+				"id": "t_lava_furniture",
+				"name": "Lake of Lava",
+				"hide": true
+			}
+		],
+		"classes": [
+			{
+				"id": "pyromancer",
+				"name": "Pyromancer",
+				"desc": "Shaper of Fire",
+				"actdesc": "A mage specialising in fire, burning and burning fire.",
+				"flavor": "The flame shall burn your enemies",
+				"tags": "t_basicclass,t_fireclass",
+				"require": "g.firelore>=6",
+				"mod": { "firelore.max": 1 },
+				"sortOrder": 120
+			}
+		],
+		"skills": [
+			{
+				"id": "firelore2",
+				"name": "Fire Mastery",
+				"desc": "A mastery of fire.",
+				"flavor": "Dry is good and wind is better.",
+				"flavor2": "Great for combat, terrible for paperwork.",
+				"level": 15,
+				"require": "g.firelore>=13&&g.t_fireclass>0&&g.tier2>0",
+				"buy": { "arcana": 30 },
+				"cost": { "kindling": 15 },
+				"run": {
+					"stamina": 1,
+					"fire": 1.5
+				},
+				"mod": {
+					"firerune.max": 2,
+					"fire.max": "10%",
+					"fire.rate": "5%",
+					"firedmg": 5
+				}
+			}
+		],
+		"spells": [
+			{
+				"id": "firedart",
+				"name": "fire dart",
+				"sortOrder": 705,
+				"level": 2,
+				"school": "fire",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.spellbook>0&&g.firelore>=2",
+				"buy": {
+					"research": 25,
+					"scrolls": 1
+				},
+				"cost": { "fire": 2 },
+				"result": { "firelore.exp": 0.2 },
+				"attack": {
+					"damage": "3~5",
+					"kind": "fire",
+					"tohit": 1,
+					"potencies": ["spelldmg", "firedmg"],
+					"dot": {
+						"duration": 1,
+						"kind": "fire",
+						"damage": "0.5~0.5"
+					}
+				},
+				"at": {
+					"25": {
+						"attack.damage.min": 0.5,
+						"attack.tohit": 2
+					},
+					"75": {
+						"attack.damage.max": 0.5,
+						"attack.dot.damage.max": 0.5
+					},
+					"300": {
+						"attack.dot.damage.min": 0.5,
+						"attack.dot.damage.max": 0.5,
+						"attack.damage.min": 0.5,
+						"attack.damage.max": 0.5,
+						"attack.tohit": 2
+					}
+				}
+			},
+			{
+				"id": "searingbolt",
+				"name": "searing bolt",
+				"desc": "A bolt of fire with lingering flames.",
+				"sortOrder": 704,
+				"level": 5,
+				"school": "fire",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": "g.firedart.owned&&g.t_fireclass>0",
+				"buy": {
+					"research": 100,
+					"codices": 10,
+					"firegem": 3
+				},
+				"cost": { "fire": 5 },
+				"result": { "firelore.exp": 0.5 },
+				"attack": {
+					"kind": "fire",
+					"damage": "7~9",
+					"tohit": 5,
+					"potencies": ["spelldmg", "firedmg"],
+					"dot": {
+						"duration": 10,
+						"kind": "fire",
+						"damage": "2~3"
+					}
+				},
+				"at": {
+					"30": {
+						"attack.damage.max": 1,
+						"attack.tohit": 2
+					},
+					"100": {
+						"attack.damage.min": 1,
+						"attack.tohit": 4
+					},
+					"300": {
+						"attack.damage.min": 1,
+						"attack.damage.max": 1,
+						"attack.tohit": 9
+					}
+				}
+			},
+			{
+				"id": "fireball",
+				"name": "Fire Ball",
+				"desc": "Inconspicuous projectile capable of unleashing fiery explosion after reaching its destination.",
+				"flavor": "Very friendly fire.",
+				"sortOrder": 703,
+				"level": 6,
+				"school": "fire",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": "g.firedart.owned&&g.firelore>=11",
+				"buy": {
+					"research": 100,
+					"codices": 10,
+					"firegem": 3
+				},
+				"cost": { "fire": 6 },
+				"result": { "firelore.exp": 0.6 },
+				"attack": {
+					"targets": "enemies",
+					"maxTargets": 999,
+					"kind": "fire",
+					"damage": "4~6",
+					"potencies": ["spelldmg", "firedmg"],
+					"dot": {
+						"duration": 1,
+						"kind": "fire",
+						"damage": "2~3"
+					}
+				},
+				"at": {
+					"30": {
+						"attack.damage.max": 1
+					},
+					"100": {
+						"attack.damage.min": 1
+					},
+					"300": {
+						"attack.dot.damage.min": 1,
+						"attack.dot.damage.max": 1
+					}
+				}
+			},
+			{
+				"id": "flammability",
+				"name": "Flammability",
+				"desc": "Lower enemy's resistance to fire.",
+				"flavor": "Throwing flammable things at them seems to do the trick.",
+				"sortOrder": 773,
+				"level": 2,
+				"school": "fire",
+				"keywords": {
+					"type": ["debuff"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["over time"]
+				},
+				"require": "g.kindling>=7",
+				"buy": {
+					"research": 500,
+					"kindling": 15
+				},
+				"cost": { "kindling": 1 },
+				"attack": {
+					"kind": "fire",
+					"harmless": true,
+					"targetspec": {
+						"notaffectedby": {
+							"condition": ["flammability"],
+							"conditiontext": "Flammability"
+						}
+					},
+					"dot": {
+						"id": "flammability",
+						"duration": 60,
+						"kind": "fire",
+						"mod": {
+							"self.resist.fire": -20
+						}
+					}
+				}
+			},
+			{
+				"id": "fireinsight",
+				"name": "fire sense",
+				"desc": "Temporarily increase your natural aptitude for fire.",
+				"sortOrder": 772,
+				"level": 2,
+				"school": "fire",
+				"keywords": {
+					"type": ["buff"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["over time"]
+				},
+				"require": "g.t_fireclass>0",
+				"buy": {
+					"research": 100,
+					"codices": 1,
+					"firegem": 1
+				},
+				"cost": { "fire": 2 },
+				"cd": 45,
+				"result": { "firelore.exp": 0.4 },
+				"dot": {
+					"duration": 60,
+					"mod": { "firedmg": 10 }
+				}
+			}
+		],
+		"resources": [
+			{
+				"id": "kindling",
+				"desc": "Scraps of paper, ready for the flame.",
+				"flavor": "Perfect for starting a fire.",
+				"group": "pyromancy",
+				"max": 5,
+				"sortOrder": 801,
+				"mod": {}
+			},
+			{
+				"id": "blaze",
+				"name": "Blaze",
+				"desc": "Glorious flame, always ready, always burning.",
+				"color": "#F95",
+				"tags": "specialty",
+				"sortOrder": 150,
+				"max": 50,
+				"mod": {
+					"blaze.rate": -0.1,
+					"firedmg": "0.5%",
+					"fire.rate": "0.5%"
+				}
+			}
+		],
+		"tasks": [
+			{
+				"id": "makekindling",
+				"name": "Gather Kindling",
+				"desc": "Shred some spare paper lying around.",
+				"flavor": "Makes you think what else could burn.",
+				"verb": "\"Gathering\" Kindling",
+				"group": "pyromancy",
+				"require": "g.t_fireclass>0",
+				"fill": "kindling",
+				"length": 2,
+				"cost": { "scrolls": 1 },
+				"run": {
+					"stamina": 0.2,
+					"fire": 1
+				},
+				"result": { "kindling": 1 }
+			},
+			{
+				"id": "kindlingmax1",
+				"name": "Experiment with Fire",
+				"desc": "Learn more about the limits of the blaze, and how far you can push it before the flames get out of hand.",
+				"group": "pyromancy",
+				"require": "g.blaze>=2",
+				"length": 10,
+				"max": 5,
+				"cost": {
+					"kindling": 3,
+					"blaze": 3
+				},
+				"run": {
+					"research": 2,
+					"fire": 1
+				},
+				"mod": {
+					"kindling.max": 3,
+					"kindlingmax1.cost": "100%",
+					"firelore.max": 0.2
+				}
+			},
+			{
+				"id": "lakeoflavaconstruction1",
+				"name": "Fill up Cellar",
+				"desc": "Fill most of your cellar with flammable materials, rocks and metals.",
+				"extdesc": "Begins a chain of tasks that construct unique pyromancy housing upgrades.",
+				"flavor": "What could possibly go wrong?",
+				"group": "pyromancy",
+				"require": "g.kindling>3&&g.expandcellar>0",
+				"need": "g.space.free()>=10",
+				"needtext": "10 empty space",
+				"max": 1,
+				"length": 20,
+				"cost": {
+					"kindling": 2,
+					"iron": 20,
+					"cotton": 20,
+					"leather": 20,
+					"scrolls": 100,
+					"gold": 500
+				},
+				"run": { "stamina": 2 },
+				"mod": {
+					"cellar.mod.space.max": -10,
+					"firelore.max": 0.1
+				}
+			},
+			{
+				"id": "lakeoflavaconstruction2",
+				"name": "Secure Cellar",
+				"desc": "Construct containing wards along the walls of your cellar.",
+				"flavor": "On second thought...",
+				"group": "pyromancy",
+				"require": "g.lakeoflavaconstruction1>0",
+				"need": "wardsource",
+				"max": 1,
+				"length": 20,
+				"run": {
+					"stamina": 0.5,
+					"mana": 1
+				},
+				"mod": { "firelore.max": 0.3 }
+			},
+			{
+				"id": "lakeoflavaconstruction3",
+				"name": "Create enchanted Lava Lake",
+				"desc": "Melt everything in your cellar into industrial quantities of lava, and transport it into a dried out lake nearby.",
+				"flavor": "This is what pyromancers mean when they say 'The floor is lava'.",
+				"group": "pyromancy",
+				"require": "g.lakeoflavaconstruction2>0",
+				"max": 1,
+				"length": 40,
+				"run": {
+					"stamina": 0.5,
+					"fire": 1.5,
+					"kindling": 0.25
+				},
+				"result": { "fame": 1 },
+				"mod": {
+					"cellar.mod.space.max": 10,
+					"firelore.max": 0.6
+				}
+			},
+			{
+				"id": "lavasanctumconstruction",
+				"name": "Create Sanctum of Lava",
+				"desc": "Gather the bits and pieces floating around the lake into an organized refuge where you can contemplate Flame in bubbling peace and charred quiet.",
+				"group": "pyromancy",
+				"require": ["g.t_fireclass>=2", "integrate_fireplace", "integrate_campfire", "integrate_cleansingfire"],
+				"need": ["g.space.free()>=20", "lakeoflava"],
+				"needtext": ["20 empty space", "Lake of Lava"],
+				"max": 1,
+				"length": 60,
+				"cost": {
+					"adamant": 30,
+					"rubies": 50,
+					"gold": 4000
+				},
+				"run": {
+					"stamina": 2,
+					"fire": 5
+				},
+				"disable": "lakeoflava",
+				"result": {
+					"sanctumoflava": 1,
+					"fame": 3
+				},
+				"mod": { "firelore.max": 1 }
+			},
+			{
+				"id": "decipherpyronotes",
+				"name": "decipher pyromancer's notes",
+				"desc": "The notes you found in that shack are finally starting to make sense.",
+				"verb": "deciphering",
+				"group": "pyromancy",
+				"require": "g.t_fireclass>0&&(g.firelord_pyre>0||g.consumedshack>0)",
+				"max": 1,
+				"length": 240,
+				"run": {
+					"research": 5,
+					"fire": 2
+				}
+			}
+		],
+		"upgrades": [
+			{
+				"id": "blazestart",
+				"name": "Ignite the Blaze",
+				"desc": "Ignite the perpetual flame that will follow you through your pyromancy studies.",
+				"group": "pyromancy",
+				"require": "g.kindling>0",
+				"max": 1,
+				"cost": { "fire": 8 },
+				"mod": { "kindling.mod.blaze.rate": 0.1 }
+			},
+			{
+				"id": "pyro_bonfire",
+				"name": "Stoke the bonfire",
+				"desc": "Throw better fuel into the simplest pyres in your home.",
+				"group": "pyromancy",
+				"require": "g.kindling>0&&g.firelore>=12",
+				"need": "bonfire",
+				"max": 5,
+				"cost": { "kindling": 4 },
+				"mod": {
+					"bonfire.mod.fire.max": 1,
+					"bonfire.mod.fire.rate": 0.05
+				}
+			},
+			{
+				"id": "wordsoffire",
+				"name": "words of fire",
+				"desc": "They say the flames hold the secrets of every book ever burned. Perhaps there is truth to that.",
+				"flavor": "Best not think about all the books burned for being 'indecent'.",
+				"group": "pyromancy",
+				"require": "g.firelore2>=3",
+				"max": 1,
+				"cost": {
+					"firegem": 25,
+					"research": 1000,
+					"kindling": 20
+				},
+				"mod": {
+					"sublore.mod.research.max": 3,
+					"sublore.cost.codices": -2
+				}
+			},
+			{
+				"id": "integrate_bonfire",
+				"name": "Integrate Bonfire",
+				"desc": "Throw your bonfire into the lava lake. A simple metal platform soaking in the lava will serve its purpose just as well.",
+				"group": "pyromancy",
+				"require": "g.lakeoflavaconstruction3>0&&g.pyro_bonfire>=5",
+				"need": "lakeoflava",
+				"max": 1,
+				"cost": {
+					"bonfire": 1,
+					"quicksteel": 4,
+					"research": 300
+				},
+				"lock": "bonfire",
+				"mod": {
+					"t_lava_furniture.cost.stamina": 2,
+					"t_lava_furniture.mod.fire.max": 6,
+					"t_lava_furniture.mod.fire.rate": 0.3
+				}
+			},
+			{
+				"id": "integrate_fireplace",
+				"name": "Integrate Fireplace",
+				"desc": "Build a few small metal gratings on your lake, mimicking fireplace covers.",
+				"group": "pyromancy",
+				"require": "g.lakeoflavaconstruction3>0&&g.integrate_bonfire>0",
+				"need": "lakeoflava",
+				"max": 1,
+				"cost": {
+					"fireplace": 5,
+					"quicksteel": 5,
+					"research": 300
+				},
+				"lock": "fireplace",
+				"mod": {
+					"t_lava_furniture.cost.stamina": 2,
+					"t_lava_furniture.mod.fire.rate": 0.15
+				}
+			},
+			{
+				"id": "integrate_campfire",
+				"name": "Integrate Campfire",
+				"desc": "Build a small pier and a bench. Your lake is perfect for grilling meat as it is.",
+				"group": "pyromancy",
+				"require": "g.lakeoflavaconstruction3>0&&g.integrate_bonfire>0&&g.outdoors>0",
+				"need": "lakeoflava",
+				"max": 1,
+				"cost": {
+					"campfire": 1,
+					"quicksteel": 6
+				},
+				"lock": "campfire",
+				"mod": {
+					"t_lava_furniture.cost.stamina": 2,
+					"t_lava_furniture.mod.fire.max": 1,
+					"t_lava_furniture.mod.fire.rate": 0.05,
+					"t_lava_furniture.mod.nature.max": 1,
+					"t_lava_furniture.mod.nature.rate": 0.05
+				}
+			},
+			{
+				"id": "integrate_cleansingfire",
+				"name": "Integrate Cleansing Fire",
+				"desc": "Purify part of the lake.",
+				"flavor": "Local pyro man seen throwing holy flame into lava, calls it 'purifying it'.",
+				"group": "pyromancy",
+				"require": "g.lakeoflavaconstruction3>0&&g.integrate_bonfire>0",
+				"need": "lakeoflava",
+				"max": 1,
+				"cost": {
+					"cleansingfire": 4,
+					"quicksteel": 12,
+					"research": 800
+				},
+				"lock": "cleansingfire",
+				"mod": {
+					"t_lava_furniture.cost.stamina": 2,
+					"t_lava_furniture.mod.fire.max": 12,
+					"t_lava_furniture.mod.fire.rate": 0.8,
+					"t_lava_furniture.mod.light.max": 12,
+					"t_lava_furniture.mod.firelore.rate": 0.5,
+					"t_lava_furniture.mod.lightlore.rate": 0.5
+				}
+			},
+			{
+				"id": "integrate_scriptoriumpyre",
+				"name": "Integrate Scriptorium Pyre",
+				"desc": "Construct an intricate structure on top of the lake of lava to transform scrolls into usable materials at a comfortable pace.",
+				"group": "pyromancy",
+				"require": "g.lakeoflavaconstruction3>0&&g.scriptoriumpyre>0",
+				"need": "t_lava_furniture",
+				"max": 1,
+				"cost": {
+					"scriptoriumpyre": 5,
+					"quicksteel": 5,
+					"serpentskin": 5,
+					"spidersilk": 5,
+					"gold": 500
+				},
+				"lock": "scriptoriumpyre",
+				"mod": {
+					"t_lava_furniture.cost.stamina": 2,
+					"t_lava_furniture.convert.input.scrolls": 0.9,
+					"t_lava_furniture.convert.output.effect.kindling": 0.9
+				}
+			},
+
+			{
+				"id": "firecharger",
+				"name": "Fire Charger",
+				"desc": "Hooves of flame leave lines of fire in the ground.",
+				"require": "g.firelore>=11&&g.magicbeasts>=5&&g.t3_adventuring>0&&g.t_fireclass>0",
+				"need": "stables",
+				"slot": "mount",
+				"tags": "steed",
+				"buy": {
+					"research": 2000,
+					"fire": 20,
+					"firegem": 10
+				},
+				"mod": {
+					"dist": 200,
+					"fire.max": "10%"
+				},
+				"group": "mount"
+			},
+			{
+				"id": "firechariot",
+				"name": "Chariot of Fire",
+				"desc": "",
+				"require": "g.firelore>=22&&g.tier6>0&&g.t_fireclass>0",
+				"slot": "mount",
+				"buy": {
+					"research": 20000,
+					"arcana": 15,
+					"lightgem": 50,
+					"firerune": 10
+				},
+				"mod": {
+					"dist": 450,
+					"fire.max": "15%",
+					"firedmg": 10
+				},
+				"flavor": "Bring me my chariot of fire.",
+				"group": "mount"
+			}
+		],
+		"furniture": [
+			{
+				"id": "scriptoriumpyre",
+				"name": "Scriptorium Pyre",
+				"desc": "Scrolls drift from the shelves, turning to kindling on their own.",
+				"require": "g.t_fireclass>0",
+				"max": 5,
+				"cost": {
+					"scrolls": 50,
+					"kindling": 15,
+					"arcana": 1
+				},
+				"mod": { "space": 2 },
+				"convert": {
+					"input": {
+						"fire": 0.2,
+						"scrolls": 0.1
+					},
+					"output": { "effect": { "kindling": 0.1 } }
+				}
+			},
+			{
+				"id": "lakeoflava",
+				"name": "Lake of Lava",
+				"desc": "A lake of your personal making.",
+				"tags": "firesource,t_lava_furniture",
+				"max": 1,
+				"require": "g.lakeoflavaconstruction3>0",
+				"cost": { "stamina": 2 },
+				"sell": {},
+				"mod": {
+					"fire.max": 10,
+					"firegem.rate": 0.01,
+					"kindling.rate": 0.1,
+					"space": 30
+				},
+				"convert": {
+					"input": { "scrolls": 0 },
+					"output": { "effect": { "kindling": 0 } }
+				}
+			},
+			{
+				"id": "sanctumoflava",
+				"name": "Sanctum of Lava",
+				"desc": "A neatly arranged building floating on a lake of lava housing most of your fire related furniture, trinkets, embers, and charred remains.\n\nA living archive of your discoveries and evolving mastery over flame.",
+				"extdesc": "Still counts as a Lake of Lava",
+				"tags": "firesource,t_lava_furniture",
+				"max": 1,
+				"require": "g.lavasanctumconstruction>0",
+				"cost": { "stamina": 10 },
+				"sell": {},
+				"mod": {
+					"fire.max": 15,
+					"fire.rate": 0.2,
+					"firegem.rate": 0.05,
+					"kindling.rate": 0.1,
+					"firelore.rate": "30%",
+					"firelore2.rate": "30",
+					"space": 50
+				},
+				"convert": {
+					"input": { "scrolls": 0 },
+					"output": { "effect": { "kindling": 0 } }
+				}
+			}
+		],
+		"rares": [
+			{
+				"id": "charredchain",
+				"name": "Charred Chain",
+				"desc": "Covered in soot and partially melted, it's still holding strong after all this time.",
+				"type": "armor",
+				"slot": "neck",
+				"tags": "t_artifact,t_accessory,t_necklace",
+				"unique": true,
+				"level": 10,
+				"armor": 5,
+				"enchants": 1,
+				"sell": { "quicksteel": 5 },
+				"alter": { "mod": { "self.resist.fire": 30 } }
+			}
+		],
+		"clashes": [
+			{
+				"id": "consumedshack",
+				"name": "fire-cursed shack",
+				"unreturnable": true,
+				"desc": "Rumors say that deep in the woods, there is a shack once inhabited by a wizard obsessed with fire. He has not been seen for years and terrible heat can be felt emanating from the place.",
+				"level": 8,
+				"require": "g.tier1>0&&g.firelore>=12",
+				"dist": 100,
+				"length": 1,
+				"boss": "consumedshade",
+				"run": { "fire": 0.5 },
+				"runmod": { "t_rest.effect.hp": "-100%" },
+				"loot": {
+					"charredchain": 1,
+					"firegem": 20,
+					"firerune": 4
+				}
+			}
+		],
+		"monsters": [
+			{
+				"id": "consumedshade",
+				"name": "consumed shade",
+				"desc": "What must have once been a man, it has been consumed by flames from inside out.",
+				"level": 16,
+				"noproc": true,
+				"kind": "consumed",
+				"hp": 200,
+				"regen": 2,
+				"barrier": 100,
+				"recharge": 1,
+				"defense": 30,
+				"dodge": 30,
+				"attack": [
+					{
+						"name": "Consuming Flame",
+						"targets": "enemies",
+						"maxTargets": 999,
+						"kind": "fire",
+						"damage": "8~15"
+					},
+					{
+						"name": "Searing Bolt",
+						"kind": "fire",
+						"damage": "5~8",
+						"dot": {
+							"duration": 2,
+							"kind": "fire",
+							"damage": "2~3"
+						}
+					},
+					{
+						"name": "Fire Dart",
+						"kind": "fire",
+						"damage": "3~5"
+					},
+					{
+						"name": "Magma Bolt",
+						"kind": "fire",
+						"damage": "12~15",
+						"dot": {
+							"duration": 3,
+							"kind": "fire",
+							"damage": "3~4"
+						}
+					}
+				],
+				"loot": {}
+			}
+		],
+		"hall": {
+			"data": {
+				"upgrades": [
+					{
+						"id": "charred_trophy",
+						"name": "charred notes",
+						"tags": "hall",
+						"sym": "🏰",
+						"desc": "Found at a site of a failed experiment, only skilled pyromancers have any chance of deciphering them.",
+						"require": "g.consumedshack>0",
+						"max": 1,
+						"mod": { "sublore.mod.research.max": 1 },
+						"result": { "fame": 5 }
+					}
+				]
+			}
+		}
+	}
+}

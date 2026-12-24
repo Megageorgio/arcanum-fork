@@ -1,0 +1,146 @@
+[
+	{
+		"id": "physdmg",
+		"name": "Physical Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "spelldmg",
+		"name": "Spell Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "runicdmg",
+		"name": "Runic Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "spellheal",
+		"name": "Healing Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "spellrestore",
+		"name": "Restoration Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "slashdmg",
+		"name": "Slashing Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "piercedmg",
+		"name": "Piercing Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "bluntdmg",
+		"name": "Bludgeoning Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "manadmg",
+		"name": "Mana Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "waterdmg",
+		"name": "Water Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "airdmg",
+		"name": "Air Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "firedmg",
+		"name": "Fire Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "earthdmg",
+		"name": "Earth Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "naturedmg",
+		"name": "Nature Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "spiritdmg",
+		"name": "Spirit Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "lightdmg",
+		"name": "Light Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "shadowdmg",
+		"name": "Shadow Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "chaosdmg",
+		"name": "Chaos Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "timedmg",
+		"name": "Time Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "voiddmg",
+		"name": "Void Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "blooddmg",
+		"name": "Blood Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "astraldmg",
+		"name": "Astral Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "charmdmg",
+		"name": "Charm Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	},
+	{
+		"id": "shiftdmg",
+		"name": "Chimeric Potency",
+		"val": 100,
+		"damage": "Math.max((i.value/100)||0,0)"
+	}
+]

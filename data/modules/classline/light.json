@@ -1,0 +1,764 @@
+{
+	"module": "light",
+	"author": "draxius, Malthanis",
+	"data": {
+		"classes": [
+			{
+				"id": "priest",
+				"name": "Priest",
+				"tags": "t_basicclass,t_lightclass",
+				"desc": "Join the assembly that recognizes the good inherent in the light.",
+				"require": ["g.lightlore>=6", "g.spiritlore>=6"],
+				"need": ["g.good1>0", "g.evil2==0", "g.t_shadowclass==0"],
+				"needtext": ["Must be Virtuous", "Cannot be Sinister", "Must not be devoted to the Shadow", ""],
+				"mod": {
+					"lightlore.max": 1,
+					"lightlore.mod.lightdmg": 1,
+					"spiritlore.max": 1,
+					"spiritlore.mod.barrier.max": 9
+				},
+				"sortOrder": 213
+			},
+			{
+				"id": "lightbringer",
+				"tags": "t_tier4,t_lightclass",
+				"desc": "[D] The light blesses you on your mission to create a virtuous world.",
+				"require": "g.tier7>0",
+				"cost": { "lightgem": 20 },
+				"sortOrder": 261
+			},
+			{
+				"id": "highpriest",
+				"alias": "hallowed",
+				"name": "High Priest",
+				"tags": "t_advancedclass,t_lightclass",
+				"desc": "Other members of the faith defer to your wisdom and experience.",
+				"require": ["g.lightlore>=14", "g.spiritlore>=12", "g.priest>0"],
+				"need": "good2",
+				"cost": {
+					"lightgem": 20,
+					"spiritgem": 20
+				},
+				"mod": {
+					"lightlore.max": 2,
+					"lightlore.mod.lightdmg": 1,
+					"spiritlore.max": 2,
+					"spiritlore.mod.barrier.rate": 0.2,
+					"heallore.max": 1
+				},
+				"sortOrder": 308
+			},
+			{
+				"id": "primarch",
+				"alias": "hierarch",
+				"name": "Primarch",
+				"tags": "t_expertclass,t_lightclass",
+				"desc": "Your authority is unquestioned in matters of faith.",
+				"require": ["g.lightlore>=20", "g.spiritlore>=18", "g.highpriest>0"],
+				"need": "good3",
+				"cost": {
+					"lightgem": 60,
+					"spiritgem": 40,
+					"lightrune": 15,
+					"spiritrune": 10
+				},
+				"mod": {
+					"lightlore.max": 3,
+					"lightlore.mod.speed": 0.1,
+					"spiritlore.max": 3,
+					"spiritlore.mod.t_churchfollower.defense": 1,
+					"heallore.max": 2,
+					"heallore.mod.t_churchfollower.regen": 0.25
+				},
+				"sortOrder": 358
+			}
+		],
+		"upgrades": [
+			{
+				"id": "consecrateshrine",
+				"name": "consecrate shrine",
+				"desc": "Consecrating your shrine, you gain insights into both body and spirit.",
+				"require": "g.good2>0",
+				"need": "shrine",
+				"cost": {
+					"research": 3000,
+					"gold": 1500,
+					"lightgem": 10,
+					"spiritgem": 10,
+					"arcana": 1
+				},
+				"mod": {
+					"heallore.max": 1,
+					"heallore.rate": 0.5,
+					"lightlore.rate": 1,
+					"spiritlore.max": 1,
+					"spiritlore.rate": 0.1
+				},
+				"group": "knowledge"
+			},
+			{
+				"id": "templerenovation",
+				"name": "temple renovations",
+				"desc": "Expand the grounds of the temple with room for like-minded individuals",
+				"tags": "t_construction",
+				"cost": {
+					"gold": 1000,
+					"research": 400,
+					"lightgem": 10
+				},
+				"max": 3,
+				"require": "g.t_lightclass>0",
+				"need": "(1+g.t_lightclass)>g.templerenovation",
+				"needtext": "You need to have taken classes tagged 'Master of Light' at least as many times as you've done this task. It still maxes at 3.",
+				"mod": {
+					"temple.mod.space.max": 80,
+					"temple.mod.virtue.rate": 0.001,
+					"temple.mod.light.rate": 0.1,
+					"temple.mod.minions.max": 2,
+					"temple.mod.lightlore.mod.light.max": 0.1,
+					"templeexpansion.max": -1
+				},
+				"group": "housing"
+			},
+			{
+				"id": "templealtar",
+				"name": "grand altar",
+				"desc": "Raise a grand altar in defiance of the fading age of darkness.",
+				"tags": "t_construction",
+				"cost": {
+					"gold": 10000,
+					"research": 5000,
+					"lightgem": 100
+				},
+				"max": 1,
+				"lock": "templepinnacle",
+				"warn": true,
+				"require": "(g.templeexpansion+g.templerenovation)>=3&&g.templerenovation>0&&g.tier4>0",
+				"result": { "fame": 1 },
+				"mod": {
+					"temple.mod": {
+						"space.max": 120,
+						"virtue.rate": 0.006,
+						"light.rate": 0.2,
+						"minions.max": 6,
+						"lightlore.mod.light.max": 0.1
+					}
+				},
+				"flavor": "The greatest to stand since the Rending ushered in the Age of Silence.",
+				"group": "housing"
+			}
+		],
+		"spells": [
+			{
+				"id": "lightregen2",
+				"name": "Pulsing Light",
+				"desc": "A pulse of light zips around you, mending cracks in your barrier.",
+				"require": ["g.lightregen1.owned", "g.lightlore>=8", "g.t_lightclass>=1"],
+				"school": "light",
+				"tags": "t_healspell,t_regenbuff",
+				"keywords": {
+					"type": ["recovery"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["over time"]
+				},
+				"buy": {
+					"research": 100,
+					"codices": 1,
+					"lightgem": 3
+				},
+				"level": 4,
+				"cost": { "light": 5 },
+				"cd": 15,
+				"dot": {
+					"tags": "lightregen",
+					"duration": 30,
+					"kind": "light",
+					"potencies": ["spellrestore", "lightdmg"],
+					"restore": 1
+				},
+				"result": { "lightlore.exp": 0.5 },
+				"sortOrder": 1141
+			},
+			{
+				"id": "lightregen3",
+				"name": "Greater Pulsing Light",
+				"desc": "A large pulse of light zips around you, mending cracks in your barrier.",
+				"sortOrder": 1140,
+				"level": 5,
+				"school": "light",
+				"tags": "t_healspell,t_regenbuff",
+				"keywords": {
+					"type": ["recovery"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["over time"]
+				},
+				"require": ["g.lightregen2.owned", "g.lightlore>=15", "g.t_lightclass>=2"],
+				"buy": {
+					"research": 100,
+					"tomes": 1,
+					"lightgem": 10
+				},
+				"cost": { "light": 10 },
+				"cd": 20,
+				"result": { "lightlore.exp": 1 },
+				"dot": {
+					"tags": "lightregen",
+					"duration": 40,
+					"kind": "light",
+					"potencies": ["spellrestore", "lightdmg"],
+					"restore": 2
+				}
+			},
+			{
+				"id": "lightspear",
+				"name": "Light Spear",
+				"desc": "A spear of solid light.",
+				"sortOrder": 1101,
+				"level": 3,
+				"school": "light",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": ["g.lightbolt.owned", "g.lightlore>=7", "g.t_lightclass>=1"],
+				"buy": {
+					"research": 100,
+					"codices": 10,
+					"lightgem": 3
+				},
+				"cost": { "light": 2 },
+				"result": { "lightlore.exp": 0.2 },
+				"attack": {
+					"damage": "5~8",
+					"kind": "light",
+					"potencies": ["spelldmg", "lightdmg"]
+				},
+				"at": {
+					"30": {
+						"attack.damage.min": 3,
+						"attack.tohit": 1
+					},
+					"100": {
+						"attack.damage.max": 3,
+						"attack.tohit": 1
+					},
+					"300": {
+						"attack.damage.max": 4,
+						"attack.damage.min": 3
+					}
+				}
+			},
+			{
+				"id": "lightspear2",
+				"name": "Greater Light Spear",
+				"desc": "A lance of solid light.",
+				"sortOrder": 1100,
+				"level": 7,
+				"school": "light",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": ["g.lightspear.owned", "g.lightlore>=14", "g.t_lightclass>=2"],
+				"buy": {
+					"research": 100,
+					"codices": 10,
+					"lightgem": 3
+				},
+				"cost": { "light": 4 },
+				"result": { "lightlore.exp": 0.4 },
+				"attack": {
+					"damage": "21~29",
+					"tohit": 1,
+					"kind": "light",
+					"potencies": ["spelldmg", "lightdmg"]
+				},
+				"at": {
+					"30": {
+						"attack.damage.min": 3,
+						"attack.tohit": 1
+					},
+					"100": {
+						"attack.damage.max": 3,
+						"attack.tohit": 1
+					},
+					"300": {
+						"attack.damage.max": 4,
+						"attack.damage.min": 3,
+						"attack.tohit": 2
+					}
+				}
+			},
+			{
+				"id": "holyhandgrenade",
+				"name": "Sacred Grenade",
+				"desc": "Blow thine enemies to tiny bits in thy mercy.",
+				"flavor": "Thou shalt count to three, no more, no less.",
+				"sortOrder": 1102,
+				"level": 9,
+				"school": "light",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["multiple"],
+					"delivery": ["instant"]
+				},
+				"require": ["g.lightlore>=18", "g.t_lightclass>=2"],
+				"buy": {
+					"research": 100,
+					"scrolls": 10,
+					"lightgem": 3
+				},
+				"cost": { "light": 6 },
+				"attack": {
+					"targets": "enemies",
+					"damage": "15~35",
+					"kind": "light",
+					"potencies": ["spelldmg", "lightdmg"]
+				}
+			},
+			{
+				"id": "insight",
+				"name": "Insight",
+				"desc": "All your studies fall neatly into place.",
+				"flavor": "I know the pieces fit.",
+				"sortOrder": 1172,
+				"level": 3,
+				"school": "light",
+				"keywords": {
+					"type": ["buff"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["over time"]
+				},
+				"require": ["g.lightlore>=7", "g.t_lightclass>=1"],
+				"buy": {
+					"research": 500,
+					"codices": 1,
+					"lightgem": 1
+				},
+				"cost": { "light": 5 },
+				"cd": 45,
+				"result": { "lightlore.exp": 1 },
+				"dot": {
+					"duration": 60,
+					"mod": { "lightdmg": 10 }
+				}
+			},
+			{
+				"id": "heal2",
+				"name": "Sealing Light II",
+				"desc": "Seams of light close your wounds.",
+				"sortOrder": 1135,
+				"level": 4,
+				"school": "light",
+				"tags": "t_healspell",
+				"keywords": {
+					"type": ["recovery"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": ["g.heal1.owned", "g.lightlore>=9", "g.t_lightclass>=1"],
+				"buy": {
+					"research": 1000,
+					"codices": 10,
+					"lightgem": 1
+				},
+				"need": "g.evil2==0",
+				"needtext": "Cannot be sinister.",
+				"cost": { "light": 5 },
+				"cd": 20,
+				"result": { "lightlore.exp": 0.5 },
+				"attack": {
+					"targets": "self",
+					"harmless": true,
+					"healing": 20,
+					"kind": "light",
+					"potencies": ["spellheal", "lightdmg"]
+				}
+			},
+			{
+				"id": "Splendor",
+				"alias": "magnificence",
+				"sortOrder": 1150,
+				"level": 7,
+				"school": "light",
+				"keywords": {
+					"type": ["buff"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["over time"]
+				},
+				"require": ["g.lightlore>=9", "g.t_lightclass>=1"],
+				"buy": {
+					"tomes": 1,
+					"lightgem": 10,
+					"runestones": 5
+				},
+				"cost": { "light": 7 },
+				"cd": 30,
+				"result": { "lightlore.exp": 0.7 },
+				"dot": {
+					"duration": 60,
+					"mod": {
+						"self": {
+							"tohit": 1,
+							"hp.max": 50,
+							"defense": 10,
+							"speed": 2
+						}
+					}
+				}
+			},
+			{
+				"id": "blindflash",
+				"name": "Blinding Flash",
+				"desc": "A flash of pure white light.",
+				"sortOrder": 1104,
+				"level": 8,
+				"school": "light",
+				"keywords": {
+					"type": ["damage", "debuff"],
+					"target": ["enemy"],
+					"targets": ["multiple"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": ["g.lightlore>=12", "g.t_lightclass>=1"],
+				"buy": {
+					"tomes": 10,
+					"lightgem": 20,
+					"runestones": 5
+				},
+				"cost": { "light": 5 },
+				"result": { "lightlore.exp": 0.5 },
+				"attack": {
+					"targets": "enemies",
+					"maxTargets": 999,
+					"damage": "3~5",
+					"potencies": ["spelldmg", "lightdmg"],
+					"dot": {
+						"name": "blind",
+						"kind": "light",
+						"tags": "t_tohitdown",
+						"duration": 60,
+						"mod": { "self.tohit": -5 }
+					}
+				}
+			},
+			{
+				"id": "heal3",
+				"name": "Sealing Light III",
+				"desc": "Seams of light close your wounds.",
+				"sortOrder": 1134,
+				"level": 7,
+				"school": "light",
+				"tags": "t_healspell",
+				"keywords": {
+					"type": ["recovery"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": ["g.heal2.owned", "g.lightlore>=16", "g.t_lightclass>=2"],
+				"buy": {
+					"research": 1000,
+					"tomes": 10,
+					"lightgem": 10
+				},
+				"cost": { "light": 7 },
+				"cd": 15,
+				"result": { "heallore.exp": 0.7 },
+				"attack": {
+					"targets": "self",
+					"harmless": true,
+					"healing": 30,
+					"kind": "light",
+					"potencies": ["spellheal", "lightdmg"]
+				}
+			},
+			{
+				"id": "braveryaura",
+				"name": "Aura of Bravery",
+				"sortOrder": 1151,
+				"level": 6,
+				"school": "light",
+				"keywords": {
+					"type": ["buff"],
+					"target": ["ally"],
+					"targets": ["multiple"],
+					"delivery": ["over time"]
+				},
+				"require": ["g.lightlore>=20", "g.t_lightclass>=3"],
+				"buy": {
+					"research": 5000,
+					"lightgem": 20,
+					"tomes": 10
+				},
+				"cost": { "light": 5 },
+				"cd": 25,
+				"result": { "charms.exp": 0.5 },
+				"attack": {
+					"targets": "minions",
+					"maxTargets": 999,
+					"only": "humanoid,goblinoid",
+					"id": "braveaura",
+					"dot": {
+						"duration": 50,
+						"mod": {
+							"self.defense": 1,
+							"self.tohit": 2,
+							"self.speed": 1
+						}
+					}
+				}
+			},
+			{
+				"id": "mendinglight",
+				"name": "Mending Light",
+				"desc": "A cascade of light closes your wounds and those of your allies.",
+				"sortOrder": 1130,
+				"level": 15,
+				"school": "light",
+				"tags": ["t_healspell", "t_nospellcraft"],
+				"keywords": {
+					"type": ["recovery"],
+					"target": ["ally"],
+					"targets": ["multiple"],
+					"delivery": ["instant"]
+				},
+				"require": ["g.lightlore>=22", "g.t_lightclass>=3"],
+				"buy": {
+					"research": 3000,
+					"tomes": 25,
+					"lightgem": 35
+				},
+				"need": ["g.evil2==0", "g.good2>0"],
+				"cost": { "light": 7 },
+				"cd": 10,
+				"result": {
+					"lightlore.exp": 0.7,
+					"heallore.exp": 0.7
+				},
+				"attack": {
+					"targets": "allies",
+					"maxTargets": 999,
+					"harmless": true,
+					"healing": 20,
+					"kind": "light",
+					"potencies": ["spellheal", "lightdmg"],
+					"secondaryPotencies": ["spellheal", "lightdmg"]
+				}
+			},
+			{
+				"id": "callacolyte",
+				"name": "Reinforcement: Acolyte",
+				"sortOrder": 1162,
+				"level": 5,
+				"school": "light",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.t_lightclass>=1",
+				"buy": {
+					"research": 300,
+					"tomes": 3
+				},
+				"cost": { "light": 6 },
+				"result": { "lightlore.exp": 0.6 },
+				"summon": [
+					{
+						"id": "acolytecomp",
+						"count": 1,
+						"max": 3
+					}
+				],
+				"mod": { "acolytecomp.value": "?1" },
+				"modtext": "Unlocks the Acolyte entry in your bestiary after first cast."
+			},
+			{
+				"id": "callpaladin",
+				"name": "Reinforcement: Paladin",
+				"sortOrder": 1161,
+				"level": 7,
+				"school": "light",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.t_lightclass>=3",
+				"buy": {
+					"research": 1000,
+					"tomes": 10,
+					"lightgem": 5
+				},
+				"cost": { "light": 10 },
+				"result": { "lightlore.exp": 1 },
+				"summon": [
+					{
+						"id": "paladincomp",
+						"count": 1,
+						"max": 3
+					}
+				],
+				"mod": { "paladincomp.value": "?1" },
+				"modtext": "Unlocks the Paladin entry in your bestiary after first cast."
+			},
+			{
+				"id": "calllightbearer",
+				"name": "Reinforcement: Light Bearer",
+				"sortOrder": 1160,
+				"level": 6,
+				"school": "light",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.t_lightclass>=2",
+				"buy": {
+					"research": 750,
+					"tomes": 7,
+					"lightgem": 4
+				},
+				"cost": { "light": 8 },
+				"result": { "lightlore.exp": 0.8 },
+				"summon": [
+					{
+						"id": "lightbearercomp",
+						"count": 1,
+						"max": 3
+					}
+				],
+				"mod": { "lightbearercomp.value": "?1" },
+				"modtext": "Unlocks the Light Bearer entry in your bestiary after first cast."
+			}
+		],
+		"monsters": [
+			{
+				"id": "paladincomp",
+				"tags": ["t_churchfollower"],
+				"slot": "companion",
+				"require": "g.t_lightclass>=3",
+				"name": "paladin companion",
+				"level": 20,
+				"kind": "humanoid",
+				"noproc": true,
+				"speed": 5,
+				"hp": 125,
+				"tohit": 10,
+				"defense": 20,
+				"dodge": 5,
+				"regen": 2,
+				"attack": [
+					{
+						"hits": [
+							{
+								"targets": "self",
+								"dot": {
+									"id": "taunt",
+									"name": "issue challenge",
+									"tags": "t_taunting",
+									"flags": "taunting",
+									"duration": 10,
+									"mod": { "self.defense": 5 }
+								}
+							},
+							{
+								"targets": "enemy",
+								"name": "shield bash",
+								"damage": "3~10",
+								"kind": "blunt"
+							}
+						]
+					},
+					{
+						"name": "righteous charge",
+						"targets": "enemy",
+						"damage": "6~16",
+						"kind": "slash"
+					}
+				]
+			},
+			{
+				"id": "acolytecomp",
+				"tags": ["t_churchfollower"],
+				"slot": "companion",
+				"require": "g.t_lightclass>=1",
+				"name": "acolyte companion",
+				"level": 20,
+				"kind": "humanoid",
+				"noproc": true,
+				"speed": 12,
+				"hp": 70,
+				"tohit": 15,
+				"defense": 12,
+				"dodge": 10,
+				"regen": 1,
+				"attack": [
+					{
+						"kind": "light",
+						"name": "flash of light",
+						"targets": "enemy",
+						"damage": "10~15"
+					},
+					{
+						"targets": "leader",
+						"harmless": true,
+						"name": "healing chant",
+						"kind": "light",
+						"healing": 5
+					}
+				]
+			},
+			{
+				"id": "lightbearercomp",
+				"tags": ["t_churchfollower"],
+				"slot": "companion",
+				"require": "g.t_lightclass>=2",
+				"name": "lightbearer companion",
+				"level": 20,
+				"kind": "humanoid",
+				"noproc": true,
+				"speed": 15,
+				"hp": 115,
+				"tohit": 20,
+				"defense": 15,
+				"dodge": 8,
+				"regen": 2,
+				"attack": [
+					{
+						"hits": [
+							{
+								"name": "light spear",
+								"targets": "enemy",
+								"kind": "light",
+								"damage": "10~15"
+							},
+							{
+								"name": "purging light",
+								"kind": "light",
+								"targets": "enemies",
+								"maxTargets": 999,
+								"damage": "5~10"
+							}
+						]
+					}
+				]
+			}
+		],
+		"tags": [{ "id": "t_churchfollower", "name": "Church Follower" }]
+	}
+}

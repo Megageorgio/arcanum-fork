@@ -1,0 +1,187 @@
+{
+	"module": "masterspecs",
+	"author": "HawthornCircle",
+	"data": {
+		"upgrades": [
+			{
+				"id": "masterspec_default",
+				"name": "Studious Master",
+				"desc": "Your master is a wizard in the classic style, studious and serious.",
+				"tags": "t_masterspec",
+				"require": "g.apprentice>0",
+				"lock": "t_masterspec",
+				"group": "master",
+				"warn": true,
+				"max": 1,
+				"mod": {
+					"study.effect.research": 0.1
+				},
+				"flavor": "There may even be a long white beard involved."
+			},
+			{
+				"id": "masterspec_light",
+				"name": "Benevolent Master",
+				"desc": "Your master is a benevolent wizard, known as a force of good in the world.",
+				"tags": "t_masterspec",
+				"require": "g.virtuetale>0&&g.apprentice>0",
+				"lock": "t_masterspec",
+				"group": "master",
+				"warn": true,
+				"max": 1,
+				"mod": {
+					"light.rate": 0.5,
+					"light.max": 1,
+					"t_apprenticehome.mod.t_rest.effect.hp": 0.1
+				},
+				"flavor": "That is to say, you're exploited slightly less than other apprentices."
+			},
+			{
+				"id": "masterspec_shadow",
+				"name": "Wicked Master",
+				"desc": "Your master is a cruel wizard, and works you to the bone.",
+				"tags": "t_masterspec",
+				"require": "g.eviltale>0&&g.apprentice>0",
+				"lock": "t_masterspec",
+				"group": "master",
+				"warn": true,
+				"max": 1,
+				"mod": {
+					"shadow.rate": 0.5,
+					"shadow.max": 1,
+					"t_apprenticehome.mod.physdmg": 10,
+					"t_apprenticehome.mod.spelldmg": 10
+				},
+				"flavor": "You'll just have to take out your frustration on hapless forest creatures."
+			},
+			{
+				"id": "masterspec_puppet",
+				"name": "Tinkering Master",
+				"desc": "Your master is forever tinkering with strange machinery.",
+				"tags": "t_masterspec",
+				"require": "g.puppet_enhancedlabs>0&&g.apprentice>0",
+				"lock": "t_masterspec",
+				"group": "master",
+				"warn": true,
+				"max": 1,
+				"mod": {
+					"spirit.rate": 0.5,
+					"spirit.max": 1,
+					"chores.cost.stamina": -0.1,
+					"errands.run.stamina": -0.02
+				},
+				"flavor": "Some of it is even useful!"
+			},
+			{
+				"id": "masterspec_earth",
+				"name": "Stony Master",
+				"desc": "Your master speaks more often to rocks than to you.",
+				"tags": "t_masterspec,earthsource",
+				"require": "g.titan_foundations>0&&g.apprentice>0",
+				"lock": "t_masterspec",
+				"group": "master",
+				"warn": true,
+				"max": 1,
+				"mod": {
+					"earth.rate": 0.5,
+					"earth.max": 1,
+					"t_apprenticehome.mod.gold.rate": 0.05
+				},
+				"flavor": "At least nobody minds if you take a few of the shinier ones."
+			},
+			{
+				"id": "masterspec_water",
+				"name": "Seafaring Master",
+				"desc": "Your master spends a great deal of time out on the ocean.",
+				"tags": "t_masterspec,watersource",
+				"require": "g.up_kraken_mount>0&&g.apprentice>0",
+				"lock": "t_masterspec",
+				"group": "master",
+				"warn": true,
+				"max": 1,
+				"mod": {
+					"water.rate": 0.5,
+					"water.max": 1,
+					"t_apprenticehome.mod.up_magiccircle.mod.barrier.max": 3
+				},
+				"flavor": "Everywhere you go, the waves protect you."
+			},
+			{
+				"id": "masterspec_fire",
+				"name": "Fiery Master",
+				"desc": "Your master is a devotee of fire in all its forms.",
+				"tags": "t_masterspec,firesource",
+				"require": "g.firelord_pyre>0&&g.apprentice>0",
+				"lock": "t_masterspec",
+				"group": "master",
+				"warn": true,
+				"max": 1,
+				"mod": {
+					"fire.rate": 0.5,
+					"fire.max": 1,
+					"t_apprenticehome.mod.stamina.max": 2,
+					"t_apprenticehome.mod.vigor.max": 2
+				},
+				"flavor": "The energy is catching."
+			},
+			{
+				"id": "masterspec_nature",
+				"name": "Wild Master",
+				"desc": "Your master prefers to dwell close to nature, and teaches you to do likewise.",
+				"tags": "t_masterspec,plantsource",
+				"require": "g.hall_earthly_delights>0&&g.apprentice>0",
+				"lock": "t_masterspec",
+				"group": "master",
+				"warn": true,
+				"max": 1,
+				"mod": {
+					"nature.rate": 0.5,
+					"nature.max": 1,
+					"t_apprenticehome.mod.herbs.max": 20
+				},
+				"flavor": "And you can hardly move for herbal teas."
+			},
+			{
+				"id": "masterspec_shifter",
+				"name": "Shifting Master",
+				"desc": "Your master changes from one day to the next, experimenting with shapes as an alchemist might with potions.",
+				"tags": "t_masterspec",
+				"require": "g.hall_of_forms>0&&g.apprentice>0",
+				"lock": "t_masterspec",
+				"group": "master",
+				"warn": true,
+				"max": 1,
+				"mod": {
+					"nature.rate": 0.5,
+					"nature.max": 1,
+					"t_apprenticehome.mod.falconer.mod.research.rate": 0.1
+				},
+				"flavor": "Keeping track of which animals are really animals is an education in itself."
+			},
+			{
+				"id": "masterspec_spirit",
+				"name": "Spiritual Master",
+				"desc": "Your master is somber and introspective, and routinely holds rites for the departed.",
+				"tags": "t_masterspec",
+				"require": ["g.hall_mausoleum>0||g.hall_spiritcandles>0", "g.apprentice>0"],
+				"lock": "t_masterspec",
+				"group": "master",
+				"warn": true,
+				"max": 1,
+				"mod": {
+					"spirit.rate": 0.5,
+					"spirit.max": 1,
+					"t_apprenticehome.mod.stress.rate": -0.1
+				},
+				"flavor": "The constant smell of incense is surprisingly relaxing."
+			}
+		],
+		"tags": [
+			{
+				"id": "t_masterspec",
+				"name": "Specialized Master",
+				"bundleUnlocks": true,
+				"bundleName": "Master Backgrounds"
+			}
+		]
+	}
+}

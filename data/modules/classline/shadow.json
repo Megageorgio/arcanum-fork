@@ -1,0 +1,755 @@
+{
+	"module": "shadow",
+	"data": {
+		"classes": [
+			{
+				"id": "darkmagician",
+				"name": "Dark Mage",
+				"desc": "A devotee of black magic.",
+				"tags": "t_basicclass,t_shadowclass,t_painclass",
+				"require": "g.shadowlore>=7",
+				"need": ["evil1", "g.t_lightclass<1"],
+				"needtext": ["Must be Vile", "Must not be tainted by the Light", ""],
+				"cost": {
+					"arcana": 13
+				},
+				"mod": {
+					"evilamt": 5,
+					"research.max": 100,
+					"mana.max": 3,
+					"mana.rate": 0.2,
+					"shadowlore.mod.mana.rate": 0.02,
+					"shadowlore.max": 1,
+					"demonology.max": 2
+				},
+				"sortOrder": 159
+			},
+			{
+				"id": "tormentor",
+				"name": "Tormentor",
+				"desc": "An artist of pain and suffering.",
+				"tags": "t_advancedclass,t_shadowclass,t_painclass,t_advanced_shadowclass",
+				"require": "g.t_shadowclass>0&&g.shadowlore>=12&&g.tier7>0",
+				"need": ["evil2"],
+				"needtext": ["Must be Sinister", ""],
+				"sortOrder": 259,
+				"lock": ["t_advanced_shadowclass"]
+			},
+			{
+				"id": "tenebrarch",
+				"name": "Tenebrarch",
+				"desc": "Some say those who would rule the shadows end in being ruled by them. But you, you have proved them wrong.",
+				"tags": "t_expertclass,t_shadowclass,t_painclass,t_expert_shadowclass",
+				"require": "g.t_painclass>=2&&g.tier7>0",
+				"need": ["evil3"],
+				"needtext": ["Must be Irredeemable", ""],
+				"lock": ["t_expert_shadowclass"]
+			},
+			{
+				"id": "thanophage",
+				"name": "Thanophage",
+				"desc": "Drain corpses of their lingering life-force to prolong your bleak existence.",
+				"tags": "t_expertclass,t_shadowclass,t_bloodclass,t_expert_shadowclass",
+				"require": "g.t_shadowclass>=2&&g.tier7>0",
+				"need": ["g.tier7>0", "evil3"],
+				"needtext": ["Not currently available", "Must be Irredeemable", ""],
+				"cost": {
+					"bloodgem": 10
+				},
+				"mod": {
+					"evilamt": 20,
+					"bloodgem.max": 10,
+					"bodies.mod.bloodsiphon.effect.hp": 0.05,
+					"research.max": 25,
+					"shadowlore.max": 2,
+					"anatomy.max": 3
+				},
+				"sortOrder": 357,
+				"lock": ["t_expert_shadowclass"]
+			},
+			{
+				"id": "dreadlord",
+				"desc": "Harbinger of destruction.",
+				"tags": "t_tier3,t_shadowclass,t_swordclass",
+				"require": "g.tier7>0",
+				"cost": {
+					"shadowgem": 10
+				},
+				"mod": {
+					"player.tohit": 1,
+					"hp.max": "10%",
+					"arcanebody.max": 1,
+					"arcanebody2.max": 1,
+					"bladelore.max": 1,
+					"shadowlore.max": 2
+				},
+				"sortOrder": 207
+			}
+		],
+		"skills": [
+			{
+				"id": "shadowlore2",
+				"name": "shadow mastery",
+				"desc": "A mastery of shadow.",
+				"level": 15,
+				"require": "g.shadowlore>=10&&g.t_shadowclass>0&&g.tier2>0",
+				"buy": {
+					"arcana": 50
+				},
+				"run": {
+					"stamina": 1,
+					"shadow": 0.5
+				},
+				"mod": {
+					"shadow.max": 1,
+					"shadow.rate": "1%",
+					"shadowdmg": 3
+				}
+			}
+		],
+		"spells": [
+			{
+				"id": "waveofdarkness",
+				"name": "wave of darkness",
+				"sortOrder": 1200,
+				"level": 9,
+				"school": "shadow",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["multiple"],
+					"delivery": ["instant"]
+				},
+				"require": "g.shadowlore>=17&&g.tier3>0&&g.t_shadowclass>0",
+				"buy": {
+					"research": 100,
+					"scrolls": 10,
+					"shadowgem": 3
+				},
+				"cost": {
+					"shadow": 6
+				},
+				"attack": {
+					"targets": "enemies",
+					"maxTargets": 999,
+					"damage": "15~35",
+					"kind": "shadow",
+					"potencies": ["spelldmg", "shadowdmg"]
+				}
+			},
+			{
+				"id": "darkfeast",
+				"name": "dark feast",
+				"desc": "Tear life force from everything nearby and consume it to recover your own.",
+				"sortOrder": 1201,
+				"level": 10,
+				"school": "shadow",
+				"keywords": {
+					"type": ["damage", "recovery"],
+					"target": ["self", "ally", "enemy"],
+					"targets": ["multiple"],
+					"delivery": ["instant"]
+				},
+				"require": "g.shadowlore>=15&&g.tier3>0&&g.t_shadowclass>0",
+				"buy": {
+					"research": 5000,
+					"shadowgem": 20,
+					"tomes": 10
+				},
+				"need": "g.good2==0",
+				"needtext": "Cannot be scrupulous.",
+				"cost": {
+					"shadow": 9
+				},
+				"cd": 5,
+				"attack": {
+					"targets": "epicenter",
+					"maxTargets": 999,
+					"kind": "shadow",
+					"leech": 1,
+					"damage": "15~20",
+					"potencies": ["spelldmg", "shadowdmg"]
+				},
+				"result": {
+					"evilamt": 0.1,
+					"virtue": -1
+				}
+			},
+			{
+				"id": "lifedrain",
+				"name": "drain life",
+				"sortOrder": 1203,
+				"level": 12,
+				"school": "shadow",
+				"keywords": {
+					"type": ["damage", "recovery"],
+					"target": ["enemy", "self"],
+					"targets": ["single"],
+					"delivery": ["over time"]
+				},
+				"require": "g.shadowlore>=20",
+				"buy": {
+					"research": 5000,
+					"shadowgem": 20,
+					"tomes": 10
+				},
+				"need": "g.good2==0",
+				"needtext": "Cannot be scrupulous.",
+				"cost": {
+					"shadow": 7
+				},
+				"attack": {
+					"targetspec": {
+						"notaffectedby": {
+							"condition": ["lifedrain_dot"],
+							"conditiontext": "life drain"
+						}
+					},
+					"dot": {
+						"id": "lifedrain_dot",
+						"name": "life drain",
+						"kind": "shadow",
+						"leech": 0.75,
+						"duration": 60,
+						"damage": "15~30",
+						"potencies": ["spelldmg", "shadowdmg"]
+					}
+				},
+				"at": {
+					"25": {
+						"attack.dot.damage.max": 5
+					},
+					"75": {
+						"attack.dot.damage.min": 5
+					},
+					"300": {
+						"attack.dot.damage.max": 5,
+						"attack.dot.damage.min": 5
+					}
+				}
+			},
+			{
+				"id": "deathbolt",
+				"name": "death bolt",
+				"sortOrder": 1205,
+				"level": 7,
+				"school": "shadow",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": "g.darkbolt.owned&&g.shadowlore>=7&&g.t_shadowclass>0",
+				"buy": {
+					"shadowgem": 10,
+					"tomes": 3
+				},
+				"cost": {
+					"shadow": 5
+				},
+				"attack": {
+					"damage": "15~20",
+					"potencies": ["spelldmg", "shadowdmg"],
+					"targetspec": {
+						"notaffectedby": {
+							"condition": ["deathbolt_dot"],
+							"conditiontext": "death bolt"
+						}
+					},
+					"dot": {
+						"id": "deathbolt_dot",
+						"name": "death bolt",
+						"kind": "shadow",
+						"duration": 30,
+						"damage": 3,
+						"potencies": ["spelldmg", "shadowdmg"]
+					}
+				},
+				"at": {
+					"25": {
+						"attack.damage.max": 4
+					},
+					"75": {
+						"attack.damage.min": 5
+					},
+					"300": {
+						"attack.damage.max": 4,
+						"attack.damage.min": 4,
+						"attack.tohit": 2
+					}
+				}
+			},
+			{
+				"id": "blast",
+				"name": "blasting curse",
+				"sortOrder": 1206,
+				"level": 3,
+				"school": "shadow",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": "g.shadowlore>=5&&g.t_shadowclass>0",
+				"buy": {
+					"research": 750,
+					"shadowgem": 1
+				},
+				"cost": {
+					"shadow": 3
+				},
+				"attack": {
+					"damage": "4~7",
+					"potencies": ["spelldmg", "shadowdmg"],
+					"targetspec": {
+						"notaffectedby": {
+							"condition": ["blast_dot"],
+							"conditiontext": "blasting curse"
+						}
+					},
+					"dot": {
+						"id": "blast_dot",
+						"name": "blasting curse",
+						"kind": "shadow",
+						"duration": 10,
+						"damage": 0.7,
+						"leech": 1,
+						"potencies": ["spelldmg", "shadowdmg"]
+					}
+				},
+				"at": {
+					"25": {
+						"attack.damage.max": 3
+					},
+					"75": {
+						"attack.damage.min": 3
+					},
+					"300": {
+						"attack.damage.max": 3,
+						"attack.damage.min": 3,
+						"attack.tohit": 2
+					}
+				}
+			},
+			{
+				"id": "obscure2",
+				"name": "obscuring shadows",
+				"sortOrder": 1245,
+				"level": 5,
+				"school": "shadow",
+				"tags": "t_obscurebuff",
+				"keywords": {
+					"type": ["buff"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["over time"]
+				},
+				"require": "g.obscure1.owned&&g.shadowlore>=5&&g.t_shadowclass>0",
+				"buy": {
+					"research": 500,
+					"codices": 5,
+					"shadowgem": 1
+				},
+				"cost": {
+					"shadow": 4
+				},
+				"cd": 10,
+				"dot": {
+					"tags": "obscuringshadows",
+					"duration": 25,
+					"mod": {
+						"self.dodge": 3
+					}
+				}
+			},
+			{
+				"id": "obscure3",
+				"name": "greater obscuring shadows",
+				"sortOrder": 1244,
+				"level": 7,
+				"school": "shadow",
+				"tags": "t_obscurebuff",
+				"keywords": {
+					"type": ["buff"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["over time"]
+				},
+				"require": "g.obscure2.owned&&g.shadowlore>=10&&g.tier2>0",
+				"buy": {
+					"shadowgem": 10,
+					"tomes": 1
+				},
+				"cost": {
+					"shadow": 6
+				},
+				"cd": 15,
+				"dot": {
+					"tags": "obscuringshadows",
+					"duration": 30,
+					"mod": {
+						"self.dodge": 4
+					}
+				}
+			},
+			{
+				"id": "gloom",
+				"desc": "Decreases the target's resistance to shadow magic.",
+				"sortOrder": 1250,
+				"level": 2,
+				"school": "shadow",
+				"keywords": {
+					"type": ["debuff"],
+					"target": ["enemy"],
+					"targets": ["multiple"],
+					"delivery": ["over time"]
+				},
+				"require": "g.shadowlore>=5&&(g.t_shadowclass+g.shadowlore2)>0",
+				"buy": {
+					"research": 100,
+					"codices": 1,
+					"shadowgem": 1
+				},
+				"cost": {
+					"shadow": 2
+				},
+				"attack": {
+					"targets": "enemies",
+					"maxTargets": 999,
+					"dot": {
+						"kind": "shadow",
+						"duration": 100,
+						"mod": {
+							"self.resist.shadow": -10
+						}
+					}
+				}
+			},
+			{
+				"id": "terrifyingvisage",
+				"name": "terrifying visage",
+				"sortOrder": 1251,
+				"level": 6,
+				"school": "shadow",
+				"keywords": {
+					"type": ["debuff"],
+					"target": ["enemy"],
+					"targets": ["multiple"],
+					"delivery": ["over time"]
+				},
+				"require": "g.shadowlore>=6&&(g.t_shadowclass+g.shadowlore2)>0",
+				"buy": {
+					"research": 5000,
+					"shadowgem": 20,
+					"tomes": 10
+				},
+				"cost": {
+					"shadow": 6
+				},
+				"cd": 30,
+				"attack": {
+					"targets": "enemies",
+					"maxTargets": 999,
+					"dot": {
+						"id": "paralyze",
+						"kind": "paralysis",
+						"duration": 3
+					}
+				}
+			},
+			{
+				"id": "darkpromptings",
+				"name": "dark promptings",
+				"desc": "Malevolent voices whisper secrets to your mind.",
+				"sortOrder": 1272,
+				"level": 3,
+				"school": "shadow",
+				"keywords": {
+					"type": ["buff"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["over time"]
+				},
+				"require": "g.shadowlore>=5&&g.t_shadowclass>0",
+				"buy": {
+					"research": 500,
+					"codices": 1,
+					"shadowgem": 1
+				},
+				"cost": {
+					"shadow": 5
+				},
+				"cd": 45,
+				"result": {
+					"evilamt": 1,
+					"shadowlore.exp": 2
+				},
+				"dot": {
+					"duration": 60,
+					"mod": {
+						"shadowdmg": 20,
+						"encounter.effect.t_school.exp": 0.25
+					}
+				}
+			}
+		],
+		"furniture": [
+			{
+				"id": "casket",
+				"name": "caskets",
+				"desc": "Simple containers for preserving bodies.",
+				"require": "g.tier0>0&&g.bodies>0&&g.crafting>=5",
+				"max": 5,
+				"cost": {
+					"research": 100,
+					"gold": 75
+				},
+				"mod": {
+					"bodies.max": 3,
+					"space": 1
+				}
+			},
+			{
+				"id": "dungeon",
+				"desc": "A vast complex to lock away hazardous experiments, deadly creatures, and all those who displease you.",
+				"tags": "prison",
+				"require": "g.tier2>0&&g.bodies>0",
+				"cost": {
+					"gold": 1000
+				},
+				"mod": {
+					"bodies.max": 20,
+					"bones.max": 20,
+					"shadow.rate": 1,
+					"shadow.max": 10,
+					"space": 50
+				}
+			}
+		],
+		"upgrades": [
+			{
+				"id": "model_skeleton",
+				"name": "model skeleton",
+				"desc": "Bones and string making a complex skeleton of a human.",
+				"flavor": "If only they had a body.",
+				"group": "knowledge",
+				"require": "g.tier7>0",
+				"max": 1,
+				"cost": {
+					"skulls": 1,
+					"bones": 10,
+					"research": 800
+				},
+				"mod": {}
+			},
+			{
+				"id": "model_animals",
+				"name": "taxidermy animals",
+				"desc": "Small animals stuffed, embalmed and ready for study or display.",
+				"group": "knowledge",
+				"require": "g.tier7>0",
+				"max": 5,
+				"cost": {
+					"skulls": 1,
+					"bones": 5,
+					"research": 3000,
+					"herbs": 15
+				},
+				"mod": {
+					"research.max": 15
+				}
+			},
+			{
+				"id": "model_skeleton_body",
+				"name": "model body",
+				"desc": "Muscles, sinew and all the red and white bits needed to show how a body looks under the surface.",
+				"group": "knowledge",
+				"require": "g.tier7>0",
+				"max": 1,
+				"cost": {
+					"skulls": 1,
+					"bones": 10,
+					"research": 3000,
+					"hp": 50,
+					"bloodgem": 15,
+					"bodies": 3
+				},
+				"mod": {
+					"vivification.max": 1,
+					"skulls.mod.research.max": 2
+				}
+			},
+			{
+				"id": "dungeon_modular",
+				"name": "rework dungeon",
+				"desc": "Add in new hidden passages and optimize the layout of your dungeon to make better use of its space.",
+				"group": "furniture",
+				"require": "g.dungeon>0",
+				"cost": {
+					"research": 120,
+					"gold": 5360,
+					"gems": 15,
+					"bookcase": 5
+				},
+				"mod": {
+					"dungeon.mod.space": -10,
+					"dungeon.mod.bodies.max": 5,
+					"dungeon.mod.bones.max": 15
+				}
+			},
+			{
+				"id": "dungeon_catacomb",
+				"name": "dungeon catacomb",
+				"desc": "Turn a room in your dungeon into a dedicated storage area for skeletons.",
+				"group": "furniture",
+				"require": "g.dungeon_modular>0&&g.bones>0",
+				"cost": {
+					"research": 120,
+					"gold": 1360,
+					"gems": 25,
+					"casket": 5
+				},
+				"mod": {
+					"dungeon.mod.bones.max": 20,
+					"dungeon.mod.skulls.max": 4,
+					"urn.max": 2
+				}
+			},
+			{
+				"id": "dungeon_treasure_room",
+				"name": "dungeon treasure room",
+				"desc": "Turn one room in your dungeon into a well-secured vault.",
+				"group": "furniture",
+				"require": "g.dungeon_modular>0",
+				"cost": {
+					"research": 300,
+					"gold": 6000,
+					"gems": 50,
+					"smchest": 3,
+					"ironchest": 2,
+					"ornatechest": 1
+				},
+				"mod": {
+					"dungeon.mod.gold.max": 400,
+					"dungeon.mod.inv.max": 5,
+					"glassware.max": 5,
+					"dungeon.mod.gems.max": 10
+				}
+			}
+		],
+		"potions": [
+			{
+				"id": "pot_fake",
+				"name": "potion of eternal youth",
+				"desc": "Ensures the drinker never becomes old. For sale only.",
+				"school": "utility",
+				"keywords": {
+					"utility": ["resource"]
+				},
+				"sortOrder": 210,
+				"require": "g.potions>=1&&g._floodgate>0",
+				"buy": {
+					"gold": 250,
+					"research": 500,
+					"potionessence": 1
+				},
+				"cost": {
+					"herbs": 25,
+					"shadowgem": 2,
+					"potionessence": 1
+				},
+				"sell": {
+					"gold": 2000,
+					"gems": 25
+				},
+				"use": {
+					"dot": {
+						"id": "fakeeternalyouth",
+						"name": "eternal youth",
+						"duration": 15,
+						"effect": {
+							"hp": -250
+						}
+					}
+				}
+			},
+			{
+				"id": "pot_vileempowerment",
+				"name": "vile concoction",
+				"desc": "What was theirs is now yours.",
+				"level": 25,
+				"school": "utility",
+				"keywords": {
+					"utility": ["infusion"],
+					"delivery": ["instant"]
+				},
+				"sortOrder": 216,
+				"require": "(g.potions+g.t_potionclass)>=10&&g.evil2>0",
+				"tags": "t_infusion",
+				"cd": 3600,
+				"buy": {
+					"gold": 15000,
+					"tomes": 50,
+					"research": 15000,
+					"potionessence": 1
+				},
+				"cost": {
+					"herbs": 50,
+					"research": 10000,
+					"bloodgem": 25,
+					"potionessence": 1
+				},
+				"use": {
+					"hp.max": 1,
+					"element.max": 0.1
+				}
+			}
+		],
+		"events": [
+			{
+				"id": "recal_evil3",
+				"hide": true,
+				"require": "(g.greynecromancer+g.archlock+g.deathlock+g.phylactory)>=1&&g.evil3==0",
+				"desc": "Updating internals - players should not see this. Ensures existing T5/6 evil classes, or anyone with a phylactory, gets evil3.",
+				"result": {
+					"evil3": 1
+				}
+			},
+			{
+				"id": "recal_evil2",
+				"hide": true,
+				"require": "(g.thanophage+g.dreadlord+g.necromancer+g.warlock+g.necromancy+g.evil3)>=1&&g.evil2==0&&g.redemption_path==0",
+				"desc": "Updating internals - players should not see this. Ensures existing T3/4 evil classes, or anyone with necromancy, gets evil2.",
+				"result": {
+					"evil2": 1
+				}
+			},
+			{
+				"id": "evt_adventure_shadowlore2",
+				"hide": true,
+				"require": "shadowlore2",
+				"mod": {
+					"e_barghest.effect.shadowlore2.exp": 1
+				}
+			}
+		],
+		"tags": [
+			{
+				"id": "t_painclass",
+				"name": "Master of Suffering"
+			},
+			{
+				"id": "t_advanced_shadowclass",
+				"name": "Advanced Shadow Class",
+				"hide": true
+			},
+			{
+				"id": "t_expert_shadowclass",
+				"name": "Expert Shadow Class",
+				"hide": true
+			}
+		]
+	}
+}

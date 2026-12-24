@@ -1,0 +1,1382 @@
+{
+	"module": "emptythrone",
+	"author": "HawthornCircle",
+	"data": {
+		"locales": [
+			{
+				"id": "emptythrone_locale",
+				"name": "The Empty Throne",
+				"desc": "Once, a Pillar of the world sat this throne. It has stood empty for many an age, but there is power there, for those who know to look.",
+				"extdesc": "You sense this place hides strange secrets, and resolve to take careful notes in your Travelogue as you proceed.",
+				"require": "g.findemptythrone>0",
+				"run": { "stamina": 4 },
+				"level": 31,
+				"length": 40,
+				"effect": { "voidcontamination": 0.5 },
+				"runmod": { "voidcontamination.mod.stress.rate": 0.025 },
+				"boss": "throne_boss",
+				"encs": [
+					"throne_sunbeams1",
+					"throne_sunbeams2",
+					"throne_carvings1",
+					"throne_carvings2",
+					"throne_carvings3",
+					"throne_chair1",
+					"throne_chair2",
+					"throne_chair3",
+					"throne_shadow1",
+					"throne_shadow2",
+					"throne_shadow3",
+					"throne_whispers1",
+					"throne_whispers2",
+					"throne_doorway1",
+					"throne_doorway2",
+					"throne_doorway3",
+					"throne_attendants",
+					"throne_chill1",
+					"throne_chill2",
+					"throne_darkness1",
+					"throne_darkness2",
+					"throne_darkness3",
+					"throne_chains1",
+					"throne_chains2",
+					"throne_chains3",
+					"throne_chains4",
+					"throne_echoes1",
+					"throne_echoes2",
+					"throne_echoes3",
+					"throne_cut1",
+					"throne_cut2",
+					"throne_cut3",
+					"throne_distract1",
+					"throne_distract2",
+					"throne_distract3"
+				]
+			}
+		],
+		"encounters": [
+			{
+				"id": "throne_sunbeams1",
+				"name": "Sunbeams",
+				"desc": "Sunlight catches in the dust of the ancient hall. There's nothing here.",
+				"tags": "t_low_contam_throne_enc",
+				"need": "g.voidcontamination<20",
+				"needtext": "Your eyes must be clear of void-taint.",
+				"length": 10,
+				"effect": { "unease": "3~5" }
+			},
+			{
+				"id": "throne_sunbeams2",
+				"name": "Sunbeams",
+				"desc": "Something is different. The sun has less colour, less warmth. Is there really nothing here?",
+				"tags": "t_mid_contam_throne_enc",
+				"need": "g.voidcontamination>=20&&g.voidcontamination<50",
+				"needtext": "You must delve deep, but not too deep.",
+				"length": 10,
+				"effect": {
+					"unease": "3~5",
+					"bf": "3~5"
+				},
+				"result": {
+					"voidsecrets": "1~3",
+					"voidrune": "10%"
+				}
+			},
+			{
+				"id": "throne_carvings1",
+				"name": "Ancient Carvings",
+				"desc": "Something was written here once, but long years have left huge gaps in the text.",
+				"tags": "t_low_contam_throne_enc",
+				"need": "g.voidcontamination<20",
+				"needtext": "Your eyes must be clear of void-taint.",
+				"length": 10,
+				"effect": {
+					"bf": "3~5",
+					"rage": "3~5"
+				}
+			},
+			{
+				"id": "throne_carvings2",
+				"name": "Ancient Carvings",
+				"desc": "The text is marred by great lacunae. So why do you feel like the gaps are more interesting than the characters?",
+				"tags": "t_mid_contam_throne_enc",
+				"need": "g.voidcontamination>=20&&g.voidcontamination<50",
+				"needtext": "You must delve deep, but not too deep.",
+				"length": 10,
+				"effect": {
+					"bf": "3~5",
+					"madness": "3~5"
+				},
+				"result": {
+					"voidsecrets": "1~3",
+					"voidrune": "10%"
+				}
+			},
+			{
+				"id": "throne_carvings3",
+				"name": "Ancient Carvings",
+				"desc": "Don't read what's written. Read what isn't. You'll learn far more.",
+				"need": "g.voidcontamination>=50",
+				"needtext": "Some truths can only be seen by the light of a starless sky.",
+				"length": 10,
+				"effect": { "madness": "3~5" },
+				"result": {
+					"voidsecrets": "3~5",
+					"voidgem": "20%",
+					"voidrune": "20%",
+					"voidcontamination": 1
+				}
+			},
+			{
+				"id": "throne_whispers1",
+				"name": "Ancient Whispers",
+				"desc": "Nothing has been spoken in this hall for centuries. So what is that on the edge of hearing?",
+				"tags": "t_mid_contam_throne_enc",
+				"need": "g.voidcontamination>=20&&g.voidcontamination<50",
+				"needtext": "You must delve deep, but not too deep.",
+				"length": 10,
+				"effect": {
+					"unease": "3~5",
+					"bf": "3~5"
+				},
+				"result": {
+					"voidsecrets": "1~3",
+					"voidrune": "10%"
+				}
+			},
+			{
+				"id": "throne_whispers2",
+				"name": "Ancient Whispers",
+				"desc": "Listen to the silence. Listen to its echoes. Hear the words that were never said.",
+				"need": "g.voidcontamination>=50",
+				"needtext": "Some truths can only be seen by the light of a starless sky.",
+				"length": 10,
+				"effect": { "madness": "3~5" },
+				"result": {
+					"voidsecrets": "3~5",
+					"voidgem": "20%",
+					"voidrune": "20%",
+					"voidcontamination": 1
+				}
+			},
+			{
+				"id": "throne_chair1",
+				"name": "The Throne",
+				"desc": "The throne stands empty. No one regards you from its heights. But still, it draws the eye.",
+				"tags": "t_low_contam_throne_enc",
+				"need": "g.voidcontamination<20",
+				"needtext": "Your eyes must be clear of void-taint.",
+				"length": 10,
+				"effect": { "unease": "3~5" },
+				"result": { "voidcontamination": 1 }
+			},
+			{
+				"id": "throne_chair2",
+				"name": "The Throne",
+				"desc": "The throne stands empty. But is it empty like a bowl, or like the sky?",
+				"tags": "t_mid_contam_throne_enc",
+				"need": "g.voidcontamination>=20&&g.voidcontamination<50",
+				"needtext": "You must delve deep, but not too deep.",
+				"length": 10,
+				"effect": { "unease": "3~5" },
+				"result": {
+					"voidcontamination": 2.5,
+					"voidsecrets": "1~3",
+					"voidrune": "10%"
+				}
+			},
+			{
+				"id": "throne_chair3",
+				"name": "The Throne",
+				"desc": "There is a space on the throne. It calls for you to fill it.",
+				"need": "g.voidcontamination>=50",
+				"needtext": "Some truths can only be seen by the light of a starless sky.",
+				"length": 10,
+				"effect": { "madness": "3~5" },
+				"result": {
+					"voidcontamination": 5,
+					"voidsecrets": 10,
+					"voidgem": 1,
+					"voidrune": "50%"
+				}
+			},
+			{
+				"id": "throne_shadow1",
+				"name": "Silent Shadows",
+				"desc": "Nothing stirs in the shadows. This place has been abandoned so long even the rats do not come here.",
+				"tags": "t_low_contam_throne_enc",
+				"need": "g.voidcontamination<20",
+				"needtext": "Your eyes must be clear of void-taint.",
+				"length": 10,
+				"effect": { "unease": "3~5" }
+			},
+			{
+				"id": "throne_shadow2",
+				"name": "Silent Shadows",
+				"desc": "Nothing writhes in the shadows. This place was once host to an absence so great, even its echoes have power.",
+				"tags": "t_mid_contam_throne_enc",
+				"need": "g.voidcontamination>=20&&g.voidcontamination<50",
+				"needtext": "You must delve deep, but not too deep.",
+				"length": 10,
+				"effect": {
+					"unease": "3~5",
+					"madness": "3~5"
+				},
+				"result": {
+					"voidsecrets": "1~3",
+					"voidrune": "10%"
+				}
+			},
+			{
+				"id": "throne_shadow3",
+				"name": "Silent Shadows",
+				"desc": "Nothing moves in nothing. All existence is merely epicycles of absence. Here, you can understand that.",
+				"need": "g.voidcontamination>=50",
+				"needtext": "Some truths can only be seen by the light of a starless sky.",
+				"length": 10,
+				"effect": { "madness": "3~5" },
+				"result": {
+					"voidsecrets": "3~5",
+					"voidgem": "20%",
+					"voidrune": "20%",
+					"voidcontamination": 1
+				}
+			},
+			{
+				"id": "throne_doorway1",
+				"name": "Open Archway",
+				"desc": "There are no doors in this hall. Every doorway is open. It must have echoed with life, once.",
+				"tags": "t_low_contam_throne_enc",
+				"need": "g.voidcontamination<20",
+				"needtext": "Your eyes must be clear of void-taint.",
+				"length": 10,
+				"effect": { "unease": "3~5" }
+			},
+			{
+				"id": "throne_doorway2",
+				"name": "Open Archway",
+				"desc": "There are no doors in the archways here. In another place it might be welcoming. What does it mean here?",
+				"tags": "t_mid_contam_throne_enc",
+				"need": "g.voidcontamination>=20&&g.voidcontamination<50",
+				"needtext": "You must delve deep, but not too deep.",
+				"length": 10,
+				"effect": { "unease": "3~5" },
+				"result": {
+					"voidsecrets": "1~3",
+					"voidrune": "10%"
+				}
+			},
+			{
+				"id": "throne_doorway3",
+				"name": "Open Archway",
+				"desc": "There are no doors here. The question, then, is how to open them.",
+				"need": "g.voidcontamination>=50",
+				"needtext": "Some truths can only be seen by the light of a starless sky.",
+				"length": 10,
+				"effect": { "bf": "3~5" },
+				"result": {
+					"voidsecrets": "3~5",
+					"voidgem": "20%",
+					"voidrune": "20%",
+					"voidcontamination": 1
+				}
+			},
+			{
+				"id": "throne_attendants",
+				"name": "Gathered Attendants",
+				"desc": "The attendants are not here. Pass among them. Know what it was, to belong in this place.",
+				"need": "g.voidcontamination>=50",
+				"needtext": "Some truths can only be seen by the light of a starless sky.",
+				"length": 10,
+				"effect": { "unease": "3~5" },
+				"result": {
+					"voidsecrets": "3~5",
+					"voidgem": "20%",
+					"voidrune": "20%",
+					"voidcontamination": 1
+				}
+			},
+			{
+				"id": "throne_chill1",
+				"name": "A Chill in the Air",
+				"desc": "As though someone walked over your grave.",
+				"tags": "t_low_contam_throne_enc,t_mid_contam_throne_enc",
+				"need": "g.voidcontamination<50",
+				"needtext": "Your eyes must be at least mostly clear of void-taint.",
+				"length": 10,
+				"effect": { "unease": "3~5" }
+			},
+			{
+				"id": "throne_chill2",
+				"name": "A Chill in the Air",
+				"desc": "Neither cold nor heat can endure in this place. All things must end.",
+				"need": "g.voidcontamination>=50",
+				"needtext": "Some truths can only be seen by the light of a starless sky.",
+				"length": 10,
+				"effect": { "unease": "3~5" },
+				"result": { "voidsecrets": "3~5" }
+			},
+			{
+				"id": "throne_darkness1",
+				"name": "The Darkness Above",
+				"desc": "Little light reflects to the great vaulted ceiling you know must be there. It is like standing beneath a starless night.",
+				"tags": "t_low_contam_throne_enc",
+				"need": "g.voidcontamination<20",
+				"needtext": "Your eyes must be clear of void-taint.",
+				"length": 10,
+				"effect": { "unease": "3~5" }
+			},
+			{
+				"id": "throne_darkness2",
+				"name": "The Darkness Above",
+				"desc": "From without, the hall is finite in size. From within, you might believe in an infinity of darkness.",
+				"tags": "t_mid_contam_throne_enc",
+				"need": "g.voidcontamination>=20&&g.voidcontamination<50",
+				"needtext": "You must delve deep, but not too deep.",
+				"length": 10,
+				"effect": { "unease": "3~5" },
+				"result": {
+					"voidsecrets": "1~3",
+					"voidrune": "10%"
+				}
+			},
+			{
+				"id": "throne_darkness3",
+				"name": "The Darkness Above",
+				"desc": "There is no ceiling. How could there ever have been a ceiling? There is only darkness. And somehow, within it, stars.",
+				"need": "g.voidcontamination>=50",
+				"needtext": "Some truths can only be seen by the light of a starless sky.",
+				"length": 10,
+				"effect": { "bf": "3~5" },
+				"result": {
+					"voidsecrets": "3~5",
+					"voidgem": "20%",
+					"voidrune": "20%",
+					"voidcontamination": 1
+				}
+			},
+			{
+				"id": "throne_chains1",
+				"name": "Hesitance",
+				"desc": "You could just leave. Nothing is holding you here. There are worse things than ignorance.",
+				"tags": "t_low_contam_throne_enc,t_no_surrender_throne_enc",
+				"need": "g.voidcontamination<20",
+				"needtext": "Your eyes must be clear of void-taint.",
+				"length": 10,
+				"effect": { "unease": "3~5" }
+			},
+			{
+				"id": "throne_chains2",
+				"name": "Hesitance",
+				"desc": "This place has a hold on you, though you don't fully understand how. Maybe it would be better to leave now.",
+				"tags": "t_mid_contam_throne_enc,t_no_surrender_throne_enc",
+				"need": "g.voidcontamination>=20&&g.voidcontamination<50",
+				"needtext": "You must delve deep, but not too deep.",
+				"length": 10,
+				"effect": { "unease": "3~5" },
+				"result": {
+					"voidsecrets": "1~3",
+					"voidrune": "10%"
+				}
+			},
+			{
+				"id": "throne_chains3",
+				"name": "Hesitance",
+				"desc": "You are tied to this place. It has entered your bones. Why haven't you given in to it yet?",
+				"tags": "t_no_surrender_throne_enc",
+				"need": "g.voidcontamination>=50",
+				"needtext": "Some truths can only be seen by the light of a starless sky.",
+				"length": 10,
+				"effect": { "madness": "3~5" },
+				"result": {
+					"voidsecrets": "3~5",
+					"voidgem": "20%",
+					"voidrune": "20%",
+					"voidcontamination": 1
+				}
+			},
+			{
+				"id": "throne_chains4",
+				"name": "Acceptance",
+				"desc": "You will never leave this hall. Wherever you go, you will carry it in your shadow. Isn't that comforting?",
+				"require": "voidsurrender",
+				"length": 10,
+				"effect": { "madness": "3~5" },
+				"result": {
+					"voidsecrets": "3~5",
+					"voidgem": "20%",
+					"voidrune": "20%",
+					"voidcontamination": 1
+				}
+			},
+			{
+				"id": "throne_echoes1",
+				"name": "Echoing Footsteps",
+				"desc": "Every noise in this place echoes, as though the silence longs to be filled.",
+				"tags": "t_low_contam_throne_enc",
+				"need": "g.voidcontamination<20",
+				"needtext": "Your eyes must be clear of void-taint.",
+				"length": 10,
+				"effect": { "unease": "3~5" }
+			},
+			{
+				"id": "throne_echoes2",
+				"name": "Echoing Footsteps",
+				"desc": "Every step on these stones echoes, as though the silence were tutting at being disturbed.",
+				"tags": "t_mid_contam_throne_enc",
+				"need": "g.voidcontamination>=20&&g.voidcontamination<50",
+				"needtext": "You must delve deep, but not too deep.",
+				"length": 10,
+				"effect": { "unease": "3~5" },
+				"result": {
+					"voidsecrets": "1~3",
+					"voidrune": "10%"
+				}
+			},
+			{
+				"id": "throne_echoes3",
+				"name": "Echoing Footsteps",
+				"desc": "Each echo only highlights the silence before and after. The silence will always return.",
+				"need": "g.voidcontamination>=50",
+				"needtext": "Some truths can only be seen by the light of a starless sky.",
+				"length": 10,
+				"effect": { "unease": "3~5" },
+				"result": {
+					"voidsecrets": "3~5",
+					"voidgem": "20%",
+					"voidrune": "20%",
+					"voidcontamination": 1
+				}
+			},
+			{
+				"id": "throne_cut1",
+				"name": "A Sudden Pain",
+				"desc": "Ow! You caught your hand on something sharp!",
+				"tags": "t_low_contam_throne_enc",
+				"need": "g.voidcontamination<20",
+				"needtext": "Your eyes must be clear of void-taint.",
+				"length": 10,
+				"effect": { "rage": "3~5" },
+				"result": { "hp": -1 }
+			},
+			{
+				"id": "throne_cut2",
+				"name": "A Sudden Pain",
+				"desc": "It's like the darkness has teeth. But that's ridiculous.",
+				"tags": "t_mid_contam_throne_enc",
+				"need": "g.voidcontamination>=20&&g.voidcontamination<50",
+				"needtext": "You must delve deep, but not too deep.",
+				"length": 10,
+				"effect": {
+					"rage": "3~5",
+					"unease": "3~5"
+				},
+				"result": {
+					"hp": -3,
+					"voidsecrets": "1~3",
+					"voidrune": "10%"
+				}
+			},
+			{
+				"id": "throne_cut3",
+				"name": "A Sudden Pain",
+				"desc": "There is a price for walking in this hall. Sometimes it must be paid in blood.",
+				"need": "g.voidcontamination>=50",
+				"needtext": "Some truths can only be seen by the light of a starless sky.",
+				"length": 10,
+				"effect": { "rage": "3~5" },
+				"result": {
+					"hp": -10,
+					"voidsecrets": "3~5",
+					"voidgem": "20%",
+					"voidrune": "20%",
+					"voidcontamination": 1
+				}
+			},
+			{
+				"id": "throne_distract1",
+				"name": "A Moment's Inattention",
+				"desc": "What were you thinking about again?",
+				"tags": "t_low_contam_throne_enc",
+				"need": "g.voidcontamination<20",
+				"needtext": "Your eyes must be clear of void-taint.",
+				"length": 10,
+				"effect": { "bf": "3~5" }
+			},
+			{
+				"id": "throne_distract2",
+				"name": "A Moment's Inattention",
+				"desc": "You keep losing track...",
+				"tags": "t_mid_contam_throne_enc",
+				"need": "g.voidcontamination>=20&&g.voidcontamination<50",
+				"needtext": "You must delve deep, but not too deep.",
+				"length": 10,
+				"effect": {
+					"bf": "3~5",
+					"rage": "3~5"
+				},
+				"result": {
+					"voidsecrets": "1~3",
+					"voidrune": "10%"
+				}
+			},
+			{
+				"id": "throne_distract3",
+				"name": "A Moment's Inattention",
+				"desc": "Don't think. Don't try. Just listen.",
+				"need": "g.voidcontamination>=50",
+				"needtext": "Some truths can only be seen by the light of a starless sky.",
+				"length": 10,
+				"effect": { "madness": "3~5" },
+				"result": {
+					"voidsecrets": "3~5",
+					"voidgem": "20%",
+					"voidrune": "20%",
+					"voidcontamination": 1
+				}
+			},
+			{
+				"id": "throne_boss",
+				"name": "Here, at the end of things",
+				"desc": "Nothing is here. All things may strive, but all things must fade.",
+				"length": 15,
+				"result": {
+					"voidcontamination": 5,
+					"voidsecrets": 1
+				}
+			}
+		],
+		"clashes": [
+			{
+				"id": "emptythrone_clash",
+				"name": "The Absent Monarch",
+				"start": {
+					"name": "Clash Unlocked: The Absent Monarch",
+					"desc": "It is clear to you now that the power in this place already serves a master, and that master is too dangerous to leave alive. If 'alive' is the right term at all..."
+				},
+				"desc": "No king sits the empty throne. No ancient queen resides in that dread hall. Killing a divinity is hard enough; how do you kill what isn't even there?",
+				"require": "g.voidstruggle>0",
+				"unreturnable": true,
+				"level": 31,
+				"length": 2,
+				"boss": {
+					"1": "emptythrone_monster",
+					"2": "absentmonarch"
+				},
+				"runmod": {
+					"t_rest.effect.hp": "-100%",
+					"voidcontamination.mod.hp.rate": -0.1,
+					"voidcontamination.mod.player.resist.void": -1
+				},
+				"result": { "title": "Endslayer" }
+			}
+		],
+		"monsters": [
+			{
+				"id": "emptythrone_monster",
+				"name": "The Empty Throne",
+				"desc": "There's nothing here. How can you strike at nothing? How can you hope to destroy it?",
+				"extdesc": "Ordinary spells and weapons do nothing. Only a power not subject to this place's energies will help you here.",
+				"level": 0,
+				"hp": 10,
+				"noproc": true,
+				"immune": "all",
+				"vulnerable": "astral",
+				"attack": [],
+				"loot": {}
+			},
+			{
+				"id": "absentmonarch",
+				"name": "The Absent Monarch",
+				"desc": "Starlight has revealed the shape of the absence here. This is not a Pillar of the fallen world; this is not the closest thing mortal flesh can know to a god. But it is more of both than you'll ever be.",
+				"level": 75,
+				"noproc": true,
+				"resist": {
+					"astral": -30,
+					"void": 30
+				},
+				"hp": 1200,
+				"barrier": 1000,
+				"regen": 10,
+				"recharge": 5,
+				"defense": 100,
+				"dodge": 100,
+				"attack": [
+					{
+						"name": "Choking Silence",
+						"targets": "enemy",
+						"damage": "300~450",
+						"kind": "void",
+						"acquire": { "voidcontamination": 0.3 }
+					},
+					{
+						"name": "Empty Sky",
+						"targets": "enemies",
+						"maxTargets": 999,
+						"damage": "150~225",
+						"kind": "void",
+						"dot": {
+							"id": "voidexposed",
+							"name": "Exposed to the Void",
+							"school": "void",
+							"duration": 30,
+							"mod": { "self.resist.void": -100 }
+						},
+						"acquire": { "voidcontamination": 0.3 }
+					},
+					{
+						"name": "Cast Out",
+						"targets": "flunky",
+						"damage": 99999,
+						"kind": "pure",
+						"harmless": true,
+						"unreflectable": true,
+						"log": "All things end.",
+						"weight": 0.5,
+						"acquire": { "voidcontamination": 0.3 }
+					}
+				],
+				"loot": { "voidcrown_trinket": "100%" }
+			}
+		],
+		"resources": [
+			{
+				"id": "voidcontamination",
+				"name": "Void Contamination",
+				"desc": "Nothing is clinging to your back. Nothing presses at your mind. Nothing dogs your footsteps.",
+				"group": "adversities",
+				"max": 100,
+				"mod": {
+					"stress.rate": 0.025,
+					"stamina.max": "-0.9%",
+					"vigor.max": "-0.9%",
+					"void.rate": "1%"
+				}
+			},
+			{
+				"id": "voidrune",
+				"name": "Void Runes",
+				"desc": "Nothing is written on this slab of stone, but it is a nothing of great and terrible power.",
+				"group": "runes",
+				"tags": "fundamentalrunes",
+				"require": "g.voidsecrets>0",
+				"max": 0,
+				"mod": { "void.max": 1 }
+			},
+			{
+				"id": "voidsecrets",
+				"name": "Void Insights",
+				"desc": "Forget what you think you know. Only then can you understand.",
+				"flavor": "The only true wisdom is in knowing you know nothing.",
+				"group": "knowledge",
+				"max": 100,
+				"mod": { "research.rate": -1 }
+			},
+			{
+				"id": "starsight",
+				"name": "Seeing by Starlight",
+				"desc": "Lingering starlight tinges your vision. If you are reading this, please report it on Discord.",
+				"hide": true,
+				"stat": true,
+				"mod": { "throne_boss.result.void_discovery_trigger": 1 }
+			},
+			{
+				"id": "void_discovery_trigger",
+				"name": "Something In The Darkness",
+				"desc": "Used to smooth over oddity in the code for triggering events. If you are reading this, please report it on Discord.",
+				"max": 1,
+				"hide": true,
+				"result": { "evt_void_discovery": true }
+			}
+		],
+		"tasks": [
+			{
+				"id": "findemptythrone",
+				"name": "Locate the Empty Throne",
+				"desc": "In the Rending, the Pillars fell. Their palaces were shattered, their powers were broken. Histories tell how each one was destroyed. But on close inspection, there is one that simply drops out of the record. Find it.",
+				"extdesc": "Void gems are rare and strange, dwelling on the border between existence and otherwise. One of the ancient luminaries of the Hall of Ages is said to give them out on occasion.",
+				"group": "exploration",
+				"require": "g.tier6>0&&g.history>=13&&g.scrying>=10",
+				"max": 1,
+				"cost": {
+					"research": 10000,
+					"codices": 20,
+					"tomes": 5,
+					"runestones": 10,
+					"voidgem": 1
+				},
+				"run": {
+					"research": 50,
+					"codices": 1,
+					"tomes": 0.1
+				},
+				"length": 180,
+				"result": { "voidsecrets": 1 }
+			},
+			{
+				"id": "voidclean1",
+				"name": "Cleanse Void",
+				"desc": "Brush the absence from your skin.",
+				"flavor": "It hasn't sunk in too deep yet.",
+				"group": "void",
+				"tags": "t_voidablution",
+				"require": "g.voidcontamination>0",
+				"need": ["g.voidcontamination>0", "g.voidcontamination<20"],
+				"needtext": ["Must have void contamination", "Must have less than 20 void contamination"],
+				"run": {
+					"hp": 1,
+					"stamina": 1,
+					"mana": 1
+				},
+				"perpetual": true,
+				"effect": { "voidcontamination": -0.5 }
+			},
+			{
+				"id": "voidclean2",
+				"name": "Scour Void",
+				"desc": "Scrub the absence from your bones.",
+				"flavor": "It could be worse. It could be so much worse...",
+				"group": "void",
+				"tags": "t_voidablution",
+				"require": "g.voidcontamination>=20",
+				"need": ["g.voidcontamination>=20", "g.voidcontamination<50"],
+				"needtext": ["Must have at least 20 void contamination", "Must have less than 50 void contamination"],
+				"run": {
+					"hp": 5,
+					"stamina": 2,
+					"mana": 2
+				},
+				"perpetual": true,
+				"effect": { "voidcontamination": -0.5 }
+			},
+			{
+				"id": "voidclean3",
+				"name": "Purge Void",
+				"desc": "Flense the absence from your soul.",
+				"flavor": "It would be so much easier to just give in.",
+				"group": "void",
+				"tags": "t_voidablution",
+				"require": "g.voidcontamination>=50",
+				"need": "g.voidcontamination>=50",
+				"needtext": "Must have at least 50 void contamination",
+				"run": {
+					"hp": 15,
+					"stamina": 4,
+					"mana": 3
+				},
+				"perpetual": true,
+				"effect": { "voidcontamination": -0.5 }
+			},
+			{
+				"id": "voidcleanemergency",
+				"name": "Expel Void",
+				"desc": "It's too much. You can hardly stand, so weak has the void made you. Drive it out, at any cost.",
+				"extdesc": "You will be too sick to travel for a short while as you recover from this procedure.",
+				"group": "void",
+				"tags": "t_voidablution",
+				"need": "g.voidcontamination>0&&g.stamina.max<=0",
+				"needtext": "This extreme measure is only appropriate when your bodily stamina has been completely consumed by void contamination.",
+				"cost": {},
+				"result": { "voidcontamination": -100 },
+				"dot": {
+					"id": "voidcleanemergency_dot",
+					"name": "Void Sickness",
+					"duration": 120,
+					"mod": { "dist": "-100%" }
+				}
+			},
+			{
+				"id": "voidcleansecrets",
+				"name": "Remember",
+				"desc": "Reclaim the knowledge the void has taken from you.",
+				"tags": "t_voidablution",
+				"group": "void",
+				"require": "g.voidsecrets>=10",
+				"need": "g.voidsecrets>0",
+				"needtext": "Must have void insights",
+				"run": { "research": 10 },
+				"perpetual": true,
+				"effect": { "voidsecrets": -1 }
+			},
+			{
+				"id": "voidcleansecretsemergency",
+				"name": "Remember!",
+				"desc": "Surrender an entire tome of secrets to the void. Perhaps then it will release you.",
+				"tags": "t_voidablution",
+				"group": "void",
+				"require": "g.voidsecrets>0&&g.research.rate<=0",
+				"need": "g.voidsecrets>0",
+				"needtext": "Must have void insights",
+				"cost": { "tomes": 1 },
+				"result": { "voidsecrets": "0-g.voidsecrets" }
+			},
+			{
+				"id": "starbath",
+				"name": "Bathe in Starlight",
+				"desc": "The stars dwell in the void, but are not consumed by it. You can capture a little of that resilience, for a while.",
+				"extdesc": "The light of stars may also reveal new secrets at the empty throne, when the void lies heaviest.",
+				"group": "void",
+				"tags": "t_voidablution",
+				"require": "g.sindel>0&&g.emptythrone_locale>0",
+				"cost": { "sindel": 1 },
+				"need": "!(g.player.hasDot('starbath_dot'))",
+				"needtext": "You shouldn't overexpose yourself. Astral energy can be as dangerous as the void.",
+				"dot": {
+					"id": "starbath_dot",
+					"name": "Lingering Starlight",
+					"school": "astral",
+					"duration": 180,
+					"mod": {
+						"voidcontamination.rate": -0.5,
+						"player.resist.void": 25,
+						"starsight": 1
+					}
+				}
+			},
+			{
+				"id": "voidaudience",
+				"name": "Secure an Audience",
+				"desc": "You know now that the power here has a will, of a sort. But it will take a great deal of effort to speak with that will, even for a short while.",
+				"group": "void",
+				"require": "g.evt_void_discovery>0",
+				"need": "g.player.hasDot('starbath_dot')",
+				"needtext": "Lingering Starlight",
+				"max": 1,
+				"cost": {
+					"research": 10000,
+					"codices": 100,
+					"tomes": 20,
+					"voidsecrets": 50,
+					"sindel": 1
+				},
+				"run": {
+					"voidrune": 0.04,
+					"voidsecrets": 0.3
+				},
+				"length": 180,
+				"result": {
+					"voidcontamination": 15,
+					"evt_audience": true
+				}
+			},
+			{
+				"id": "eatvoid",
+				"name": "Unleash Void",
+				"desc": "Release a controlled fraction of the void in your grasp to permeate your body.",
+				"group": "void",
+				"require": "g.voidsecrets>0&&g.void.max>=1",
+				"fill": "voidcontamination",
+				"cost": { "void": 1 },
+				"result": { "voidcontamination": 5 }
+			},
+			{
+				"id": "voidears",
+				"name": "Void Whispers",
+				"desc": "Hear what isn't there.",
+				"flavor": "How relaxing the silence is.",
+				"group": "knowledge",
+				"require": "g.voidlore2>=1",
+				"max": 1,
+				"cost": { "research": 10000 },
+				"run": { "void": 0.2 },
+				"length": 60,
+				"mod": {
+					"emptythrone_locale.runmod.voidcontamination.mod.stress.rate": -0.025,
+					"voidcontamination.mod.stress.rate": -0.025,
+					"voidsecrets.mod.void.max": 0.1
+				}
+			},
+			{
+				"id": "voideyes",
+				"name": "Void Eyes",
+				"desc": "See what isn't there",
+				"group": "knowledge",
+				"require": "g.voidlore2>=2",
+				"max": 1,
+				"cost": { "research": 15000 },
+				"run": { "void": 0.3 },
+				"length": 60,
+				"mod": { "voidgem.rate": 0.01 }
+			},
+			{
+				"id": "voidtouch_throne",
+				"name": "Void Touch",
+				"desc": "Grasp what isn't there.",
+				"group": "knowledge",
+				"require": "g.voidlore2>=3",
+				"max": 1,
+				"cost": { "research": 15000 },
+				"run": { "void": 0.4 },
+				"length": 60,
+				"mod": {
+					"voidcontamination.mod.stamina.max": "0.9%",
+					"voidcontamination.mod.vigor.max": "0.9%"
+				}
+			},
+			{
+				"id": "voidmind",
+				"name": "Void Mind",
+				"desc": "Know what isn't there.",
+				"group": "knowledge",
+				"require": "g.voidlore2>=4",
+				"max": 1,
+				"cost": { "research": 25000 },
+				"run": { "void": 0.5 },
+				"length": 60,
+				"mod": { "voidsecrets.mod.research.rate": 0.25 }
+			},
+			{
+				"id": "voidself",
+				"name": "Void Soul",
+				"desc": "Be what isn't there.",
+				"group": "knowledge",
+				"require": "g.voidlore2>=5",
+				"max": 1,
+				"cost": { "research": 30000 },
+				"run": { "void": 0.6 },
+				"length": 60,
+				"mod": { "void.rate": 0.5 }
+			},
+			{
+				"id": "recover_voidcrown_head",
+				"name": "Reclaim the Absent Crown",
+				"desc": "It is no great matter to recover the absent crown if it is lost. After all, it was never there in the first place.",
+				"group": "void",
+				"require": "g.evt_crowned>0",
+				"need": ["g.inv.max-g.inv._used>=1", "!g.voidcrown_head.maxed()"],
+				"needtext": [
+					"Must have at least 1 inventory space free.",
+					"Must not currently possess the absent crown."
+				],
+				"length": 5,
+				"loot": { "voidcrown_head": 1 }
+			}
+		],
+		"upgrades": [
+			{
+				"id": "voidrunestore",
+				"name": "Grasp Void Runes",
+				"desc": "Void runes are not like other runes. You will need to change how you see the world to perceive them at all.",
+				"group": "void",
+				"require": "g.voidsecrets>=10",
+				"max": 1,
+				"cost": {
+					"voidsecrets": 10,
+					"void": 1
+				},
+				"mod": { "voidrune.max": 10 }
+			},
+			{
+				"id": "voidrunemasterstore",
+				"name": "Master Void Materials",
+				"desc": "You see absence as easily as presence now. You can refine your technique for handling these things of power.",
+				"group": "void",
+				"require": "g.voidsurrender>0",
+				"max": 1,
+				"cost": {
+					"voidsecrets": 40,
+					"void": 3,
+					"voidgem": 1,
+					"voidrune": 1
+				},
+				"mod": {
+					"voidrune.max": 10,
+					"voidgem.max": 37
+				}
+			},
+			{
+				"id": "voidstruggle",
+				"name": "Spurn Void",
+				"desc": "You will not tolerate the thing that dwells - or does not dwell - on the empty throne. You will fight it to the end.",
+				"warn": true,
+				"warnMsg": "You will remain as you are.",
+				"group": "void",
+				"require": "g.evt_audience>0",
+				"max": 1,
+				"lock": ["voidsurrender"]
+			},
+			{
+				"id": "voidsurrender",
+				"name": "Welcome Void",
+				"desc": ". . .",
+				"extdesc": "You will give up much of your current power. But what might fill the gap?",
+				"warn": true,
+				"warnMsg": "You will never be the same again.",
+				"group": "void",
+				"require": "g.voidcontamination>50",
+				"need": ["g.voidcontamination>99", "g.starsight<=0"],
+				"needtext": [
+					"Every least atom of your self must be suffused before you can surrender utterly to what is not.",
+					"You must not be touched by the light of stars."
+				],
+				"max": 1,
+				"lock": [
+					"t_voidablution",
+					"voidstruggle",
+					"t_low_contam_throne_enc",
+					"t_mid_contam_throne_enc",
+					"t_no_surrender_throne_enc"
+				],
+				"mod": {
+					"research.mod.voidsecrets.rate": 0.0001,
+					"voidcontamination.rate": 10,
+					"voidcontamination.mod.prismatic.rate": "-0.5%"
+				},
+				"disable": ["emptythrone_festival"]
+			},
+			{
+				"id": "voidintegration",
+				"name": "Void Integration",
+				"desc": "Become more like nothing. Make nothing more like you.",
+				"group": "void",
+				"require": "g.voidsurrender>0",
+				"max": 5,
+				"need": "g.voidlore2>=g.voidintegration",
+				"needtext": "Must have as many levels of Void Suffusion as times you have taken this upgrade.",
+				"cost": { "voidrune": "1+g.voidintegration" },
+				"mod": { "voidlore2.max": 1 }
+			},
+			{
+				"id": "claimthrone",
+				"name": "Claim the Empty Throne",
+				"desc": "There is no monarch of the empty throne. In a sense, there never could be. But you understand enough, now, to claim it nonetheless.",
+				"extdesc": "Complete the locale one final time to receive your final reward.",
+				"group": "void",
+				"max": 1,
+				"require": "g.voidself>0",
+				"cost": {
+					"voidrune": 20,
+					"voidgem": 40,
+					"voidsecrets": 150
+				},
+				"mod": { "throne_boss.result.evt_crowned": true }
+			},
+			{
+				"id": "emptythrone_festival",
+				"name": "Festival of the Broken Throne",
+				"desc": "The power of the empty throne is broken. Those under your guidance breathe sighs of relief, even if they do not know why. Perhaps you could encourage them to celebrate.",
+				"flavor": "Perhaps you could fund the decorations, too. Would commissioning a statue of yourself be too excessive? Does the answer change if you actually did the deed?",
+				"tags": "t_domain",
+				"group": "domain",
+				"max": 1,
+				"require": "(g.emptythrone_clash>0&&g.t_domain>=5)||(g.emptythrone_festival_hall>0&&g.t_domain>=2)",
+				"need": "g.domain_happiness>=g.domain_happiness.max",
+				"needtext": "Your domain must be as happy as it can be.",
+				"cost": {
+					"gold": 5000,
+					"gems": 20
+				},
+				"mod": {
+					"domain_happiness.mod.gold.rate.base": "30%",
+					"domain_happiness.rate": 0.5
+				}
+			},
+			{
+				"id": "emptythrone_treasures",
+				"name": "Tribute to the Absent Crown",
+				"desc": "As the bearer of the absent crown, it is your right to accept the tributes offered before the empty throne. No one offers tributes, of course, but sometimes the tributes they do not offer are fabulous indeed.",
+				"group": "void",
+				"max": 1,
+				"require": "evt_crowned",
+				"cost": { "voidsecrets": 10 },
+				"mod": {
+					"emptythrone_locale.effect": {
+						"gold": 10,
+						"gems": 0.25,
+						"runestones": 0.05
+					}
+				}
+			}
+		],
+		"skills": [
+			{
+				"id": "voidlore2",
+				"name": "Void Suffusion",
+				"desc": "The great art of absence.",
+				"require": "g.voidsurrender>0",
+				"need": "g.voidintegration>g.voidlore2",
+				"needtext": "Must have taken Void Integration more times than you have levels of Void Suffusion.",
+				"max": 0,
+				"run": { "voidsecrets": 2 },
+				"buy": { "voidsecrets": 100, "arcana": 100 },
+				"level": 15,
+				"mod": {
+					"voidsecrets.max": 10,
+					"voidsecrets.mod.research.rate": 0.1,
+					"void.max": 1,
+					"voiddmg": 5
+				}
+			}
+		],
+		"events": [
+			{
+				"id": "evt_tainted_pity",
+				"name": "An Archon's Pity",
+				"desc": "You find yourself not holding something that wasn't there a moment ago.",
+				"require": "!g.findemptythrone.locked&&g.voidgem.locked&&g.enc_tainted>=100",
+				"result": { "voidgem": 1 }
+			},
+			{
+				"id": "evt_throne_contaminates",
+				"name": "A Strange Sensation",
+				"desc": "You feel... no, it was nothing.",
+				"require": "findemptythrone",
+				"result": { "voidcontamination": 1 }
+			},
+			{
+				"id": "evt_crowned",
+				"name": "Your Rightful Place",
+				"desc": "You sit the empty throne. You wear the absent crown. You bear a hollow smile. You have given up much, and earned nothing in return. Such a prize it is!",
+				"result": { "title": "Uncrowned" },
+				"loot": { "voidcrown_head": "100%" }
+			},
+			{
+				"id": "evt_void_discovery",
+				"name": "Visible by Contrast",
+				"desc": "The soft light of stars illuminates the stones, the dust, even the air, but not the throne itself. Something lingers there. Perhaps you can make contact."
+			},
+			{
+				"id": "evt_audience",
+				"name": "Terrible in Absence",
+				"desc": "The absence laughs at your approach. It has no need to bargain, it says in modulated silences. All things will belong to the void in time."
+			}
+		],
+		"spells": [
+			{
+				"id": "voidblastminor",
+				"name": "Void Bolt",
+				"desc": "Smite your foes with the power of sheer absence.",
+				"school": "void",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.voidrune>=1",
+				"buy": {
+					"voidsecrets": 10,
+					"research": 1000,
+					"voidrune": 1
+				},
+				"cost": { "void": 3 },
+				"level": 10,
+				"result": {
+					"voidlore2.exp": 0.3,
+					"voidcontamination": 1
+				},
+				"attack": {
+					"kind": "void",
+					"damage": "10~20",
+					"potencies": ["spelldmg", "voiddmg"]
+				}
+			},
+			{
+				"id": "voidblastmajor",
+				"name": "Void Blast",
+				"desc": "Unleash the darkness between stars.",
+				"school": "void",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["multiple"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": "g.emptythrone_locale>0&&g.voidrune>=1",
+				"buy": {
+					"voidsecrets": 50,
+					"research": 5000,
+					"voidrune": 2
+				},
+				"cost": { "void": 10 },
+				"level": 15,
+				"result": {
+					"voidlore2.exp": 1,
+					"voidcontamination": 3
+				},
+				"attack": {
+					"kind": "void",
+					"damage": "5~15",
+					"maxTargets": 999,
+					"potencies": ["spelldmg", "voiddmg"],
+					"dot": {
+						"id": "voidblast",
+						"name": "Void Blast",
+						"damage": "1~2",
+						"duration": 120,
+						"mod": { "self.resist.void": -100 }
+					}
+				}
+			},
+			{
+				"id": "voidblastultra",
+				"name": "Utter Destruction",
+				"desc": "The highest expression of void arts - cause some inconvenience to simply cease to be.",
+				"extdesc": "Enemies with level equal to or lower than your maximum void mana will be obliterated outright. More powerful enemies will take unavoidable damage based on how close their level is to that threshold.",
+				"school": "void",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.voidlore2>=4",
+				"cd": 60,
+				"buy": {
+					"voidsecrets": 100,
+					"research": 10000,
+					"voidrune": 3
+				},
+				"cost": {
+					"void": 15,
+					"voidgem": 5,
+					"voidrune": 2
+				},
+				"level": 25,
+				"result": { "voidlore2.exp": 1.5 },
+				"attack": {
+					"kind": "void",
+					"potencies": [],
+					"damage": "g.void.max>=t.level ? 999999 : +t.hp * (g.void.max/t.level) * 0.5",
+					"harmless": true,
+					"nodefense": true
+				}
+			},
+			{
+				"id": "starryeyes",
+				"name": "Starry Eyes",
+				"desc": "Starlight reveals secrets that can be seen no other way. Channel that energy into your vision, and be enlightened.",
+				"school": "astral",
+				"keywords": {
+					"type": ["buff"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["over time"]
+				},
+				"require": "g.sindel>0&&(g.emptythrone_clash>0||g.voidfree_hall>0)",
+				"cd": 60,
+				"buy": {
+					"sindel": 1,
+					"research": 2000,
+					"tomes": 1
+				},
+				"cost": { "mana": 10 },
+				"level": 10,
+				"result": { "astrallore.exp": 1 },
+				"dot": {
+					"id": "starryeyes_dot",
+					"name": "Starry Eyes",
+					"duration": 10,
+					"mod": {
+						"tohit": 50,
+						"luck": 10
+					}
+				}
+			}
+		],
+		"rares": [
+			{
+				"id": "voidcrown_head",
+				"name": "The Absent Crown",
+				"desc": "Only the thinnest circlet of drawn wire marks its presence to mortal eyes. To those who know, it weighs on the world like a mountain.",
+				"type": "armor",
+				"slot": "head",
+				"tags": "t_crown,t_helm",
+				"unique": true,
+				"level": 10,
+				"enchants": 0,
+				"freeaction": true,
+				"attack": {
+					"name": "monarch's judgement",
+					"damage": "5~15",
+					"potencies": ["spelldmg", "voiddmg"]
+				},
+				"alter": {
+					"mod": {
+						"voiddmg": 25,
+						"self.resist.void": 10,
+						"void.rate": 0.5
+					}
+				}
+			},
+			{
+				"id": "voidcrown_trinket",
+				"name": "The Absent Crown",
+				"desc": "You would not dare to wear this. But even as a talisman, it has power.",
+				"type": "armor",
+				"slot": "trinket",
+				"tags": "t_trinket",
+				"unique": true,
+				"level": 10,
+				"enchants": 0,
+				"alter": {
+					"mod": {
+						"self.resist.void": 20,
+						"void.rate": 0.5,
+						"prismatic.rate": 0.3,
+						"spelldmg": 10
+					}
+				}
+			}
+		],
+		"tags": [
+			{
+				"id": "t_voidablution",
+				"name": "Void Cleansing"
+			},
+			{
+				"id": "t_low_contam_throne_enc",
+				"name": "Low-Contamination Encounter",
+				"hide": true
+			},
+			{
+				"id": "t_mid_contam_throne_enc",
+				"name": "Mid-Contamination Encounter",
+				"hide": true
+			},
+			{
+				"id": "t_no_surrender_throne_enc",
+				"name": "Unsurrendered Encounter",
+				"hide": true
+			}
+		],
+		"hall": {
+			"data": {
+				"upgrades": [
+					{
+						"id": "voidcrown_hall",
+						"name": "Crowned by the Void",
+						"sym": "🏰",
+						"desc": "One walks this hall who has mastered the ways of the void. All those who follow will know something more of absences.",
+						"flavor": "Even if they leave, their absence will be felt.",
+						"require": "g.evt_crowned>0",
+						"max": 1,
+						"mod": { "voidlore.max": 1 }
+					},
+					{
+						"id": "voidfree_hall",
+						"name": "Push Back the Void",
+						"sym": "🏰",
+						"desc": "In the end, the void will devour the world. But every day, we push it back one day further.",
+						"require": "g.emptythrone_clash>0",
+						"max": 1,
+						"mod": { "stress.rate": -0.2 }
+					},
+					{
+						"id": "emptythrone_festival_hall",
+						"name": "Festival of the Broken Throne",
+						"sym": "🏰",
+						"desc": "The story of your deeds will never be forgotten. Let the Festival of the Broken Throne be celebrated far and wide, not only in your domain!",
+						"extdesc": "This allows future wizards to access the Festival of the Broken Throne upgrade without defeating the Absent Monarch, and at a much reduced price.",
+						"flavor": "You know, this thing could really catch on.",
+						"require": "voidfree_hall",
+						"need": "emptythrone_festival",
+						"max": 1,
+						"result": { "fame": 5 },
+						"mod": { "emptythrone_festival.cost": "-50%" }
+					}
+				]
+			}
+		}
+	}
+}

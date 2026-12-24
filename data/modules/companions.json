@@ -1,0 +1,265 @@
+{
+	"module": "companions",
+	"data": {
+		"monsters": [
+			{
+				"id": "mbook",
+				"name": "animated tome",
+				"level": 1,
+				"slot": "companion",
+				"kind": "construct",
+				"tags": "t_companion",
+				"require": "g.animate_mbook>0",
+				"noproc": true,
+				"speed": 0,
+				"hp": 10,
+				"barrier": 0,
+				"tohit": 50,
+				"defense": 3,
+				"dodge": -5,
+				"regen": 0,
+				"resist": { "water": 20 },
+				"loot": {},
+				"attack": [
+					{
+						"id": "mbook_missile",
+						"name": "magic missile",
+						"damage": "0.5~0.9",
+						"kind": "mana"
+					},
+					{
+						"id": "mbook_bolt",
+						"name": "mage bolt (lesser)",
+						"damage": "0.7~1.2",
+						"kind": "mana"
+					},
+					{
+						"id": "mbook_encyc",
+						"name": "encyclopedia",
+						"damage": 0,
+						"harmless": true,
+						"kind": "mana",
+						"dot": {
+							"duration": 15,
+							"id": "encyclopedia",
+							"kind": "mana",
+							"harmless": true,
+							"mod": {
+								"self.speed": -1,
+								"self.defense": -3,
+								"self.tohit": -3
+							}
+						}
+					}
+				]
+			}
+		],
+		"upgrades": [
+			{
+				"id": "animate_mbook",
+				"name": "animate tome",
+				"tags": "t_mbook_upgrade",
+				"desc": "Animate a tome to assist you in combat with basic spells.",
+				"flavor": "A hardcover tome with waterproof pages. The best help is self made!",
+				"require": "g.magicalanimation>=3&&g.tomes>=3",
+				"cost": {
+					"gold": 400,
+					"research": 615,
+					"tomes": 1,
+					"mana": 5
+				},
+				"group": "companions"
+			},
+			{
+				"id": "mbook_attack1",
+				"name": "tome: improve spells",
+				"tags": "t_mbook_upgrade",
+				"desc": "Rewrite the inscribed spells and improve your animated tome's firepower.",
+				"flavor": "Looking back at the old spell formula makes one's self growth apparent.",
+				"require": "g.animate_mbook>0&&g.lore>=6",
+				"cost": {
+					"research": 1010,
+					"mana": 8
+				},
+				"group": "companions",
+				"mod": {
+					"mbook.attack.0.damage.min": 0.3,
+					"mbook.attack.0.damage.max": 0.2,
+					"mbook.attack.1.damage.min": 0.3,
+					"mbook.attack.1.damage.max": 0.2
+				}
+			},
+			{
+				"id": "mbook_attack2",
+				"name": "tome: Genezereth",
+				"tags": "t_mbook_upgrade",
+				"desc": "Use the discovered records of Genezereth in conjunction with modern magics for further power.",
+				"flavor": "Unlike those dusty tomes, this one can defend itself!",
+				"require": "g.animate_mbook>0&&g.lore>=10&&g.genezereth>0",
+				"cost": {
+					"research": 1800,
+					"mana": 15
+				},
+				"group": "companions",
+				"mod": {
+					"mbook.attack.0.damage.min": 0.5,
+					"mbook.attack.0.damage.max": 0.5,
+					"mbook.attack.1.damage.min": 1.2,
+					"mbook.attack.1.damage.max": 1.2
+				}
+			},
+			{
+				"id": "mbook_barrier1",
+				"name": "tome: barrier",
+				"tags": "t_mbook_upgrade",
+				"desc": "A magic circle inside the front and back covers generates a barrier similar to your own.",
+				"flavor": "Turns out a hovering book is an easy target for most...",
+				"require": "g.animate_mbook>0&&g.lore>=8",
+				"cost": {
+					"research": 625,
+					"mana": 2
+				},
+				"group": "companions",
+				"mod": {
+					"mbook.statedata.barrier.max": 15,
+					"mbook.recharge": 1,
+					"mbook.statedata.hp.max": 10
+				}
+			},
+			{
+				"id": "mbook_defense1",
+				"name": "tome: rebinding I",
+				"tags": "t_mbook_upgrade",
+				"desc": "Add a tough leather layer over the hardcover.",
+				"flavor": "Doing this for every tome would be a nightmare...",
+				"require": "g.animate_mbook>0&&g.crafting>=1",
+				"cost": {
+					"research": 625,
+					"leather": 5
+				},
+				"group": "companions",
+				"mod": {
+					"mbook.defense": 10,
+					"mbook.statedata.hp.max": 30
+				}
+			},
+			{
+				"id": "mbook_defense2",
+				"name": "tome: rebinding II",
+				"tags": "t_mbook_upgrade",
+				"desc": "Anchor serpent skin to the leather to further protect your tome.",
+				"flavor": "Extra care for the book's spine.",
+				"require": "g.mbook_defense1>0&&g.crafting>=3",
+				"cost": {
+					"research": 625,
+					"serpentskin": 5
+				},
+				"group": "companions",
+				"mod": {
+					"mbook.defense": 10,
+					"mbook.statedata.hp.max": 30
+				}
+			},
+			{
+				"id": "mbook_defense3",
+				"name": "tome: reinforcing",
+				"tags": "t_mbook_upgrade",
+				"desc": "An addition of dragon scales charges your tome's cover with stronger defensive magic.",
+				"flavor": "If only it would make the pages themselves fireproof...",
+				"require": "g.mbook_defense2>0&&g.crafting>=7",
+				"cost": {
+					"research": 2835,
+					"dragonscale": 5
+				},
+				"group": "companions",
+				"mod": {
+					"mbook.defense": 10,
+					"mbook.statedata.barrier.max": 15,
+					"mbook.recharge": 1,
+					"mbook.statedata.hp.max": 25
+				}
+			},
+			{
+				"id": "mbook_defense4",
+				"name": "tome: fortifying",
+				"tags": "t_mbook_upgrade",
+				"desc": "Harder leather, rarer metals. Likely the most durable book in Dhrune.",
+				"flavor": "Still not fireproof...",
+				"require": "g.mbook_defense3>0&&g.crafting>=12",
+				"cost": {
+					"research": 4500,
+					"iron": 12,
+					"quicksteel": 5,
+					"adamant": 3,
+					"serpentskin": 25,
+					"aetherhide": 15,
+					"basiliskhide": 8
+				},
+				"group": "companions",
+				"mod": {
+					"mbook.defense": 20,
+					"mbook.statedata.barrier.max": 25,
+					"mbook.recharge": 3,
+					"mbook.statedata.hp.max": 50,
+					"mbook.stat_thorns": 1
+				}
+			},
+			{
+				"id": "mbook_defense5",
+				"name": "tome: inlaying",
+				"tags": "t_mbook_upgrade",
+				"desc": "The finest gold inlays and clearest gemstones improve the magic flowing through your tome.",
+				"flavor": "More vanity that practicality. Finally more resistant to fire, though.",
+				"require": "g.mbook_defense4>0&&g.crafting>=15&&g.sackguild>0&&g.enchanting>8",
+				"cost": {
+					"gold": 4500,
+					"research": 1500,
+					"rubies": 20,
+					"diamonds": 15,
+					"dragonscale": 125
+				},
+				"group": "companions",
+				"mod": {
+					"mbook.defense": 15,
+					"mbook.statedata.barrier.max": 75,
+					"mbook.recharge": 2,
+					"mbook.resist.fire": 25,
+					"mbook.resist.physical": 10,
+					"mbook.statedata.hp.max": 50,
+					"mbook.stat_thorns": 3
+				}
+			},
+			{
+				"id": "mbook_familiar",
+				"name": "tome: planar assistance",
+				"tags": "t_mbook_upgrade",
+				"desc": "Your familiar seems to have taken an interest in your project, flipping open to some useful formulae to integrate into your combat tome.",
+				"flavor": "Is your familiar... cuddling with your combat tome?",
+				"require": "g.animate_mbook>0&&g.familiartome>0",
+				"cost": {
+					"gold": 500,
+					"arcana": 8,
+					"research": 1000,
+					"scrolls": 10
+				},
+				"group": "companions",
+				"mod": {
+					"mbook.statedata.hp.max": 15,
+					"mbook.regen": 1,
+					"mbook.statedata.barrier.max": 30,
+					"mbook.recharge": 1
+				}
+			}
+		],
+		"tags": [
+			{
+				"id": "t_companion",
+				"name": "companion"
+			},
+			{
+				"id": "t_mbook_upgrade",
+				"name": "Tome Upgrade"
+			}
+		]
+	}
+}

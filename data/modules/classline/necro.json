@@ -1,0 +1,1492 @@
+{
+	"module": "necro",
+	"data": {
+		"classes": [
+			{
+				"id": "necromancer",
+				"desc": "A master of death magic.",
+				"tags": "t_advancedclass,t_shadowclass,t_necroclass,t_minionclass,t_advanced_shadowclass",
+				"require": "g.shadowlore>=10&&g.t_shadowclass>0",
+				"need": ["evil2"],
+				"needtext": ["Must be Sinister", ""],
+				"cost": {
+					"bloodgem": 30,
+					"shadowgem": 30
+				},
+				"mod": {
+					"shadowlore.max": 2,
+					"potions.max": 1,
+					"necromancy.max": 3,
+					"spiritlore.max": 1
+				},
+				"sortOrder": 256,
+				"lock": ["t_advanced_shadowclass"]
+			},
+			{
+				"id": "greynecromancer",
+				"name": "grey necromancer",
+				"desc": "Disciple of death.",
+				"tags": "t_expertclass,t_shadowclass,t_necroclass,t_minionclass,t_expert_shadowclass",
+				"require": "g.necromancy>=10&&g.t_necroclass>=1",
+				"need": ["evil3"],
+				"needtext": ["Must be Irredeemable", ""],
+				"cost": {
+					"bones": 100,
+					"bodies": 50,
+					"souls": 100
+				},
+				"mod": {
+					"necromancy.max": 3,
+					"shadowlore.max": 2,
+					"spiritlore.max": 1
+				},
+				"sortOrder": 304,
+				"lock": ["t_expert_shadowclass"]
+			}
+		],
+		"skills": [
+			{
+				"id": "necromancy",
+				"desc": "Forbidden death magic.",
+				"level": 5,
+				"school": "shadow",
+				"require": "g.t_necroclass>0",
+				"buy": {
+					"arcana": 30,
+					"souls": 3
+				},
+				"run": {
+					"stamina": 0.4,
+					"shadow": 0.5
+				},
+				"mod": {
+					"shadow.rate": 0.01
+				}
+			},
+			{
+				"id": "undeadmastery",
+				"name": "Undead Mastery",
+				"level": 5,
+				"school": "shadow",
+				"require": "g.t_necroclass>0",
+				"buy": {
+					"bodies": 2
+				},
+				"run": {
+					"bodies": 0.1,
+					"shadow": 1.5
+				},
+				"mod": {
+					"t_summon_undead.statedata.hp.max": "10%",
+					"t_summon_undead.speed": 1,
+					"minions.t_minion_undead.hp.max": "10%",
+					"minions.t_minion_undead.hp.rate": 0.2,
+					"minions.t_minion_undead.defense": "10%",
+					"minions.t_minion_undead.speed": 1
+				}
+			},
+			{
+				"id": "shademastery",
+				"name": "Shade Mastery",
+				"level": 15,
+				"school": "shadow",
+				"require": "g.necromancy>0&&g.t_necroclass>=2",
+				"buy": {
+					"souls": 10
+				},
+				"run": {
+					"souls": 0.1,
+					"shadow": 2.5
+				},
+				"mod": {
+					"t_summon_shade.statedata.barrier.max": "10%",
+					"t_summon_shade.speed": 1,
+					"minions.t_minion_shade.barrier.max": "10%",
+					"minions.t_minion_shade.recharge": "10%",
+					"minions.t_minion_shade.defense": "10%",
+					"minions.t_minion_shade.speed": 1
+				}
+			}
+		],
+		"resources": [
+			{
+				"id": "bodies",
+				"desc": "Bodies for necromantic magic.",
+				"group": "necromancy",
+				"require": "g.evil1_floodgate>0||g.transfusions>0",
+				"max": 1,
+				"sortOrder": 705
+			},
+			{
+				"id": "skulls",
+				"desc": "Human skull.",
+				"group": "necromancy",
+				"max": 5,
+				"sortOrder": 710
+			},
+			{
+				"id": "bones",
+				"desc": "Human bones.",
+				"group": "necromancy",
+				"max": 10,
+				"sortOrder": 715
+			},
+			{
+				"id": "bonedust",
+				"name": "Bone Dust",
+				"desc": "The dust of human bones.",
+				"group": "necromancy",
+				"max": 10,
+				"sortOrder": 720
+			},
+			{
+				"id": "souls",
+				"name": "Trapped Souls",
+				"desc": "Imprisoned souls of living creatures.",
+				"flavor": "Is it wrong?",
+				"group": "necromancy",
+				"max": 1,
+				"sortOrder": 725,
+				"mod": {
+					"shadow.rate": 0.001,
+					"spiritlore.rate": 0.01
+				}
+			}
+		],
+		"spells": [
+			{
+				"id": "soul_acquisition",
+				"name": "soulbind branding",
+				"desc": "Carve a set of soul-trapping runes into an enemy's flesh, to prevent their soul from escaping your grasp",
+				"flavor": "It shall be engraved upon your soul!",
+				"sortOrder": 1270,
+				"level": 3,
+				"school": "shadow",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant"],
+					"special": ["resource"]
+				},
+				"require": "g.necromancy>=5",
+				"buy": {
+					"research": 500,
+					"codices": 15,
+					"shadowgem": 5,
+					"spiritgem": 1
+				},
+				"need": "g.good2==0",
+				"needtext": "Cannot be scrupulous.",
+				"cost": {
+					"shadow": 2
+				},
+				"attack": {
+					"targetspec": {
+						"notaffectedby": {
+							"condition": ["t_brand"],
+							"strict": true,
+							"conditiontext": "branding"
+						}
+					},
+					"damage": 5,
+					"dot": {
+						"id": "soul_acquisition_dot",
+						"tags": "t_brand",
+						"kind": "shadow",
+						"duration": 300,
+						"name": "soulbind branding",
+						"onDeath": {
+							"harmless": true,
+							"acquire": {
+								"souls": 1
+							}
+						}
+					}
+				}
+			},
+			{
+				"id": "spiritpossess",
+				"name": "spiritual possession",
+				"desc": "Entreat a captured soul to briefly possess an enemy before being granted its release.",
+				"flavor": "Their screams of terror would pierce your ears, if only they could make a sound.",
+				"sortOrder": 1007,
+				"level": 10,
+				"school": "spirit",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"tags": "t_silencespell",
+				"require": ["g.spiritlore>=15", "g.tier3>0", "g.souls>0"],
+				"buy": {
+					"research": 3000,
+					"tomes": 10,
+					"spiritgem": 30
+				},
+				"cost": {
+					"spirit": 10,
+					"souls": 1
+				},
+				"cd": 25,
+				"result": {
+					"spiritlore.exp": 1.1
+				},
+				"attack": {
+					"damage": "20~25",
+					"potencies": ["spelldmg", "spiritdmg"],
+					"dot": {
+						"flags": "silence",
+						"name": "possessed",
+						"kind": "spirit",
+						"duration": 6,
+						"damage": "4~6",
+						"potencies": ["spelldmg", "spiritdmg"]
+					}
+				}
+			},
+			{
+				"id": "body_acquisition",
+				"name": "embalming injection",
+				"desc": "Inject an enemy with embalming fluid to preserve the corpse for later.",
+				"flavor": "Gives an entirely new definition to \"living dead\".",
+				"sortOrder": 1271,
+				"level": 3,
+				"school": "shadow",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["over time"],
+					"special": ["resource"]
+				},
+				"require": "g.anatomy>=10&&g.bodies.unlocked",
+				"buy": {
+					"research": 500,
+					"codices": 10
+				},
+				"cost": {
+					"shadow": 2
+				},
+				"attack": {
+					"targetspec": {
+						"notaffectedby": {
+							"condition": ["t_body_preparation"],
+							"strict": true,
+							"conditiontext": "body preparation"
+						}
+					},
+					"dot": {
+						"id": "body_acquisition_dot",
+						"tags": "t_body_preparation",
+						"kind": "shadow",
+						"duration": 300,
+						"name": "embalming poison",
+						"damage": 0.25,
+						"onDeath": {
+							"harmless": true,
+							"acquire": {
+								"bodies": 0.25
+							}
+						}
+					}
+				}
+			},
+			{
+				"id": "mk_skeleton",
+				"name": "Raise skeleton",
+				"desc": "Infuse a bunch of bones into a temporary pawn.",
+				"extdesc": "Unstable summon - It'll lose its health over time without additional infusions of deathly energy.",
+				"tags": "t_undead_spell",
+				"sortOrder": 1256,
+				"level": 1,
+				"school": "necromancy",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.t_necroclass>0",
+				"buy": {
+					"research": 300,
+					"scrolls": 10,
+					"bones": 10
+				},
+				"cost": { "bones": 3, "shadow": 6 },
+				"cd": 10,
+				"summon": [
+					{
+						"id": "sum_skeleton",
+						"count": 1,
+						"max": 4
+					}
+				],
+				"mod": {
+					"sum_skeleton.value": "?1"
+				},
+				"modtext": "Unlocks the Skeleton entry in your bestiary after first cast."
+			},
+			{
+				"id": "mk_zombie",
+				"name": "Raise zombie",
+				"desc": "The corpse can be easily reanimated into a mindless but resilient ally.",
+				"extdesc": "Unstable summon - It'll lose its health over time without additional infusions of deathly energy.",
+				"tags": "t_undead_spell",
+				"sortOrder": 1255,
+				"level": 1,
+				"school": "necromancy",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.t_necroclass>0",
+				"buy": {
+					"research": 600,
+					"codices": 4,
+					"bodies": 6
+				},
+				"cost": { "bodies": 1, "shadow": 8 },
+				"cd": 15,
+				"summon": [
+					{
+						"id": "sum_zombie",
+						"count": 1,
+						"max": 3
+					}
+				],
+				"mod": {
+					"sum_zombie.value": "?1"
+				},
+				"modtext": "Unlocks the Zombie entry in your bestiary after first cast."
+			},
+			{
+				"id": "mk_bonegolem",
+				"name": "Animate Bone Golem",
+				"desc": "Bones gathered, fused, and empowered with dark magic. Surely this will create a formidable minion.",
+				"tags": "t_undead_spell,t_nospellcraft,t_nomemorize",
+				"sortOrder": 1254,
+				"level": 1,
+				"school": "necromancy",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.t_necroclass>=2",
+				"buy": {
+					"research": 800,
+					"codices": 4,
+					"bones": 40
+				},
+				"cost": { "skulls": 5, "bones": 15, "shadow": 10 },
+				"summon": [
+					{
+						"id": "sum_bone_golem",
+						"count": 1,
+						"max": 2,
+						"keep": true
+					}
+				]
+			},
+			{
+				"id": "mk_spectre",
+				"name": "Unleash Spectre",
+				"desc": "Release a vengeful soul into the battlefield.",
+				"tags": "t_shade_spell",
+				"sortOrder": 1253,
+				"level": 1,
+				"school": "necromancy",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.necromancy>=1",
+				"buy": {
+					"research": 800,
+					"codices": 5,
+					"souls": 4
+				},
+				"cost": { "souls": 1, "shadow": 10 },
+				"cd": 30,
+				"summon": [
+					{
+						"id": "sum_spectre",
+						"count": 1,
+						"max": 3
+					}
+				],
+				"mod": {
+					"sum_spectre.value": "?1"
+				},
+				"modtext": "Unlocks the Spectre entry in your bestiary after first cast."
+			},
+			{
+				"id": "mk_lich",
+				"name": "Invoke Lesser Lich",
+				"desc": "Assemble a vessel and an ample offering in exchange for a servant of Death.",
+				"tags": "t_shade_spell,t_nospellcraft,t_nomemorize",
+				"sortOrder": 1251,
+				"level": 1,
+				"school": "necromancy",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.necromancy>=12&&g.t_necroclass>=2",
+				"buy": {
+					"research": 2000,
+					"tomes": 2,
+					"souls": 12
+				},
+				"cost": { "skulls": 1, "bones": 26, "souls": 6 },
+				"summon": [
+					{
+						"id": "sum_lich",
+						"count": 1,
+						"max": 2,
+						"keep": true
+					}
+				]
+			},
+			{
+				"id": "mk_reaper",
+				"name": "Manifest Ethereal reaper",
+				"desc": "Rend the veil of death to summon manifestation of Death itself",
+				"tags": "t_shade_spell,t_nospellcraft,t_nomemorize",
+				"sortOrder": 1250,
+				"level": 1,
+				"school": "necromancy",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.necromancy>=15&&g.t_necroclass>=2",
+				"buy": {
+					"research": 3000,
+					"tomes": 3,
+					"souls": 20
+				},
+				"cost": { "souls": 25, "shadow": 50 },
+				"summon": [
+					{
+						"id": "sum_reaper",
+						"count": 1,
+						"max": 1,
+						"keep": true
+					}
+				]
+			},
+			{
+				"id": "healundead",
+				"name": "circle of unlife",
+				"tags": "t_undead_spell",
+				"sortOrder": 1231,
+				"level": 8,
+				"school": "necromancy",
+				"keywords": {
+					"type": ["recovery"],
+					"target": ["ally"],
+					"targets": ["multiple"],
+					"delivery": ["instant"]
+				},
+				"require": "g.t_necroclass>0",
+				"buy": {
+					"research": 5000,
+					"shadowgem": 20,
+					"tomes": 10
+				},
+				"need": "g.good2==0",
+				"needtext": "Cannot be scrupulous.",
+				"cost": { "shadow": 7 },
+				"cd": 15,
+				"attack": {
+					"targets": "minions",
+					"maxTargets": 999,
+					"only": "undead",
+					"result": { "hp": 60 }
+				}
+			},
+			{
+				"id": "healshade",
+				"name": "Necrotic Nourishment",
+				"tags": "t_shade_spell",
+				"sortOrder": 1230,
+				"level": 8,
+				"school": "necromancy",
+				"keywords": {
+					"type": ["recovery"],
+					"target": ["ally"],
+					"targets": ["multiple"],
+					"delivery": ["instant"]
+				},
+				"require": "g.necromancy>=7",
+				"buy": {
+					"research": 5000,
+					"shadowgem": 20,
+					"tomes": 10
+				},
+				"need": "g.good2==0",
+				"needtext": "Cannot be scrupulous.",
+				"cost": { "shadow": 10 },
+				"cd": 15,
+				"attack": {
+					"targets": "minions",
+					"maxTargets": 999,
+					"only": "shade",
+					"result": { "barrier": 90 }
+				}
+			},
+			{
+				"id": "bolsterundead",
+				"name": "bolster undead",
+				"desc": "Infuse your minions with a protective layer of death energy.",
+				"tags": "t_shade_spell,t_undead_spell",
+				"sortOrder": 1240,
+				"level": 6,
+				"school": "necromancy",
+				"keywords": {
+					"type": ["recovery", "buff"],
+					"target": ["ally"],
+					"targets": ["multiple"],
+					"delivery": ["over time"]
+				},
+				"require": "g.shadowlore>=12&&g.t_necroclass>0",
+				"buy": {
+					"research": 5000,
+					"shadowgem": 20,
+					"tomes": 10
+				},
+				"cost": { "shadow": 15 },
+				"cd": 20,
+				"attack": {
+					"only": "undead,shade",
+					"targets": "minions",
+					"maxTargets": 999,
+					"dot": {
+						"duration": 45,
+						"mod": {
+							"self.dodge": 10,
+							"self.defense": 10,
+							"self.regen": 2,
+							"self.recharge": 0.5,
+							"self.barrier.max": 20
+						}
+					}
+				}
+			},
+			{
+				"id": "reviveundead",
+				"name": "Reanimate Undead",
+				"desc": "Once possessed with a power of unliving, remnants of your minions can be pushed back into action with just a pinch of additional energy.",
+				"extdesc": "And some replacement bones.",
+				"flavor": "You had one job — staying undead. Was that too much to ask?",
+				"sortOrder": 1267,
+				"level": 3,
+				"school": "necromancy",
+				"tags": "rez,t_undead_spell",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.t_necroclass>0",
+				"buy": {
+					"research": 400,
+					"codices": 2
+				},
+				"need": "g.good3==0",
+				"needtext": "Cannot be incorruptible.",
+				"cost": {
+					"bones": 2,
+					"shadow": 8
+				},
+				"resurrect": {
+					"only": ["undead"],
+					"maxlevel": 99,
+					"count": 1
+				}
+			},
+			{
+				"id": "reviveshade",
+				"name": "Recall shade",
+				"desc": "Shade already bound to you can be brought back from Plane of Death with a much simpler means.",
+				"sortOrder": 1266,
+				"level": 5,
+				"school": "necromancy",
+				"tags": "rez,t_shade_spell",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.necromancy>=12&&g.t_necroclass>=2",
+				"buy": {
+					"tomes": 1,
+					"research": 1000
+				},
+				"need": "g.good3==0",
+				"needtext": "Cannot be incorruptible.",
+				"cost": {
+					"souls": 2,
+					"shadow": 20
+				},
+				"resurrect": {
+					"only": ["shade"],
+					"maxlevel": 99,
+					"count": 1
+				}
+			}
+		],
+		"furniture": [
+			{
+				"id": "vivisectionlab",
+				"name": "vivisection lab",
+				"desc": "Cut open 'willing' participants to see what makes your undead tick. A tendon here, a ligament there.",
+				"flavor": "Rest in pieces.",
+				"tags": "shadowsource",
+				"require": "g.evil2>0&&g.space.max>=50&&g.t_necroclass>0",
+				"cost": {
+					"bodies": 5,
+					"gold": 400,
+					"research": 250
+				},
+				"mod": {
+					"skulls.rate": 0.01,
+					"bones.rate": 0.2,
+					"shadow.max": 5,
+					"shadow.rate": 0.1,
+					"space": 25
+				}
+			},
+			{
+				"id": "crypt",
+				"tags": "prison",
+				"require": "g.necromancy>0&&g.ruinedcrypt>0",
+				"cost": {
+					"research": 5000,
+					"gold": 500,
+					"bodies": 5,
+					"bones": 20,
+					"arcana": 1
+				},
+				"mod": {
+					"bodies.max": 25,
+					"bones.max": 30,
+					"bonedust.max": 20,
+					"space": 30
+				}
+			},
+			{
+				"id": "ossuary",
+				"desc": "Receptacle for bones.",
+				"tags": "shadowsource,spiritsource",
+				"require": "g.bones>3",
+				"max": 4,
+				"cost": {
+					"gold": 300,
+					"bones": 5
+				},
+				"mod": {
+					"bonedust.max": 10,
+					"bones.max": 20,
+					"spiritlore.rate": 0.3,
+					"space": 1
+				}
+			},
+			{
+				"id": "ironcell",
+				"name": "iron cell",
+				"desc": "A simple, bare cell.",
+				"tags": "prison,shadowsource",
+				"require": "g.tier0>0&&g.space.max>=20&&g.bodies>0",
+				"repeat": true,
+				"cost": {
+					"gold": 400
+				},
+				"mod": {
+					"shadow.max": 1,
+					"bodies.max": 2,
+					"space": 5
+				}
+			}
+		],
+		"homes": [
+			{
+				"id": "home_necropolis",
+				"name": "necropolis",
+				"desc": "A grand inverted city secreted below the surface. The restless dead gather en masse in preparation for your grand design.",
+				"flavor": "The great Dalassa raised the first necropolis, in ages long past.",
+				"tags": "shadowsource,t_underground",
+				"require": "g.raisenecropolis>0",
+				"mod": {
+					"space.max": 400,
+					"souls.max": 40,
+					"bonedust.max": 50,
+					"bodies.max": 50,
+					"bones.max": 150,
+					"allies.max": 10,
+					"shadowlore": {
+						"mod.shadow.max": 1,
+						"mod.shadow.rate": 0.04
+					},
+					"necromancy.mod.allies.max": 1
+				}
+			}
+		],
+		"tasks": [
+			{
+				"id": "actbonemonger",
+				"name": "bonemonger",
+				"desc": "Stash a variety of bodies, just in case",
+				"require": "g.tier7>0",
+				"max": 1,
+				"length": 10,
+				"run": {
+					"bodies": 0.3,
+					"bones": 1,
+					"bonedust": 1.5
+				},
+				"mod": {
+					"evilamt": 10,
+					"research.max": 10,
+					"shadowlore.max": 3,
+					"potions.max": 1
+				},
+				"flavor": "Even the dead have their uses.",
+				"group": "knowledge"
+			},
+			{
+				"id": "actvilenecromancer",
+				"name": "vile necromancer",
+				"desc": "In every epoch, Death appoints her viceroy.",
+				"flavor": "The greys bowed their heads in fear.",
+				"require": "g.t6unlocker>0&&g.up_lich>0",
+				"max": 1,
+				"length": 100,
+				"cost": {
+					"arcana": 35
+				},
+				"run": {
+					"bones": 1,
+					"bodies": 0.5,
+					"souls": 1,
+					"earthrune": 0.1
+				},
+				"mod": {
+					"lore.mod.shadow.rate": "0.5%",
+					"spellcraft.max": 1,
+					"necromancy.max": 3,
+					"shadowlore.max": 2
+				},
+				"group": "transformation"
+			},
+			{
+				"id": "graverob",
+				"name": "Pillage Graves",
+				"desc": "Dig up old graves for magical reagents. These guys are like 300 years old, they won't mind.",
+				"flavor": "It's for a good cause.",
+				"group": "materials",
+				"tags": "t_evilact",
+				"require": "t_necroclass",
+				"length": 15,
+				"run": {
+					"stamina": 0.3
+				},
+				"effect": {
+					"virtue": -0.3
+				},
+				"result": {
+					"bones": 2
+				}
+			},
+			{
+				"id": "vileexperiment",
+				"name": "vile experiment",
+				"desc": "Experiment on dead or soon-to-be-dead subjects. This is not something a good wizard would do.",
+				"group": "materials",
+				"tags": "t_extremeevil",
+				"require": "g.shadowlore>0&&g.bones>0",
+				"need": "shadowsource",
+				"length": 20,
+				"run": {
+					"research": 5,
+					"stamina": 0.5,
+					"shadow": 0.2
+				},
+				"effect": {
+					"anatomy.exp": 1
+				},
+				"at": {
+					"10": {
+						"result.bones.max": 1
+					},
+					"20": {
+						"result.bones.min": 1
+					},
+					"50": {
+						"result.bones.min": 1,
+						"result.bones.max": 1
+					}
+				},
+				"result": {
+					"bonedust": 1,
+					"evilamt": 20,
+					"bones": "2~5"
+				}
+			},
+			{
+				"id": "dissect",
+				"name": "dissect cadaver",
+				"desc": "Dissect a body for components. Only the best pieces will serve.",
+				"group": "crafting",
+				"require": "t_necroclass",
+				"fill": ["skulls", "bones"],
+				"length": 10,
+				"cost": {
+					"bodies": 1
+				},
+				"result": {
+					"research": 5,
+					"skulls": 1,
+					"bones": "2~4"
+				}
+			},
+			{
+				"id": "grindbones",
+				"name": "grind bones",
+				"desc": "Grind bones into dust.",
+				"group": "crafting",
+				"require": "t_necroclass",
+				"fill": "bonedust",
+				"length": 10,
+				"cost": {
+					"bones": 1
+				},
+				"run": {
+					"stamina": 0.2
+				},
+				"result": {
+					"bonedust": "2~4"
+				}
+			},
+			{
+				"id": "grindskull",
+				"name": "powderize skull",
+				"desc": "Grind a skull into dust.",
+				"group": "crafting",
+				"require": "t_necroclass",
+				"fill": "bonedust",
+				"length": 12,
+				"cost": {
+					"skulls": 1
+				},
+				"run": {
+					"stamina": 0.4
+				},
+				"result": {
+					"bonedust": "6~8"
+				}
+			},
+			{
+				"id": "corpsestudy",
+				"name": "examine corpses",
+				"desc": "Honestly, you're getting bored here. Tamper with some corpses, see if anything interesting results from various fluids and magics.",
+				"flavor": "Just make sure the cult in the Barrows never finds out you intend to poach their knowledge.",
+				"group": "knowledge",
+				"tags": "t_evilact",
+				"require": "g.necromancy>0&&g.evil2>0&&g.good2==0",
+				"max": 2,
+				"length": 45,
+				"cost": {
+					"bodies": 3
+				},
+				"run": {
+					"shadow": 1,
+					"spirit": 1,
+					"herbs": 1
+				},
+				"mod": {
+					"necromancy.max": 1
+				}
+			},
+			{
+				"id": "phylactory",
+				"actname": "craft phylactory",
+				"tags": "t_permanent_transformation",
+				"desc": "Rip out of a piece of your soul and store it in a magic gem.",
+				"group": "transformation",
+				"require": "g.t_necroclass>0&&g.tier3>0",
+				"need": ["g.crafting>=20", "g.necromancy>=7", "g.evil3>0", "g.tier4>0"],
+				"needtext": [
+					"At least 20 levels in Crafting",
+					"At least 7 levels in necromancy",
+					"Must be Irredeemable",
+					"Must be tier 4 or higher"
+				],
+				"lock": "t_permanent_transformation",
+				"warn": true,
+				"max": 1,
+				"length": 50,
+				"cost": {
+					"research": 4000,
+					"shadowgem": 20,
+					"spiritgem": 20,
+					"bodies": 1
+				},
+				"run": {
+					"stamina": 2,
+					"shadow": 2,
+					"spirit": 1,
+					"hp": 1,
+					"mana": 1
+				},
+				"mod": {
+					"necromancy.max": 2,
+					"shadowlore.max": 2,
+					"spiritlore.max": 1,
+					"shadow.rate": "10%",
+					"spirit.rate": "5%",
+					"hp.rate": 2,
+					"hp.max": 25
+				}
+			},
+			{
+				"id": "up_lich",
+				"name": "lich",
+				"actname": "rite of undeath",
+				"desc": "Obtain immortality by becoming a lich.",
+				"group": "transformation",
+				"require": "g.crafting>=20&&g.necromancy>=9&&g.t_permanent_transformation>0",
+				"max": 1,
+				"length": 50,
+				"cost": {
+					"research": 4000,
+					"shadowgem": 20,
+					"spiritgem": 20
+				},
+				"run": {
+					"shadow": 2,
+					"spirit": 1,
+					"mana": 1,
+					"hp": 2
+				},
+				"result": {
+					"title": "Lich"
+				},
+				"mod": {
+					"lore.mod.shadowdmg": 1,
+					"hp.rate": 0.2,
+					"shadowdmg": 10,
+					"player.resist.shadow": 100,
+					"player.resist.light": -50
+				}
+			},
+			{
+				"id": "raisenecropolis",
+				"name": "raise necropolis",
+				"verb": "reanimating",
+				"desc": "Raise an entire undead city and make history in your infamy.",
+				"extdesc": "Unlocks a new home when completed.",
+				"group": "housing",
+				"require": "g.tier4>0&&g.necromancy>=6",
+				"max": 1,
+				"length": 180,
+				"cost": {
+					"tomes": 10,
+					"research": 5000
+				},
+				"run": {
+					"hp": 3,
+					"shadow": 2,
+					"spirit": 1.25,
+					"stamina": 1,
+					"shadowgem": 1,
+					"spiritgem": 1,
+					"bones": 1,
+					"bloodgem": 0.5,
+					"souls": 0.25,
+					"skulls": 0.025
+				},
+				"result": {
+					"fame": 3
+				}
+			},
+			{
+				"id": "skulltalk",
+				"name": "converse with a skull",
+				"verb": "conversing",
+				"desc": "Use a human skull as a conversation companion.",
+				"group": "research",
+				"tags": "t_contemplation",
+				"require": "magicskull",
+				"perpetual": true,
+				"run": {
+					"stamina": 0.4
+				},
+				"effect": {
+					"research": 3,
+					"arcana": 0.002
+				},
+				"at": {
+					"30": {
+						"effect.research": 0.1
+					},
+					"120": {
+						"effect.research": 0.2,
+						"effect.arcana": 0.001
+					},
+					"500": {
+						"effect.research": 0.2
+					}
+				},
+				"exclude": "t_contemplation"
+			},
+			{
+				"id": "trapsoul",
+				"name": "trap soul",
+				"verb": "catching souls",
+				"desc": "Capture a soul within a spirit gem.",
+				"group": "materials",
+				"require": "g.bonedust>0||g.soultrap_boneless>0",
+				"need": "wardsource",
+				"length": 15,
+				"cost": {
+					"spiritgem": 1,
+					"research": 25
+				},
+				"run": {
+					"bonedust": 0.2,
+					"stamina": 0.3,
+					"spirit": 0.3
+				},
+				"result": {
+					"souls.max": 0.5,
+					"souls": 1,
+					"dreams": { "value": 0.0015, "skipLocked": true }
+				}
+			},
+			{
+				"id": "medicalmalpractice",
+				"name": "vivisection practice",
+				"desc": "Put your new torture expertise to practice and do some work pro malo publico.",
+				"flavor": "Reedburgh is the kind of place no one will miss a few people off the streets.",
+				"group": "knowledge",
+				"tags": "t_evilact",
+				"require": "g.tier7>0",
+				"need": "vivisectionlab",
+				"max": 1,
+				"length": 60,
+				"cost": {
+					"codices": 1
+				},
+				"run": {
+					"shadow": 1,
+					"stamina": 1
+				},
+				"mod": {
+					"dissection.max": 3
+				}
+			}
+		],
+		"upgrades": [
+			{
+				"id": "necrolearn5",
+				"alias": "shadowlorelearn5",
+				"name": "Necromancy: Transcendence",
+				"tags": "t_transcendence",
+				"desc": "",
+				"flavor": "",
+				"group": "education",
+				"require": "g.shadowlore>=23&&g.shadowlore.max>=25&&(g.shadowlorelearn4>0||g.up_shadowlearn_lockpick>0)&&g.greynecromancer>0",
+				"cost": {
+					"tomes": 1,
+					"research": 2500
+				},
+				"result": {
+					"fame": 5
+				},
+				"mod": {
+					"shadowlore.rate": 0.7,
+					"shadowlore.mod.shadow.max": 0.5,
+					"shadowlore.mod.shadow.rate": 0.003,
+					"shadowlore.mod.shadowrune.max": 0.25,
+					"shadowlore.mod.shadowdmg": 0.7,
+					"mk_reaper.summon.max": 1
+				}
+			},
+			{
+				"id": "skelcharger",
+				"name": "Skeletal Charger",
+				"desc": "It neither breathes nor tires.",
+				"group": "mount",
+				"slot": "mount",
+				"tags": "steed",
+				"require": "g.necromancy>=5&&g.t3_adventuring>0",
+				"need": "stables",
+				"buy": {
+					"gold": 400,
+					"bones": 10,
+					"shadowgem": 2,
+					"bonedust": 25
+				},
+				"mod": {
+					"dist": 200,
+					"allies.max": 10
+				}
+			},
+			{
+				"id": "zombiedino",
+				"name": "Reanimated Monstrosity",
+				"desc": "A creature from another age, repurposed as the herald of your dread legions.",
+				"group": "mount",
+				"slot": "mount",
+				"tags": "steed",
+				"require": "g.necromancy>=15&&g.tier6>0",
+				"need": "stables",
+				"buy": {
+					"gold": 2000,
+					"research": 10000,
+					"shadowgem": 100,
+					"bonedust": 100,
+					"souls": 20
+				},
+				"mod": {
+					"dist": 400,
+					"allies.max": 20
+				}
+			},
+			{
+				"id": "animate_model_skeleton",
+				"name": "animate model skeleton",
+				"desc": "Perpetual, if rudimentary, reanimation of your model skeleton.",
+				"flavor": "Not useful for much, but it's a start. Now what if I...",
+				"group": "knowledge",
+				"require": "g.model_skeleton>=1&&g.necromancy>=1&&g.evil2==1",
+				"max": 1,
+				"cost": {
+					"shadowgem": 5,
+					"spiritgem": 3,
+					"research": 750
+				},
+				"mod": {
+					"necromancy.max": 1
+				}
+			},
+			{
+				"id": "bonecollector",
+				"name": "bone collector",
+				"desc": "Create a gibbering ghoul to scavenge for bones.",
+				"flavor": "Don't ask where it finds them.",
+				"group": "materials",
+				"require": "g.necromancy>=3&&g.crafting>=7",
+				"max": 3,
+				"cost": {
+					"arcana": 1,
+					"shadow": 5,
+					"research": 500
+				},
+				"mod": {
+					"bones.rate": 0.005
+				}
+			},
+			{
+				"id": "morbidtrinkets",
+				"name": "morbid trinkets",
+				"desc": "You have an unhealthy preoccupation with the macabre.",
+				"group": "storage",
+				"require": "g.t_necroclass>0",
+				"max": 1,
+				"cost": {
+					"bones": 40,
+					"research": 800,
+					"spiritgem": 5
+				},
+				"mod": {
+					"bones.max": "15%"
+				}
+			},
+			{
+				"id": "magicskull",
+				"name": "magic skull",
+				"desc": "An ordinary human skull, infused with necromantic magicks.",
+				"flavor": "I knew him well.",
+				"group": "knowledge",
+				"require": "g.skulls>0&&g.necromancy>0",
+				"max": 1,
+				"cost": {
+					"skulls": 1,
+					"gems": 2,
+					"research": 500
+				},
+				"mod": {
+					"shadowlore.max": 1,
+					"shadowlore.rate": 0.1,
+					"shadow.rate": 0.01,
+					"spiritlore.max": 1,
+					"spiritlore.rate": 0.1
+				}
+			},
+			{
+				"id": "siversnecro",
+				"name": "Plane of Death",
+				"desc": "You feel the connection to the plane of Death beyond the gate.",
+				"flavor": "And you can't be killed like most men.",
+				"group": "bargain",
+				"require": "g.lore>=15&&g.tier4>0&&g.necromancy>0",
+				"need": "siversgate",
+				"max": 1,
+				"cost": {
+					"bodies": 10,
+					"skulls": 10,
+					"bones": 10,
+					"shadow": 20
+				},
+				"mod": {
+					"planeslore.max": 1,
+					"planeslore.rate": "10%",
+					"necromancy.max": 2,
+					"necromancy.rate": "30%",
+					"necromancy.mod.hp.rate": 0.05
+				}
+			},
+			{
+				"id": "glassware",
+				"desc": "Glassware for keeping herbs or powders.",
+				"flavor": "Fine set of glassware with matching lids.",
+				"group": "storage",
+				"require": "g.crafting>=7&&g.bonedust>=10",
+				"max": 5,
+				"cost": {
+					"gold": 750,
+					"research": 300
+				},
+				"mod": {
+					"bonedust.max": 5,
+					"herbs.max": 2
+				}
+			},
+			{
+				"id": "urn",
+				"desc": "Receptacle for dust.",
+				"group": "storage",
+				"require": "g.bonedust>0&&g.spirit>=5",
+				"max": 3,
+				"cost": {
+					"gold": 180,
+					"research": 60,
+					"spirit": 3
+				},
+				"mod": {
+					"bonedust.max": 5,
+					"shadowlore.rate": 0.1,
+					"spiritlore.rate": 0.1
+				}
+			},
+			{
+				"id": "unholyspecimens",
+				"name": "unholy specimens",
+				"desc": "Your somber collection grows.",
+				"group": "furniture",
+				"require": "g.ossuary>=4",
+				"max": 1,
+				"cost": {
+					"bones": 40,
+					"research": 800,
+					"gold": 300,
+					"gems": 10
+				},
+				"mod": {
+					"ossuary.mod.bones.max": 10
+				}
+			}
+		],
+		"potions": [
+			{
+				"id": "pot_souls",
+				"name": "soulbind essence",
+				"desc": "A measure of this sickly green substance can significantly improve the effects of soul traps.",
+				"school": "utility",
+				"keywords": {
+					"utility": ["resource", "task"],
+					"delivery": ["over time"]
+				},
+				"sortOrder": 209,
+				"require": "g.potions>=6&&g.trapsoul>20",
+				"level": 10,
+				"buy": {
+					"gold": 2500,
+					"research": 3000,
+					"potionessence": 1
+				},
+				"cost": {
+					"souls": 15,
+					"gold": 500,
+					"spiritgem": 5,
+					"spirit": 15,
+					"shadowgem": 5,
+					"potionessence": 1
+				},
+				"use": {
+					"dot": {
+						"duration": 1800,
+						"mod": {
+							"trapsoul.run.bonedust": "-100%",
+							"trapsoul.length": -5,
+							"trapsoul.result.souls.max": 0.25
+						}
+					}
+				}
+			}
+		],
+		"tags": [
+			{
+				"id": "t_summon_undead",
+				"name": "Summoned Undead"
+			},
+			{
+				"id": "t_minion_undead",
+				"name": "Undead",
+				"note": "Minions prefix comes from minions. mod"
+			},
+			{
+				"id": "t_summon_shade",
+				"name": "Summoned Shade"
+			},
+			{
+				"id": "t_minion_shade",
+				"name": "Shade",
+				"note": "Minions prefix comes from minions. mod"
+			}
+		],
+		"monsters": [
+			{
+				"id": "sum_skeleton",
+				"name": "Skeleton",
+				"kind": "undead",
+				"tags": "t_summon,t_summon_undead",
+				"noproc": true,
+				"level": 1,
+				"hp": 100,
+				"regen": -5,
+				"defense": 10,
+				"speed": 8,
+				"attack": {
+					"name": "Rusty Sword",
+					"kind": "slash",
+					"damage": "2~4"
+				}
+			},
+			{
+				"id": "sum_zombie",
+				"name": "Zombie",
+				"desc": "It's a zombie.",
+				"flavor": "Quite possibly interested in brains.",
+				"kind": "undead",
+				"tags": "t_summon,t_summon_undead",
+				"noproc": true,
+				"level": 2,
+				"hp": 150,
+				"regen": -5,
+				"defense": 30,
+				"speed": 5,
+				"attack": {
+					"name": "Body Slam",
+					"kind": "blunt",
+					"damage": "3~5"
+				}
+			},
+			{
+				"id": "sum_bone_golem",
+				"name": "Bone Golem",
+				"desc": "Amalgamation of skulls and bones. Quite handy, and can take a lot of beating.",
+				"kind": "undead",
+				"tags": "t_minion_undead",
+				"noproc": true,
+				"level": 20,
+				"hp": 500,
+				"defense": 70,
+				"speed": 9,
+				"attack": {
+					"name": "Jagged Bones",
+					"kind": "pierce",
+					"damage": "5~10"
+				}
+			},
+			{
+				"id": "sum_spectre",
+				"name": "Spectre",
+				"desc": "Restless soul, empowered to act upon its grudges",
+				"kind": "shade",
+				"tags": "t_summon,t_summon_shade",
+				"noproc": true,
+				"level": 30,
+				"hp": 1,
+				"barrier": 100,
+				"defense": 200,
+				"speed": 12,
+				"attack": {
+					"name": "chilling touch",
+					"kind": "shadow",
+					"damage": "8~14"
+				}
+			},
+			{
+				"id": "sum_lich",
+				"name": "Lesser Lich",
+				"desc": "Clinging to un-death through dark rituals, master of ",
+				"flavor": "I unlive to serve you, my Lord.",
+				"kind": "shade",
+				"tags": "t_minion_shade",
+				"noproc": true,
+				"level": 30,
+				"hp": 1,
+				"barrier": 400,
+				"recharge": 1,
+				"defense": 500,
+				"dodge": 100,
+				"speed": 10,
+				"attack": {
+					"name": "dark bolts",
+					"targets": "enemies",
+					"maxTargets": 999,
+					"kind": "shadow",
+					"damage": "17~30"
+				}
+			},
+			{
+				"id": "sum_reaper",
+				"name": "Ethereal Reaper",
+				"desc": "Death manifested, guiding your foes to the afterlife",
+				"kind": "shade",
+				"tags": "t_minion_shade",
+				"noproc": true,
+				"level": 30,
+				"hp": 1,
+				"barrier": 900,
+				"recharge": 2,
+				"defense": 500,
+				"dodge": 100,
+				"speed": 11,
+				"attack": {
+					"name": "reap",
+					"kind": "shadow",
+					"damage": "36~60"
+				}
+			}
+		]
+	}
+}

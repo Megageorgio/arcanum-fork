@@ -1,0 +1,716 @@
+{
+	"module": "demon",
+	"data": {
+		"classes": [
+			{
+				"id": "witch",
+				"actdesc": "Enter into the practice of witchcraft.",
+				"flavor": "'What is't you do?' 'A deed without a name'",
+				"tags": "t_tier1,t_demonclass,t_potionclass",
+				"require": "g.t1unlocker>0&&g.animals>=2&&g.potions>=3&&g.tier1==0",
+				"cost": {
+					"arcana": 13
+				},
+				"mod": {
+					"research.max": 10,
+					"demonology.max": 2,
+					"potions.max": 2,
+					"spiritlore.max": 2
+				},
+				"sortOrder": 106
+			},
+
+			{
+				"id": "warlock",
+				"desc": "Master of demons and demonic magic.",
+				"tags": "t_tier4,t_demonclass,t_summonclass",
+				"require": "g.t4unlocker>0&&g.evil2>0",
+				"cost": {
+					"arcana": 25
+				},
+				"mod": {
+					"anatomy.max": 3,
+					"firelore.max": 1,
+					"shadowlore.max": 2,
+					"demonology.max": 3
+				},
+				"sortOrder": 255
+			},
+			{
+				"id": "archlock",
+				"desc": "Master of demons and demonic magic.",
+				"flavor": "In the War of the Locks the Seven raged for Power Absolute, and Dhrune trembled in their wake.",
+				"tags": "t_tier5,t_demonclass,t_summonclass",
+				"require": "g.t5unlocker>0&&g.warlock>0&&g.demonology>=12&&g.evil3>0",
+				"cost": {
+					"arcana": 25
+				},
+				"mod": {
+					"firelore.max": 1,
+					"demonology.max": 5
+				},
+				"sortOrder": 303
+			},
+			{
+				"id": "deathlock",
+				"name": "death lock",
+				"desc": "An unholy synthesis of wizardry and demonology.",
+				"flavor": "Narz, Bodias, Vezial. Even among the Archlocks, some names stood in abject terror.",
+				"tags": "t_tier6,t_demonclass,t_summonclass",
+				"require": "g.t6unlocker>0&&g.demonology>=19&&g.evil3>0",
+				"cost": {
+					"arcana": 60,
+					"firerune": 10
+				},
+				"mod": {
+					"earthlore.max": 2,
+					"firelore.max": 2,
+					"shadowlore.max": 3,
+					"demonology.max": 5
+				},
+				"sortOrder": 354
+			}
+		],
+		"skills": [
+			{
+				"id": "demonology",
+				"level": 5,
+				"require": "g.t_demonclass>0",
+				"buy": {
+					"arcana": 20
+				},
+				"run": {
+					"stamina": 0.4,
+					"hp": 1
+				},
+				"mod": {
+					"arcana.max": 0.1,
+					"lore.rate": 0.1,
+					"research.max": 3
+				}
+			}
+		],
+		"spells": [
+			{
+				"id": "mk_imp",
+				"name": "Summon Imps",
+				"desc": "Summon your patron's weakest servants to perish for you.",
+				"sortOrder": 1752,
+				"level": 3,
+				"school": "demonology",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.demonology>=5",
+				"buy": {
+					"research": 2000,
+					"codices": 30,
+					"shadowgem": 10
+				},
+				"cost": {
+					"shadow": 4,
+					"fire": 2,
+					"hp": 4,
+					"arcana": 0.25
+				},
+				"cd": 5,
+				"result": {
+					"demonology.exp": 1
+				},
+				"summon": [
+					{
+						"id": "sum_imp",
+						"count": 2,
+						"max": 6
+					}
+				],
+				"mod": {
+					"sum_imp.value": "?1"
+				},
+				"modtext": "Unlocks the Imp entry in your bestiary after first cast."
+			},
+			{
+				"id": "mk_quasit",
+				"name": "Summon quasit",
+				"desc": "Summon one of your patron's servants to die for you.",
+				"sortOrder": 1753,
+				"level": 5,
+				"school": "demonology",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.demonology>=11",
+				"buy": {
+					"research": 2000,
+					"codices": 30,
+					"firegem": 10
+				},
+				"cost": {
+					"shadow": 8,
+					"hp": 8,
+					"arcana": 1
+				},
+				"cd": 8,
+				"result": { "demonology.exp": 1.8 },
+				"summon": [
+					{
+						"id": "sum_quasit",
+						"count": 1,
+						"max": 4
+					}
+				],
+				"mod": {
+					"sum_quasit.value": "?1"
+				},
+				"modtext": "Unlocks the Quasit entry in your bestiary after first cast."
+			},
+			{
+				"id": "mk_grimstalk",
+				"name": "summon grimstalk",
+				"desc": "Summon one of your patron's servants to endure for you.",
+				"sortOrder": 1751,
+				"level": 7,
+				"school": "demonology",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.demonology>=17&&g.naturelore>=8",
+				"buy": {
+					"research": 6000,
+					"tomes": 25,
+					"naturegem": 40
+				},
+				"cost": {
+					"shadow": 13,
+					"nature": 5,
+					"hp": 13,
+					"arcana": 6
+				},
+				"cd": 30,
+				"result": { "demonology.exp": 4.3 },
+				"summon": [
+					{
+						"id": "sum_grimstalk",
+						"count": 1,
+						"max": 2
+					}
+				],
+				"mod": {
+					"sum_grimstalk.value": "?1"
+				},
+				"modtext": "Unlocks the Grimstalk entry in your bestiary after first cast."
+			},
+			{
+				"id": "mk_demon",
+				"name": "summon demon",
+				"desc": "Summon one of your patron's servants to fight for you.",
+				"sortOrder": 1750,
+				"level": 12,
+				"school": "demonology",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "(g.t_demonclass+g.t_summonclass)>=3&&g.demonology>=21&&g.firelore>=15&&g.shadowlore>=15",
+				"buy": {
+					"research": 6666,
+					"tomes": 40,
+					"firegem": 30,
+					"shadowgem": 30
+				},
+				"cost": {
+					"fire": 7,
+					"shadow": 18,
+					"arcana": 10
+				},
+				"cd": 50,
+				"result": { "demonology.exp": 3.8 },
+				"summon": [
+					{
+						"id": "sum_demon",
+						"count": 1,
+						"max": 1
+					}
+				],
+				"mod": {
+					"sum_demon.value": "?1"
+				},
+				"modtext": "Unlocks the Demon entry in your bestiary after first cast."
+			}
+		],
+		"furniture": [
+			{
+				"id": "pentagram",
+				"name": "demonic pentagram",
+				"desc": "Used for summoning demonic entities.",
+				"tags": "prison,summonsource",
+				"require": "g.demonology>=10",
+				"cost": {
+					"gold": 1500,
+					"gems": 50,
+					"bloodgem": 10,
+					"spiritgem": 10,
+					"shadowgem": 10
+				},
+				"mod": {
+					"summoning.mod.minions.max": 0.1,
+					"summoning.rate": 0.2,
+					"demonology.mod.arcana.max": 0.5,
+					"demonology.rate": 0.5,
+					"arcana.rate": 0.1,
+					"space": 10
+				}
+			}
+		],
+		"tasks": [
+			{
+				"id": "blackbook",
+				"name": "black book of ages",
+				"desc": "The vellum is black, containing forbidden secrets written in blood. Just looking at it causes pain.",
+				"flavor": "'What knowledge do you seek?' the voices asked Vezial. 'Everything.'",
+				"group": "knowledge",
+				"tags": "t_languagework",
+				"require": "g.tier4>0&&g.evil2>0&&g.demonology>=15",
+				"max": 1,
+				"length": 120,
+				"cost": {
+					"tomes": 10,
+					"arcana": 5,
+					"research": 2000,
+					"hp": 40,
+					"shadowgem": 20
+				},
+				"run": {
+					"research": 15,
+					"shadow": 1,
+					"hp": 2.5,
+					"stamina": 2
+				},
+				"effect": {
+					"evilamt": 0.1,
+					"demonology.exp": 1
+				},
+				"mod": {
+					"lore.mod.shadow.rate": "0.33%",
+					"research.max": 2000,
+					"arcana.rate": 0.001,
+					"demonology.max": 2,
+					"languages.rate": "10%",
+					"history.rate": "10%",
+					"planeslore.rate": "10%"
+				}
+			},
+			{
+				"id": "demondict",
+				"name": "demonic dictionary",
+				"desc": "A compiliation of obscure demonic languages.",
+				"group": "knowledge",
+				"tags": "t_languagework",
+				"require": "g.languages>=10&&g.demonology>0",
+				"max": 1,
+				"length": 75,
+				"cost": {
+					"codices": 2
+				},
+				"run": {
+					"research": 5,
+					"stamina": 1.4
+				},
+				"mod": {
+					"languages.max": 3,
+					"languages.rate": 0.3,
+					"demonology.max": 2,
+					"demonology.rate": 0.2
+				}
+			},
+			{
+				"id": "demonbag",
+				"name": "bag of demons",
+				"actname": "craft bag of demons",
+				"desc": "You'll make your own bags, thank you.",
+				"flavor": "The research costs a little more than you expected...",
+				"group": "storage",
+				"require": "g.demonology>=10&&g.crafting>=20&&g.tier3>0",
+				"tags": "t_craftedbag",
+				"max": 1,
+				"length": 200,
+				"cost": {
+					"gold": 1000,
+					"arcana": 20
+				},
+				"run": {
+					"stamina": 2,
+					"hp": 2,
+					"arcana": 0.15
+				},
+				"mod": {
+					"bloodgem.max": 10,
+					"voidgem.max": 1,
+					"spiritgem.max": 2,
+					"shadowgem.max": 1
+				}
+			},
+			{
+				"id": "sabbat",
+				"name": "witch's sabbat",
+				"desc": "A revelry of demons and witches.",
+				"group": "research",
+				"require": "g.witch>0&&g.demonology>=7&&g.spiritlore>=8",
+				"length": 100,
+				"cd": 100,
+				"cost": {
+					"shadow": 5,
+					"arcana": 1
+				},
+				"run": {
+					"stamina": 0.8
+				},
+				"effect": {
+					"demonology.exp": "g.demonology.rate*0.2",
+					"spiritlore.exp": "g.spiritlore.rate*0.2"
+				},
+				"result": {
+					"arcana": 10
+				}
+			},
+			{
+				"id": "demonicgrimoire",
+				"name": "Grimoire of Demons",
+				"desc": "Put together your insights on demons and ways of forcing them to do your bidding",
+				"verb": "Scribbling incomprehensibly",
+				"group": "knowledge",
+				"require": "g.demonology>=8&&g.tier2>0",
+				"max": 1,
+				"length": 90,
+				"run": {
+					"stamina": 0.8,
+					"arcana": 0.05
+				},
+				"cost": {
+					"gold": 50,
+					"codices": 1,
+					"research": 350,
+					"shadow": 10
+				},
+				"mod": {
+					"codices.rate": 0.01,
+					"shadow.rate": 0.1,
+					"research.max": 10,
+					"demonology.max": 1,
+					"demonology.mod.arcana.rate": 0.003
+				}
+			},
+			{
+				"id": "demonquizzing",
+				"name": "interrogate fiends",
+				"desc": "Conjure and bind fiends to demand answers about their ilk.",
+				"flavor": "Does Hell exist? Does damnation? Is it the same place as the Nether? Do demons originate from the damned?",
+				"group": "knowledge",
+				"require": "g.demonology>=9&&g.tier3>0",
+				"need": ["pentagram", "wardsource"],
+				"max": 4,
+				"length": 45,
+				"cost": {
+					"research": 666
+				},
+				"run": {
+					"hp": 2,
+					"mana": 1,
+					"arcana": 0.3
+				},
+				"mod": {
+					"demonology.max": 1
+				}
+			}
+		],
+		"upgrades": [
+			{
+				"id": "warlocklearn5",
+				"name": "Umbramancy: Transcendence",
+				"tags": "t_placeholder,t_transcendence",
+				"desc": "Placeholder pending warlock updates. If you see this ingame, file a bug report.",
+				"flavor": "",
+				"group": "education",
+				"require": "g.shadowlore>=23&&g.shadowlore.max>=25&&(g.shadowlorelearn4>0||g.up_shadowlearn_lockpick>0)&&g.archlock>0&&g.tier7>0",
+				"cost": {
+					"tomes": 1,
+					"research": 2500
+				},
+				"result": {
+					"fame": 5
+				},
+				"mod": {
+					"shadowlore.rate": 0.7,
+					"shadowlore.mod.shadow.max": 0.5,
+					"shadowlore.mod.shadow.rate": 0.003,
+					"shadowlore.mod.shadowrune.max": 0.25,
+					"shadowlore.mod.shadowdmg": 0.7
+				}
+			},
+			{
+				"id": "eatchildrenrest",
+				"name": "eat children",
+				"tags": ["t_restmod", "t_extremeevil"],
+				"slot": "leisure",
+				"max": 1,
+				"require": "g.t_demonclass>0",
+				"need": "cauldron",
+				"buy": {
+					"shadow": 5
+				},
+				"flavor": "How could you!?!",
+				"mod": {
+					"t_rest.effect.evilamt": 2,
+					"t_rest.effect.mana": 0.1,
+					"t_rest.effect.shadow": 0.15,
+					"t_rest.effect.spirit": 0.1,
+					"t_rest.effect.stress": -0.1,
+					"t_rest.effect.hp": 0.5
+				},
+				"group": "rest"
+			},
+			{
+				"id": "demonicpact",
+				"name": "demonic pact",
+				"desc": "A deal with a demon, sealed in blood. The knowledge offered is worth twice the price.",
+				"flavor": "And they say the blood has to be yours.",
+				"group": "knowledge",
+				"require": "g.demonology>=5",
+				"max": 1,
+				"cost": {
+					"research": 300,
+					"arcana": 5,
+					"gems": 10,
+					"hp": 20
+				},
+				"mod": {
+					"demonology.max": 2,
+					"demonology.rate": 0.2,
+					"planeslore.max": 2,
+					"planeslore.rate": 0.2
+				}
+			},
+			{
+				"id": "siversdemon",
+				"name": "Plane of Demons",
+				"desc": "Irith. Gellmud. Vornith. They offer you knowledge beyond your imagination.",
+				"flavor": "All they ask for, is a single step.",
+				"group": "bargain",
+				"require": "g.lore>=15&&g.tier4>0&&g.demonology>0",
+				"need": "siversgate",
+				"max": 1,
+				"cost": {
+					"arcana": 20,
+					"shadow": 20
+				},
+				"mod": {
+					"planeslore.max": 1,
+					"planeslore.rate": "10%",
+					"demonology.max": 3,
+					"demonology.rate": "30%",
+					"vivification.max": 2
+				}
+			},
+			{
+				"id": "magicbroomstick",
+				"name": "Magic Broomstick",
+				"require": "g.witch>0&&g.crafting>=10&&g.enchanting>=5&&g.tier1>0",
+				"flavor": "",
+				"slot": "mount",
+				"buy": {
+					"research": 200,
+					"nature": 5,
+					"spirit": 5,
+					"gold": 100,
+					"arcana": 1
+				},
+				"mod": {
+					"dist": 105,
+					"shadow.max": "5%"
+				},
+				"group": "mount"
+			},
+			{
+				"id": "ebonwoodbroomstick",
+				"name": "Ebonwood Broomstick",
+				"require": "g.witch>0&&g.crafting>=15&&g.t3_adventuring>0",
+				"flavor": "",
+				"slot": "mount",
+				"buy": {
+					"research": 1000,
+					"nature": 10,
+					"spirit": 10,
+					"gold": 1000,
+					"arcana": 1
+				},
+				"mod": {
+					"dist": 250,
+					"shadow.max": "10%"
+				},
+				"group": "mount"
+			},
+			{
+				"id": "nightmaremount",
+				"name": "Nightmare",
+				"desc": "A beast called from the endless ranks of demons for your service, dark and terrible.",
+				"require": "g.t_demonclass>0&&g.demonology>=15&&g.tier6>0",
+				"slot": "mount",
+				"tags": "steed",
+				"buy": {
+					"research": 10000,
+					"shadowgem": 66,
+					"runestones": 6,
+					"stamina": 66,
+					"hp": 66
+				},
+				"mod": {
+					"dist": 400,
+					"shadow.max": "15%"
+				}
+			}
+		],
+		"monsters": [
+			{
+				"id": "sum_imp",
+				"name": "Imp",
+				"desc": "Little demonic bastards.",
+				"kind": "demon",
+				"tags": "t_summon",
+				"noproc": true,
+				"level": 10,
+				"hp": 21,
+				"defense": 22,
+				"regen": 3,
+				"spells": "darkbolt,magicmissile,firedart",
+				"attack": [
+					{
+						"name": "claws",
+						"kind": "slash",
+						"damage": "4~7"
+					},
+					{
+						"dot": {
+							"%": "10%",
+							"id": "silence",
+							"kind": "silence",
+							"duration": 5
+						}
+					}
+				],
+				"resist": {
+					"fire": 60,
+					"light": -30
+				},
+				"statedata": {
+					"firedart": {
+						"need": null,
+						"cd": 3,
+						"result": null,
+						"damage": "3~5",
+						"attack": {
+							"damage": "i.damage||0",
+							"kind": "fire",
+							"tohit": 1,
+							"potencies": ["spelldmg", "firedmg"]
+						}
+					}
+				}
+			},
+			{
+				"id": "sum_quasit",
+				"name": "Quasit",
+				"desc": "Like a demonic humanoid vulture.",
+				"kind": "demon",
+				"tags": "t_summon",
+				"noproc": true,
+				"level": 22,
+				"hp": 79,
+				"defense": 33,
+				"regen": 7,
+				"spells": "searingbolt,magebolt",
+				"attack": {
+					"name": "claws",
+					"kind": "slash",
+					"damage": "4~9"
+				},
+				"resist": {
+					"fire": 40,
+					"light": -20
+				},
+				"statedata": {
+					"searingbolt": {
+						"need": null,
+						"cd": 3,
+						"result": null,
+						"damage": "6~8",
+						"attack": {
+							"damage": "i.damage||0",
+							"tohit": 5,
+							"kind": "fire",
+							"potencies": ["spelldmg", "firedmg"],
+							"dot": {
+								"kind": "fire",
+								"damage": "2~3",
+								"duration": 10,
+								"potencies": ["spelldmg", "firedmg"]
+							}
+						}
+					}
+				}
+			},
+			{
+				"id": "sum_grimstalk",
+				"name": "Grimstalk",
+				"desc": "A wooden demon with fingers like blades.",
+				"kind": "demon",
+				"tags": "t_summon",
+				"noproc": true,
+				"level": 34,
+				"hp": 444,
+				"defense": 55,
+				"regen": 7,
+				"attack": {
+					"name": "claws",
+					"kind": "slash",
+					"damage": "12~28"
+				},
+				"resist": {
+					"fire": -10,
+					"light": -10
+				}
+			},
+			{
+				"id": "sum_demon",
+				"name": "Demon",
+				"flavor": "He should really trim his horns a bit, they are starting to get tangled.",
+				"tags": "t_summon",
+				"level": 42,
+				"kind": "demon",
+				"hp": 666,
+				"noproc": true,
+				"defense": 666,
+				"regen": 6.6,
+				"attack": {
+					"name": "darksword",
+					"kind": "shadow",
+					"damage": "33~66"
+				},
+				"resist": {
+					"fire": 80,
+					"light": -30
+				}
+			}
+		]
+	}
+}

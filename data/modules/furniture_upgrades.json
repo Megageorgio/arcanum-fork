@@ -1,0 +1,153 @@
+{
+	"module": "furniture_upgrades",
+	"data": {
+		"tasks": [
+			{
+				"id": "room_displays",
+				"name": "room displays",
+				"desc": "Fill your display room with more baubles and nicknacks.",
+				"flavor": "Stuffed crocodiles and glassware filled with bubbling green goo are integral to any self-respecting wizard.",
+				"group": "storage",
+				"require": "g.display_room>0",
+				"need": "display_room",
+				"max": 1,
+				"length": 30,
+				"run": {
+					"stamina": 0.2,
+					"gold": 5
+				},
+				"mod": {
+					"display_room.mod.t_eq_resource.max": "10%"
+				}
+			},
+			{
+				"id": "room_displays_taxidermy",
+				"name": "room displays (Taxidermy)",
+				"desc": "Set up a display of fine works of preservation.",
+				"flavor": "Glass cases with the environment of the creature painstakingly recreated.",
+				"group": "storage",
+				"require": "g.room_displays>0&&g.model_animals>0",
+				"need": "display_room",
+				"max": 1,
+				"length": 10,
+				"run": {
+					"stamina": 0.1,
+					"gold": 1
+				},
+				"mod": {
+					"display_room.mod.model_animals.max": 2,
+					"display_room.mod.glassware.max": 5
+				}
+			},
+			{
+				"id": "room_displays_gold",
+				"name": "room displays (Gold)",
+				"desc": "Set up display cases for rare and historic gold coins.",
+				"flavor": "Maybe one case right in the middle for your first gold coin?",
+				"group": "storage",
+				"require": "g.room_displays>0&&g.gold.max>=2750&&g.shopkeeping>=2",
+				"need": "display_room",
+				"max": 5,
+				"length": 45,
+				"run": {
+					"stamina": 0.2,
+					"gold": 2
+				},
+				"mod": {
+					"display_room.mod.gold.max": 300,
+					"display_room.mod.shopkeeping.rate": 0.5
+				}
+			},
+			{
+				"id": "room_displays_history",
+				"name": "room displays (Tomes)",
+				"desc": "Set up display cases for your most valuable tomes.",
+				"flavor": "A set of three books, the crown jewels of your collection!",
+				"group": "storage",
+				"require": "g.room_displays>0&&g.tomes.max>=50",
+				"need": "display_room",
+				"max": 3,
+				"length": 10,
+				"run": {
+					"stamina": 0.5,
+					"tomes": 0.1
+				},
+				"mod": {
+					"display_room.mod.tomes.max": 1,
+					"display_room.mod.focus.result.runner.skillprogress": "2.5%"
+				}
+			}
+		],
+		"upgrades": [
+			{
+				"id": "better_arcanestudy",
+				"name": "magically soundproofed study",
+				"desc": "Magically refine your enchanted study into an ideal location for researching topics without any distractions.",
+				"require": "g.enchanted_study>0&&g.airlore2>=1",
+				"cost": {
+					"codices": 15,
+					"gold": 6750,
+					"research": 250,
+					"airgem": 60,
+					"arcana": 12
+				},
+				"mod": {
+					"studyroom.mod.focus.result.runner.skillprogress": "25%"
+				},
+				"group": "furniture"
+			},
+			{
+				"id": "better_study",
+				"name": "soundproof study",
+				"desc": "Refine your study into an ideal location for researching topics without any distractions.",
+				"require": "g.studyroom>0&&g.airlore>=5",
+				"cost": {
+					"scrolls": 12,
+					"gold": 1500,
+					"gems": 30,
+					"arcana": 3,
+					"spidersilk": 10
+				},
+				"mod": {
+					"studyroom.mod.focus.result.runner.skillprogress": "10%"
+				},
+				"group": "furniture"
+			},
+			{
+				"id": "better_pedestal",
+				"name": "utility pedestal",
+				"desc": "A pedestal with added grooves to keep the reading material in place, small compartments holding spare bookmarks and even a light gem holder for night reading.",
+				"require": "g.pedestal>0&&g.crafting>=7",
+				"cost": {
+					"scrolls": 3,
+					"gold": 500,
+					"arcana": 1,
+					"research": 200,
+					"lightgem": 3,
+					"iron": 3,
+					"leather": 3
+				},
+				"mod": {
+					"pedestal.mod.focus.result.runner.skillprogress": "5%"
+				},
+				"group": "furniture"
+			},
+			{
+				"id": "packmule",
+				"name": "pack mule",
+				"desc": "A clever design from the sack-maker's guild.",
+				"require": "g.mule>=1",
+				"cost": {
+					"gold": 500,
+					"herbs": 10,
+					"ironchest": 1
+				},
+				"mod": {
+					"mule.mod.inv.max": 5,
+					"mule.mod.gold.max": 150
+				},
+				"group": "mount"
+			}
+		]
+	}
+}

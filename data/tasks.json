@@ -1,0 +1,5198 @@
+[
+	{
+		"id": "cleanstables",
+		"name": "clean stables",
+		"desc": "Working from home.",
+		"verb": "cleaning",
+		"fill": "gold",
+		"locked": false,
+		"cost": {
+			"stamina": 1
+		},
+		"result": {
+			"gold": 2.5
+		},
+		"flavor": "It's stable employment.",
+		"group": "starting out"
+	},
+	{
+		"id": "smith_work",
+		"name": "Smith",
+		"verb": "Smithing",
+		"desc": "Smithing equipment for enchanting.",
+		"group": "affluence",
+		"tags": "t_craftwork",
+		"require": "g.job_smith>0||g.crafting>=8",
+		"length": 15,
+		"run": {
+			"stamina": 0.4
+		},
+		"result": {
+			"gold": 5
+		},
+		"at": {
+			"20": {
+				"run.stamina": -0.1
+			},
+			"50": {
+				"run.stamina": -0.1
+			}
+		}
+	},
+	{
+		"id": "chores",
+		"name": "do chores",
+		"desc": "Standard apprentice work.",
+		"verb": "working",
+		"require": "apprentice_lessons",
+		"at": {
+			"5": {
+				"result.gold": 1
+			},
+			"25": {
+				"result.gold": 1
+			},
+			"500": {
+				"result.virtue": -0.3
+			}
+		},
+		"cost": {
+			"stamina": 1.7
+		},
+		"result": {
+			"virtue": 0.3,
+			"gold": 3
+		},
+		"group": "apprenticeship"
+	},
+	{
+		"id": "study",
+		"verb": "studying scrolls",
+		"desc": "Study arcane scrolls.",
+		"group": "research",
+		"require": "g.scrolls>=1",
+		"fill": ["research", "arcana"],
+		"perpetual": true,
+		"run": {
+			"stamina": 0.2
+		},
+		"effect": {
+			"research": 0.55,
+			"arcana": { "value": 0.002, "skipLocked": true }
+		},
+		"every": {
+			"100": {
+				"effect.research": "0.05:100"
+			}
+		}
+	},
+	{
+		"id": "errands",
+		"name": "run errands",
+		"desc": "Standard apprentice work.",
+		"verb": "running errands",
+		"require": "apprentice_lessons",
+		"length": 10,
+		"at": {
+			"10": {
+				"effect.gold": 0.1
+			},
+			"100": {
+				"effect.gold": 0.1
+			},
+			"150": {
+				"effect.virtue": -0.1
+			}
+		},
+		"run": {
+			"stamina": 0.2
+		},
+		"effect": {
+			"virtue": 0.1,
+			"gold": 0.5
+		},
+		"group": "apprenticeship"
+	},
+	{
+		"id": "prestidigitation",
+		"desc": "Why study when you can perform parlor tricks for coin?",
+		"extdesc": "Such child's play only suits a novice mage. Demeaning yourself to this level as a professional would be embarassing.",
+		"verb": "performing",
+		"require": "spellbook",
+		"length": 15,
+		"every": {
+			"10": {
+				"effect.gold": "0.01:10"
+			}
+		},
+		"run": {
+			"stamina": 0.2,
+			"mana": 0.2
+		},
+		"effect": {
+			"research": -1,
+			"gold": 0.8
+		},
+		"group": "affluence"
+	},
+	{
+		"id": "thievery",
+		"name": "arcane thievery",
+		"desc": "Use your powers to cajole, coerce, and cudgel gold from the pockets of civilians.",
+		"require": "g.trickery>=4",
+		"tags": "t_evilact",
+		"cost": {
+			"stamina": 2,
+			"mana": 1,
+			"research": 5
+		},
+		"result": {
+			"gold": 4,
+			"trickery.exp": 3,
+			"evilamt": 5,
+			"virtue": -3
+		},
+		"at": {
+			"5": {
+				"result.gold": 1
+			},
+			"15": {
+				"result.gold": 2
+			},
+			"50": {
+				"result.gold": 3
+			},
+			"150": {
+				"result.gold": 5
+			}
+		},
+		"group": "affluence"
+	},
+	{
+		"id": "heist",
+		"name": "magic heist",
+		"desc": "Orchestrate a theft on a guarded vault.",
+		"verb": "thieving",
+		"require": "g.t_chaosclass>0&&g.trickery>=5",
+		"length": 50,
+		"tags": "t_heist_act",
+		"run": {
+			"stamina": 0.4,
+			"mana": 0.4
+		},
+		"effect": {
+			"research": -0.8,
+			"trickery.exp": "g.trickery.rate*0.2",
+			"virtue": -0.3
+		},
+		"result": {
+			"gems": "4~10",
+			"gold": 200
+		},
+		"mod": {
+			"trickery.max": "0.05//100/-10"
+		},
+		"group": "affluence"
+	},
+	{
+		"id": "spellbook",
+		"actname": "bind spellbook",
+		"verb": "binding spells",
+		"require": "g.lore>=2&&g.crafting>=2&&g.languages>=1",
+		"desc": "The portal to true magic.",
+		"tags": ["t_book"],
+		"length": 50,
+		"max": 1,
+		"cost": {
+			"research": 20,
+			"codices": 1,
+			"arcana": 1,
+			"mana": 5
+		},
+		"log": {
+			"name": "Book of Spells",
+			"desc": "Under your master's critical eye, you compile your very own book of spells."
+		},
+		"run": {
+			"stamina": 0.2
+		},
+		"effect": {
+			"lore.exp": 0.5,
+			"player.exp": 0.5
+		},
+		"mod": {
+			"research.max": 25,
+			"research.rate": 0.07,
+			"arcana.rate": 0.005,
+			"lore.mod.arcana.max": 1,
+			"lore.mod.spelllist.max": 1
+		},
+		"group": "spellcasting"
+	},
+	{
+		"id": "tools_1",
+		"name": "basic tools",
+		"actname": "basic tools",
+		"verb": "Creating Tools",
+		"require": "g.crafting>=(10-5*g.job_smith)",
+		"desc": "Improving your tools",
+		"length": 20,
+		"max": 1,
+		"cost": {
+			"gold": 25,
+			"iron": 3
+		},
+		"log": {
+			"name": "Tools Completed",
+			"desc": "Your new and improved tools should make your work a lot more efficient."
+		},
+		"run": {
+			"stamina": 0.4
+		},
+		"mod": {
+			"smith_work.length": -3
+		},
+		"group": "crafting"
+	},
+	{
+		"id": "tools_2",
+		"name": "advanced tools",
+		"actname": "advanced tools",
+		"verb": "Creating Tools",
+		"require": "g.crafting>=(15-5*g.job_smith)&&g.tools_1>0",
+		"desc": "Improving your tools.",
+		"length": 50,
+		"max": 1,
+		"cost": {
+			"gold": 150,
+			"gems": 10,
+			"firegem": 5,
+			"quicksteel": 3
+		},
+		"log": {
+			"name": "Tools Completed",
+			"desc": "Your new and improved tools should make your work a lot more efficient."
+		},
+		"run": {
+			"stamina": 0.7
+		},
+		"mod": {
+			"smith_work.length": -2
+		},
+		"group": "crafting"
+	},
+	{
+		"id": "tools_3",
+		"name": "expert tools",
+		"actname": "expert tools",
+		"verb": "Creating Tools",
+		"require": "g.crafting>=(20-5*g.job_smith)&&g.tools_2>0",
+		"desc": "Improving your tools.",
+		"length": 250,
+		"max": 1,
+		"cost": {
+			"gold": 500,
+			"gems": 10,
+			"runestones": 3,
+			"firerune": 2,
+			"adamant": 3
+		},
+		"log": {
+			"name": "Tools Completed",
+			"desc": "Your new and improved tools should make your work a lot more efficient."
+		},
+		"run": {
+			"stamina": 0.7
+		},
+		"mod": {
+			"smith_work.length": -2
+		},
+		"group": "crafting"
+	},
+	{
+		"id": "service",
+		"name": "offer services",
+		"desc": "Offer your magical services to the nearby townsfolk.",
+		"verb": "servicing",
+		"require": "g.t0_social>0&&(g.adept+g.blueadept)>0",
+		"perpetual": true,
+		"at": {
+			"150": {
+				"effect.gold": 0.3
+			},
+			"600": {
+				"effect.gold": 0.6
+			},
+			"1200": {
+				"effect.gold": 1
+			}
+		},
+		"run": {
+			"stamina": 0.35,
+			"mana": 0.1
+		},
+		"effect": {
+			"gold": 1.6
+		},
+		"group": "affluence"
+	},
+	{
+		"id": "tendanimals",
+		"name": "tend animals",
+		"desc": "Tend to sick and wounded animals in the wild.",
+		"verb": "tending",
+		"require": "t0_social",
+		"perpetual": true,
+		"tags": "t_goodact",
+		"at": {
+			"25": {
+				"effect.animals.exp": 0.1
+			},
+			"300": {
+				"effect.animals.exp": 0.2
+			},
+			"1000": {
+				"effect.animals.exp": 0.3
+			}
+		},
+		"run": {
+			"stamina": 0.3,
+			"nature": 0.1
+		},
+		"effect": {
+			"virtue": 0.3,
+			"naturelore.exp": 0.2,
+			"animals.exp": 0.2
+		}
+	},
+	{
+		"id": "act_scry",
+		"name": "scry",
+		"verb": "peering",
+		"desc": "Knowledge for those who look.",
+		"require": "(g.t_divinationclass+g.astralseer)>0&&g.chronomancy>=3&&g.scrying>=5",
+		"perpetual": true,
+		"length": 5,
+		"run": {
+			"stamina": 0.5,
+			"mana": 0.3,
+			"tempus": 0.1
+		},
+		"effect": {
+			"scrying.exp": "g.scrying.rate*0.2"
+		},
+		"result": {
+			"research": 50,
+			"arcana": 0.25
+		},
+		"at": {
+			"60": {
+				"result.research": 10
+			},
+			"240": {
+				"result.research": 20,
+				"result.arcana": 0.25
+			},
+			"600": {
+				"result.research": 20,
+				"result.arcana": 0.5
+			}
+		},
+		"group": "research"
+	},
+	{
+		"id": "act_concoct",
+		"name": "concoct potions",
+		"perpetual": true,
+		"verb": "concocting",
+		"desc": "Experiment with potions.",
+		"require": "g.t_potionclass>0&&g.tier2>0",
+		"need": ["workspace", "potsource"],
+		"length": 25,
+		"cost": {
+			"herbs": 5
+		},
+		"run": {
+			"stamina": 0.5
+		},
+		"at": {
+			"30": {
+				"effect.research": 0.05
+			},
+			"120": {
+				"effect.research": 0.05,
+				"result.gold": 0.5
+			},
+			"500": {
+				"effect.research": 0.1
+			}
+		},
+		"effect": {
+			"research": 1.3,
+			"alchemy.exp": "g.alchemy.rate*0.1",
+			"potions.exp": "g.potions.rate*0.1"
+		},
+		"result": {
+			"gold": 2
+		},
+		"loot": {
+			"pot_heal1": "5%",
+			"pot_stam1": "5%",
+			"pot_mana1": "5%"
+		},
+		"group": "crafting"
+	},
+	{
+		"id": "act_element",
+		"name": "Attune to elements",
+		"perpetual": true,
+		"verb": "attuning",
+		"desc": "Attune to primal forces of the world.",
+		"require": "g.t_elementalclass>0",
+		"run": {
+			"stamina": 0.5,
+			"fire": 0.1,
+			"water": 0.1,
+			"air": 0.1,
+			"earth": 0.1
+		},
+		"at": {
+			"30": {
+				"effect.research": 0.05,
+				"effect.arcana": 0.001,
+				"effect.elemental.exp": 0.2
+			},
+			"120": {
+				"effect.research": 0.05,
+				"effect.elemental.exp": 0.3,
+				"effect.elemental.rate": 0.01
+			},
+			"500": {
+				"effect.research": 0.2,
+				"effect.arcana": 0.001
+			}
+		},
+		"effect": {
+			"research": 1.3
+		},
+		"group": "research"
+	},
+	{
+		"id": "act_mine",
+		"name": "mine",
+		"desc": "Delve the depths for gems of mystic potential. Requires a mine or sufficient geosculpting.",
+		"verb": "mining",
+		"need": "g.t_mine>0||g.geosculpting>=10",
+		"needtext": "Must own a mineshaft or be a specialized earth mage.",
+		"length": 40,
+		"perpetual": true,
+		"run": {
+			"stamina": 0.5,
+			"earth": 0.2
+		},
+		"at": {
+			"20": {
+				"effect.gold.min": 0.3,
+				"effect.gold.max": 0.4,
+				"effect.gems": 0.05
+			},
+			"150": {
+				"effect.gold.min": 0.4,
+				"effect.gold.max": 0.6,
+				"effect.gems": 0.05
+			},
+			"550": {
+				"effect.gold.min": 0.5,
+				"effect.gold.max": 0.8
+			},
+			"2000": {
+				"effect.gold.min": 0.8,
+				"effect.gold.max": 0.5,
+				"effect.gems": 0.15
+			}
+		},
+		"effect": {
+			"gold": "0.5~1"
+		},
+		"group": "affluence"
+	},
+	{
+		"id": "dreamweaver",
+		"desc": "Spin your dreams upon a tapestry.",
+		"verb": "dream weaving",
+		"require": "g.dreams>0&&g.weaving>=5",
+		"perpetual": true,
+		"length": 10,
+		"run": {
+			"stamina": 0.7,
+			"mana": 1,
+			"gold": 8,
+			"research": 1,
+			"arcana": 0.02
+		},
+		"at": {
+			"500": {
+				"effect.dreams": 0.0002
+			},
+			"2000": {
+				"effect.dreams": 0.0002
+			},
+			"5000": {
+				"effect.dreams": 0.0002
+			}
+		},
+		"effect": {
+			"dreams": 0.0005
+		},
+		"flavor": "We are the dream-makers.",
+		"group": "crafting"
+	},
+	{
+		"id": "starwish",
+		"desc": "Turn star shards into dreams.",
+		"require": "g.astrallore>=5&&g.divination>=10&&g.dreams>0",
+		"fill": "dreams",
+		"cost": {
+			"arcana": 1,
+			"sindel": 1
+		},
+		"result": {
+			"dreams": 1
+		},
+		"flavor": "Star-light, Star-bright...",
+		"group": "crafting"
+	},
+	{
+		"id": "spingold",
+		"name": "spin gold",
+		"desc": "Spin straw into gold.",
+		"verb": "spinning",
+		"tags": "t_craftwork",
+		"require": "g.weaving>0",
+		"need": "weavesource",
+		"perpetual": true,
+		"length": 10,
+		"run": {
+			"stamina": 0.3,
+			"mana": 0.2
+		},
+		"mod": {
+			"weaving.max": "?1"
+		},
+		"effect": {
+			"gold": 0.75
+		},
+		"at": {
+			"15": {
+				"effect.gold": 0.25
+			},
+			"60": {
+				"effect.gold": 0.5
+			},
+			"120": {
+				"effect.gold": 0.75
+			}
+		},
+		"group": "affluence"
+	},
+	{
+		"id": "murder",
+		"desc": "An incidental necessity to the advancement of magic.",
+		"flavor": "Why do they come to me to die?",
+		"group": "materials",
+		"tags": "t_evilact",
+		"require": "g.anatomy>=3&&g.shadowlore>=5",
+		"length": 10,
+		"run": {
+			"stamina": 1
+		},
+		"result": {
+			"evilamt": 15,
+			"stress": -2,
+			"bodies": { "value": 1, "skipLocked": true },
+			"gold": 40
+		}
+	},
+	{
+		"id": "paidseance",
+		"name": "hold seance",
+		"verb": "holding seance",
+		"desc": "Channel spirits for a small fee.",
+		"require": ["divination", "t0_social", "spiritlore"],
+		"perpetual": true,
+		"length": 10,
+		"run": {
+			"stamina": 0.3,
+			"spirit": 0.1
+		},
+		"at": {
+			"15": {
+				"effect.gold": 0.5
+			},
+			"30": {
+				"effect.gold": 0.5
+			},
+			"60": {
+				"effect.gold": 0.5
+			},
+			"90": {
+				"effect.gold": 0.5
+			},
+			"120": {
+				"effect.gold": 0.5
+			}
+		},
+		"mod": { "spiritlore.max": "0.1//10/-1" },
+		"effect": {
+			"gold": 0.5,
+			"divination.exp": "g.divination.rate*0.05",
+			"spiritlore.exp": "g.spiritlore.rate*0.1"
+		},
+		"group": "affluence"
+	},
+	{
+		"id": "embalm",
+		"name": "Funerary Rites",
+		"verb": "solemnizing",
+		"desc": "Oversee the funerary rites of merchants and nobles.",
+		"group": "affluence",
+		"require": ["g.t_necroclass>0||g.t_spiritclass>0", "g.tier0>0", "g.spiritlore>=7", "g.shadowlore>=6"],
+		"perpetual": true,
+		"length": 25,
+		"run": {
+			"stamina": 1,
+			"shadow": 0.5,
+			"spirit": 0.5
+		},
+		"effect": {
+			"gold": 2.2,
+			"anatomy.exp": "g.anatomy.rate*0.1",
+			"shadowlore.exp": "g.spiritlore.rate*0.01",
+			"spiritlore.exp": "g.shadowlore.rate*0.01"
+		},
+		"at": {
+			"50": {
+				"effect.gold": 0.2
+			},
+			"500": {
+				"effect.gold": 0.5
+			},
+			"1500": {
+				"effect.gold": 1
+			}
+		}
+	},
+	{
+		"id": "treatailments",
+		"name": "treat ailments",
+		"desc": "Cure customers of magical ailments.",
+		"require": "g.neophyte>0&&g.anatomy>=3",
+		"tags": "t_goodact",
+		"cost": {
+			"stamina": 2
+		},
+		"at": {
+			"5": {
+				"result.gold": 1
+			},
+			"15": {
+				"result.gold": 2
+			},
+			"50": {
+				"result.gold": 2
+			},
+			"150": {
+				"result.gold": 3
+			}
+		},
+		"result": {
+			"virtue": 5,
+			"evilamt": -3,
+			"gold": 3
+		},
+		"group": "affluence"
+	},
+	{
+		"id": "readpalms",
+		"name": "read palms",
+		"verb": "reading palms",
+		"require": "g.divination>=5||g.trickster>0",
+		"desc": "Read palms for a small fee.",
+		"cost": {
+			"stamina": 2,
+			"mana": 2
+		},
+		"at": {
+			"5": {
+				"result.gold": 1
+			},
+			"15": {
+				"result.gold": 2
+			},
+			"30": {
+				"result.gold": 2.5
+			},
+			"60": {
+				"result.gold": 3
+			}
+		},
+		"result": {
+			"gold": 5.5
+		},
+		"group": "affluence"
+	},
+	{
+		"id": "magicadvice",
+		"name": "advise notables",
+		"desc": "From worried village councils to bumbling barons, they all require your advice.",
+		"flavor": "Whether they know it or not.",
+		"group": "affluence",
+		"require": "(g.t_knowledgeclass+g.t_divinationclass)>0",
+		"cost": {
+			"stamina": 0.3
+		},
+		"at": {
+			"50": {
+				"result.gold": 0.3
+			},
+			"150": {
+				"result.gold": 0.5
+			}
+		},
+		"result": {
+			"gold": 0.55
+		}
+	},
+	{
+		"id": "hattrick",
+		"name": "hat trick",
+		"desc": "Pull small objects out of thin air.",
+		"flavor": "An ordinary wizard's cap.",
+		"group": "materials",
+		"require": "g.trickster>0&&g.conjuration>=2",
+		"cost": {
+			"mana": 5,
+			"stamina": 4,
+			"gold": 50
+		},
+		"loot": {
+			"gems": "40%",
+			"managem": "14%",
+			"firegem": "2%",
+			"earthgem": "2%",
+			"airgem": "2%",
+			"watergem": "2%",
+			"runestones": "2%"
+		},
+		"result": {
+			"trickery.exp": 2,
+			"conjuration.exp": 2
+		}
+	},
+	{
+		"id": "gatherherbs",
+		"name": "gather herbs",
+		"desc": "Gather herbs used in potions and alchemy.",
+		"require": "g.herbalism>=2",
+		"need": "plantsource",
+		"cost": {
+			"stamina": 3
+		},
+		"result": {
+			"herbalism.exp": 5,
+			"herbs": 2
+		},
+		"group": "materials"
+	},
+	{
+		"id": "sellherbs",
+		"name": "Sell Herbs",
+		"require": "gatherherbs",
+		"cost": {
+			"herbs": 1
+		},
+		"result": {
+			"gold": 2
+		},
+		"group": "affluence"
+	},
+	{
+		"id": "rest",
+		"tags": "t_rest",
+		"name": "relax",
+		"verb": "relaxing",
+		"slot": "rest",
+		"locked": false,
+		"owned": true,
+		"perpetual": true,
+		"fill": ["stamina", "hp", "prismatic", "stress"],
+		"effect": {
+			"prismatic": { "value": 0.5 },
+			"stamina": 0.8,
+			"vigor": 0.08,
+			"hp": 1,
+			"stress": -1
+		},
+		"group": "rest"
+	},
+	{
+		"id": "slumber",
+		"desc": "The deepest sleep guards the greatest insights.",
+		"require": "g.up_slumber>0",
+		"tags": "t_rest",
+		"verb": "sleeping",
+		"slot": "rest",
+		"perpetual": true,
+		"effect": {
+			"prismatic": 0.6,
+			"fundamental": 0.5,
+			"stamina": 1,
+			"vigor": 0.1,
+			"hp": 1.2,
+			"stress": -1.1,
+			"dreams": 0.0003
+		},
+		"group": "rest"
+	},
+	{
+		"id": "wander",
+		"alias": "a_travel",
+		"name": "wander",
+		"perpetual": true,
+		"verb": "Wandering",
+		"desc": "Wander the wide world.",
+		"need": "g.t_mobilehome>0||g.mendicant>0",
+		"needtext": "Must live in a wagon or camp, or must eschew material attachments by becoming a mendicant.",
+		"run": {
+			"stamina": 0.4
+		},
+		"mod": {
+			"naturelore.mod.research.rate": "0.004%//1250/-10"
+		},
+		"effect": {
+			"nature": 0.3,
+			"naturelore.exp": "g.naturelore.rate*0.2",
+			"animals.exp": 1,
+			"herbalism.exp": 1
+		},
+		"flavor": "A tramp abroad.",
+		"group": "knowledge"
+	},
+	{
+		"id": "pace",
+		"perpetual": true,
+		"verb": "pacing",
+		"desc": "Pace your home as you contemplate the arcane.",
+		"tags": "t_contemplation",
+		"require": "t0_studies",
+		"run": {
+			"stamina": 0.4
+		},
+		"at": {
+			"30": {
+				"effect.research": 0.05
+			},
+			"120": {
+				"effect.research": 0.1,
+				"effect.arcana": 0.01
+			},
+			"500": {
+				"effect.research": 0.2,
+				"effect.arcana": 0.01
+			}
+		},
+		"effect": {
+			"research": 1.75,
+			"arcana": {
+				"value": 0.01
+			}
+		},
+		"exclude": "t_contemplation",
+		"group": "research"
+	},
+	{
+		"id": "buyscroll",
+		"name": "buy scroll",
+		"desc": "A novice can get by with very basic scrolls, hopefully you won't need any of the pricier ones.",
+		"require": "g.gold>=10",
+		"cost": {
+			"gold": 10
+		},
+		"fill": "scrolls",
+		"result": {
+			"scrolls": 1
+		},
+		"group": "materials"
+	},
+	{
+		"id": "scribescroll",
+		"name": "scribe scroll",
+		"tags": "t_craftwork",
+		"require": "g.crafting>=1&&g.lore>=1",
+		"cost": {
+			"research": 10,
+			"mana": 1
+		},
+		"fill": "scrolls",
+		"result": {
+			"scrolls": 1
+		},
+		"group": "crafting"
+	},
+	{
+		"id": "bindcodex",
+		"name": "bind codex",
+		"tags": "t_craftwork",
+		"require": "g.research.max>=30&&g.crafting>=2&&g.lore>=1",
+		"cost": {
+			"scrolls": 10,
+			"research": 20,
+			"mana": 3
+		},
+		"fill": "codices",
+		"result": {
+			"codices": 1
+		},
+		"group": "crafting"
+	},
+	{
+		"id": "craftrune",
+		"name": "craft rune",
+		"tags": "t_craftwork",
+		"require": "g.crafting>=14&&g.runelore>=1",
+		"need": "workspace",
+		"length": 10,
+		"cost": {
+			"tomes": 0.75,
+			"research": 300,
+			"managem": 4
+		},
+		"run": {
+			"stamina": 1,
+			"mana": 0.75
+		},
+		"fill": "runestones",
+		"result": {
+			"runestones": 1
+		},
+		"group": "crafting"
+	},
+	{
+		"id": "chaosbag",
+		"name": "bag of mayhem",
+		"actname": "craft bag of mayhem",
+		"require": "g.t_chaosclass>0&&g.crafting>=20&&g.tier3>0&&g.chaosgem>=3",
+		"tags": "t_craftedbag",
+		"max": 1,
+		"length": 200,
+		"desc": "Badger, badger, badger, badger, why are there so many badgers in there???",
+		"cost": {
+			"gold": 1000,
+			"chaosgem": 3,
+			"arcana": 10,
+			"serpentskin": 5
+		},
+		"run": {
+			"stamina": 2,
+			"chaos": 0.2
+		},
+		"mod": {
+			"chaosgem.max": 10,
+			"chaosrune.max": 5,
+			"animals.max": 2,
+			"allies.max": 10
+		},
+		"flavor": "And now there's a snake?",
+		"group": "storage"
+	},
+	{
+		"id": "timesiphon",
+		"name": "time siphon",
+		"perpetual": true,
+		"desc": "Draw back that which was lost.",
+		"require": "timegem",
+		"fill": "offlinetime",
+		"length": 10,
+		"cost": {
+			"timegem": 1
+		},
+		"effect": {
+			"hp": 10,
+			"offlinetime": 1,
+			"tempus": 2
+		},
+		"flavor": "If I could turn back time...",
+		"group": "crafting"
+	},
+	{
+		"id": "bestiary",
+		"actname": "compile bestiary",
+		"verb": "researching beasts",
+		"require": "g.animals>=3",
+		"length": 75,
+		"desc": "Compendium of common creatures.",
+		"max": 1,
+		"cost": {
+			"scrolls": 5
+		},
+		"run": {
+			"stamina": 0.5
+		},
+		"effect": {
+			"animals.exp": 2
+		},
+		"mod": {
+			"research.max": 10,
+			"animals.max": 2,
+			"animals.rate": 0.2
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "travelogue",
+		"actname": "compile travelogue",
+		"verb": "recording travels",
+		"require": "g.t_locale>0",
+		"need": ["loc_spring", "eryleyot", "loc_treffil"],
+		"length": 75,
+		"desc": "Chronicle the myriad strange sights of Dhrune.",
+		"max": 1,
+		"cost": {
+			"codices": 1
+		},
+		"run": {
+			"research": 1,
+			"stamina": 0.5
+		},
+		"mod": {
+			"encounter.effect.research": 1,
+			"encounter.effect.runner.skillprogress": 0.2
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "bestiary2",
+		"name": "arcane bestiary",
+		"desc": "Compendium of magic creatures.",
+		"require": "g.loc_menagerie.locked==0",
+		"need": "loc_menagerie",
+		"max": 1,
+		"length": 180,
+		"cost": {
+			"tomes": 10,
+			"research": 2500,
+			"waterrune": 2,
+			"earthrune": 2
+		},
+		"run": {
+			"stamina": 1
+		},
+		"mod": {
+			"magicbeasts.max": 1,
+			"animals.max": 1,
+			"herbalism.max": 1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "compiletome",
+		"name": "Compile Tome",
+		"tags": "t_craftwork",
+		"require": "g.lore.max>=9&&g.crafting>=7",
+		"length": 20,
+		"cost": {
+			"codices": 10,
+			"research": 100,
+			"mana": 10
+		},
+		"fill": "tomes",
+		"effect": {
+			"lore.exp": "g.lore.rate*0.2"
+		},
+		"run": {
+			"stamina": 0.7
+		},
+		"result": {
+			"tomes": 1
+		},
+		"group": "crafting"
+	},
+	{
+		"id": "codexannih",
+		"name": "codex annihilus",
+		"require": "(g.t_shadowclass*5+g.t_swordclass*3+g.t_hammerclass*3)>=7",
+		"desc": "Karnivex's manual of destruction.",
+		"length": 75,
+		"max": 1,
+		"cost": {
+			"research": 400,
+			"codices": 10
+		},
+		"run": {
+			"research": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"spelldmg": 5,
+			"physdmg": 5,
+			"player.tohit": 1
+		},
+		"flavor": "What he lacked in depth, Karnivex made up for with sheer destructive force.",
+		"group": "spellcasting"
+	},
+	{
+		"id": "cursedslab",
+		"name": "Cursed Slab",
+		"desc": "A peculiar obsidian slab you found in the Ruined Crypt, bearing blood-red sigils.",
+		"flavor": "A haunting echo asks to return it from off in the distance. You must be imagining things.",
+		"require": "g.ruinedcrypt.locked==0",
+		"need": "ruinedcrypt",
+		"max": 1,
+		"length": 50,
+		"cost": {
+			"scrolls": 25,
+			"shadowgem": 2,
+			"spiritgem": 2
+		},
+		"run": {
+			"stamina": 1.5
+		},
+		"mod": {
+			"spirit.rate": 0.1,
+			"shadow.rate": 0.1,
+			"arcana.max": 2,
+			"arcana.rate": 0.02
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "markhulcodex",
+		"name": "markhul's codex",
+		"desc": "A dusty codex from the Genezereth library.",
+		"require": "g.genezereth.locked==0",
+		"need": "genezereth",
+		"max": 1,
+		"length": 75,
+		"cost": {
+			"codices": 5,
+			"managem": 10,
+			"research": 100
+		},
+		"run": {
+			"stamina": 2
+		},
+		"mod": {
+			"spellcraft.max": 1,
+			"spellcraft.rate": 0.5,
+			"arcana.max": 3,
+			"arcana.rate": 0.03
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "sylvansyllabary",
+		"name": "sylvan syllabary",
+		"desc": "A book of elvish symbols.",
+		"tags": ["t_languagework", "t_book"],
+		"require": "g.languages>=5&&g.t0_studies>0",
+		"max": 1,
+		"length": 60,
+		"cost": {
+			"codices": 2
+		},
+		"run": {
+			"research": 1
+		},
+		"mod": {
+			"research.max": 10,
+			"languages.max": 1,
+			"languages.rate": 0.1,
+			"naturelore.max": 1,
+			"naturelore.rate": 0.1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "dwarfbook",
+		"name": "dwarven dirges",
+		"desc": "A compilation of gloomy dwarven drinking songs.",
+		"flavor": "Through dungeons deep and caverns old...",
+		"tags": ["t_languagework", "t_book"],
+		"require": "g.languages>=5&&g.t0_studies>0",
+		"max": 1,
+		"length": 60,
+		"cost": {
+			"codices": 2
+		},
+		"run": {
+			"research": 1
+		},
+		"mod": {
+			"research.max": 10,
+			"languages.max": 1,
+			"languages.rate": 0.1,
+			"crafting.max": 1,
+			"crafting.rate": 0.1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "lemurlexicon",
+		"name": "Lemurian Lexicon",
+		"desc": "Interpret the strange whisperings of spirits.",
+		"tags": ["t_languagework", "t_book"],
+		"require": ["g.languages>=7", "g.spiritlore>=6", "g.t0_studies>0"],
+		"max": 1,
+		"length": 50,
+		"cost": {
+			"codices": 2
+		},
+		"run": {
+			"research": 1
+		},
+		"mod": {
+			"research.max": 10,
+			"languages.max": 1,
+			"languages.rate": 0.2,
+			"spiritlore.max": 1,
+			"spiritlore.rate": 0.2
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "arazorannals",
+		"name": "annals of arazor",
+		"require": "g.aragwastes.locked==0",
+		"need": "aragwastes",
+		"desc": "A history of the eastern region of Arazor.",
+		"tags": ["t_languagework", "t_book"],
+		"max": 1,
+		"length": 50,
+		"cost": {
+			"codices": 2
+		},
+		"run": {
+			"research": 1
+		},
+		"mod": {
+			"history.max": 1,
+			"history.rate": 0.1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "orremannals",
+		"name": "annals of orrem",
+		"require": "g.loc_orrem.locked==0",
+		"need": "loc_orrem",
+		"desc": "A history of the lost cities of Orrem.",
+		"tags": ["t_languagework", "t_book"],
+		"max": 1,
+		"length": 100,
+		"cost": {
+			"tomes": 10
+		},
+		"run": {
+			"research": 10
+		},
+		"mod": {
+			"history.max": 1,
+			"history.rate": 0.1,
+			"arcana.max": 10,
+			"arcana.rate": 0.05
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "malleus",
+		"name": "malleus maleficarum",
+		"actname": "compile witchhammer",
+		"require": "g.crafting>=15&&g.lightlore>=15",
+		"desc": "A manual against the darkness.",
+		"tags": ["t_languagework", "t_book"],
+		"length": 50,
+		"max": 1,
+		"cost": {
+			"tomes": 5
+		},
+		"run": {
+			"research": 2,
+			"stamina": 2
+		},
+		"mod": {
+			"player.resist.shadow": 10,
+			"research.max": 20,
+			"spiritlore.max": 2,
+			"spiritlore.rate": 0.2,
+			"summoning.max": 2,
+			"summoning.rate": 0.2
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "fazbitfixate",
+		"name": "fazbit's fixations",
+		"desc": "Scribe a copy of the seminal text in practical alchemy.",
+		"tags": ["t_languagework", "t_book"],
+		"require": "g.fazbitshop.locked==0",
+		"need": "fazbitshop",
+		"length": 50,
+		"max": 1,
+		"cost": {
+			"codices": 2
+		},
+		"run": {
+			"research": 1,
+			"stamina": 1
+		},
+		"mod": {
+			"research.max": 10,
+			"alchemy.max": 2,
+			"alchemy.rate": 0.2,
+			"fire.max": 1,
+			"mana.max": 1,
+			"mana.rate": 0.1,
+			"arcana.max": 5,
+			"arcana.rate": 0.05
+		},
+		"flavor": "Corivar called Fazbit a mad crank, but tried to steal his manuals anyway.",
+		"group": "knowledge"
+	},
+	{
+		"id": "corporisfabrica",
+		"name": "corporis fabrica",
+		"require": "g.anatomy>=5",
+		"desc": "A manual of the human body.",
+		"tags": ["t_languagework", "t_book"],
+		"length": 40,
+		"max": 1,
+		"cost": {
+			"codices": 2
+		},
+		"run": {
+			"research": 1
+		},
+		"mod": {
+			"research.max": 10,
+			"anatomy.max": 3,
+			"anatomy.rate": 0.6
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "unendingscroll",
+		"name": "unending scroll",
+		"require": "g.languages>=7",
+		"desc": "Some scrolls feel interminable.",
+		"length": 50,
+		"max": 1,
+		"cost": {
+			"scrolls": 15,
+			"mana": 7,
+			"gems": 10
+		},
+		"run": {
+			"research": 2,
+			"stamina": 3
+		},
+		"mod": {
+			"scrolls.rate": 0.02
+		},
+		"group": "crafting"
+	},
+	{
+		"id": "unendingcodex",
+		"name": "unending codex",
+		"require": "g.unendingscroll>0&&g.t1_studies>0",
+		"desc": "Some books never seem to end.",
+		"length": 100,
+		"max": 1,
+		"cost": {
+			"codices": 5,
+			"mana": 10,
+			"gems": 20
+		},
+		"run": {
+			"research": 1,
+			"stamina": 3
+		},
+		"mod": {
+			"unendingscroll.mod.scrolls.rate.base": "50%",
+			"codices.rate": 0.01
+		},
+		"group": "crafting"
+	},
+	{
+		"id": "unendingtome",
+		"name": "unending tome",
+		"require": "g.t2_studies>0&&g.unendingcodex>0",
+		"desc": "Some tomes are never finished.",
+		"length": 200,
+		"max": 1,
+		"cost": {
+			"tomes": 2,
+			"mana": 10,
+			"managem": 10
+		},
+		"run": {
+			"research": 2,
+			"stamina": 5
+		},
+		"mod": {
+			"unendingcodex.mod.codices.rate.base": "50%",
+			"tomes.rate": 0.005
+		},
+		"group": "crafting"
+	},
+	{
+		"id": "almagest",
+		"desc": "Compile a manual of the sun and stars.",
+		"require": "g.astronomy>=7&&g.t1_studies>0",
+		"max": 1,
+		"length": 50,
+		"cost": {
+			"codices": 5
+		},
+		"run": {
+			"research": 1,
+			"scrolls": 0.1
+		},
+		"log": {
+			"name": "almagest",
+			"desc": "Your map of the heavens is complete."
+		},
+		"mod": {
+			"research.max": 50,
+			"divination.max": 1,
+			"divination.rate": 0.1,
+			"astronomy.max": 1,
+			"astronomy.rate": "0.1+1%",
+			"planeslore.max": 1,
+			"planeslore.rate": 0.1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "buygem",
+		"name": "purchase gem",
+		"require": "g.t0_social>0&&g.gold>=100",
+		"cost": {
+			"gold": 100
+		},
+		"fill": "gems",
+		"result": {
+			"gems": 1
+		},
+		"group": "materials"
+	},
+	{
+		"id": "craftgem",
+		"name": "craft gem",
+		"tags": "t_craftwork",
+		"desc": "Craft a gem from raw minerals.",
+		"require": "g.crafting>=7&&g.alchemy>=5",
+		"length": 10,
+		"fill": "gems",
+		"run": {
+			"stamina": 1,
+			"mana": 2
+		},
+		"result": {
+			"gems": 1
+		},
+		"mod": {
+			"crafting.max": "0.01//300/-10"
+		},
+		"group": "crafting"
+	},
+	{
+		"id": "sellgem",
+		"name": "sell gem",
+		"require": "g.gems>0",
+		"cost": {
+			"gems": 1
+		},
+		"result": {
+			"gold": 35
+		},
+		"group": "affluence"
+	},
+	{
+		"id": "imbuelifegem",
+		"name": "imbue gem (Nature)",
+		"school": "nature",
+		"require": "g.naturelore>=4&&g.enchanting>0",
+		"fill": "naturegem",
+		"tags": "gemimbue,t_enchantment",
+		"cost": {
+			"gems": 1,
+			"nature": 3
+		},
+		"result": {
+			"naturegem": 1
+		},
+		"group": "imbuement"
+	},
+	{
+		"id": "imbuemanagem",
+		"name": "imbue gem (Arcane)",
+		"school": "mana",
+		"require": "g.mana.max>=4&&g.enchanting>0",
+		"fill": "managem",
+		"tags": "gemimbue,t_enchantment",
+		"cost": {
+			"gems": 1,
+			"mana": 3
+		},
+		"result": {
+			"managem": 1
+		},
+		"group": "imbuement"
+	},
+	{
+		"id": "imbuechaosgem",
+		"name": "imbue gem (Chaos)",
+		"school": "chaos",
+		"require": "(g.chaoslore+g.t_chaosclass)>0&&g.enchanting>0",
+		"fill": "chaosgem",
+		"tags": "gemimbue,t_enchantment",
+		"cost": {
+			"gems": 1,
+			"chaos": 3
+		},
+		"result": {
+			"chaosgem": 1
+		},
+		"group": "imbuement"
+	},
+	{
+		"id": "imbuebloodgem",
+		"name": "coagulate gem (Blood)",
+		"school": "blood",
+		"require": "g.alchemy>=4&&g.anatomy>=3",
+		"need": "g.waterlore>0&&g.earthlore>0",
+		"fill": "bloodgem",
+		"tags": "gemimbue,t_enchantment",
+		"cost": {
+			"gems": 1,
+			"earth": 1,
+			"water": 1,
+			"hp": 20
+		},
+		"result": {
+			"bloodgem": 1
+		},
+		"group": "imbuement"
+	},
+	{
+		"id": "imbuefiregem",
+		"name": "imbue gem (Fire)",
+		"school": "fire",
+		"require": "g.firelore>=4&&g.enchanting>=3",
+		"fill": "firegem",
+		"tags": "gemimbue,t_enchantment",
+		"cost": {
+			"gems": 1,
+			"fire": 3
+		},
+		"result": {
+			"firegem": 1
+		},
+		"group": "imbuement"
+	},
+	{
+		"id": "imbueairgem",
+		"name": "imbue gem (Air)",
+		"school": "air",
+		"require": "g.airlore>=4&&g.enchanting>=3",
+		"fill": "airgem",
+		"tags": "gemimbue,t_enchantment",
+		"cost": {
+			"gems": 1,
+			"air": 3
+		},
+		"result": {
+			"airgem": 1
+		},
+		"group": "imbuement"
+	},
+	{
+		"id": "imbueearthgem",
+		"name": "imbue gem (earth)",
+		"school": "earth",
+		"require": "g.earthlore>=4&&g.enchanting>=3",
+		"fill": "earthgem",
+		"tags": "gemimbue,t_enchantment",
+		"cost": {
+			"gems": 1,
+			"earth": 3
+		},
+		"result": {
+			"earthgem": 1
+		},
+		"group": "imbuement"
+	},
+	{
+		"id": "imbuewatergem",
+		"name": "imbue gem (Water)",
+		"school": "water",
+		"require": "g.waterlore>=4&&g.enchanting>=3",
+		"fill": "watergem",
+		"tags": "gemimbue,t_enchantment",
+		"cost": {
+			"gems": 1,
+			"water": 3
+		},
+		"result": {
+			"watergem": 1
+		},
+		"group": "imbuement"
+	},
+	{
+		"id": "imbuelightgem",
+		"name": "imbue gem (Light)",
+		"school": "light",
+		"require": "g.lightlore>=4&&g.enchanting>=3",
+		"fill": "lightgem",
+		"tags": "gemimbue,t_enchantment",
+		"cost": {
+			"gems": 1,
+			"light": 3
+		},
+		"result": {
+			"lightgem": 1
+		},
+		"group": "imbuement"
+	},
+	{
+		"id": "imbueshadowgem",
+		"name": "imbue gem (Shadow)",
+		"school": "shadow",
+		"require": "g.shadowlore>=4&&g.enchanting>=3",
+		"fill": "shadowgem",
+		"tags": "gemimbue,t_enchantment",
+		"cost": {
+			"gems": 1,
+			"shadow": 3
+		},
+		"result": {
+			"shadowgem": 1
+		},
+		"group": "imbuement"
+	},
+	{
+		"id": "imbuespiritgem",
+		"name": "imbue gem (Spirit)",
+		"school": "spirit",
+		"require": "g.spirit.max>=4&&g.enchanting>=3",
+		"fill": "spiritgem",
+		"tags": "gemimbue,t_enchantment",
+		"cost": {
+			"gems": 1,
+			"spirit": 3
+		},
+		"result": {
+			"spiritgem": 1
+		},
+		"group": "imbuement"
+	},
+	{
+		"id": "craftfirerune",
+		"name": "Craft Rune (Fire)",
+		"school": "fire",
+		"tags": "t_enchantment",
+		"require": "g.firelore>=13&&g.tier4>0",
+		"fill": "firerune",
+		"length": 10,
+		"cost": {
+			"runestones": 1,
+			"firegem": 10
+		},
+		"run": { "stamina": 1 },
+		"result": { "firerune": 1 },
+		"group": "imbuement"
+	},
+	{
+		"id": "craftearthrune",
+		"name": "Craft Rune (Earth)",
+		"school": "earth",
+		"tags": "t_enchantment",
+		"require": "g.earthlore>=10&&g.tier4>0",
+		"fill": "earthrune",
+		"length": 10,
+		"cost": {
+			"runestones": 1,
+			"earthgem": 10
+		},
+		"run": { "stamina": 1 },
+		"result": { "earthrune": 1 },
+		"group": "imbuement"
+	},
+	{
+		"id": "craftairrune",
+		"name": "Craft Rune (Air)",
+		"school": "air",
+		"tags": "t_enchantment",
+		"require": "g.airlore>=10&&g.tier4>0",
+		"fill": "airrune",
+		"length": 10,
+		"cost": {
+			"runestones": 1,
+			"airgem": 10
+		},
+		"run": { "stamina": 1 },
+		"result": { "airrune": 1 },
+		"group": "imbuement"
+	},
+	{
+		"id": "craftwaterrune",
+		"name": "Craft Rune (Water)",
+		"school": "water",
+		"tags": "t_enchantment",
+		"require": "g.waterlore>=10&&g.tier4>0",
+		"fill": "waterrune",
+		"length": 10,
+		"cost": {
+			"runestones": 1,
+			"watergem": 10
+		},
+		"run": { "stamina": 1 },
+		"result": { "waterrune": 1 },
+		"group": "imbuement"
+	},
+	{
+		"id": "craftnaturerune",
+		"name": "Craft Rune (Nature)",
+		"school": "nature",
+		"tags": "t_enchantment",
+		"require": "g.naturelore>=10&&g.tier4>0",
+		"fill": "naturerune",
+		"length": 10,
+		"cost": {
+			"runestones": 1,
+			"naturegem": 10
+		},
+		"run": { "stamina": 1 },
+		"result": { "naturerune": 1 },
+		"group": "imbuement"
+	},
+	{
+		"id": "craftspiritrune",
+		"name": "Craft Rune (Spirit)",
+		"school": "spirit",
+		"tags": "t_enchantment",
+		"require": "g.spiritlore>=10&&g.tier4>0",
+		"fill": "spiritrune",
+		"length": 10,
+		"cost": {
+			"runestones": 1,
+			"spiritgem": 10
+		},
+		"run": { "stamina": 1 },
+		"result": { "spiritrune": 1 },
+		"group": "imbuement"
+	},
+	{
+		"id": "craftlightrune",
+		"name": "Craft Rune (Light)",
+		"school": "light",
+		"tags": "t_enchantment",
+		"require": "g.lightlore>=10&&g.tier4>0",
+		"fill": "lightrune",
+		"length": 10,
+		"cost": {
+			"runestones": 1,
+			"lightgem": 10
+		},
+		"run": { "stamina": 1 },
+		"result": { "lightrune": 1 },
+		"group": "imbuement"
+	},
+	{
+		"id": "craftshadowrune",
+		"name": "Craft Rune (Shadow)",
+		"school": "shadow",
+		"tags": "t_enchantment",
+		"require": "g.shadowlore>=10&&g.tier4>0",
+		"fill": "shadowrune",
+		"length": 10,
+		"cost": {
+			"runestones": 1,
+			"shadowgem": 10
+		},
+		"run": { "stamina": 1 },
+		"result": { "shadowrune": 1 },
+		"group": "imbuement"
+	},
+	{
+		"id": "craftchaosrune",
+		"name": "Craft Rune (Chaos)",
+		"school": "chaos",
+		"tags": "t_enchantment",
+		"require": "(g.chaoslore+g.t_chaosclass)>0&&g.tier4>0",
+		"fill": "chaosrune",
+		"length": 10,
+		"cost": {
+			"runestones": 1,
+			"chaosgem": 10
+		},
+		"run": {
+			"stamina": 1
+		},
+		"result": {
+			"chaosrune": 1
+		},
+		"group": "imbuement"
+	},
+	{
+		"id": "sellscroll",
+		"name": "sell scroll",
+		"require": "g.scribescroll>0&&g.scrolls>=5",
+		"cost": {
+			"scrolls": 1
+		},
+		"result": {
+			"gold": 5
+		},
+		"group": "affluence"
+	},
+	{
+		"id": "focus",
+		"desc": "Quicken your skills with magic energy.",
+		"require": "mana",
+		"need": "g.runner.hasType('skill')",
+		"cost": {
+			"mana": 0.02
+		},
+		"result": {
+			"runner.skillprogress": 0.02
+		}
+	},
+	{
+		"id": "grind",
+		"require": "g.lore>=6&&g.research.max<5",
+		"desc": "Experiment with magic to expand your research.",
+		"cost": {
+			"mana": 0.15
+		},
+		"result": {
+			"research.max": 0.05,
+			"research": 0.05
+		},
+		"group": "special"
+	},
+	{
+		"id": "summonfamiliar",
+		"name": "summon familiar",
+		"desc": "Prepare a rite for summoning a familiar. The exact shape will be chosen after the fact.",
+		"group": "familliar",
+		"require": "g.animals>=5&&g.planeslore>=2&&g.summoning>=2",
+		"need": "summonsource",
+		"max": 1,
+		"length": 100,
+		"cost": {
+			"gold": 400,
+			"arcana": 3,
+			"gems": 10,
+			"research": 1000
+		},
+		"mod": {
+			"summoning.max": 1,
+			"summoning.rate": 0.1,
+			"planeslore.max": 1
+		}
+	},
+	{
+		"id": "petfamiliar",
+		"name": "pet familiar",
+		"desc": "Pet your familiar to calm your nerves.",
+		"require": "g.t_familiar>0",
+		"cd": 120,
+		"result": {
+			"stress": -25
+		}
+	},
+	{
+		"id": "planar_exploration",
+		"name": "planar exploration",
+		"desc": "Explore the connections between this plane and the others.",
+		"flavor": "Much like unraveling a spiderweb, it even includes the spider.",
+		"require": "g.gate>0",
+		"need": ["gate"],
+		"max": 3,
+		"length": 300,
+		"run": {
+			"tomes": 0.03,
+			"research": 5
+		},
+		"mod": {
+			"arcana.rate": 0.001,
+			"planeslore.max": 1,
+			"voidlore.max": 1,
+			"voidlore.rate": 0.2
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "makeamends",
+		"name": "make amends",
+		"desc": "Hard labor and charitable works can help cleanse the stain of prior evil acts.",
+		"verb": "making amends",
+		"need": "g.evilamt>0&&g.neophyte_reflection>0",
+		"length": 10,
+		"perpetual": true,
+		"tags": "t_goodact",
+		"at": {
+			"50": {
+				"run.stamina": 0.3,
+				"run.hp": 0.3,
+				"run.gold": 0.2,
+				"effect.evilamt": -0.4
+			},
+			"150": {
+				"run.stamina": 0.3,
+				"run.hp": 0.3,
+				"run.gold": 0.2,
+				"effect.evilamt": -0.4
+			}
+		},
+		"run": {
+			"stamina": 0.4,
+			"hp": 0.4,
+			"gold": 0.2
+		},
+		"effect": {
+			"evilamt": -0.4
+		}
+	},
+	{
+		"id": "securityconsultant",
+		"name": "security consultant",
+		"desc": "Hire out your services to patrons wishing to protect their wealth.",
+		"verb": "consulting",
+		"tags": "t_heist_act",
+		"require": "good3_trickster",
+		"length": 50,
+		"run": {
+			"stamina": 0.4,
+			"mana": 0.4,
+			"research": 1
+		},
+		"effect": {
+			"trickery.exp": "g.trickery.rate*0.2"
+		},
+		"result": {
+			"gems": "4~10",
+			"gold": 200
+		},
+		"mod": {
+			"trickery.max": "0.05//100/-10"
+		},
+		"group": "affluence"
+	},
+	{
+		"id": "decent1",
+		"name": "decent",
+		"morality": true,
+		"sortOrder": 1,
+		"require": "g.decent==1",
+		"hide": true,
+		"desc": "You are turning out to be an upstanding spellcaster.",
+		"max": 1,
+		"mod": {
+			"light.rate": 0.1
+		},
+		"group": "morality"
+	},
+	{
+		"id": "respectable1",
+		"name": "respectable",
+		"morality": true,
+		"sortOrder": 3,
+		"require": "g.respectable==1",
+		"hide": true,
+		"desc": "You have become a respected personage in the magical world.",
+		"max": 1,
+		"mod": {
+			"light.rate": 0.1
+		},
+		"disable": ["detached2"]
+	},
+	{
+		"id": "immoral1",
+		"name": "immoral",
+		"morality": true,
+		"sortOrder": 2,
+		"require": "g.immoral==1",
+		"hide": true,
+		"desc": "You have taken your first steps on the path of evil. It's a good thing.",
+		"max": 1,
+		"mod": {
+			"shadow.rate": 0.2
+		}
+	},
+	{
+		"id": "wicked1",
+		"name": "wicked",
+		"morality": true,
+		"sortOrder": 4,
+		"require": "g.wicked==1",
+		"hide": true,
+		"desc": "Your wicked deeds put you on the sure path of evil. A few more steps, and there will be no turning back.",
+		"max": 1,
+		"mod": {
+			"shadow.rate": 0.2
+		},
+		"disable": ["detached2"]
+	},
+	{
+		"id": "benevolent",
+		"actname": "true benevolence",
+		"morality": true,
+		"sortOrder": 12,
+		"require": "g.good3==1&&g.wicked1==0&&g.tier4==1",
+		"warn": true,
+		"desc": "Benevolent to a fault, the light reveals its final secrets on your path of virtue.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"light": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"light.max": 3,
+			"light.rate": "0.8+1%",
+			"lightlore.max": 2,
+			"lightlore.mod.light.max": 0.2,
+			"lightlore.mod.light.rate": 0.002,
+			"lightdmg": 3
+		},
+		"disable": ["evil1", "evil2", "evil3", "evil"]
+	},
+	{
+		"id": "good3",
+		"name": "incorruptible",
+		"actname": "the incorruptible path",
+		"morality": true,
+		"sortOrder": 10,
+		"require": "g.good2==1&&g.evil2==0",
+		"need": ["good1", "good2", "g.virtue>=3000", "g.evilamt<=0", "tier3"],
+		"needtext": [
+			"Be virtuous",
+			"Be scrupulous",
+			"Have at least 3000 virtue",
+			"Cannot have positive evil",
+			"Be tier 3 or higher"
+		],
+		"warn": true,
+		"desc": "Truly, you are incorruptible, and the light recognizes the good in you.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"light": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"light.max": 2,
+			"light.rate": 0.5,
+			"lightlore.max": 1,
+			"lightlore.rate": "30%",
+			"shadowlore.mod.shadow.rate": -0.0025,
+			"shadowlore.mod.shadow.max": -0.25,
+			"shadowlore2.mod.shadow.rate": "-0.25%",
+			"shadowlore2.mod.shadowdmg": -1
+		},
+		"disable": ["evil2", "evil3", "corruption_path", "corrupted", "t_evilact", "evil"]
+	},
+	{
+		"id": "good2",
+		"name": "scrupulous",
+		"actname": "a scrupulous path",
+		"morality": true,
+		"sortOrder": 8,
+		"require": "g.good1==1&&(g.evil2==0||g.redemption_path==1)",
+		"need": ["good1", "(g.evil2==0||g.redemption_path==1)", "g.virtue>=1500", "g.evilamt<=0", "tier1"],
+		"warn": true,
+		"desc": "Scrupulous deeds and virtuous thoughts guide you closer to the light.",
+		"needtext": [
+			"Be virtuous",
+			"Cannot be sinister, or  have redeemed yourself",
+			"Have at least 1500 virtue",
+			"Cannot have positive evil",
+			"Be tier 1 or higher"
+		],
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"light": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"light.max": 1,
+			"light.rate": 0.3,
+			"lightlore.max": 1,
+			"lightlore.rate": "20%",
+			"shadowlore.mod.shadow.rate": -0.0025,
+			"shadowlore.mod.shadow.max": -0.25,
+			"shadowlore2.mod.shadow.rate": "-0.25%",
+			"shadowlore2.mod.shadowdmg": -0.5
+		},
+		"disable": ["evil2", "evil3", "neutral", "t_extremeevil"],
+		"enable": "good3",
+		"group": "morality"
+	},
+	{
+		"id": "good1",
+		"name": "virtuous",
+		"actname": "A Virtuous Path",
+		"morality": true,
+		"sortOrder": 5,
+		"require": "g.neophyte_reflection>=1",
+		"need": ["g.virtue>=750", "g.evilamt<=0", "tier0"],
+		"needtext": ["Have at least 750 virtue", "Cannot have positive evil", "Be tier 0 or higher"],
+		"desc": "Your actions have shown you to be a virtuous wizard.",
+		"extdesc": "You will automatically walk this path if you have completed the Neophyte stage of your journey, sufficient Virtue, and are clear of the taint of Evil. Other actions can trigger this as well, but you cannot select this action manually.",
+		"max": 1,
+		"length": 10,
+		"mod": {
+			"light.max": 1,
+			"light.rate": 0.2,
+			"lightlore.max": 1,
+			"lightlore.rate": 0.1
+		},
+		"disable": ["detached1", "detached2"],
+		"group": "morality"
+	},
+	{
+		"id": "redeemed",
+		"actname": "a villain, redeemed",
+		"morality": true,
+		"sortOrder": 23,
+		"require": "g.redemption_path==1",
+		"need": ["lightsource", "good2"],
+		"warn": true,
+		"desc": "Having shed some of the taint of your prior sinister acts, the light welcomes you back.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"light": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"light.max": 2,
+			"light.rate": 0.3,
+			"lightlore.max": 1,
+			"lightlore.mod.light.max": 0.2,
+			"lightlore.mod.light.rate": 0.002,
+			"lightlore2.mod.light.max": 0.2,
+			"lightlore2.mod.light.rate": "0.2%",
+			"shadowlore.mod.shadow.rate": 0.002,
+			"shadowlore.mod.shadow.max": 0.2,
+			"shadowlore2.mod.shadow.rate": "0.2%",
+			"shadowlore2.mod.shadow.max": 0.2
+		},
+		"enable": "good3",
+		"group": "morality"
+	},
+	{
+		"id": "redemption_path",
+		"name": "path of redemption",
+		"actname": "path of redemption",
+		"morality": true,
+		"sortOrder": 22,
+		"require": "g.evil2==1&&g.good1==1&&g.virtue>=0",
+		"need": ["evil2", "good1", "g.virtue>=1250"],
+		"warn": true,
+		"desc": "Begin the path to redeem yourself from your evil ways.",
+		"needtext": ["Be sinister", "Be virtuous", "Have at least 1250 virtue"],
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"light": 1,
+			"stamina": 2
+		},
+		"disable": ["corruption_path", "evil2", "evil3", "revoke_neutral"],
+		"enable": ["good2", "neutral", "t_extremegood"],
+		"group": "morality"
+	},
+	{
+		"id": "nature_balanced",
+		"name": "Naturally Balanced",
+		"actname": "A Natural Balance",
+		"morality": true,
+		"sortOrder": 17,
+		"require": "g.balanced2==1",
+		"need": ["plantsource", "tier4"],
+		"warn": true,
+		"desc": "Having balanced yourself between the pulls of good and evil, the natural world reveals greater secrets still.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"nature": 2,
+			"stamina": 2
+		},
+		"mod": {
+			"nature.max": 1,
+			"nature.rate": "1%",
+			"naturedmg": 3,
+			"unease.rate": -0.2
+		},
+		"disable": "spirit_balanced",
+		"group": "morality"
+	},
+	{
+		"id": "spirit_balanced",
+		"name": "Spiritually Balanced",
+		"actname": "A Spiritual Balance",
+		"morality": true,
+		"sortOrder": 16,
+		"require": "g.balanced2==1",
+		"need": ["spiritsource", "tier4"],
+		"warn": true,
+		"desc": "Spirit, as the balance point between shadow and light, presents greater insights into itself now that you have reached equilibrium. You must be tier 4 or higher.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"spirit": 2,
+			"stamina": 2
+		},
+		"mod": {
+			"spirit.max": 1,
+			"spirit.rate": "1%",
+			"spiritdmg": 3,
+			"bf.rate": -0.2
+		},
+		"disable": "nature_balanced",
+		"group": "morality"
+	},
+	{
+		"id": "balanced2",
+		"name": "In Equilibrium",
+		"actname": "Path of Equilibirum",
+		"morality": true,
+		"sortOrder": 15,
+		"require": "g.balanced1==1",
+		"need": ["good1", "evil1", "g.virtue>=750", "g.evilamt>=750", "(g.evilamt+g.virtue)>=2000", "tier3"],
+		"needtext": [
+			"Be virtuous",
+			"Be vile",
+			"Have at least 750 virtue",
+			"Have at least 750 evil",
+			"Total virtue and evil must be at least 2000",
+			"Be tier 3 or higher"
+		],
+		"warn": true,
+		"desc": "You find equilibrium between the shadow and the light, leading to further balance between the various forces that drive the world.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"nature": 1,
+			"spirit": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"nature.rate": 0.2,
+			"spirit.rate": 0.2,
+			"naturelore.max": 0.5,
+			"spiritlore.max": 0.5,
+			"light.rate": -0.1,
+			"shadow.rate": -0.2,
+			"lightlore.mod.light.rate": 0.00125,
+			"lightlore.mod.light.max": 0.125,
+			"lightlore2.mod.light.rate": "0.125%",
+			"lightlore2.mod.light.max": 0.125,
+			"lightlore2.mod.lightdmg": 0.5
+		},
+		"disable": ["detached1", "detached2", "revoke_neutral"],
+		"group": "morality"
+	},
+	{
+		"id": "balanced1",
+		"name": "Balanced",
+		"actname": "Path of Balance",
+		"morality": true,
+		"sortOrder": 14,
+		"require": "g.neutral==1",
+		"need": ["wicked1", "respectable1", "g.virtue>=350", "g.evilamt>=350", "(g.evilamt+g.virtue)>=1000", "tier1"],
+		"needtext": [
+			"Be wicked",
+			"Be respectable",
+			"Have at least 350 virtue",
+			"Have at least 350 evil",
+			"Total virtue and evil must be at least 1000",
+			"Be tier 1 or higher"
+		],
+		"warn": true,
+		"desc": "Balancing respectable and wicked acts, you ensure that both light and shadow can flourish without either becoming too powerful to constrain.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"nature": 1,
+			"spirit": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"nature.rate": 0.1,
+			"spirit.rate": 0.1,
+			"naturelore.max": 0.5,
+			"spiritlore.max": 0.5,
+			"light.rate": -0.05,
+			"shadow.rate": -0.1
+		},
+		"disable": ["detached1", "detached2", "revoke_neutral"],
+		"group": "morality"
+	},
+	{
+		"id": "neutral",
+		"actname": "Vow of Neutrality",
+		"morality": true,
+		"sortOrder": 7,
+		"require": "g.neophyte_reflection>=1",
+		"need": ["(g.evil1-g.good1)==0", "(g.wicked1-g.respectable1)==0", "(g.immoral1-g.decent1)==0", "tier0"],
+		"needtext": [
+			"Be either vile AND virtuous or neither",
+			"Be either wicked AND respectable or neither",
+			"Be either immoral AND decent or neither",
+			"Be tier 0 or higher"
+		],
+		"warn": true,
+		"desc": "You vow to take a neutral stance in the battle between light and shadow - whether by maintaining active balance between the two, or by abstaining from that which would further either's goals.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"nature": 1,
+			"spirit": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"nature.rate": 0.1,
+			"spirit.rate": 0.1,
+			"light.rate": -0.05,
+			"shadow.rate": -0.1
+		},
+		"disable": ["evil2", "evil3", "good2", "good3", "redeemed", "corrupted"],
+		"group": "morality"
+	},
+	{
+		"id": "revoke_neutral",
+		"name": "Neutrality Forsaken",
+		"actname": "Forsake the Vow",
+		"morality": true,
+		"sortOrder": 24,
+		"require": "g.neutral>0",
+		"warn": true,
+		"desc": "You renouce your vow of neutrality to focus on other pursuits.",
+		"extdesc": "Pursuing the Path of Balance will disable your ability to forsake your vow.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"nature": 1,
+			"spirit": 1,
+			"stamina": 2
+		},
+		"disable": ["corruption_path", "redemption_path", "balanced1", "balanced2", "detached1", "detached2"],
+		"enable": ["evil2", "good2"],
+		"group": "morality"
+	},
+	{
+		"id": "detached1",
+		"name": "Detached",
+		"actname": "Path of Detachment",
+		"morality": true,
+		"sortOrder": 18,
+		"require": "g.neutral==1&&g.evil1==0&&g.good1==0&&g.tier7>0",
+		"need": ["g.evil1==0", "g.good1==0", "g.virtue<=200", "g.evilamt<=200", "tier1"],
+		"needtext": [
+			"Cannot be vile",
+			"Cannot be virtuous",
+			"Have no more than 200 virtue",
+			"Have no more than 200 evil",
+			"Be tier 1 or higher"
+		],
+		"warn": true,
+		"desc": "Abstaining from the extreme acts of good and evil, you choose a path that detaches you from the moral conflicts of the world.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"nature": 1,
+			"spirit": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"nature.rate": 0.2,
+			"spirit.rate": 0.2,
+			"naturelore.max": 1,
+			"spiritlore.max": 1
+		},
+		"disable": ["balanced1", "balanced2", "revoke_neutral", "good1", "evil1", "evil", "good"],
+		"group": "morality"
+	},
+	{
+		"id": "detached2",
+		"name": "Amoral",
+		"actname": "Path of Amorality",
+		"morality": true,
+		"sortOrder": 19,
+		"require": "g.detached1==1&&g.respectable1==0&&g.wicked1==0",
+		"need": ["g.respectable1==0", "g.wicked1==0", "g.virtue<=200", "g.evilamt<=200", "tier3"],
+		"needtext": [
+			"Cannot be respectable",
+			"Cannot be wicked",
+			"Have no more than 200 virtue",
+			"Have no more than 200 evil",
+			"Be tier 3 or higher"
+		],
+		"warn": true,
+		"desc": "Your journey of abstention has led to further enlightment. An amoral outlook isolates you from most of the world, and you find many doors are closed to you.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"nature": 1,
+			"spirit": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"nature.rate": 0.4,
+			"spirit.rate": 0.4,
+			"naturelore.max": 1,
+			"spiritlore.max": 1
+		},
+		"disable": ["respectable1", "wicked1", "t_extremeevil", "t_extremegood", "wicked", "respectable"],
+		"group": "morality"
+	},
+	{
+		"id": "nature_detached",
+		"name": "Natural Amorality",
+		"morality": true,
+		"sortOrder": 20,
+		"require": "g.detached2==1",
+		"need": ["plantsource", "tier4"],
+		"warn": true,
+		"desc": "Removing yourself from the civilized world's concerns to focus on natural insights, you gain otherwise unattainable knowledge.  be tier 4 or higher.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"nature": 2,
+			"stamina": 2
+		},
+		"mod": {
+			"nature.max": 1,
+			"nature.rate": "1%",
+			"naturedmg": 3,
+			"rage.rate": -0.2
+		},
+		"disable": "spirit_detached",
+		"group": "morality"
+	},
+	{
+		"id": "spirit_detached",
+		"name": "Spiritual Amorality",
+		"morality": true,
+		"sortOrder": 21,
+		"require": "g.detached2==1",
+		"need": ["spiritsource", "tier4"],
+		"warn": true,
+		"desc": "Focusing on otherworldly pursuits rather than worldly concerns, you obtain surprising insights into spiritual matters. You must be tier 4 or higher.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"spirit": 2,
+			"stamina": 2
+		},
+		"mod": {
+			"spirit.max": 1,
+			"spirit.rate": "1%",
+			"spiritdmg": 3,
+			"madness.rate": -0.2
+		},
+		"disable": "nature_detached",
+		"group": "morality"
+	},
+	{
+		"id": "corruption_path",
+		"name": "path of corruption",
+		"actname": "path of corruption",
+		"morality": true,
+		"sortOrder": 25,
+		"require": "g.good2==1&&g.evil1==1&&g.evilamt>=0",
+		"need": ["good2", "evil1", "g.evilamt>=750"],
+		"needtext": ["Be scrupulous", "Be vile", "Have at least 750 evil"],
+		"warn": true,
+		"desc": "The shadow whispers promises of knowledge and power to you, if only you will heed the call.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"shadow": 1,
+			"stamina": 2
+		},
+		"disable": ["redemption_path", "good2", "good3", "revoke_neutral"],
+		"enable": ["evil2", "neutral", "t_extremeevil"],
+		"group": "morality"
+	},
+	{
+		"id": "corrupted",
+		"actname": "a hero, corrupted",
+		"morality": true,
+		"sortOrder": 26,
+		"require": "g.corruption_path==1",
+		"need": ["evil2"],
+		"warn": true,
+		"desc": "Fallen from grace, once hailed as a hero. Now fully corrupted, the shadow helps you unlock secrets you thought lost to you.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"shadow": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"shadow.max": 1,
+			"shadow.rate": 0.2,
+			"shadowlore.max": 1,
+			"lightlore.mod.light.max": 0.25,
+			"lightlore.mod.light.rate": 0.0025,
+			"lightlore2.mod.light.max": 0.2,
+			"lightlore2.mod.light.rate": "0.25%"
+		},
+		"enable": "evil3",
+		"group": "morality"
+	},
+	{
+		"id": "evil1",
+		"name": "vile",
+		"actname": "A Vile Path",
+		"morality": true,
+		"sortOrder": 6,
+		"require": "g.neophyte_reflection>=1",
+		"need": ["tier0", "g.evilamt>=500"],
+		"desc": "Freed of pitiful notions of right, and morality, the dark arts lie open before you.",
+		"extdesc": "You will automatically walk this path if you have completed the Neophyte stage of your journey and have sufficient Evil. Other actions can trigger this as well, but you cannot select this action manually.",
+		"max": 1,
+		"length": 10,
+		"run": {
+			"hp": 1,
+			"shadow": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"shadow.max": 1,
+			"shadow.rate": 0.4,
+			"shadowlore.max": 1,
+			"shadowlore.rate": 0.1,
+			"lightlore.mod.light.rate": -0.001,
+			"lightlore.mod.light.max": -0.1,
+			"lightlore2.mod.light.rate": "-0.1%",
+			"lightlore2.mod.lightdmg": -0.5
+		},
+		"disable": ["detached1", "detached2"],
+		"group": "morality"
+	},
+	{
+		"id": "evil2",
+		"name": "sinister",
+		"actname": "a path most sinister",
+		"morality": true,
+		"sortOrder": 9,
+		"require": "g.evil1_floodgate>=1&&(g.good2==0||g.corruption_path==1)",
+		"need": ["(g.good2==0||g.corruption_path==1)", "evil1", "g.evilamt>=1000", "tier1"],
+		"needtext": [
+			"Be sinister or walk the path of corruption",
+			"Be vile",
+			"Have at least 1000 evil",
+			"Be tier 1 or higher"
+		],
+		"warn": true,
+		"desc": "Sinister deeds unlock further secrets obscured by the shadow.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"shadow": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"shadow.max": 2,
+			"shadow.rate": 0.5,
+			"shadowlore.max": 1,
+			"shadowlore.rate": "20%",
+			"lightlore.mod.light.rate": -0.002,
+			"lightlore.mod.light.max": -0.2,
+			"lightlore2.mod.light.rate": "-0.2%",
+			"lightlore2.mod.lightdmg": -0.5
+		},
+		"disable": ["good2", "good3", "neutral", "t_extremegood"],
+		"enable": "evil3",
+		"group": "morality"
+	},
+	{
+		"id": "evil3",
+		"name": "irredeemable",
+		"actname": "the irredeemable path",
+		"morality": true,
+		"sortOrder": 11,
+		"require": "g.evil2>=1&&g.good2==0",
+		"need": ["evil1", "evil2", "g.evilamt>=2000", "tier3"],
+		"needtext": ["Be vile", "Be sinister", "Have at least 2000 evil", "Be tier 3 or higher"],
+		"warn": true,
+		"desc": "Prove yourself among the most irredeemable in the world.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"shadow": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"shadow.max": 3,
+			"shadow.rate": 1,
+			"shadowlore.max": 1,
+			"shadowlore.rate": "30%",
+			"lightlore.mod.light.rate": -0.002,
+			"lightlore.mod.light.max": -0.2,
+			"lightlore2.mod.light.rate": "-0.2%",
+			"lightlore2.mod.lightdmg": -0.5
+		},
+		"disable": ["good2", "good3", "redemption_path", "redeemed", "t_goodact"],
+		"group": "morality"
+	},
+	{
+		"id": "malevolent",
+		"actname": "true malevolence",
+		"morality": true,
+		"sortOrder": 13,
+		"require": "g.evil3==1&&g.respectable1==0&&g.tier4==1",
+		"warn": true,
+		"desc": "Malevolent from the start, the shadow rewards your unending dedication to evil.  be tier 4 or higher.",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"hp": 1,
+			"shadow": 1,
+			"stamina": 2
+		},
+		"mod": {
+			"shadow.max": 3,
+			"shadow.rate": "0.7+1%",
+			"shadowlore.max": 2,
+			"shadowlore.mod.shadow.rate": 0.002,
+			"shadowlore.mod.shadow.max": 0.2,
+			"shadowdmg": 3
+		},
+		"disable": ["good1", "good2", "good3", "good"],
+		"group": "morality"
+	},
+	{
+		"id": "smallanatomy",
+		"name": "critter dissections",
+		"require": "g.anatomy>=3&&g.t0_studies>0",
+		"need": ["vivarium"],
+		"desc": "While preserving the specimens that passed away, you may as well study their insides.",
+		"verb": "dissecting frogs",
+		"length": 10,
+		"max": 1,
+		"run": {
+			"gold": 20,
+			"research": 5,
+			"scrolls": 1
+		},
+		"mod": {
+			"anatomy.max": 1,
+			"anatomy.rate": 0.2
+		},
+		"flavor": "Now dear old Ribbert will be immortalized in your research.",
+		"group": "knowledge"
+	},
+	{
+		"id": "horsemeds",
+		"name": "horse medicines",
+		"require": "g.anatomy>=5&&g.t1_selfimprove>0",
+		"need": "stables",
+		"desc": "Horses show great promise as experimental subjects for new tonics. Try some once they're done.",
+		"verb": "chugging",
+		"length": 10,
+		"max": 1,
+		"run": {
+			"gold": 30,
+			"research": 30,
+			"codices": 0.1,
+			"naturegem": 1,
+			"herbs": 0.5
+		},
+		"mod": {
+			"anatomy.max": 1,
+			"anatomy.rate": 0.4
+		},
+		"flavor": "Healthy as a horse? No, more than that.",
+		"group": "knowledge"
+	},
+	{
+		"id": "biganatomy",
+		"name": "muscle studies",
+		"require": "g.anatomy>=7&&g.t2_studies>0",
+		"need": "menagerie",
+		"desc": "Study the skeletal structure and musculature of countless beasts.",
+		"verb": "watching animals run",
+		"length": 10,
+		"max": 1,
+		"run": {
+			"gold": 50,
+			"research": 10,
+			"codices": 0.2
+		},
+		"mod": {
+			"anatomy.max": 2,
+			"anatomy.rate": 0.4
+		},
+		"flavor": "How does the cheetah run so fast? How can the giraffe support such limbs? Just what exactly is a platypus?",
+		"group": "knowledge"
+	},
+	{
+		"id": "demonicanatomy",
+		"name": "demonic examinations",
+		"require": "g.summonsource.locked==0",
+		"need": "summonsource",
+		"desc": "They may be reluctant subjects, but there's much to learn of how demons stabilize their bodies.",
+		"verb": "labeling demon organs",
+		"length": 15,
+		"max": 1,
+		"run": {
+			"gold": 33,
+			"research": 15,
+			"codices": 0.2,
+			"bloodgem": 1
+		},
+		"mod": {
+			"anatomy.max": 1,
+			"anatomy.rate": 0.2
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "spiritanatomy",
+		"name": "spirit examinations",
+		"require": "g.summonsource.locked==0",
+		"need": "summonsource",
+		"desc": "For all the pains, cajoling spirits pays off once you see how such ethereal creatures maintain their existences.",
+		"verb": "analyzing plasms",
+		"length": 15,
+		"max": 1,
+		"run": {
+			"gold": 33,
+			"research": 15,
+			"codices": 0.2,
+			"spiritgem": 1
+		},
+		"mod": {
+			"spiritlore.max": 1,
+			"anatomy.max": 1,
+			"anatomy.rate": 0.2
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "cairnstudy",
+		"name": "Spirit Sightings",
+		"require": "g.cairn.locked==0",
+		"need": "cairn",
+		"desc": "Spirits are drawn to shrines and waymarkers. Build your own, and see what it attracts.",
+		"verb": "Staring at a pile of rocks",
+		"length": 20,
+		"max": 1,
+		"cost": {
+			"gold": 250,
+			"codices": 1,
+			"runestones": 3
+		},
+		"run": {
+			"research": 10,
+			"spirit": 1.5,
+			"scrolls": 2.5
+		},
+		"mod": {
+			"spiritlore.max": 1,
+			"runelore.mod.spirit.rate": 0.015,
+			"cairn.mod.runelore.rate": 0.5
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "autovivisect",
+		"name": "auto-vivisection",
+		"require": "g.timesplit>0&&g.chronomancy>=5",
+		"desc": "You've mastered time magic enough to try things beyond lesser mages' wildest dreams. Some care setting up the loop, and finally you can examine yourself.",
+		"verb": "autovivisecting",
+		"length": 60,
+		"max": 1,
+		"cost": {
+			"research": 1000,
+			"tomes": 5,
+			"bloodgem": 50
+		},
+		"run": {
+			"tempus": 0.5,
+			"hp": 10
+		},
+		"mod": {
+			"anatomy.max": 1,
+			"anatomy.rate": 0.4
+		},
+		"flavor": "To think they dared call you heartless.",
+		"group": "knowledge"
+	},
+	{
+		"id": "dehumanis",
+		"name": "de humanis",
+		"require": "g.corporisfabrica>0&&g.anatomy>=10&&g.library.locked==0",
+		"need": "library",
+		"desc": "A sequel to one of your greatest hits.",
+		"tags": ["t_languagework", "t_book"],
+		"length": 40,
+		"max": 1,
+		"cost": {
+			"tomes": 5
+		},
+		"run": {
+			"research": 50
+		},
+		"mod": {
+			"research.max": 20,
+			"anatomy.max": 1,
+			"anatomy.rate": 0.6
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "healthrite",
+		"name": "rite of vitality",
+		"require": "g.ziggurat.locked==0&&g.tier4>0",
+		"need": "ziggurat",
+		"tags": "t_permanent_transformation",
+		"desc": "The ancients hoped to attain longevity with the power of the cosmos. You can achieve vitality, at least.",
+		"lock": "t_permanent_transformation",
+		"warn": true,
+		"verb": "seizing heaven",
+		"length": 180,
+		"max": 1,
+		"cost": {
+			"codices": 80,
+			"gold": 10000
+		},
+		"run": {
+			"bloodgem": 0.3,
+			"runestones": 0.05,
+			"stamina": 3,
+			"hp": 10
+		},
+		"mod": {
+			"astronomy.max": 1,
+			"astronomy.mod.speed": 0.1,
+			"anatomy.max": 1,
+			"anatomy.mod.defense": 0.5,
+			"hp.rate": 0.5,
+			"hp.max": "30+15%",
+			"stamina.rate": 0.25
+		},
+		"flavor": "Best to do it when the gods are preoccupied.",
+		"group": "transformation"
+	},
+	{
+		"id": "knowledgerite",
+		"name": "living idea",
+		"require": "g.abstraction>0",
+		"tags": "t_permanent_transformation",
+		"desc": "Dwell in tales and legends rather than mortal flesh, for words, words never die.",
+		"lock": "t_permanent_transformation",
+		"warn": true,
+		"verb": "getting lost in a book",
+		"length": 180,
+		"max": 1,
+		"cost": {
+			"scrolls": 200,
+			"codices": 20,
+			"tomes": 20,
+			"runestones": 10,
+			"research": 5000
+		},
+		"run": {
+			"mana": 3,
+			"managem": 0.3,
+			"research": 10,
+			"spirit": 1
+		},
+		"mod": {
+			"lore.mod.barrier.rate": 0.02,
+			"languages.max": 2,
+			"languages.mod.spelldmg": 1,
+			"research.rate": "5%",
+			"hp.max": "-25%",
+			"barrier.max": "50+25%"
+		},
+		"flavor": "An idea is a very hard thing to kill.",
+		"group": "transformation"
+	},
+	{
+		"id": "bloodascension",
+		"name": "sanguine apotheosis",
+		"require": "g.potions>=5&&g.t2_selfimprove>0",
+		"need": "potroom",
+		"desc": "Replace your blood with ichor, such that even the marrow ascends.",
+		"verb": "dialyzing",
+		"length": 20,
+		"max": 1,
+		"cost": {
+			"codices": 10,
+			"research": 1000
+		},
+		"run": {
+			"ichor": 0.05,
+			"hp": 5,
+			"stamina": 1.5
+		},
+		"mod": {
+			"hp.max": 30
+		},
+		"group": "body"
+	},
+	{
+		"id": "artificedskeleton",
+		"name": "skeletal artifice",
+		"require": "g.crafting>=15&&g.tier4>0",
+		"need": "workshop",
+		"desc": "Forge something greater into your skeleton and your skeleton into something greater.",
+		"verb": "enduring agony",
+		"length": 20,
+		"max": 1,
+		"cost": {
+			"tomes": 3,
+			"research": 1000
+		},
+		"run": {
+			"earthrune": 0.25,
+			"firerune": 0.25,
+			"adamant": 0.2
+		},
+		"mod": {
+			"hp.max": 50
+		},
+		"group": "body"
+	},
+	{
+		"id": "planarvitality",
+		"name": "planar vitality",
+		"require": "g.gate>0&&g.tier4>0",
+		"desc": "Limitless power wells up from the planes. Harness some for yourself.",
+		"verb": "tapping power",
+		"length": 90,
+		"max": 1,
+		"cost": {
+			"codices": 100,
+			"tomes": 5,
+			"research": 1000,
+			"gold": 10000
+		},
+		"mod": {
+			"hp.max": 60
+		},
+		"group": "body"
+	},
+	{
+		"id": "vififiedbody",
+		"name": "Vivified Body",
+		"require": "g.vivification>4&&g.tier5>0",
+		"desc": "Use your limitless stamina to push your body beyond its limits.",
+		"verb": "Vivifying Yourself",
+		"length": 30,
+		"max": 1,
+		"cost": {
+			"herbs": 50,
+			"bloodgem": 20,
+			"research": 10000
+		},
+		"run": {
+			"hp": 10,
+			"stamina": 5,
+			"vigor": 0.5
+		},
+		"mod": { "hp.max": 100 },
+		"group": "body"
+	},
+	{
+		"id": "vitaloverdrive",
+		"name": "Vital Overdrive",
+		"require": ["vififiedbody", "tier6"],
+		"desc": "Channel prismatic gems to overload your body with arcane energies, and convert them into pure vitality.",
+		"length": 45,
+		"max": 1,
+		"cost": { "prismaticgems": 50 },
+		"run": { "prismatic": 1 },
+		"mod": { "hp.max": 150 },
+		"group": "body"
+	},
+	{
+		"id": "act_spy",
+		"name": "spy",
+		"perpetual": true,
+		"verb": "spying",
+		"desc": "Time to see what all those other wizards are up to.",
+		"tags": "t_contemplation",
+		"require": "g.trickster>0&&g.scrying>=1",
+		"run": {
+			"stamina": 0.3,
+			"chaos": 0.1
+		},
+		"at": {
+			"100": {
+				"effect.gems": 0.01,
+				"effect.lore.exp": 0.5,
+				"effect.scrying.exp": 0.5
+			},
+			"1200": {
+				"effect.gems": 0.02,
+				"effect.lore.exp": 0.5,
+				"effect.scrying.exp": 0.5
+			},
+			"5000": {
+				"effect.research": 0.1,
+				"effect.gems": 0.02
+			}
+		},
+		"effect": {
+			"research": 1.5,
+			"arcana": 0.01,
+			"gems": 0.01
+		},
+		"exclude": "t_contemplation",
+		"flavor": "...What do you mean, they're just pacing around?",
+		"group": "research"
+	},
+	{
+		"id": "hall_probematerials_1",
+		"name": "prepare dimensional probe",
+		"tags": "hall",
+		"require": "g.hall_dimensionalexploration>0&&g.planeslore>=3",
+		"need": "gate",
+		"desc": "Prepare your dimensional probe for another trip to the far planes.",
+		"length": 10,
+		"run": {
+			"mana": 3
+		},
+		"result": {
+			"hall_probematerials": 10
+		},
+		"group": "dimensional probing"
+	},
+	{
+		"id": "hall_probematerials_2",
+		"name": "accelerated preparations",
+		"tags": "hall",
+		"require": "g.hall_dimensionalexploration>0&&g.planeslore>=6",
+		"need": "gate",
+		"desc": "Put additional effort into speeding up the preparations.",
+		"perpetual": true,
+		"run": {
+			"stamina": 2
+		},
+		"runmod": {
+			"hall_probematerials_1.length": -5
+		},
+		"group": "dimensional probing"
+	},
+	{
+		"id": "hall_probematerials_3",
+		"name": "primal attunement",
+		"tags": "hall",
+		"require": "g.hall_dimensionalexploration>0&&g.planeslore>=9",
+		"need": "gate",
+		"desc": "Attune to the primal manas of the planes for more efficient surveying.",
+		"perpetual": true,
+		"run": {
+			"primal": 2
+		},
+		"runmod": {
+			"hall_probematerials_1.result.hall_probematerials": 10
+		},
+		"group": "dimensional probing"
+	},
+	{
+		"id": "hall_probematerials_4",
+		"name": "effective preparations",
+		"tags": "hall",
+		"require": "g.hall_dimensionalexploration>0&&g.planeslore>=12",
+		"need": "gate",
+		"desc": "Infuse the probe with additional elemental energies for extra resilience and speed.",
+		"perpetual": true,
+		"run": {
+			"element": 2
+		},
+		"runmod": {
+			"hall_probematerials_1.result.hall_probematerials": "50%"
+		},
+		"group": "dimensional probing"
+	},
+	{
+		"id": "riddlebook",
+		"name": "book of exeter",
+		"require": "g.lore>7&&g.trickery>=4",
+		"desc": "A book full of wordplay and riddles compiled from your efforts to keep yourself amused during your studies.",
+		"tags": ["t_languagework", "t_book"],
+		"length": 10,
+		"max": 1,
+		"cost": {
+			"scrolls": 5
+		},
+		"run": {
+			"research": 1
+		},
+		"mod": {
+			"trickery.max": 1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "riddlecontest",
+		"name": "win riddle competition",
+		"require": "g.riddlebook>0&&g.trickery>=5&&g.dist>=10",
+		"desc": "Newly armed, go and win the riddling competition at the village's yearly fair.",
+		"length": 40,
+		"max": 1,
+		"cost": {
+			"gold": 25
+		},
+		"run": {
+			"stamina": 0.5
+		},
+		"mod": {
+			"trickery.max": 1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "craftmotley",
+		"name": "design jester's motley",
+		"tags": "t_craftwork",
+		"require": "g.jester>0",
+		"need": "g.inv.max-g.inv._used>=4",
+		"needtext": "Must have at least 4 inventory spaces free.",
+		"desc": "Craft a jester's motley to embody the principles of mayhem.",
+		"length": 120,
+		"max": 1,
+		"cost": {
+			"research": 7777,
+			"gold": 777,
+			"chaosgem": 77,
+			"chaosrune": 7
+		},
+		"run": {
+			"stamina": 1,
+			"chaos": 1
+		},
+		"loot": {
+			"jesterhat": 1,
+			"jestershirt": 1,
+			"jesterpants": 1,
+			"jestershoes": 1
+		},
+		"group": "armor"
+	},
+	{
+		"id": "replacemotley",
+		"name": "replace motley",
+		"tags": "t_craftwork",
+		"require": "g.craftmotley>0",
+		"need": "g.inv.max-g.inv._used>=4",
+		"needtext": "Must have at least 4 inventory spaces free, even if you only need to replace part of the set.",
+		"desc": "Remake your motley.",
+		"length": 30,
+		"cost": {
+			"research": 777,
+			"gold": 77,
+			"chaosgem": 7
+		},
+		"run": {
+			"stamina": 1,
+			"chaos": 1
+		},
+		"loot": {
+			"jesterhat": 1,
+			"jestershirt": 1,
+			"jesterpants": 1,
+			"jestershoes": 1
+		},
+		"group": "armor"
+	},
+	{
+		"id": "facecollect",
+		"name": "collect face",
+		"verb": "sketching",
+		"require": "g.facecollection>0",
+		"max": 999,
+		"desc": "Select and study a suitable target to be immortalized as your newest disguise.",
+		"length": 3,
+		"cost": {
+			"research": 25,
+			"herbs": 1
+		},
+		"run": {
+			"stamina": 1,
+			"chaos": 1
+		},
+		"mod": {
+			"chaosdmg": "0.1//999/-10"
+		},
+		"effect": {
+			"trickery.exp": 0.5,
+			"chaoslore.exp": 0.5
+		},
+		"group": "spellcasting"
+	},
+	{
+		"id": "rabbittrick",
+		"name": "pull out rabbit",
+		"require": "g.madcap>0&&g.hattrick>0&&g.chronomancy>=7",
+		"desc": "Materialize a helpful rabbit from seemingly thin air!",
+		"max": 1,
+		"length": 50,
+		"cost": {
+			"herbs": 77,
+			"chaos": 13,
+			"tempus": 7
+		},
+		"mod": {
+			"animals.max": 2,
+			"naturelore.max": 2
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "harvestownface",
+		"name": "complete the collection",
+		"actname": "peeling",
+		"require": "g.facecollect>=999",
+		"desc": "You became a master of a thousand disguises, but one face remains to be mastered. Your own.",
+		"max": 1,
+		"length": 10,
+		"cost": {
+			"bloodgem": 77,
+			"chaosgem": 66,
+			"chaosrune": 13,
+			"herbs": 1
+		},
+		"run": {
+			"hp": 12,
+			"mana": 7,
+			"chaos": 6
+		},
+		"mod": {
+			"chaoslore.max": 1,
+			"chaosdmg": 10
+		},
+		"result": {
+			"title": "Faceless"
+		},
+		"group": "special"
+	},
+	{
+		"id": "restoreruins",
+		"name": "restore ruins",
+		"verb": "restoring",
+		"require": "g.tier4>0&&g.spiritlore>=14&&g.runelore>=5",
+		"desc": "You realized the meaning of a crucial rune in the ruins and unlocked further depths. Now they simply need repairing.",
+		"tags": "t_construction",
+		"max": 1,
+		"length": 180,
+		"cost": {
+			"arcana": 20,
+			"tomes": 5,
+			"earthrune": 5
+		},
+		"run": {
+			"gold": 90,
+			"research": 25,
+			"earth": 2,
+			"spirit": 1.25,
+			"spiritrune": 0.05,
+			"stamina": 1,
+			"iron": 1
+		},
+		"mod": {
+			"ancientruins.mod": {
+				"space.max": 250,
+				"craftfirerune.cost": {
+					"firegem": "-50%"
+				},
+				"craftfirerune.result": {
+					"firerune": "25%"
+				},
+				"craftwaterrune.cost": {
+					"watergem": "-50%"
+				},
+				"craftwaterrune.result": {
+					"waterrune": "25%"
+				},
+				"craftairrune.cost": {
+					"airgem": "-50%"
+				},
+				"craftairrune.result": {
+					"airrune": "25%"
+				},
+				"craftearthrune.cost": {
+					"earthgem": "-50%"
+				},
+				"craftearthrune.result": {
+					"earthrune": "25%"
+				},
+				"craftnaturerune.cost": {
+					"naturegem": "-50%"
+				},
+				"craftnaturerune.result": {
+					"naturerune": "25%"
+				},
+				"craftspiritrune.cost": {
+					"spiritgem": "-50%"
+				},
+				"craftspiritrune.result": {
+					"spiritrune": "25%"
+				},
+				"craftlightrune.cost": {
+					"lightgem": "-50%"
+				},
+				"craftlightrune.result": {
+					"lightrune": "25%"
+				},
+				"craftshadowrune.cost": {
+					"shadowgem": "-50%"
+				},
+				"craftshadowrune.result": {
+					"shadowrune": "25%"
+				}
+			}
+		},
+		"flavor": "Speak friend and enter",
+		"group": "housing"
+	},
+	{
+		"id": "foundcollective",
+		"name": "found collective",
+		"verb": "recruiting",
+		"require": "g.t2_social>0&&g.naturelore>=10",
+		"desc": "Gather like-minded lovers of nature to establish a permanent collective in the wilderness.",
+		"extdesc": "Unlocks a new home when completed.",
+		"tags": "t_construction",
+		"max": 1,
+		"length": 60,
+		"cost": {
+			"research": 500
+		},
+		"run": {
+			"gold": 50,
+			"naturegem": 0.33
+		},
+		"result": {
+			"fame": 1
+		},
+		"group": "housing"
+	},
+	{
+		"id": "establishcaravan",
+		"name": "establish caravan",
+		"verb": "negotiating",
+		"require": "g.t2_social>0&&g.shopkeeping>=5",
+		"desc": "Convince various other small merchants of your trustworthiness and band together into a caravan.",
+		"extdesc": "Unlocks a new home when completed.",
+		"tags": "t_construction",
+		"max": 1,
+		"length": 60,
+		"cost": {
+			"research": 500,
+			"iron": 5,
+			"leather": 5,
+			"cotton": 10
+		},
+		"run": {
+			"gold": 40,
+			"gems": 0.5
+		},
+		"result": {
+			"fame": 1
+		},
+		"group": "housing"
+	},
+	{
+		"id": "buildemporium",
+		"name": "build emporium",
+		"verb": "advertising",
+		"require": "g.t2_social>0&&g.shopkeeping>=8&&g.charms>=5",
+		"desc": "Build a magnificient marketplace and make sure everyone knows.",
+		"extdesc": "Unlocks a new home when completed.",
+		"tags": "t_construction",
+		"max": 1,
+		"length": 60,
+		"cost": {
+			"research": 500,
+			"iron": 15,
+			"cotton": 5
+		},
+		"run": {
+			"gold": 40,
+			"gems": 0.5
+		},
+		"result": {
+			"fame": 1
+		},
+		"group": "housing"
+	},
+	{
+		"id": "excavatewaterfall",
+		"name": "excavate waterfall",
+		"verb": "excavating",
+		"require": "g.t3_social>0&&g.waterlore>=10&&g.earthlore>0&&g.naturelore>=6",
+		"desc": "Dig out some more space behind the waterfall and raise the cliff it plunges over.",
+		"extdesc": "This will permanently lock the Waterfall and unlock a new home when completed.",
+		"tags": "t_construction",
+		"lock": "home_waterfall",
+		"max": 1,
+		"length": 120,
+		"cost": {
+			"research": 5000,
+			"codices": 20
+		},
+		"run": {
+			"gold": 50,
+			"water": 2,
+			"earth": 1.5,
+			"stamina": 1,
+			"nature": 0.5,
+			"watergem": 0.5,
+			"earthgem": 0.375,
+			"naturegem": 0.1
+		},
+		"group": "housing"
+	},
+	{
+		"id": "citadelwing",
+		"name": "citadel wings",
+		"verb": "building",
+		"require": "(g.t_spearclass+g.t_swordclass+g.t_hammerclass)>0&&g.t3_social>0",
+		"desc": "Add a couple of new wings onto your citadel for more room.",
+		"tags": "t_construction",
+		"max": 1,
+		"length": 120,
+		"cost": {
+			"gold": 1000,
+			"codices": 20
+		},
+		"run": {
+			"gold": 25,
+			"stamina": 1,
+			"gems": 1,
+			"iron": 1,
+			"quicksteel": 0.1
+		},
+		"result": {
+			"fame": 1
+		},
+		"mod": {
+			"citadel.mod": {
+				"space.max": 240
+			}
+		},
+		"group": "housing"
+	},
+	{
+		"id": "templeexpansion",
+		"name": "temple expansion",
+		"verb": "building",
+		"require": "g.t_divinationclass>0&&g.t3_social>0",
+		"need": "(1+g.t_divinationclass)>g.templeexpansion",
+		"needtext": "You need to have taken classes tagged 'Master of Divination' at least as many times as you've done this task. It still maxes at 3.",
+		"desc": "Add a new floor onto the temple to keep up with your needs.",
+		"tags": "t_construction",
+		"max": 3,
+		"length": 120,
+		"cost": {
+			"gold": 2000,
+			"codices": 20
+		},
+		"run": {
+			"gold": 40,
+			"spirit": 1.5,
+			"stamina": 1,
+			"spiritgem": 1,
+			"iron": 1,
+			"quicksteel": 0.1
+		},
+		"mod": {
+			"temple.mod": {
+				"space.max": 80,
+				"spiritlore.mod.spirit.max": 0.1,
+				"composure.mod.stress.rate": -0.01,
+				"spirit.rate": 0.1,
+				"minions.max": 2
+			},
+			"templerenovation.max": -1
+		},
+		"group": "housing"
+	},
+	{
+		"id": "templepinnacle",
+		"name": "temple pinnacle",
+		"verb": "capping",
+		"require": "(g.templeexpansion+g.templerenovation)>=3&&g.templeexpansion>0&&g.tier4>0",
+		"desc": "Make your temple the highest in the land to gaze upon the stars.",
+		"tags": "t_construction",
+		"max": 1,
+		"lock": "templealtar",
+		"warn": true,
+		"length": 180,
+		"cost": {
+			"gold": 2000,
+			"codices": 20,
+			"rubies": 20
+		},
+		"run": {
+			"gold": 40,
+			"spirit": 1.5,
+			"stamina": 1,
+			"spiritgem": 1,
+			"iron": 1,
+			"quicksteel": 0.1
+		},
+		"result": {
+			"fame": 1
+		},
+		"mod": {
+			"temple.mod": {
+				"space.max": 120,
+				"spiritlore.mod.spirit.max": 0.1,
+				"composure.mod.stress.rate": -0.01,
+				"scrying.mod.encounter.rate": "0.5%",
+				"spirit.max": 0.2,
+				"minions.max": 6
+			}
+		},
+		"group": "housing"
+	},
+	{
+		"id": "castlerestoration",
+		"name": "castle restoration",
+		"verb": "restoring",
+		"require": "g.tier4>0",
+		"desc": "You deserve better. It's time to restore your ruined castle to its past splendor.",
+		"warn": true,
+		"lock": "ruinedcastle",
+		"extdesc": "This will permanently lock the Crumbling Castle and unlock a better home when completed.",
+		"tags": "t_construction",
+		"max": 1,
+		"length": 180,
+		"cost": {
+			"gold": 1000,
+			"tomes": 10
+		},
+		"run": {
+			"gold": 40,
+			"research": 25,
+			"earth": 1,
+			"stamina": 1,
+			"gems": 1,
+			"iron": 1,
+			"quicksteel": 0.1
+		},
+		"result": {
+			"fame": 1
+		},
+		"group": "housing"
+	},
+	{
+		"id": "palacerestoration",
+		"name": "palace restoration",
+		"verb": "restoring",
+		"require": "g.tier4>0",
+		"desc": "You deserve better. It's time to restore your ruined palace to its past splendor.",
+		"extdesc": "This will permanently lock the Mouldering Palace and unlock a better home when completed.",
+		"tags": "t_construction",
+		"max": 1,
+		"length": 180,
+		"cost": {
+			"gold": 1000,
+			"tomes": 10
+		},
+		"run": {
+			"gold": 40,
+			"research": 25,
+			"mana": 1.5,
+			"stamina": 1,
+			"gems": 1,
+			"iron": 1,
+			"quicksteel": 0.1
+		},
+		"result": {
+			"fame": 1
+		},
+		"lock": "ruinedpalace",
+		"group": "housing"
+	},
+	{
+		"id": "grovetrimming",
+		"name": "grove trimming",
+		"verb": "trimming",
+		"require": "g.tier4>0&&g.t_enchantingclass>0",
+		"desc": "The plants have been carpeting the rest of your home, not just the floors. Time to see to that.",
+		"tags": "t_construction",
+		"max": 1,
+		"length": 180,
+		"cost": {
+			"gold": 100,
+			"research": 400,
+			"gems": 10
+		},
+		"run": {
+			"gold": 5,
+			"nature": 2,
+			"stamina": 1,
+			"naturegem": 0.1
+		},
+		"mod": {
+			"grove.mod.space.max": 100
+		},
+		"group": "housing"
+	},
+	{
+		"id": "museumgallery",
+		"name": "museum gallery",
+		"verb": "scrutinizing additions",
+		"require": "g.tier4>0&&g.trickery>=13",
+		"desc": "Add a new gallery to your museum for your enjoyment.",
+		"tags": "t_construction",
+		"max": 1,
+		"length": 180,
+		"cost": {
+			"gold": 211,
+			"research": 21,
+			"gems": 2,
+			"tomes": 1
+		},
+		"run": {
+			"gold": 5,
+			"chaos": 2,
+			"stamina": 1,
+			"research": 0.5,
+			"gems": 0.05
+		},
+		"mod": {
+			"facemuseum.mod.space.max": 100
+		},
+		"group": "housing"
+	},
+	{
+		"id": "plantattunement",
+		"name": "attune to wilderness",
+		"verb": "smoking",
+		"require": "g.naturelore>=5",
+		"need": "g.outdoors>0",
+		"needtext": "Must live outdoors.",
+		"desc": "Get comfortable in the middle of all the greenery.",
+		"max": 1,
+		"length": 30,
+		"cost": {
+			"research": 300,
+			"gold": 100,
+			"gems": 15,
+			"naturegem": 5
+		},
+		"run": {
+			"herbs": 1.4,
+			"nature": 0.5
+		},
+		"mod": {
+			"naturelore.max": 1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "caveattunement",
+		"name": "attune to depths",
+		"verb": "seeing the terrors",
+		"require": "g.earthlore>=5&&g.shadowlore>=2",
+		"need": "g.t_underground>0",
+		"needtext": "Must live underground.",
+		"desc": "Get comfortable deep beneath the ground.",
+		"max": 1,
+		"length": 30,
+		"cost": {
+			"research": 200,
+			"gold": 100,
+			"herbs": 10,
+			"earthgem": 5,
+			"shadowgem": 5
+		},
+		"run": {
+			"earth": 0.5,
+			"shadow": 0.5
+		},
+		"mod": {
+			"earthlore.max": 2,
+			"shadowlore.max": 1
+		},
+		"flavor": "The blue-gilled mushrooms are very pretty, though they taste awful.",
+		"group": "knowledge"
+	},
+	{
+		"id": "bookdiving",
+		"name": "lexyrinth browsing",
+		"verb": "making copies",
+		"desc": "Stay hidden as you make copies of the tomes in the endless depths of the infinite library.",
+		"flavor": "Things beyond even your comprehension lair here.",
+		"tags": "t_languagework",
+		"require": "g.tier6>0&&g.languages>=12",
+		"need": "lexyrinth",
+		"fill": "tomes",
+		"length": 60,
+		"run": {
+			"stamina": 0.4,
+			"research": 40
+		},
+		"result": {
+			"tomes": 1
+		},
+		"mod": {
+			"languages.max": "?1"
+		},
+		"group": "materials"
+	},
+	{
+		"id": "remoldspire",
+		"name": "remold spire",
+		"verb": "smoothing contours",
+		"require": "g.t3_social>0&&g.geosculpting>=5",
+		"max": 1,
+		"desc": "Your first attempt to raise a spire was rough. Refine its structure.",
+		"tags": "t_construction",
+		"length": 60,
+		"cost": {
+			"earthgem": 10,
+			"codices": 5
+		},
+		"run": {
+			"stamina": 0.5,
+			"earth": 0.5,
+			"iron": 3
+		},
+		"mod": {
+			"earthspire.mod.space.max": 150
+		},
+		"group": "housing"
+	},
+	{
+		"id": "catasterismi",
+		"name": "catasterismi",
+		"require": "g.almagest>0&&g.history>=5",
+		"desc": "Piece together the history of the stars and their followers. Much was lost when the Locks razed the lands in their rise to power.",
+		"tags": ["t_languagework", "t_book"],
+		"length": 60,
+		"max": 1,
+		"cost": {
+			"codices": 5
+		},
+		"run": {
+			"research": 1
+		},
+		"mod": {
+			"astronomy.max": 1,
+			"history.max": 2
+		},
+		"flavor": "The rites of nimble Glenmorgue. The trials of armored el-Adke. The shrines of singing Pendra.",
+		"group": "knowledge"
+	},
+	{
+		"id": "picatrix",
+		"name": "picatrix",
+		"require": "g.almagest>0&&g.spellcraft>=3",
+		"desc": "Experimental procedures for the application of astronomy to magic.",
+		"tags": ["t_languagework", "t_book"],
+		"length": 60,
+		"max": 1,
+		"cost": {
+			"codices": 15
+		},
+		"run": {
+			"research": 5
+		},
+		"mod": {
+			"astronomy.max": 1,
+			"spellcraft.max": 2,
+			"scraftlist.max": 5,
+			"userSpells.max": 0.5
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "aryabhatiya",
+		"name": "aryabhatiya",
+		"require": "g.almagest>0&&g.chronomancy>=1",
+		"desc": "The practical applications of astronomy to the measurement of time and distance.",
+		"tags": ["t_languagework", "t_book"],
+		"length": 60,
+		"max": 1,
+		"cost": {
+			"tomes": 5
+		},
+		"run": {
+			"research": 20
+		},
+		"mod": {
+			"astronomy.max": 3,
+			"chronomancy.max": 1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "recordstars",
+		"name": "record stars",
+		"require": "g.astronomy>0",
+		"need": ["g.starsource>0", "g.workspace>0"],
+		"needtext": ["Own a starsource", "Own a workspace"],
+		"desc": "Record the constellations and the wanderers.",
+		"length": 15,
+		"max": 4,
+		"cost": {
+			"scrolls": 10
+		},
+		"run": {
+			"research": 1
+		},
+		"mod": {
+			"astronomy.max": 1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "newskies",
+		"name": "new skies",
+		"verb": "stargazing",
+		"require": "g.astronomy>=10&&g.tier4>0",
+		"need": "g.ziggurat>0",
+		"needtext": "Own a ziggurat.",
+		"desc": "Gaze through the sky and discover something new in the void amidst stars.",
+		"length": 100,
+		"max": 1,
+		"cost": {
+			"tomes": 10
+		},
+		"run": {
+			"research": 25,
+			"stamina": 1,
+			"mana": 1,
+			"spirit": 0.5
+		},
+		"mod": {
+			"astronomy.max": 1,
+			"planeslore.max": 1,
+			"voidlore.max": 1,
+			"airlore.max": 1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "worldmap",
+		"name": "map world",
+		"verb": "beholding",
+		"require": "g.earthlore>=10&&g.tier4>0",
+		"need": "g.ziggurat>0",
+		"needtext": "Own a ziggurat.",
+		"desc": "Project your consciousness higher yet and behold the secret shape of the world. Fix its contours within your mind.",
+		"length": 100,
+		"max": 1,
+		"cost": {
+			"tomes": 10
+		},
+		"run": {
+			"research": 25,
+			"stamina": 1,
+			"mana": 1,
+			"earth": 0.5
+		},
+		"mod": {
+			"earthlore.mod.history.rate": 1,
+			"planeslore.max": 1,
+			"scrying.max": 1
+		},
+		"flavor": "A sphere? A disc? A torus? Something else entirely? You long to find out.",
+		"group": "knowledge"
+	},
+	{
+		"id": "sindelstudy",
+		"name": "study star shard",
+		"require": "g.sindel>=0&&g.tier5>0",
+		"need": "g.sindel>=1",
+		"needtext": "You need at least one whole star shard to study, despite how odd asking for a whole shard sounds.",
+		"desc": "Study a star shard to learn more about its origin.",
+		"length": 100,
+		"max": 1,
+		"cost": {
+			"tomes": 10
+		},
+		"run": {
+			"research": 25,
+			"stamina": 1,
+			"mana": 1,
+			"light": 0.5
+		},
+		"mod": {
+			"astronomy.max": 1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "animalstudy",
+		"name": "observe animals",
+		"require": "g.neophyte_studies>0&&g.t_pets>0",
+		"need": "treffilwoods",
+		"max": 1,
+		"desc": "Observe the beasts of the Treffil woods.",
+		"length": 10,
+		"cost": {
+			"scrolls": 1
+		},
+		"run": {
+			"research": 1,
+			"stamina": 0.5
+		},
+		"mod": {
+			"animals.max": 1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "magicanimalstudy",
+		"name": "observe magic beasts",
+		"require": "g.t2_studies>0&&g.animals>=10&&g.magicbeasts>=5",
+		"need": "menagerie",
+		"max": 1,
+		"desc": "Study your menagerie of magical creatures.",
+		"length": 40,
+		"cost": {
+			"codices": 1
+		},
+		"run": {
+			"gold": 1,
+			"research": 3
+		},
+		"mod": {
+			"magicbeasts.max": 2
+		},
+		"flavor": "Are griffons and gryphons different or just a localization issue from the original texts? What of the hippogryph?",
+		"group": "knowledge"
+	},
+	{
+		"id": "herbstudy",
+		"name": "botanical study",
+		"require": "g.herbalism>=4&&g.t0_studies>0",
+		"need": "treffilwoods",
+		"max": 5,
+		"desc": "Make a record of the lifecycles of rare plants in Treffil.",
+		"length": 20,
+		"cost": {
+			"scrolls": 1,
+			"gold": 5
+		},
+		"run": {
+			"herbs": 1,
+			"research": 1
+		},
+		"mod": {
+			"herbalism.max": 1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "medicalpractice",
+		"name": "medical practice",
+		"require": "g.heallore>=5",
+		"max": 1,
+		"desc": "Put your new medical expertise to practice and do some work pro bono publico.",
+		"length": 60,
+		"cost": {
+			"codices": 5
+		},
+		"run": {
+			"light": 1,
+			"stamina": 1
+		},
+		"mod": {
+			"anatomy.max": 1,
+			"heallore.max": 1
+		},
+		"flavor": "Nehton could use the help ever since the arrival of the Great Bog and the fevers in its wake.",
+		"group": "knowledge"
+	},
+	{
+		"id": "ciphertext",
+		"name": "cipher journal",
+		"desc": "Figure out a new cipher for your personal journal to keep your writings secret from your master.",
+		"group": "knowledge",
+		"require": "job_studies",
+		"max": 1,
+		"length": 30,
+		"cost": {
+			"scrolls": 1
+		},
+		"run": {
+			"research": 1,
+			"stamina": 0.2
+		},
+		"mod": {
+			"languages.max": 1
+		}
+	},
+	{
+		"id": "summonquizzing",
+		"name": "Question elementals",
+		"desc": "Conjure various Elementals to satisfy your curiousity about their kind.",
+		"group": "knowledge",
+		"require": "g.summoning>=6",
+		"need": "summonsource",
+		"max": 4,
+		"length": 30,
+		"cost": {
+			"research": 333
+		},
+		"run": {
+			"spirit": 1,
+			"mana": 1
+		},
+		"mod": {
+			"summoning.max": 1
+		}
+	},
+	{
+		"id": "randompotions",
+		"name": "trial and error",
+		"require": "(g.alchemy>=1&&g.potions>=1&&g.crafting>=10)",
+		"need": "workspace",
+		"max": 3,
+		"desc": "Start testing every combination of every ingredient you have and take notes. You probably won't die.",
+		"length": 40,
+		"cost": {
+			"codices": 1
+		},
+		"run": {
+			"hp": 2,
+			"herbs": 1,
+			"mana": 1
+		},
+		"mod": {
+			"alchemy.max": 1,
+			"potions.max": 1
+		},
+		"flavor": "Walk it off.",
+		"group": "knowledge"
+	},
+	{
+		"id": "unspingold",
+		"name": "unspin gold",
+		"tags": "t_craftwork",
+		"desc": "Now spin gold back into straw, just to prove you can.",
+		"verb": "unspinning",
+		"need": "weavesource",
+		"require": "g.spingold>=1",
+		"max": 1,
+		"length": 100,
+		"run": {
+			"gold": 2.2,
+			"stamina": 0.4,
+			"mana": 0.3
+		},
+		"mod": {
+			"weaving.max": 1
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "shopwork",
+		"tags": "t_craftwork",
+		"desc": "Get a feel for your new workshop.",
+		"need": "g.workshop>0",
+		"needtext": "Own a workshop.",
+		"require": "g.space.max>=50&&(g.crafting>=7||g.enchanting>=7)",
+		"max": 1,
+		"length": 50,
+		"run": {
+			"stamina": 0.4,
+			"mana": 0.3
+		},
+		"mod": {
+			"crafting.max": 2,
+			"enchanting.max": 1
+		},
+		"flavor": "Crucial to avoid tripping over anything when the real work begins.",
+		"group": "knowledge"
+	},
+	{
+		"id": "toolwork",
+		"name": "tool practice",
+		"tags": "t_craftwork",
+		"desc": "Break in your new tools.",
+		"need": "workspace",
+		"require": "g.crafting>=5&&g.job_crafting>0",
+		"max": 3,
+		"length": 30,
+		"cost": {
+			"scrolls": 1
+		},
+		"run": {
+			"research": 0.5,
+			"stamina": 0.2,
+			"gold": 0.1
+		},
+		"mod": {
+			"crafting.max": 1,
+			"enchanting.max": "?1"
+		},
+		"flavor": "Folklore has it old enough tools come to life and seek blood. You plan to live long enough that taming your tools ahead of time is the best option.",
+		"group": "knowledge"
+	},
+	{
+		"id": "astrologypractice",
+		"name": "practice astrology",
+		"desc": "Use your orrery to derive future events from the projected movement of celestial bodies.",
+		"need": "orrery",
+		"require": "g.astronomy>=8&&g.codices>=80",
+		"max": 1,
+		"length": 60,
+		"cost": {
+			"codices": 5
+		},
+		"run": {
+			"mana": 1,
+			"spirit": 1,
+			"research": 2
+		},
+		"mod": {
+			"divination.max": 2
+		},
+		"flavor": "Oh, good, the sun is still in the same place.",
+		"group": "knowledge"
+	},
+	{
+		"id": "firegazing",
+		"name": "firegazing",
+		"desc": "Fix your gaze upon a single point in the center of the flame and meditate upon the hunger of fire.",
+		"flavor": "'What do you see in the fire?' 'Ashes.'",
+		"group": "knowledge",
+		"require": "t0_elemental",
+		"need": "firesource",
+		"max": 2,
+		"length": 10,
+		"cost": { "scrolls": 1 },
+		"run": {
+			"fire": 0.1,
+			"research": 1
+		},
+		"mod": { "firelore.max": 1 }
+	},
+	{
+		"id": "combustionstudy",
+		"name": "Combustion Studies",
+		"desc": "Learn more about the application of magical fire.",
+		"flavor": "A gem full of fire, yet it doesn't burn?",
+		"group": "knowledge",
+		"require": ["firegazing", "tier0"],
+		"need": "firesource",
+		"max": 3,
+		"length": 10,
+		"cost": { "firegem": 1 },
+		"run": {
+			"fire": 0.3,
+			"research": 5
+		},
+		"mod": { "firelore.max": 1 }
+	},
+	{
+		"id": "chronologicalignition",
+		"name": "Chronological Ignition",
+		"desc": "Take a closer look at what actually happens during the critical moments of casting fire spells.",
+		"group": "knowledge",
+		"require": "g.chronomancy>=3&&g.firelore>=11",
+		"need": "timesource",
+		"max": 1,
+		"length": 15,
+		"cost": {
+			"tomes": 5,
+			"firegem": 30
+		},
+		"run": {
+			"fire": 1,
+			"tempus": 0.1
+		},
+		"mod": { "firelore.max": 1 }
+	},
+	{
+		"id": "spiritmemories",
+		"name": "Forgotten Times",
+		"desc": "The dead remember much. Peer into their memories, and see what the history books may have missed.",
+		"flavor": "Most memories are of mundane, uninteresting lives. Perhaps what yours would have been, had you not bought that scroll.",
+		"verb": "Replaying memories",
+		"group": "knowledge",
+		"require": "g.chronomancy>=4&&g.spiritlore>=11",
+		"need": "timesource",
+		"max": 1,
+		"length": 15,
+		"cost": {
+			"tomes": 5,
+			"spiritgem": 30
+		},
+		"run": {
+			"spirit": 1,
+			"tempus": 0.1
+		},
+		"mod": {
+			"spiritlore.max": 1,
+			"history.max": 1
+		}
+	},
+	{
+		"id": "elementalplanestudy",
+		"name": "Study Fire Plane",
+		"desc": "The land of the elements hides many secrets born of its extreme conditions. That makes a perfect opportunity to further your research efforts.",
+		"group": "knowledge",
+		"require": ["g.gate.locked==0", "g.elementalplane.locked==0"],
+		"need": ["gate", "elementalplane"],
+		"max": 1,
+		"length": 20,
+		"cost": { "firerune": 7 },
+		"run": {
+			"stamina": 1,
+			"fire": 1.5
+		},
+		"note": "Probably will be expanded to include all elements, but I didn't re-inflate them currently",
+		"mod": { "firelore.max": 1 }
+	},
+	{
+		"id": "wildfirestudy",
+		"name": "wildfire observation",
+		"require": "t0_primal",
+		"need": ["g.firesource>0", "g.outdoors>0"],
+		"needtext": ["Own a firesource", "Must live outdoors"],
+		"desc": "Come summer, behold the cycle of destruction and renewal in the wake of one of the great Ettinmarch blazes.",
+		"max": 1,
+		"length": 30,
+		"cost": {
+			"scrolls": 1
+		},
+		"run": {
+			"hp": 1,
+			"fire": 0.25,
+			"nature": 0.25
+		},
+		"mod": {
+			"firelore.max": 1,
+			"naturelore.max": 1
+		},
+		"flavor": "'What do you see amidst the ashes?' 'Sprouts.'",
+		"group": "knowledge"
+	},
+	{
+		"id": "sensorydeprivation",
+		"name": "sensory deprivation",
+		"require": "t0_primal",
+		"need": "shadowsource",
+		"desc": "Surround yourself in pitch darkness and deprive yourself of all your senses. Let the emptiness fill your mind.",
+		"max": 5,
+		"length": 10,
+		"cost": {
+			"scrolls": 1
+		},
+		"run": {
+			"shadow": 0.1,
+			"research": 1
+		},
+		"mod": {
+			"shadowlore.max": 1
+		},
+		"flavor": "'What do you see in the darkness?' 'Myself.'",
+		"group": "knowledge"
+	},
+	{
+		"id": "defilespirits",
+		"name": "defile spirits",
+		"require": "g.evil1_floodgate>0&&g.t0_primal>0",
+		"need": ["g.shadowsource>0", "g.spiritsource>0"],
+		"needtext": ["Own a shadowsource", "Own a spiritsource"],
+		"desc": "Taint the restless dead with shadow and study their changes.",
+		"max": 2,
+		"length": 20,
+		"cost": {
+			"scrolls": 2
+		},
+		"run": {
+			"shadow": 0.25,
+			"spirit": 0.25,
+			"research": 1
+		},
+		"mod": {
+			"shadowlore.max": 2,
+			"spiritlore.max": 0.5
+		},
+		"flavor": "'What do you hear in the screams?' 'Truth.'",
+		"group": "knowledge"
+	},
+	{
+		"id": "treehugging",
+		"name": "tree studies",
+		"require": "t0_primal",
+		"need": "plantsource",
+		"desc": "Get some fresh air and take meticulous notes about the flora of Gorborung.",
+		"max": 2,
+		"length": 10,
+		"cost": {
+			"scrolls": 2
+		},
+		"run": {
+			"nature": 0.1,
+			"research": 1
+		},
+		"mod": {
+			"naturelore.max": 1
+		},
+		"flavor": "Distinguish them by the arils, the striations of the bark, the shapes of the leaves...",
+		"group": "knowledge"
+	},
+	{
+		"id": "watercyclestudy",
+		"name": "study water cycle",
+		"require": "t0_primal",
+		"need": ["g.watersource>0", "g.plantsource>0"],
+		"needtext": ["Own a watersource", "Own a plantsource"],
+		"desc": "Head to the shores that shattered the fleet of Veldran to observe and record the cycles water goes through in nature.",
+		"max": 1,
+		"length": 10,
+		"cost": {
+			"scrolls": 4
+		},
+		"run": {
+			"water": 0.25,
+			"nature": 0.25,
+			"research": 1
+		},
+		"mod": {
+			"waterlore.max": 2,
+			"naturelore.max": 1
+		},
+		"flavor": "Evaporation, condensation, precipitation... mountain peaks and rivers and lakes and clouds.",
+		"group": "knowledge"
+	},
+	{
+		"id": "skygazing",
+		"name": "skygazing",
+		"require": "t0_primal",
+		"need": ["g.airsource>0", "g.lightsource>0"],
+		"needtext": ["Own an airsource", "Own a lightsource"],
+		"desc": "Climb Gorborung, turn your gaze upwards, and admire the vault of the heavens.",
+		"max": 3,
+		"length": 10,
+		"cost": {
+			"scrolls": 1
+		},
+		"run": {
+			"air": 0.25,
+			"light": 0.25,
+			"research": 3
+		},
+		"mod": {
+			"airlore.max": 1,
+			"lightlore.max": 1
+		},
+		"flavor": "'What do you see in the clouds?' 'Everything.'",
+		"group": "knowledge"
+	},
+	{
+		"id": "lighttalk",
+		"name": "Bright Sermon",
+		"require": "g.t0_social>0&&g.lightlore>=3&&g.history>=3",
+		"desc": "A local priest is giving a sermon. Perhaps the scripture can assist your understanding of the power of light.",
+		"max": 2,
+		"length": 10,
+		"cost": { "scrolls": 1 },
+		"run": {
+			"research": 3,
+			"stamina": 1,
+			"light": 0.25
+		},
+		"mod": { "lightlore.max": 1 },
+		"flavor": "The priest is rather animated, it's a bit difficult to keep up with your notes.",
+		"group": "knowledge"
+	},
+	{
+		"id": "breathingexercises",
+		"name": "breathing exercises",
+		"require": "t0_elemental",
+		"need": "airsource",
+		"desc": "Close your eyes. Inhale. Count. Exhale. Feel the movement of the air through you, through the world.",
+		"max": 2,
+		"length": 10,
+		"cost": {
+			"scrolls": 1
+		},
+		"run": {
+			"air": 0.1,
+			"research": 1
+		},
+		"mod": {
+			"airlore.max": 1,
+			"composure.max": 0.5
+		},
+		"flavor": "'What do you see in the winds?' 'Memories.'",
+		"group": "knowledge"
+	},
+	{
+		"id": "waterdiving",
+		"name": "diving",
+		"require": "t0_elemental",
+		"need": "watersource",
+		"desc": "Leap to the bottom of the village pond. Feel its weight. Hold your breath until you nearly drown. Become water.",
+		"max": 4,
+		"length": 10,
+		"cost": {
+			"scrolls": 1
+		},
+		"run": {
+			"water": 0.1,
+			"research": 1
+		},
+		"mod": {
+			"waterlore.max": 1
+		},
+		"flavor": "'What do you see in the depths?' 'Potential.'",
+		"group": "knowledge"
+	},
+	{
+		"id": "spiritchats",
+		"name": "Question Spirits",
+		"require": "t0_primal",
+		"need": "spiritsource",
+		"desc": "Call up the shades of the departed for answers about the hereafter.",
+		"max": 4,
+		"length": 7,
+		"cost": {
+			"scrolls": 1
+		},
+		"run": {
+			"spirit": 0.1,
+			"research": 3
+		},
+		"mod": { "spiritlore.max": 0.25 },
+		"flavor": "'What do you see in the next world?' '...'",
+		"group": "knowledge"
+	},
+	{
+		"id": "soilstudies",
+		"name": "soil composition study",
+		"require": "t0_elemental",
+		"need": "earthsource",
+		"desc": "Dig up various spots and study the earth. Surely it can't all just be dirt.",
+		"max": 3,
+		"length": 10,
+		"cost": {
+			"scrolls": 1
+		},
+		"run": {
+			"earth": 0.1,
+			"research": 3
+		},
+		"mod": {
+			"earthlore.max": 1
+		},
+		"flavor": "'What did you do to Sandy Loam? Where is she?' 'Gone.'",
+		"group": "knowledge"
+	},
+	{
+		"id": "trataka",
+		"name": "trataka",
+		"desc": "Keep gazing into the center of the flame. Embrace the heat and light.",
+		"flavor": "'What do you see in the fire?' 'The sun.'",
+		"group": "knowledge",
+		"require": "g.t1_prismatic>0&&g.firelore>=6&&g.lightlore>=6",
+		"need": ["g.firesource>0", "g.lightsource>0"],
+		"needtext": ["Own a firesource", "Own a lightsource"],
+		"max": 2,
+		"length": 20,
+		"cost": { "codices": 2 },
+		"run": {
+			"fire": 0.25,
+			"light": 0.25,
+			"research": 3
+		},
+		"mod": {
+			"firelore.max": 1,
+			"lightlore.max": 1
+		}
+	},
+	{
+		"id": "waterabyss",
+		"name": "abyssal pressure",
+		"require": "g.t1_prismatic>0&&g.waterlore>=6&&g.shadowlore>=6",
+		"need": ["g.watersource>0", "g.shadowsource>0"],
+		"needtext": ["Own a watersource", "Own a shadowsource"],
+		"desc": "Dive to the bottom of a great lake. Rejoice for what you find there.",
+		"max": 4,
+		"length": 20,
+		"cost": {
+			"codices": 1
+		},
+		"run": {
+			"water": 0.25,
+			"shadow": 0.25,
+			"research": 3
+		},
+		"mod": {
+			"waterlore.max": 1,
+			"shadowlore.max": 1
+		},
+		"flavor": "'What do you see in the abyss?' 'Perfection.'",
+		"group": "knowledge"
+	},
+	{
+		"id": "earthabyss",
+		"name": "cavernous stillness",
+		"require": "g.t1_prismatic>0&&g.earthlore>=6&&g.shadowlore>=6",
+		"need": ["g.earthsource>0", "g.shadowsource>0"],
+		"needtext": ["Own an earthsource", "Own a shadowsource"],
+		"desc": "Find the bottom of a yawning chasm. Steel yourself for what awaits.",
+		"max": 4,
+		"length": 20,
+		"cost": {
+			"codices": 1
+		},
+		"run": {
+			"earth": 0.25,
+			"shadow": 0.25,
+			"research": 3
+		},
+		"mod": {
+			"earthlore.max": 1,
+			"shadowlore.max": 1
+		},
+		"flavor": "'What do you see in the emptiness?' 'Clarity.'",
+		"group": "knowledge"
+	},
+	{
+		"id": "icarusgliding",
+		"name": "sky exploration",
+		"require": "g.t1_prismatic>0&&g.airlore>=6&&g.lightlore>=6",
+		"need": ["g.airsource>0", "g.lightsource>0"],
+		"needtext": ["Own an airsource", "Own a lightsource"],
+		"desc": "Float above any cloud. Exult in the sunlight.",
+		"max": 2,
+		"length": 20,
+		"cost": {
+			"codices": 1
+		},
+		"run": {
+			"air": 0.25,
+			"light": 0.25,
+			"research": 3
+		},
+		"mod": {
+			"airlore.max": 1,
+			"lightlore.max": 1
+		},
+		"flavor": "'What do you see atop the world?' 'Completion.'",
+		"group": "knowledge"
+	},
+	{
+		"id": "onewithnature",
+		"name": "one with nature",
+		"tags": "plantsource",
+		"desc": "You have become as one with nature after communing with it for so long.",
+		"require": "g.naturelore>=12&&g.naturecamprest.owned",
+		"max": 1,
+		"length": 30,
+		"cost": {
+			"research": 600,
+			"nature": 10,
+			"naturegem": 5,
+			"arcana": 2
+		},
+		"run": {
+			"nature": 0.2
+		},
+		"mod": {
+			"stamina.max": 2,
+			"hp.max": 5,
+			"stamina.rate": 0.1,
+			"naturelore.rate": 0.2,
+			"nature.rate": 0.1,
+			"player.resist.nature": 5
+		},
+		"group": "body"
+	},
+	{
+		"id": "elementalriftrealize",
+		"name": "planar realization",
+		"require": "g.elementalrift>0",
+		"need": "g.elementalrift>=2",
+		"needtext": "Visit the elemental rift again to investigate further.",
+		"desc": "Your first visit to a planar boundary has sparked a few thoughts about the relationship between planes.",
+		"flavor": "Just how are they arranged, for a rift like this to be possible?",
+		"max": 1,
+		"length": 20,
+		"cost": { "codices": 1 },
+		"run": {
+			"mana": 1,
+			"element": 1,
+			"research": 10,
+			"managem": 0.05,
+			"firegem": 0.05,
+			"watergem": 0.05,
+			"earthgem": 0.05,
+			"airgem": 0.05
+		},
+		"result": { "gems": 5 },
+		"mod": { "planeslore.max": 2 },
+		"group": "knowledge"
+	},
+	{
+		"id": "elementalplaneephiphany",
+		"name": "planar epiphany",
+		"require": "g.elementalplane>0",
+		"need": "g.elementalplane>=2",
+		"needtext": "Visit the elemental plane again to investigate further.",
+		"desc": "Repeated forays into other planes have given you an avenue to investigate about the structure of the cosmos.",
+		"flavor": "Does it make sense to speak of them being arranged in any specific way? Are the planes perhaps mobile?",
+		"max": 1,
+		"length": 20,
+		"cost": { "tomes": 1 },
+		"run": {
+			"mana": 2,
+			"element": 2,
+			"research": 50,
+			"firerune": 0.05,
+			"waterrune": 0.05,
+			"earthrune": 0.05,
+			"airrune": 0.05
+		},
+		"result": { "runestones": 5 },
+		"mod": {
+			"planeslore.max": 3,
+			"planeslore.rate": "20%",
+			"magiphysics.mod.element.rate": 0.02
+		},
+		"group": "knowledge"
+	},
+	{
+		"id": "unpackcache",
+		"name": "unpack the cellar cache",
+		"require": "g.pestcontrol>0",
+		"need": "craftinglearn1",
+		"needtext": "You must have learned the basics of equipment crafting.",
+		"desc": "You know enough about basic equipment crafting to sort out these materials.",
+		"max": 1,
+		"length": 10,
+		"result": {
+			"iron": 30,
+			"leather": 30,
+			"cotton": 30
+		}
+	},
+	{
+		"id": "apprentice_movein",
+		"name": "Move In",
+		"require": "apprentice",
+		"tags": "t_floodgate",
+		"desc": "Your master shows you a small cubby where you will sleep and study, and leaves you to arrange your few meagre belongings.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "The possibilities are truly endless. There are so many things you could put in your new home...!"
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "apprentice_lessons",
+		"name": "First Lessons",
+		"require": "apprentice",
+		"tags": "t_floodgate",
+		"desc": "As an apprentice, you're expected to do chores and run errands in return for a small stipend. And, your master grudgingly admits, for instruction.",
+		"flavor": "\"When I can spare the time.\"",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "\"We begin with the very rudiments of magelore. Take dictation...\""
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "job_crafting",
+		"name": "Useful Tools",
+		"require": "evt_helper",
+		"tags": "t_floodgate",
+		"desc": "You're gaining more confidence making and using a variety of tools. Your master even has a gift to celebrate your new duties.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "One day, you will create wonders."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "job_studies",
+		"name": "Broader Studies",
+		"require": "evt_helper",
+		"tags": "t_floodgate",
+		"desc": "You are beginning to grasp the true extent of your potential. What else could you learn, if you set your mind to it?",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "Probably best to start by reviewing your notes. Or should you get a proper writing desk? The possibilities are overwhelming."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "job_adventuring",
+		"name": "Further Forays",
+		"require": "evt_helper",
+		"tags": "t_floodgate",
+		"desc": "You are now trusted to venture out unsupervised, as well as to enter the library and cellar. In fact, your master has a task for you...",
+		"max": 1,
+		"length": 5,
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "job_crafting",
+		"name": "Useful Tools",
+		"require": "evt_helper",
+		"tags": "t_floodgate",
+		"desc": "You're gaining more confidence making and using a variety of tools. Your master even has a gift to celebrate your new job.",
+		"max": 1,
+		"length": 5,
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "job_studies",
+		"name": "Broader Studies",
+		"require": "evt_helper",
+		"tags": "t_floodgate",
+		"desc": "You are beginning to grasp the true extent of your potential. What else could you learn, if you set your mind to it?",
+		"max": 1,
+		"length": 5,
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "neophyte_studies",
+		"name": "Omnivorous Studies",
+		"require": "neophyte",
+		"tags": "t_floodgate",
+		"desc": "Every secret you learn only drives home how many you still don't know. Even the play of light in a window may hold wonders, if you know how to look.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "Is this what it means to be a wizard? To see even the most mundane thing, and think of the wonders that produced it? And just as important, how you might produce those wonders yourself..."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "neophyte_reflection",
+		"name": "Self-Discovery",
+		"require": "neophyte",
+		"tags": "t_floodgate",
+		"desc": "You've come a long way from scrabbling in the straw and dung for coins. In some ways, you hardly recognise yourself. Who are you becoming? Who do you want to become?",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "There are many paths open to you now. All that remains is to choose one, and walk it."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "neophyte_future",
+		"name": "Growing Ambition",
+		"require": "neophyte",
+		"tags": "t_floodgate",
+		"desc": "You cannot remain an apprentice forever. You feel an increasing need to strike out on your own and make a name for yourself. Your Master says you are not ready; what will it take?",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "At last you've wrangled a list of criteria for graduation out of your Master. Now you just need to fulfil it."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t0_future",
+		"name": "Independent Ambitions",
+		"require": "tier0",
+		"tags": "t_floodgate",
+		"desc": "You've struck out on your own at last. It's time to establish yourself in proper wizarding style. What are the essentials to call yourself a professional...?",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "A real home? A proper weapon? A broad mastery of magical basics? It's up to you to decide what's really important here."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t0_elemental",
+		"name": "Elemental Meditations",
+		"require": "tier0",
+		"tags": "t_floodgate",
+		"need": ["firelore", "waterlore", "airlore", "earthlore"],
+		"desc": "You've grasped the basics of the elemental magics. To go further it may be necessary to immerse yourself in the elements themselves, whether metaphorically or literally.",
+		"max": 1,
+		"length": 5,
+		"run": {
+			"air": 0.2,
+			"water": 0.2,
+			"earth": 0.2,
+			"fire": 0.2
+		},
+		"log": {
+			"desc": "Of course, some elements are safer to immerse yourself in than others. And what if you went beyond the four elements...?"
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t0_primal",
+		"name": "Primal Meditations",
+		"require": "t0_elemental",
+		"tags": "t_floodgate",
+		"need": ["lightlore", "shadowlore", "spiritlore", "naturelore"],
+		"desc": "The elements in their purest form are not enough. You must pursue the subtler truths of the primal magics if you wish to understand more fully.",
+		"max": 1,
+		"length": 5,
+		"run": {
+			"light": 0.2,
+			"shadow": 0.2,
+			"spirit": 0.2,
+			"nature": 0.2
+		},
+		"log": {
+			"desc": "There is light in air and fire. Nature drinks from water and rests on earth. All the world is connected, if you only know how to look."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t0_studies",
+		"name": "Independent Studies",
+		"require": "tier0",
+		"tags": "t_floodgate",
+		"desc": "Out from under your master's eye, you can probe deeper secrets still. What of alchemy? What of arcane orbs and crystal balls? Perhaps you might even write a book or three.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "Magic unfolds before you like a map, like a flower, like a complicated higher-dimensional object that you lack the mathematical understanding to truly appreciate... for now."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t0_social",
+		"name": "Meet the Neighbours",
+		"require": "tier0",
+		"tags": "t_floodgate",
+		"desc": "A wizard is no less a part of the world than anyone else. (Arguably, a wizard is more part of the world than anyone else.) You should spend some time learning who lives nearby, what you can do for them, and what they can do for you.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "It may not seem like much, but of such bonds are kingdoms forged."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t0_selfimprove",
+		"name": "Self-Improvement",
+		"require": "tier0",
+		"tags": "t_floodgate",
+		"desc": "Turn your attention to your mind and body. Can you be smarter? Stronger? Sturdier? Magic can do wonderful things, but so can daily exercise.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "This is only the beginning, you're sure. Who knows what you might become in time?"
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t0_adventuring",
+		"name": "Into the Wilds",
+		"require": "tier0",
+		"tags": "t_floodgate",
+		"desc": "You're ready for bolder journeys now. Once you've improved your equipment, anyway.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "A ruined crypt, a bandit lair... and a good backpack and a clear map."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "evil1_floodgate",
+		"name": "Contemplate Evil",
+		"require": "evil",
+		"tags": "t_floodgate",
+		"desc": "Too long you've been bound by petty morality. What might you achieve if you allowed yourself to cut loose?",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "Cruelty is an expression of power, and you intend to have more power than anyone."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t1_future",
+		"name": "Professional Ambitions",
+		"require": "tier1",
+		"tags": "t_floodgate",
+		"desc": "Many wizards are comfortable to aspire no higher than this, to be some baron's court magician or village hedge witch. Not you. You are meant for greater things.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "You must establish yourself more thoroughly, and begin to probe more sophisticated magics - enchantment, potioneering, capitalism."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t1_prismatic",
+		"name": "Deeper Contemplations",
+		"require": "tier1",
+		"need": "g.lightlore>=6||g.shadowlore>=6",
+		"needtext": "Must have either Lumenology or Umbramancy 6",
+		"tags": "t_floodgate",
+		"desc": "There is only so much you can learn through meditation, but you have not quite exhausted its potential yet.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "Light and Shadow are not the true foundations of the world, but their opposition drives many of its processes. Understanding them can only help you in your quest for greater truths."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t1_studies",
+		"name": "Professional Studies",
+		"require": "tier1",
+		"tags": "t_floodgate",
+		"desc": "The research never ends, always threatening to overwhelm you. You must grow more organised if you are to continue making progress.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "It is not enough to get more books; you must make better use of the ones you have. And, of course, get more books."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t1_housing",
+		"name": "Professional Comforts",
+		"require": "tier1",
+		"tags": "t_floodgate",
+		"desc": "As you settle into your career, you feel an increasing urge to make your mark on your home. It is yours, after all. Surely you can do what you like with it.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "You could dig out a cellar, put in a bigger bed... or just move somewhere with more space."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t1_selfimprove",
+		"name": "Self-Refinement",
+		"require": "tier1",
+		"tags": "t_floodgate",
+		"desc": "A healthy mind must live in a healthy body. It would not do to neglect yourself.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "Push yourself further. Only by finding your limits can you redefine them."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t1_adventuring",
+		"name": "Wider Wandering",
+		"require": "tier1",
+		"tags": "t_floodgate",
+		"desc": "Mundane mules and horses will not carry you everywhere you need to go. It is time to investigate more puissant steeds.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "From distant cities to distant planes you will find mysteries and opportunities. A sturdy steed and a solid pack will help you to reach them."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t2_future",
+		"name": "Ascendant Ambitions",
+		"require": "tier2",
+		"tags": "t_floodgate",
+		"desc": "You are beginning to build a reputation, but you have yet to truly show what you are made of. What will it take, to be accounted a master among wizards?",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "There are ancient secrets to excavate, and further refinements to be made to your study and amanuenses. But it is a sad truth of this world that some measure a wizard only by their capacity for violence."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t2_studies",
+		"name": "Ascendant Inquiries",
+		"require": "tier2",
+		"tags": "t_floodgate",
+		"desc": "You have scarcely scratched the surface of magic so far. It is time to probe deeper, to begin to learn the runes of old. And, of course, to acquire more books.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "Some fields of study are like harvesting sweet fruit from a thorny bush. Runelore is more like a key, and though unrewarding in itself, the lock that it turns is the universe."
+		},
+		"quest": "true",
+		"group": "advancement"
+	},
+	{
+		"id": "t2_social",
+		"name": "Ascendant Influence",
+		"require": "tier2",
+		"tags": "t_floodgate",
+		"desc": "As your power grows, you begin to attract petitioners great and small. What benefits might you receive from such clients?",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "An apprentice? An abandoned castle? A small estate of your very own? Some would argue your dignity demands no less."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t2_selfimprove",
+		"name": "Self-Protection",
+		"require": "tier2",
+		"tags": "t_floodgate",
+		"desc": "Your pursuits take you to ever more hazardous terrain, and the perils will only grow. You should look into more magical ways of protecting yourself.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "Even the stars themselves will serve in your defense. And you've found time for a few other little tricks along the way."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t2_adventuring",
+		"name": "Bolder Travels",
+		"require": "tier2",
+		"tags": "t_floodgate",
+		"desc": "There are places you have not yet dared to go. It is time to prove you have outgrown those fears. And perhaps to investigate options for more comfortable travels.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "A wizard of your caliber should not shy away from dark corners, nor travel in less than the finest style."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t3_future",
+		"name": "Masterful Ambitions",
+		"require": "tier3",
+		"tags": "t_floodgate",
+		"desc": "Most wizards will never be called a master by anyone but their own apprentices. That you have earned that title is undeniable. That you crave still more goes without saying.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "Plunge into deeper magics than most will ever understand. Delve the depths of forgotten histories. Accumulate an ocean of books. Mastery is only the beginning."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "t3_studies",
+		"name": "Masterful Meditations",
+		"require": "tier3",
+		"tags": "t_floodgate",
+		"desc": "It would be easy to grow complacent, content with the elements and the primes. But prismatic magic is only the beginning; you must go further and dive deeper.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "At last you begin to truly understand what makes a spell a spell, what makes a moment a moment, and how best to organise even more books."
+		},
+		"quest": "true",
+		"group": "advancement"
+	},
+	{
+		"id": "t3_social",
+		"name": "Master's Influence",
+		"require": "tier3",
+		"tags": "t_floodgate",
+		"desc": "There are few in this world who will not listen when a master wizard speaks. It's simply a question of what to say.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "Your claimed domain can grow further, if you wish. And there are always improvements to be made to your personal dwelling."
+		},
+		"quest": "true",
+		"group": "advancement"
+	},
+	{
+		"id": "t3_adventuring",
+		"name": "Heights and Depths",
+		"require": "tier3",
+		"tags": "t_floodgate",
+		"desc": "There are further secrets to explore, more corners of the world to chart. If you are ready for them.",
+		"max": 1,
+		"length": 5,
+		"log": {
+			"desc": "You have spires to summit and ruins to delve and ancient living history yet to unfold. Perhaps it is time to consider stranger beasts as steeds..."
+		},
+		"quest": true,
+		"group": "advancement"
+	},
+	{
+		"id": "chant",
+		"slot": "rest",
+		"group": "rest"
+	},
+	{
+		"id": "naturecamp",
+		"slot": "rest",
+		"group": "rest"
+	},
+	{
+		"id": "eatchildren",
+		"slot": "rest",
+		"group": "rest"
+	}
+]

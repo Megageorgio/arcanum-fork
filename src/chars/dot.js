@@ -1,0 +1,392 @@
+import { ParseMods } from "modules/parsing";
+import { MakeDmgFunc, ParseDmg } from "@/values/combatVars";
+import { assign } from "@/util/objecty";
+import { ParseFlags, NO_SPELLS, NO_ATTACK, NO_DODGE } from "@/chars/states";
+import {
+	ATTACK,
+	DOT_ATTACK_PROPERTIES,
+	ON_APPLY,
+	ON_CONSUME,
+	ON_CURE,
+	ON_DEATH,
+	ON_EXPIRE,
+	ON_HIT,
+	ON_MISS,
+	ON_REMOVE,
+	TYP_DOT,
+} from "@/values/consts";
+import Game from "@/game";
+import { defineAttackProperty, defineSimpleProperty, getAllPropertyDescriptors } from "@/util/util";
+import Attack from "@/chars/attack";
+import { MakeEffectFunc, ParseEffects } from "@/modules/parsing";
+import { InitRVals } from "@/values/rvals/rvalue";
+
+const SIMPLE_PROPERTIES = [
+	"sym",
+	"id",
+	"mod",
+	"potencies",
+	"secondaryPotencies",
+	"source",
+	"applier",
+	"applyinstanced",
+	"perm",
+	"summon",
+];
+
+export default class Dot {
+	toJSON() {
+		if (!this.id) {
+			console.warn("NO DOT ID: " + this);
+			return undefined;
+		}
+
+		let src = this.source && Game.getData(this.source.id); // @TODO also need to check gs for source existence within gs.
+		// template check due to possible overlap of indirect game ids (like an attack) and game ids, while allowing npc dot source checks.
+		if (!src || src.template !== this.source.template) {
+			let descs = getAllPropertyDescriptors(this);
+			let save = {};
+
+			for (let [prop, desc] of Object.entries(descs)) {
+				if (
+					// ignore "protected" properties
+					prop[0] !== "_" &&
+					// no nullish or function values
+					this[prop] != null &&
+					!(this[prop] instanceof Function) &&
+					// the property in question has to be writable,
+					// but if the property has a setter, the value has to match its protected property.
+					// if the setter does not have a protected property with the same name, it is not saved.
+					// @note gimmicky workaround. Since Vue replaces an object's properties with getters and setters,
+					// a check for the setter's name being reactiveSetter is needed to differentiate from the setters defined in file.
+					(desc.writable ||
+						(desc.set && (desc.set.name === "reactiveSetter" || this[prop] === this["_" + prop])))
+				)
+					save[prop] = this[prop];
+			}
+
+			// Source deletion, as force saving means that the source won't be found through game's getData.
+			if (save.source) delete save.source;
+			if (save.applier) save.applier = save.applier.id;
+
+			// Specific inclusion of level property due to level possibly depending on source
+			if (this.level != null) save.level = this.level;
+
+			// Various edits to the save
+			if (!save.flags) delete save.flags;
+			save.tags = save.tags.join(",") || undefined;
+
+			return save;
+		}
+		let saveObj = {
+			id: this._id,
+			kind: this.kind || this.school || undefined,
+			school: this.school || undefined,
+			name: this._name || undefined,
+			sym: this._sym || undefined,
+			tags: this.tags.join(",") || undefined,
+			checkTags: this.checkTags?.join(",") || undefined,
+			damage: this.damage || undefined,
+			healing: this.healing || undefined,
+			restore: this.restore || undefined,
+			potencies: this.potencies || undefined,
+			secondaryPotencies: this.secondaryPotencies || undefined,
+			// level:this.level || undefined,
+			effect: this.effect || undefined,
+			level: this._level || undefined,
+			mod: this._mod || undefined,
+			acc: this.acc || undefined,
+			state: this.state || undefined,
+			adj: this._adj || undefined,
+			flags: this._flags !== 0 ? this._flags : undefined,
+			duration: this.duration,
+			/** @todo source should never be string. maybe on load? */
+			source: this.source ? (typeof this.source === "string" ? this.source : this.source.id) : undefined,
+			applier: this.applier ? (typeof this.applier === "string" ? this.applier : this.applier.id) : undefined,
+			noLogs: this.noLogs || undefined,
+			dotcondition: this.dotcondition || undefined,
+			conditiontext: this.conditiontext || undefined,
+			conditional: this.conditional || undefined,
+			applyinstanced: this.applyinstanced || undefined,
+			showinstanced: this.showinstanced || undefined,
+			summon: this.summon || undefined,
+		};
+		for (let property of DOT_ATTACK_PROPERTIES) {
+			saveObj[property] = this[property] || undefined;
+		}
+		return saveObj;
+	}
+
+	get name() {
+		return (this.sym || "") + (this._name || this._id);
+	} //(this._id.substring(0, 4) !== "dot_" ? this._id : this._id.substring(4));}
+	set name(v) {
+		if (v && this.sym) {
+			this._name = v.split(this.sym).join("").trim();
+		} else this._name = v;
+	}
+
+	/*get effect(){return this._effect;}
+	set effect(v){this._effect = v;}*/
+
+	/**
+	 * @property {string} verb - verb for dots that define state, e.g. sleeping.
+	 */
+	get adj() {
+		return this._adj || this._name || this._id;
+	}
+	set adj(v) {
+		this._adj = v;
+	}
+
+	/**
+	 * @property {RValue} damage
+	 */
+	get damage() {
+		return this._damage;
+	}
+	set damage(v) {
+		this._damage = ParseDmg(v);
+	}
+
+	/**
+	 * @property {RValue} healing
+	 */
+	get healing() {
+		return this._healing;
+	}
+	set healing(v) {
+		this._healing = ParseDmg(v);
+	}
+
+	/**
+	 * @property {RValue} restore
+	 */
+	get restore() {
+		return this._restore;
+	}
+	set restore(v) {
+		this._restore = ParseDmg(v);
+	}
+
+	/**
+	 * @property {number} flags
+	 */
+	get flags() {
+		return this._flags;
+	}
+	set flags(v) {
+		this._flags = 0;
+
+		if (typeof v !== "number") this._flags = ParseFlags(v);
+		else this._flags = v;
+	}
+	/**
+	 * @property {boolean} applyinstanced - whether the dot should become independent of damage bonuses after application.
+	 */
+
+	/**
+	 * @property {number} level - level (strength) of dot.
+	 */
+	get level() {
+		return this._level || (this.source ? this.source.level || 0 : 0);
+	}
+	set level(v) {
+		this._level = v;
+	}
+
+	/**
+	 * @property {object} cure - what does the dot cure?
+	 */
+	get cure() {
+		return this._cure;
+	}
+	set cure(v) {
+		if (!v) return;
+		this._cure = v;
+		if (!v.count) this._cure.count = 999;
+	}
+
+	/**
+	 * @property {boolean} perm - dot is permanent.
+	 */
+
+	get tags() {
+		return this._tags;
+	}
+	set tags(v) {
+		if (!v) return;
+		if (typeof v === "string") this._tags = v.split(",").map(t => t.trim());
+		else if (Array.isArray(v)) this._tags = v;
+		else console.warn("Unknown tags in setter", v);
+	}
+
+	get checkTags() {
+		return this._checkTags;
+	}
+	set checkTags(v) {
+		if (!v) return;
+		if (typeof v === "string") this._checkTags = v.split(",").map(t => t.trim());
+		else if (Array.isArray(v)) this._checkTags = v;
+		else console.warn("Unknown checkTags in setter", v);
+	}
+
+	get type() {
+		return TYP_DOT;
+	}
+
+	/**
+	 * @property {object} summon what does the dot summon?
+	 */
+
+	valueOf() {
+		return this.perm || this.duration > 0 ? 1 : 0;
+	}
+
+	canCast() {
+		return (this._flags & NO_SPELLS) === 0;
+	}
+	canAttack() {
+		return (this._flags & NO_ATTACK) === 0;
+	}
+	canDodge() {
+		return (this._flags & NO_DODGE) === 0;
+	}
+	hasTag(t) {
+		return this.tags && this.tags.includes(t);
+	}
+
+	constructor(vars, source, name) {
+		for (let property of SIMPLE_PROPERTIES) {
+			defineSimpleProperty(this, property);
+		}
+
+		if (vars) assign(this, vars);
+
+		this.source = this.source || source || null;
+		this.applier = this.applier || this.source || null;
+		this.name = name || this._name || (source ? source.name : null);
+
+		if (!this.id) console.warn("BAD DOT ID: " + this.name);
+		if (!this.duration) {
+			this.duration = 0;
+			this.perm = true;
+		}
+
+		/**
+		 * @property {boolean} stack - ability of dot to stack.
+		 */
+		if (this.mod) {
+			this.mod = ParseMods(this.mod, this.id, this);
+			InitRVals(this.mod, 1, true);
+			//SetModCounts( this.mod, this );
+		}
+		if (!this.flags) this.flags = 0;
+		for (let property of DOT_ATTACK_PROPERTIES) {
+			defineAttackProperty(this, property, Attack);
+			const innerprop = "_" + property;
+			if (this[innerprop]) {
+				this[property] = this[innerprop];
+				if (!this[innerprop].name) this[innerprop].name = this.name;
+			}
+		}
+
+		/**
+		 * @private {number} acc - integer accumulator
+		 */
+		this.acc = this.acc || 0;
+		if (this.conditional?.onSuccess) {
+			this.reviveProperties(this.conditional.onSuccess);
+		}
+		if (this.conditional?.onFailure) {
+			this.reviveProperties(this.conditional.onFailure);
+		}
+		this.tags ??= [];
+		this.potencies ??= [];
+		this.noLogs ??= true;
+		this.unreflectable ??= true;
+	}
+
+	/**
+	 * Extend duration to the given number of seconds.
+	 * @param {number} duration
+	 */
+	extend(duration) {
+		if (duration === 0 || this.perm) {
+			this.perm = true;
+			this.duration = 0;
+		} else if (duration > this.duration) {
+			this.duration = duration;
+		}
+	}
+
+	reviveAttack(attack) {
+		{
+			if (Array.isArray(attack)) {
+				let a = [];
+				for (let i = attack.length - 1; i >= 0; i--) {
+					attack.push(attack[i] instanceof Attack ? attack[i] : new Attack(attack[i]));
+				}
+
+				this.attack = a;
+			} else attack = attack instanceof Attack ? attack : new Attack(attack);
+		}
+		return attack;
+	}
+	revive(gs) {
+		// @note uses GameState (player's context) and not the owner's state, which could be a npc's state.
+		if (this.applier && typeof this.applier === "string") {
+			this.applier = gs.getMonster(this.applier);
+		}
+		if (this.source && typeof this.source === "string") this.source = gs.getData(this.source);
+
+		if (this.dotcondition) {
+			this.dotcondition = MakeDmgFunc(this.dotcondition);
+		}
+		this.reviveProperties(this);
+
+		if (this.conditional?.onSuccess) {
+			this.reviveProperties(this.conditional.onSuccess);
+		}
+		if (this.conditional?.onFailure) {
+			this.reviveProperties(this.conditional.onFailure);
+		}
+	}
+	reviveProperties(subprop) {
+		subprop.name = this._name || (this.source ? this.source.name : null);
+		if (subprop.effect) {
+			subprop.effect = ParseEffects(subprop.effect, MakeEffectFunc);
+		}
+		if (subprop.summon) {
+			if (subprop.summon.summoncondition)
+				subprop.summon.summoncondition = MakeDmgFunc(subprop.summon.summoncondition);
+		}
+		if (subprop.noLogs == null) subprop.noLogs = true;
+		if (subprop.unreflectable == null) subprop.unreflectable = true;
+		if (subprop.damage) subprop.damage = ParseDmg(subprop.damage);
+		if (subprop.healing) subprop.healing = ParseDmg(subprop.healing);
+		if (subprop.restore) subprop.restore = ParseDmg(subprop.restore);
+		for (let property of DOT_ATTACK_PROPERTIES) {
+			if (subprop[property]) {
+				subprop[property] = this.reviveAttack(subprop[property]);
+			}
+		}
+	}
+	/**
+	 * Ticks dt and returns the amount the dot has actually ticked,
+	 * (allowing for seconds-only updates.)
+	 * @param {number} dt
+	 * @returns {number} - amount of tick time to count.
+	 */
+	tick(dt) {
+		this.acc += dt;
+		if (this.acc >= 1) {
+			this.acc--;
+			if (!this.perm) this.duration--;
+
+			return 1;
+		}
+
+		return 0;
+	}
+}

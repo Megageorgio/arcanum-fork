@@ -1,0 +1,376 @@
+{
+	"module": "mounts",
+	"data": {
+		"upgrades": [
+			{
+				"id": "mule",
+				"name": "Mule",
+				"desc": "A mount that doesn't require much training.",
+				"require": "g.player.level>=4||g.animals>=2",
+				"slot": "mount",
+				"tags": "steed",
+				"buy": {
+					"gold": 100
+				},
+				"mod": {
+					"dist": 15,
+					"gold.max": 25
+				},
+				"group": "mount"
+			},
+			{
+				"id": "gelding",
+				"name": "Demure Gelding",
+				"desc": "A calm and sturdy horse, for moderate journeys.",
+				"slot": "mount",
+				"tags": "steed",
+				"require": "g.animals>=3",
+				"buy": {
+					"gold": 150
+				},
+				"mod": {
+					"dist": 15,
+					"stress.max": 1
+				},
+				"group": "mount"
+			},
+			{
+				"id": "destrier",
+				"name": "Destrier",
+				"desc": "A fierce warhorse, ready to kick and bite your enemies.",
+				"extdesc": "Unlocks a martial technique that doesn't take actions to have your destrier attack.",
+				"slot": "mount",
+				"tags": "steed",
+				"require": "g.animals>=3",
+				"buy": {
+					"gold": 200
+				},
+				"mod": {
+					"dist": 15
+				},
+				"group": "mount"
+			},
+			{
+				"id": "flyingcarpet",
+				"name": "Flying Carpet",
+				"desc": "A carpet enchanted to fly.",
+				"require": "t1_adventuring",
+				"need": ["g.weaving>=4", "g.airlore>=8"],
+				"needtext": ["Weaving 4", "Aeromancy 8"],
+				"flavor": "A whole new world.",
+				"slot": "mount",
+				"buy": {
+					"gems": 20,
+					"research": 300,
+					"airgem": 5,
+					"gold": 300,
+					"arcana": 1
+				},
+				"mod": {
+					"dist": 105,
+					"gems.max": 20
+				},
+				"group": "mount"
+			},
+			{
+				"id": "pegasusmount",
+				"name": "Pegasus",
+				"desc": "A winged horse.",
+				"require": "t1_adventuring",
+				"need": ["stables", "g.lightlore>=4", "g.magicbeasts>=2"],
+				"needtext": ["Stables", "Lumenology 4", "Magic Beasts 2"],
+				"slot": "mount",
+				"tags": "steed",
+				"buy": {
+					"gold": 2000,
+					"gems": 5
+				},
+				"mod": {
+					"dist": 55,
+					"stress.rate": -0.1
+				},
+				"group": "mount"
+			},
+			{
+				"id": "giantfrog",
+				"name": "Giant Frog",
+				"desc": "An enormous and belligerent frog.",
+				"extdesc": "Unlocks a martial technique that doesn't take actions to assail your enemies with frog power.",
+				"require": "t1_adventuring",
+				"need": ["stables", "g.magicbeasts>=3"],
+				"needtext": ["Stables", "Magic Beasts 3"],
+				"slot": "mount",
+				"tags": "steed",
+				"buy": {
+					"gold": 1500,
+					"herbs": 100
+				},
+				"mod": {
+					"dist": 55
+				},
+				"group": "mount"
+			},
+			{
+				"id": "gryffonmount",
+				"name": "Gryffon",
+				"desc": "As fleet as it is fearsome.",
+				"require": "g.magicbeasts>=7&&g.t3_adventuring>0",
+				"need": "stables",
+				"slot": "mount",
+				"tags": "steed",
+				"buy": {
+					"gold": 2000,
+					"gems": 5
+				},
+				"mod": {
+					"dist": 200,
+					"encounter.rate": "5%"
+				},
+				"group": "mount"
+			},
+			{
+				"id": "wyvernmount",
+				"name": "Wyvern",
+				"desc": "One of the venomous breeds, but well trained.",
+				"extdesc": "Unlocks a martial technique that doesn't take actions to have your wyvern bite with venomous fangs.",
+				"flavor": "Or at least you hope it's well trained.",
+				"require": "g.magicbeasts>=7&&g.t3_adventuring>0",
+				"need": "stables",
+				"slot": "mount",
+				"tags": "steed",
+				"buy": {
+					"gold": 2000,
+					"gems": 5
+				},
+				"mod": {
+					"dist": 200
+				},
+				"group": "mount"
+			},
+			{
+				"id": "walkingpavilion",
+				"name": "Walking Pavilion",
+				"desc": "Practically a second home, small but luxuriously appointed.",
+				"flavor": "For travel in style.",
+				"require": "g.crafting>=25&&g.enchanting>=8&&g.tier6>0",
+				"slot": "mount",
+				"buy": {
+					"gold": 5000,
+					"managem": 20,
+					"runestones": 5,
+					"research": 15000,
+					"codices": 50
+				},
+				"mod": {
+					"dist": 450,
+					"space.max": 10
+				},
+				"group": "mount"
+			},
+			{
+				"id": "rovingcloud",
+				"name": "Roving Cloud",
+				"desc": "Travel safe and swaddled in a cloud soft as wool.",
+				"flavor": "But much, much faster than a sheep.",
+				"require": "g.crafting>=25&&g.airlore>=15&&g.tier6>0",
+				"slot": "mount",
+				"buy": {
+					"gold": 5000,
+					"airgem": 20,
+					"airrune": 5,
+					"research": 15000,
+					"codices": 20
+				},
+				"mod": {
+					"dist": 450,
+					"t_locale.run.stamina": "-30%",
+					"t_dungeon.run.stamina": "-30%"
+				},
+				"group": "mount"
+			},
+			{
+				"id": "chimeramount",
+				"name": "Chimera",
+				"desc": "The most fearsome of beasts, assembled from the worst of every other.",
+				"extdesc": "Unlocks a martial technique that doesn't take actions to unleash your chimera's manifold fury.",
+				"require": "g.magicbeasts>=10&&g.tier6>0",
+				"need": "stables",
+				"tags": "steed",
+				"slot": "mount",
+				"buy": {
+					"gold": 10000,
+					"gems": 100,
+					"research": 5000
+				},
+				"mod": {
+					"dist": 400
+				},
+				"group": "mount"
+			},
+			{
+				"id": "fly",
+				"name": "Fly",
+				"desc": "Fly on the winds.",
+				"require": "g.airlore>=16&&g.tier7>0",
+				"slot": "mount",
+				"buy": {
+					"arcana": 20,
+					"research": 10000,
+					"airgem": 20
+				},
+				"mod": {
+					"speed": 2,
+					"dist": 250
+				},
+				"group": "mount"
+			}
+		],
+		"tags": [
+			{
+				"id": "t_steed_attack",
+				"name": "Steed attack"
+			}
+		],
+		"spells": [
+			{
+				"id": "destrierkick",
+				"name": "Destrier's Fury",
+				"desc": "Let your destrier lash out against your foes.",
+				"level": 1,
+				"school": "martial",
+				"tags": "t_steed_attack",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.destrier.owned&&g.weaponlore>0",
+				"need": "destrier",
+				"buy": {},
+				"cost": {},
+				"cd": 30,
+				"freeaction": true,
+				"attack": {
+					"damage": "2~3",
+					"kind": "blunt",
+					"potencies": []
+				}
+			},
+			{
+				"id": "frogleap",
+				"name": "Frog's Ferocity",
+				"desc": "Confront your foes with the terrible might of Frog.",
+				"level": 1,
+				"school": "martial",
+				"tags": "t_steed_attack",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.giantfrog.owned",
+				"need": "giantfrog",
+				"buy": {},
+				"cost": {},
+				"cd": 30,
+				"freeaction": true,
+				"attack": {
+					"damage": "10~13",
+					"kind": "blunt",
+					"potencies": []
+				}
+			},
+			{
+				"id": "wyvernbite",
+				"name": "Wyvern's Wrath",
+				"desc": "Have your wyvern deliver a savage, poisonous bite.",
+				"level": 1,
+				"school": "martial",
+				"tags": "t_steed_attack",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": "g.wyvernmount.owned",
+				"need": "wyvernmount",
+				"buy": {},
+				"cost": {},
+				"cd": 30,
+				"freeaction": true,
+				"attack": {
+					"damage": "25~35",
+					"kind": "blunt",
+					"potencies": [],
+					"dot": {
+						"id": "wyvern_venom",
+						"name": "wyvern venom",
+						"tags": "t_venom",
+						"level": 1,
+						"kind": "nature",
+						"duration": 10,
+						"damage": "2~4"
+					}
+				}
+			},
+			{
+				"id": "chimeramaul",
+				"name": "Chimera Unfettered",
+				"desc": "Every part of your chimera is dangerous. Have it demonstrate those dangers.",
+				"level": 1,
+				"school": "martial",
+				"tags": "t_steed_attack",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["multiple"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": "g.chimeramount.owned",
+				"need": "chimeramount",
+				"buy": {},
+				"cost": {},
+				"cd": 30,
+				"freeaction": true,
+				"attack": {
+					"potencies": [],
+					"hits": [
+						{
+							"damage": "20~30",
+							"kind": "pierce"
+						},
+						{
+							"damage": "20~30",
+							"kind": "pierce"
+						},
+						{
+							"maxTargets": 999,
+							"damage": "30~40",
+							"kind": "slash"
+						},
+						{
+							"damage": "25~35",
+							"kind": "pierce",
+							"dot": {
+								"id": "chimera_venom",
+								"name": "Chimera's Venom",
+								"tags": "t_venom",
+								"level": 1,
+								"kind": "nature",
+								"duration": 10,
+								"damage": "2~4"
+							}
+						},
+						{
+							"damage": "100~200",
+							"kind": "blunt"
+						}
+					]
+				}
+			}
+		]
+	}
+}

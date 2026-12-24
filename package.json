@@ -1,0 +1,40 @@
+{
+	"name": "wizrobe",
+	"version": "0.12.13.1",
+	"description": "theory of magic",
+	"main": "index.js",
+	"type": "module",
+	"scripts": {
+		"keySort": "node scripts/keySort.js ./data && prettier data/**/* --write",
+		"dev": "vite",
+		"silent": "cross-env SILENT=true vite",
+		"build": "vite build",
+		"preview": "vite preview",
+		"build-no-cloud": "tsc & vite build --outDir dist",
+		"ci-dev": "tsc & vite build",
+		"pretty-css": "prettier css/**/* --write",
+		"pretty-data": "prettier data/**/* --write",
+		"pretty-src": "prettier src/**/* --write"
+	},
+	"author": "",
+	"devDependencies": {
+		"@vitejs/plugin-vue": "5.0.5",
+		"@vue/compiler-sfc": "3.4.30",
+		"cross-env": "7.0.3",
+		"glob": "13.0.6",
+		"globals": "15.6.0",
+		"prettier": "3.4.2",
+		"typescript": "4.5.5",
+		"vite": "5.4.20",
+		"vite-plugin-html": "3.2.2",
+		"vite-plugin-static-copy": "1.0.6",
+		"vue-loader": "16.8.3"
+	},
+	"dependencies": {
+		"eventemitter3": "3.1.2",
+		"vue": "3.4.30"
+	},
+	"overrides": {
+		"axios": "1.11.0"
+	}
+}

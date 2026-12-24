@@ -1,0 +1,954 @@
+{
+	"module": "sieges",
+	"data": {
+		"upgrades": [
+			{
+				"id": "domain_warp",
+				"name": "Domain: Warp Space",
+				"desc": "Twist the space around your domain so invaders must march miles to cross yards.",
+				"group": "domain",
+				"require": "g.t_domain>0&&g.tier6>0",
+				"max": 1,
+				"cost": {
+					"gold": 2000,
+					"research": 15000,
+					"runestones": 10
+				},
+				"mod": {
+					"t_travel_zone.length": "200%"
+				}
+			},
+			{
+				"id": "trench",
+				"name": "Trench",
+				"desc": "The simplest way to keep people out: dig a big hole in front of them.",
+				"require": "g.t_domain>0",
+				"max": 3,
+				"group": "domain",
+				"cost": {
+					"gold": 500
+				},
+				"mod": {
+					"zone_approach.conditions.t_invader_walking.rates.travel": "-10%"
+				}
+			}
+		],
+		"tasks": [
+			{
+				"id": "rainfire",
+				"name": "Rain Arcane Fire",
+				"desc": "Hurl spells against incoming invaders personally.",
+				"flavor": "It's beneath you, but undeniably effective.",
+				"require": "g.t_domain>0",
+				"group": "domain",
+				"run": {
+					"mana": 1
+				},
+				"runmod": {
+					"z_outside.conditions.first.attrition.health.min": 4,
+					"z_outside.conditions.first.attrition.health.max": 6
+				},
+				"perpetual": true
+			},
+			{
+				"id": "domain_farm",
+				"name": "Domain: Farms",
+				"desc": "Bring nearby farmers under your influence in return for your protection.",
+				"flavor": "Or 'protection'. Either way.",
+				"tags": "t_domain",
+				"group": "domain",
+				"require": "g.t2_social>0",
+				"warn": true,
+				"warnMsg": "If you do not protect your domain, its production will suffer.",
+				"max": 1,
+				"length": 30,
+				"cost": {
+					"gold": 50
+				},
+				"run": {
+					"stamina": 1,
+					"gold": 15
+				},
+				"mod": {
+					"domain_danger": 1,
+					"domain_happiness.mod.gold.rate": 0.01
+				}
+			},
+			{
+				"id": "domain_village",
+				"name": "Domain: Village",
+				"desc": "Encourage the farmers to gather and make a village near your home.",
+				"flavor": "Or 'encourage'. Either way.",
+				"tags": "t_domain",
+				"group": "domain",
+				"require": "g.t3_social>0&&g.domain_farm>0",
+				"warn": true,
+				"warnMsg": "Expanding your domain may bring new and more fearsome enemies.",
+				"max": 1,
+				"length": 40,
+				"cost": {
+					"gold": 600,
+					"domain_happiness": 50
+				},
+				"run": {
+					"stamina": 1.1,
+					"gold": 10
+				},
+				"mod": {
+					"domain_danger": 1,
+					"domain_happiness.max": 100,
+					"domain_happiness.mod.gold.rate": 0.01
+				}
+			},
+			{
+				"id": "domain_guild_scribe",
+				"name": "Domain: Scribes' Hall",
+				"desc": "Sponsor a scribes' hall to make copies of arcane texts for your library. May draw cunning thieves.",
+				"flavor": "Or 'sponsor'... wait, that doesn't make sense.",
+				"tags": "t_domain,t_domain_guild",
+				"group": "domain",
+				"require": "g.tier4>0&&g.domain_village>0",
+				"need": "g.t_domain_guild<2",
+				"needtext": "You can only support two guilds in your domain",
+				"warn": true,
+				"warnMsg": "Expanding your domain may bring new and more fearsome enemies.",
+				"max": 1,
+				"length": 60,
+				"cost": {
+					"gold": 500,
+					"codices": 20,
+					"tomes": 5,
+					"domain_happiness": 50
+				},
+				"run": {
+					"stamina": 1.3,
+					"gold": 10,
+					"scrolls": 3
+				},
+				"mod": {
+					"domain_danger": 1,
+					"domain_education.mod.scrolls.rate": 0.01,
+					"domain_education.mod.codices.rate": 0.001,
+					"domain_education.mod.tomes.rate": 0.0001
+				}
+			},
+			{
+				"id": "domain_guild_artisan",
+				"name": "Domain: Artisans' Quarter",
+				"desc": "Gather workers of metal, cloth, and leather under your aegis. May draw angry beasts.",
+				"flavor": "Or 'gather' - wait, what?",
+				"tags": "t_domain,t_domain_guild",
+				"group": "domain",
+				"require": "g.tier4>0&&g.domain_village>0",
+				"need": "g.t_domain_guild<2",
+				"needtext": "You can only support two guilds in your domain",
+				"warn": true,
+				"warnMsg": "Expanding your domain may bring new and more fearsome enemies.",
+				"max": 1,
+				"length": 60,
+				"cost": {
+					"gold": 500,
+					"iron": 20,
+					"leather": 20,
+					"cotton": 20,
+					"domain_happiness": 50
+				},
+				"run": {
+					"stamina": 1.3,
+					"gold": 20,
+					"iron": 0.5,
+					"leather": 0.5,
+					"cotton": 0.5
+				},
+				"mod": {
+					"domain_danger": 1,
+					"domain_industry.mod.iron.rate": 0.01,
+					"domain_industry.mod.leather.rate": 0.01,
+					"domain_industry.mod.cotton.rate": 0.01,
+					"domain_industry.mod.quicksteel.rate": 0.0005,
+					"domain_industry.mod.serpentskin.rate": 0.0005,
+					"domain_industry.mod.spidersilk.rate": 0.0005
+				}
+			},
+			{
+				"id": "domain_guild_alchemist",
+				"name": "Domain: Alchemists' Workshops",
+				"desc": "Train a cadre of alchemists to provide you with useful materials and the townsfolk with invaluable services. May draw curious fey.",
+				"flavor": "What would ominously saying 'train' even imply here?",
+				"tags": "t_domain,t_domain_guild",
+				"group": "domain",
+				"require": "g.tier4>0&&g.domain_village>0",
+				"need": "g.t_domain_guild<2",
+				"needtext": "You can only support two guilds in your domain",
+				"warn": true,
+				"warnMsg": "Expanding your domain may bring new and more fearsome enemies.",
+				"max": 1,
+				"length": 60,
+				"cost": {
+					"gold": 500,
+					"research": 500,
+					"potionessence": 1,
+					"domain_happiness": 50
+				},
+				"run": {
+					"stamina": 1.3,
+					"gold": 10,
+					"airgem": 0.2,
+					"earthgem": 0.2,
+					"firegem": 0.2,
+					"watergem": 0.2
+				},
+				"mod": {
+					"domain_danger": 1,
+					"domain_mysticism.mod.prismaticgems.rate": 0.0001
+				}
+			},
+			{
+				"id": "domain_city",
+				"name": "Domain: City",
+				"desc": "Under your protection, a thriving city has arisen.",
+				"flavor": "Or 'protection'. No, wait, used that one already. 'Thriving'? 'Under'? Hmm...",
+				"tags": "t_domain",
+				"group": "domain",
+				"require": "g.tier5>0&&g.t_domain_guild>=2",
+				"warn": true,
+				"warnMsg": "Expanding your domain may bring new and more fearsome enemies.",
+				"max": 1,
+				"length": 120,
+				"cost": {
+					"gold": 2000,
+					"domain_happiness": 100
+				},
+				"run": {
+					"stamina": 1.5,
+					"gold": 10
+				},
+				"mod": {
+					"domain_danger": 1,
+					"domain_happiness.max": 100,
+					"domain_happiness.mod.gold.rate": 0.03,
+					"domain_happiness.mod.gems.rate": 0.0003
+				},
+				"lock": "t_domain_guild"
+			},
+			{
+				"id": "domain_wall",
+				"name": "Domain: Stone Wall",
+				"desc": "Raise mighty walls around the heart of your domain to keep intruders out.",
+				"group": "domain",
+				"require": "g.t_domain>0&&g.t3_social>0",
+				"max": 1,
+				"length": 60,
+				"cost": {
+					"gold": 200,
+					"research": 500,
+					"earthgem": 5
+				},
+				"run": {
+					"stamina": 0.5,
+					"research": 10,
+					"earth": 0.5
+				},
+				"mod": {
+					"zone_wall": 1
+				}
+			},
+			{
+				"id": "domain_storm",
+				"name": "Domain: Raise Storm",
+				"desc": "Summon a terrible storm to hinder and bedevil any intruders.",
+				"group": "domain",
+				"require": "g.t_domain>0&&g.tier4>0",
+				"max": 1,
+				"length": 80,
+				"cost": {
+					"gold": 500,
+					"research": 1000,
+					"airgem": 10
+				},
+				"run": {
+					"stamina": 0.7,
+					"research": 15,
+					"air": 1
+				},
+				"mod": {
+					"zone_approach.conditions.t_invader.rates.travel": "-20%",
+					"zone_approach.conditions.t_invader_flying.rates.travel": "-20%",
+					"zone_approach.conditions.t_invader.attrition.morale.min": 0.1,
+					"zone_approach.conditions.t_invader.attrition.morale.max": 0.1
+				}
+			},
+			{
+				"id": "domain_fire_trenches",
+				"name": "Domain: Fire Trenches",
+				"desc": "Digging holes is all well and good, but what if the holes were also on fire?",
+				"group": "domain",
+				"require": "g.t_domain>0&&g.tier4>0",
+				"max": 1,
+				"length": 80,
+				"cost": {
+					"gold": 500,
+					"research": 1000,
+					"firegem": 10
+				},
+				"run": {
+					"stamina": 0.7,
+					"research": 15,
+					"fire": 1
+				},
+				"mod": {
+					"trench.mod.zone_approach.conditions.t_invader.attrition.health.min": 0.25,
+					"trench.mod.zone_approach.conditions.t_invader.attrition.health.max": 0.25
+				}
+			},
+			{
+				"id": "domain_moat",
+				"name": "Domain: Bottomless Moat",
+				"desc": "Surround your walls with water deeper than even you can hope to fathom.",
+				"group": "domain",
+				"require": "g.tier5>0&&g.domain_wall>0",
+				"max": 1,
+				"length": 80,
+				"cost": {
+					"gold": 1000,
+					"research": 1500,
+					"watergem": 10,
+					"waterrune": 1
+				},
+				"run": {
+					"stamina": 0.8,
+					"research": 15,
+					"water": 1
+				},
+				"mod": {
+					"zone_wall.length": 10
+				}
+			}
+		],
+		"furniture": [
+			{
+				"id": "furn_guardpost",
+				"name": "Guard Post",
+				"desc": "Hire and provision some guards to protect your domain.",
+				"tags": "t_infrastructure,t_domain_defense",
+				"require": "g.t_domain>0",
+				"max": 1,
+				"cost": {
+					"gold": 500
+				},
+				"mod": {
+					"space": 0,
+					"zone_guardpost": 1
+				},
+				"convert": {
+					"input": {
+						"gold": 0.5
+					},
+					"output": {
+						"mod": {
+							"zone_guardpost.length": 10
+						}
+					}
+				}
+			},
+			{
+				"id": "archertower",
+				"name": "Archers' Tower",
+				"desc": "Post archers atop your walls to rain arrows on invaders.",
+				"tags": "t_infrastructure,t_domain_defense",
+				"require": "g.domain_wall>0",
+				"max": 1,
+				"cost": {
+					"gold": 1000
+				},
+				"mod": {
+					"zone_battlements": 1,
+					"space": 0
+				},
+				"convert": {
+					"input": {
+						"gold": 0.5
+					},
+					"output": {
+						"mod": {
+							"zone_battlements.length": 5,
+							"z_wall.conditions.first.attrition.health.min": 3,
+							"z_wall.conditions.first.attrition.health.max": 5
+						}
+					}
+				}
+			},
+			{
+				"id": "wizardmercs",
+				"name": "Wizardly Mercenaries",
+				"desc": "Pay exorbitant rates to have lesser wizards take care of your invader problems for you.",
+				"tags": "t_infrastructure,t_domain_defense",
+				"flavor": "No refunds.",
+				"require": "g.t_domain>0&&g.tier5>0",
+				"max": 1,
+				"cost": {
+					"gold": 5000,
+					"gems": 20
+				},
+				"sell": {
+					"research": 1
+				},
+				"mod": {
+					"space": 0
+				},
+				"convert": {
+					"input": { "gold": 5 },
+					"output": {
+						"mod": {
+							"t_zone.conditions.t_invader.attrition.health.min": 4,
+							"t_zone.conditions.t_invader.attrition.health.max": 6
+						}
+					}
+				}
+			}
+		],
+		"resources": [
+			{
+				"id": "domain_happiness",
+				"name": "Domain Happiness",
+				"desc": "The general wellbeing of your domain.",
+				"group": "domain",
+				"require": "g.t_domain>0",
+				"max": 100,
+				"rate": 1,
+				"mod": {
+					"domain_danger": 0.01
+				}
+			},
+			{
+				"id": "domain_education",
+				"name": "Domain Education",
+				"desc": "The level of literacy and knowledge in your domain.",
+				"group": "domain",
+				"tags": "t_domain_specialty",
+				"require": "g.domain_guild_scribe>0",
+				"max": 100,
+				"rate": 1,
+				"mod": {
+					"domain_danger": 0.01
+				}
+			},
+			{
+				"id": "domain_industry",
+				"name": "Domain Industry",
+				"desc": "The economic activity of your domain.",
+				"group": "domain",
+				"tags": "t_domain_specialty",
+				"require": "g.domain_guild_artisan>0",
+				"max": 100,
+				"rate": 1,
+				"mod": {
+					"domain_danger": 0.01
+				}
+			},
+			{
+				"id": "domain_mysticism",
+				"name": "Domain Mysticism",
+				"desc": "The magical power and potential of your domain.",
+				"group": "domain",
+				"tags": "t_domain_specialty",
+				"require": "g.domain_guild_alchemist>0",
+				"max": 100,
+				"rate": 1,
+				"mod": {
+					"domain_danger": 0.01
+				}
+			},
+			{
+				"id": "domain_danger",
+				"name": "Domain Danger",
+				"locked": false,
+				"hide": true,
+				"stat": true,
+				"unit": true
+			}
+		],
+		"zones": [
+			{
+				"id": "zone_approach",
+				"name": "Approach",
+				"desc": "A stretch of relatively open country invaders must cross to reach your domain.",
+				"position": 20,
+				"require": "g.t_domain>0",
+				"obstacle": "travel",
+				"length": 15,
+				"conditions": {
+					"t_invader.attrition.morale.min": 0.9,
+					"t_invader.attrition.morale.max": 1.1
+				}
+			},
+			{
+				"id": "zone_guardpost",
+				"name": "Guard Post",
+				"desc": "Any guardians you may have conjured, hired, or befriended will fight here to hold off invaders.",
+				"position": 15,
+				"require": "furn_guardpost",
+				"obstacle": "battle",
+				"length": 0,
+				"conditions": {
+					"t_invader.attrition.morale.min": 0.9,
+					"t_invader.attrition.morale.max": 1.1
+				}
+			},
+			{
+				"id": "zone_wall",
+				"name": "Crossing the Walls",
+				"desc": "Sturdy walls bar access to your domain.",
+				"position": 10,
+				"require": "g.domain_wall>0",
+				"obstacle": "travel",
+				"length": 5,
+				"conditions": {
+					"t_invader_walking.rates.travel": "-40%",
+					"t_invader_climbing.rates.travel": "-20%",
+					"t_invader.attrition.morale.min": 0.9,
+					"t_invader.attrition.morale.max": 1.1
+				}
+			},
+			{
+				"id": "zone_battlements",
+				"name": "Battlements",
+				"desc": "Final defenses atop your domain's walls.",
+				"position": 5,
+				"require": "archertower",
+				"obstacle": "battle",
+				"conditions": {
+					"t_invader.attrition.morale.min": 0.9,
+					"t_invader.attrition.morale.max": 1.1
+				}
+			}
+		],
+		"zonegroups": [
+			{
+				"id": "z_wall",
+				"name": "Walls",
+				"zones": ["zone_wall", "zone_battlements"],
+				"position": 10
+			},
+			{
+				"id": "z_outside",
+				"name": "Outside Territory",
+				"zones": ["zone_guardpost", "zone_approach"],
+				"position": 20
+			}
+		],
+		"invaders": [
+			{
+				"id": "siege_bandit",
+				"name": "Bandit",
+				"desc": "An opportunistic bandit come to raid your domain.",
+				"resilience": { "morale": 20, "health": 10 },
+				"rates": { "travel": "0.9~1.1", "battle": "0.9~1.1" },
+				"level": 1,
+				"kind": "Bandit",
+				"tags": "t_invader_walking",
+				"require": "g.domain_danger>0",
+				"onRaid": {
+					"result": { "domain_happiness": -40 }
+				}
+			},
+			{
+				"id": "siege_goatbandit",
+				"name": "Goat Bandit",
+				"desc": "A bandit who's acquired a goat to ride.",
+				"resilience": { "morale": 20, "health": 10 },
+				"rates": { "travel": "1.3~1.7", "battle": "0.9~1.1" },
+				"level": 2,
+				"kind": "Bandit",
+				"tags": "t_invader_walking",
+				"require": "g.domain_danger>0",
+				"onRaid": {
+					"result": { "domain_happiness": -40 }
+				}
+			},
+			{
+				"id": "siege_banditbrute",
+				"name": "Bandit Brute",
+				"desc": "A particularly fearsome bandit.",
+				"resilience": { "morale": 25, "health": 15 },
+				"rates": { "travel": "0.9~1.1", "battle": "1.7~2.3" },
+				"level": 3,
+				"kind": "Bandit",
+				"tags": "t_invader_walking",
+				"require": "g.domain_danger>=2",
+				"onRaid": {
+					"result": { "domain_happiness": -40 },
+					"dot": {
+						"id": "raided",
+						"name": "Terrorized Domain",
+						"siege": true,
+						"duration": 30,
+						"mod": {
+							"domain_happiness.rate": -1
+						}
+					}
+				}
+			},
+			{
+				"id": "siege_banditlord",
+				"name": "Bandit Lord",
+				"desc": "A bandit who has forged other bandits into something resembling a fighting force.",
+				"flavor": "\"But you go first, lads.\"",
+				"resilience": { "morale": 45, "health": 25 },
+				"rates": { "travel": "0.9~1", "battle": "1.7~2.3" },
+				"level": 5,
+				"kind": "Bandit",
+				"tags": "t_invader_walking",
+				"spawns": {
+					"siege_bandit": 2,
+					"siege_banditbrute": 1
+				},
+				"solo": true,
+				"require": "g.domain_danger>=4",
+				"onRaid": {
+					"result": { "domain_happiness": -40 },
+					"dot": {
+						"id": "raided",
+						"name": "Terrorized Domain",
+						"siege": true,
+						"duration": 30,
+						"mod": {
+							"domain_happiness.rate": -1
+						}
+					}
+				}
+			},
+			{
+				"id": "siege_thief",
+				"name": "Sneakthief",
+				"desc": "A scheming rogue who intends to make off with your secrets.",
+				"flavor": "Swift, and too cunning to be pinned down to a fight.",
+				"resilience": { "morale": 30, "health": 20 },
+				"rates": { "travel": "0.9~1.7", "battle": -1 },
+				"level": 5,
+				"kind": "Treasure Hunter",
+				"tags": "t_invader_climbing",
+				"require": "g.domain_education>0",
+				"onRaid": {
+					"result": {
+						"domain_happiness": -20,
+						"domain_education": -40
+					}
+				}
+			},
+			{
+				"id": "siege_thiefflying",
+				"name": "Wizardly Thief",
+				"desc": "A scheming rival who would rather copy your scribes' work than do their own.",
+				"flavor": "Probably stole the secrets of flight from a bird, too.",
+				"resilience": { "morale": 40, "health": 30 },
+				"rates": { "travel": "1.7~2.3", "battle": "0.9~1.1" },
+				"level": 7,
+				"kind": "Treasure Hunter",
+				"tags": "t_invader_flying",
+				"require": "g.domain_education>0",
+				"onRaid": {
+					"result": {
+						"domain_happiness": -20,
+						"domain_education": -50
+					}
+				}
+			},
+			{
+				"id": "siege_brutethief",
+				"name": "Musclebound Brute",
+				"desc": "In less enlightened days, you might have reached for the word 'barbarian'. Your modern eye just sees a treasure hunter with extra muscles and even fewer morals than usual.",
+				"resilience": { "morale": 50, "health": 50 },
+				"rates": { "travel": "1.2~1.4", "battle": "2~3" },
+				"level": 9,
+				"kind": "Treasure Hunter",
+				"tags": "t_invader_walking",
+				"require": "g.domain_education>0",
+				"onRaid": {
+					"result": {
+						"domain_happiness": -30,
+						"domain_education": -30
+					},
+					"dot": {
+						"id": "education_raided",
+						"name": "Scribes Disarrayed",
+						"siege": true,
+						"duration": 30,
+						"mod": {
+							"domain_education.rate": -1
+						}
+					}
+				}
+			},
+			{
+				"id": "siege_snake",
+				"name": "Huge Snake",
+				"desc": "Perhaps the serpentskin harvesting wasn't such a good idea...",
+				"resilience": { "morale": 35, "health": 50 },
+				"rates": { "travel": "1.1~1.3", "battle": "1.2~1.8" },
+				"level": 5,
+				"kind": "Beast",
+				"tags": "t_invader_walking",
+				"require": "g.domain_industry>0",
+				"onRaid": {
+					"result": {
+						"domain_happiness": -20,
+						"domain_industry": -20
+					},
+					"dot": {
+						"id": "industry_raided",
+						"name": "Artisans Poisoned",
+						"siege": true,
+						"duration": 30,
+						"mod": {
+							"domain_industry.rate": -1
+						}
+					}
+				}
+			},
+			{
+				"id": "siege_spider",
+				"name": "Massive Spider",
+				"desc": "That spider silk may not have been quite as 'free for the taking' as your artisans claimed...",
+				"resilience": { "morale": 45, "health": 35 },
+				"rates": { "travel": "1.3~1.6", "battle": "1.2~1.6" },
+				"level": 7,
+				"kind": "Beast",
+				"tags": "t_invader_climbing",
+				"require": "g.domain_industry>0",
+				"onRaid": {
+					"result": {
+						"domain_happiness": -20,
+						"domain_industry": -30
+					},
+					"dot": {
+						"id": "industry_raided",
+						"name": "Artisans Poisoned",
+						"siege": true,
+						"duration": 30,
+						"mod": {
+							"domain_industry.rate": -1
+						}
+					}
+				}
+			},
+			{
+				"id": "siege_bear",
+				"name": "Appallingly Enormous Bear",
+				"desc": "Okay, you're not sure how this one's your fault, actually.",
+				"resilience": { "morale": 50, "health": 60 },
+				"rates": { "travel": "0.9~1.1", "battle": "2~4" },
+				"level": 9,
+				"kind": "Beast",
+				"tags": "t_invader_walking",
+				"solo": true,
+				"require": "g.domain_industry>0",
+				"onRaid": {
+					"result": {
+						"domain_happiness": -40,
+						"domain_industry": -40
+					}
+				}
+			},
+			{
+				"id": "siege_sprite",
+				"name": "Sprite",
+				"desc": "A creature from the corners of the world, come to see what 'smells so good'.",
+				"flavor": "And here you thought alchemy reeked almost as badly as a tannery.",
+				"resilience": { "morale": 30, "health": 25 },
+				"rates": { "travel": "1.2~1.4", "battle": "1.2~1.4" },
+				"level": 5,
+				"kind": "Fey",
+				"tags": "t_invader_flying",
+				"require": "g.domain_mysticism>0",
+				"onRaid": {
+					"result": {
+						"domain_happiness": -20,
+						"domain_mysticism": -40
+					}
+				}
+			},
+			{
+				"id": "siege_delki",
+				"name": "Delki",
+				"desc": "This scatterbrained forest dweller has somehow mistaken your domain for pristine woodland.",
+				"resilience": { "morale": 45, "health": 35 },
+				"rates": { "travel": "1.1~1.3", "battle": "1.5~2.1" },
+				"level": 7,
+				"kind": "Fey",
+				"tags": "t_invader_walking",
+				"require": "g.domain_mysticism>0",
+				"onRaid": {
+					"result": {
+						"domain_happiness": -20,
+						"domain_mysticism": -50
+					}
+				}
+			},
+			{
+				"id": "siege_fey_lord",
+				"name": "Fey Lord",
+				"desc": "A lord come with a great retinue to demand tribute.",
+				"resilience": { "morale": 45, "health": 50 },
+				"rates": { "travel": "0.9~1.1", "battle": "1.7~2.3" },
+				"level": 9,
+				"kind": "Fey",
+				"tags": "t_invader_walking",
+				"spawns": {
+					"siege_sprite": 4,
+					"siege_delki": 2
+				},
+				"require": "g.domain_mysticism>0",
+				"onRaid": {
+					"result": {
+						"domain_happiness": -20,
+						"domain_mysticism": -20
+					},
+					"dot": {
+						"id": "mysticism_raided",
+						"name": "Paying Tribute",
+						"siege": true,
+						"duration": 30,
+						"mod": {
+							"domain_mysticism.rate": -1
+						}
+					}
+				}
+			},
+			{
+				"id": "siege_warband",
+				"name": "Warband",
+				"desc": "A disciplined gang of soldiers, moving and acting as one.",
+				"resilience": { "morale": 60, "health": 70 },
+				"rates": { "travel": "0.9~1.1", "battle": "2~4" },
+				"level": 9,
+				"kind": "Army",
+				"tags": "t_invader_walking",
+				"require": "g.domain_danger>=9",
+				"onRaid": {
+					"result": {
+						"domain_happiness": -40,
+						"t_domain_specialty": -20
+					}
+				}
+			},
+			{
+				"id": "siege_champion",
+				"name": "Champion",
+				"desc": "Bedecked in enchanted trinkets from head to toe, every one of them taken from slain enemies.",
+				"flavor": "Strong as an ox, but too dim to just do some basic enchanting.",
+				"resilience": { "morale": 50, "health": 50 },
+				"rates": { "travel": "0.9~1.1", "battle": "1.7~2.3" },
+				"level": 10,
+				"kind": "Army",
+				"tags": "t_invader_flying",
+				"require": "g.domain_danger>=9",
+				"onRaid": {
+					"result": {
+						"domain_happiness": -50,
+						"t_domain_specialty": -30
+					}
+				}
+			},
+			{
+				"id": "siege_warlord",
+				"name": "Warlord",
+				"desc": "Come to take what's yours by force of arms.",
+				"flavor": "So just the same as all the rest of them, then.",
+				"resilience": { "morale": 75, "health": 65 },
+				"rates": { "travel": "0.9~1.1", "battle": "1.7~2.3" },
+				"level": 11,
+				"kind": "Army",
+				"tags": "t_invader_walking",
+				"solo": true,
+				"spawns": {
+					"siege_champion": 1,
+					"siege_warband": 2
+				},
+				"require": "g.domain_danger>=9",
+				"onRaid": {
+					"result": {
+						"domain_happiness": -50,
+						"t_domain_specialty": -30
+					},
+					"dot": {
+						"id": "thoroughly_raided",
+						"name": "Domain Sacked",
+						"siege": true,
+						"duration": 45,
+						"mod": {
+							"domain_happiness.rate": -1,
+							"t_domain_specialty.rate": -0.5
+						}
+					}
+				}
+			}
+		],
+		"events": [
+			{
+				"id": "evt_domain_unlock",
+				"hide": true,
+				"name": "The Approach To Your Domain",
+				"desc": "If you're seeing this, please report it in the discord.",
+				"require": "g.t_domain>0",
+				"mod": {
+					"zone_approach": 1
+				}
+			}
+		],
+		"tags": [
+			{
+				"id": "t_domain",
+				"name": "Domain Upgrade"
+			},
+			{
+				"id": "t_domain_guild",
+				"name": "Guild"
+			},
+			{
+				"id": "t_domain_specialty",
+				"name": "Specialist Domain Resource"
+			},
+			{
+				"id": "t_zone",
+				"name": "Zone",
+				"hide": true
+			},
+			{
+				"id": "t_invader",
+				"name": "Invader",
+				"hide": true
+			},
+			{
+				"id": "t_invader_walking",
+				"name": "Groundbound Invader"
+			},
+			{
+				"id": "t_invader_flying",
+				"name": "Flying Invader"
+			},
+			{
+				"id": "t_invader_climbing",
+				"name": "Climbing Invader"
+			},
+			{
+				"id": "t_domain_defense",
+				"name": "Domain Defense"
+			},
+			{
+				"id": "t_infrastructure",
+				"name": "Domain Infrastructure"
+			},
+			{
+				"id": "t_travel_zone",
+				"name": "Travel Zone",
+				"hide": true
+			},
+			{
+				"id": "t_battle_zone",
+				"name": "Battle Zone",
+				"hide": true
+			}
+		]
+	}
+}

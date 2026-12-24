@@ -1,0 +1,901 @@
+{
+	"module": "spiritguide",
+	"author": "BaconBuster",
+	"data": {
+		"classes": [
+			{
+				"sortOrder": 250,
+				"id": "channeler",
+				"name": "Channeler",
+				"desc": "Agent of the dead.",
+				"actdesc": "A mage with the ability to channel spirits through their own body.",
+				"tags": ["t_advancedclass", "t_spiritclass", "t_minionclass", "t_advanced_spiritclass"],
+				"require": ["g.spiritlore>=9", "g.medium>0"],
+				"cost": {
+					"spiritgem": 15,
+					"herbs": 25
+				},
+				"mod": {
+					"spiritlore.max": 3,
+					"planeslore.max": 1,
+					"history.max": 1,
+					"barrier.max": "5%"
+				},
+				"lock": "t_advanced_spiritclass"
+			},
+			{
+				"sortOrder": 250,
+				"id": "psychopomp",
+				"name": "Psychopomp",
+				"desc": "Shepherd of the dead.",
+				"actdesc": "A spirit-speaker without peer, on whom the dead can rely on to guide them to their place of rest.",
+				"flavor": "Not all those who wander are lost. For those who are, I am their guide.",
+				"tags": ["t_expertclass", "t_spiritclass", "t_minionclass"],
+				"require": ["g.spiritlore>=16", "g.channeler>0"],
+				"cost": {
+					"spiritrune": 5
+				},
+				"mod": {
+					"spiritlore.max": 2,
+					"spiritlore2.max": 2,
+					"planeslore.max": 2,
+					"barrier.max": "15%"
+				}
+			}
+		],
+		"spells": [
+			{
+				"id": "seancebuff_warrior",
+				"name": "Channel Warrior's Soul",
+				"desc": "Become one with the soul of a fallen warrior, gaining their strength and resilience.",
+				"flavor": "His greatest regret was failing to win the war within.",
+				"tags": "t_seancebuff",
+				"school": "spirit",
+				"keywords": {
+					"target": ["self"],
+					"special": ["stance"]
+				},
+				"require": "up_warriorghost_connect",
+				"cost": {
+					"vigor": 5,
+					"spirit": 5
+				},
+				"need": "lostsouls",
+				"needtext": "A lost soul",
+				"cd": 120,
+				"result": {
+					"spiritlore2.exp": 5
+				},
+				"dot": {
+					"duration": 30,
+					"tags": "t_seancebuff_dot",
+					"mod": {
+						"spirit.rate": -2,
+						"hp.max": 75,
+						"hp.rate": 0.5,
+						"t_dungeon.run.stamina": "-25%",
+						"t_locale.run.stamina": "-25%",
+						"barrier.max": "-25%",
+						"mana.rate": "-50%",
+						"self": {
+							"tohit": 4,
+							"speed": 3,
+							"defense": 20,
+							"physdmg": 15,
+							"spelldmg": -10,
+							"dodge": -3,
+							"resist.blunt": 15,
+							"resist.slash": 15,
+							"resist.pierce": 15
+						}
+					}
+				}
+			},
+			{
+				"id": "seancebuff_warrior2",
+				"name": "Echo Warrior's Spirit",
+				"desc": "Draw upon the memories of a fallen warrior you once channeled, gaining their strength and resilience.",
+				"flavor": "No evil goes unpunished.",
+				"tags": "t_seancebuff",
+				"school": "spirit",
+				"keywords": {
+					"target": ["self"],
+					"special": ["stance"]
+				},
+				"require": "g.evt_warriorghost_complete>0",
+				"cost": {
+					"vigor": 5,
+					"spirit": 5
+				},
+				"cd": 120,
+				"result": {
+					"spiritlore2.exp": 5
+				},
+				"dot": {
+					"duration": 30,
+					"tags": "t_seancebuff_dot",
+					"mod": {
+						"spirit.rate": -2,
+						"hp.max": 75,
+						"hp.rate": 0.5,
+						"t_dungeon.run.stamina": "-25%",
+						"t_locale.run.stamina": "-25%",
+						"self": {
+							"tohit": 4,
+							"speed": 3,
+							"defense": 20,
+							"physdmg": 15,
+							"resist.blunt": 15,
+							"resist.slash": 15,
+							"resist.pierce": 15
+						}
+					}
+				}
+			},
+			{
+				"id": "seancebuff_thief",
+				"name": "Channel Thief's Soul",
+				"desc": "Become one with the soul of a fallen thief, gaining their luck and alacrity.",
+				"flavor": "His greatest regret was not knowing when to quit.",
+				"tags": "t_seancebuff",
+				"school": "spirit",
+				"keywords": {
+					"target": ["self"],
+					"special": ["stance"]
+				},
+				"require": "up_thiefghost_connect",
+				"cost": {
+					"gold": 5,
+					"spirit": 5
+				},
+				"need": "lostsouls",
+				"needtext": "A lost soul",
+				"cd": 120,
+				"result": {
+					"spiritlore2.exp": 5
+				},
+				"dot": {
+					"duration": 30,
+					"tags": "t_seancebuff_dot",
+					"mod": {
+						"spirit.rate": -2,
+						"encounter.effect.gems": 0.05,
+						"encounter.effect.gold": 3,
+						"self": {
+							"chainhit": 0.2,
+							"tohit": 7,
+							"speed": 8,
+							"defense": -5,
+							"physdmg": -12,
+							"spelldmg": -12,
+							"dodge": 20,
+							"luck": 15
+						}
+					}
+				}
+			},
+			{
+				"id": "seancebuff2_thief",
+				"name": "Echo Thief's Spirit",
+				"desc": "Draw upon the memories of a fallen thief, gaining their luck and alacrity.",
+				"flavor": "No stone left unturned.",
+				"tags": "t_seancebuff",
+				"school": "spirit",
+				"keywords": {
+					"target": ["self"],
+					"special": ["stance"]
+				},
+				"require": "g.evt_thiefghost_complete>0",
+				"cost": {
+					"gold": 5,
+					"spirit": 5
+				},
+				"cd": 120,
+				"result": {
+					"spiritlore2.exp": 5
+				},
+				"dot": {
+					"duration": 30,
+					"tags": "t_seancebuff_dot",
+					"mod": {
+						"spirit.rate": -2,
+						"encounter.effect.gems": 0.05,
+						"encounter.effect.gold": 3,
+						"self": {
+							"chainhit": 0.2,
+							"tohit": 7,
+							"speed": 8,
+							"dodge": 20,
+							"luck": 15
+						}
+					}
+				}
+			},
+			{
+				"id": "seancebuff_mage",
+				"name": "Channel Mage's Soul",
+				"desc": "Become one with the soul of a fallen mage, gaining their knowledge and magical might.",
+				"flavor": "Her greatest regret was letting her purpose consume her.",
+				"tags": "t_seancebuff",
+				"school": "spirit",
+				"keywords": {
+					"target": ["self"],
+					"special": ["stance"]
+				},
+				"require": "up_mageghost_connect",
+				"cost": {
+					"scrolls": 1,
+					"spirit": 5
+				},
+				"need": "lostsouls",
+				"needtext": "A lost soul",
+				"cd": 120,
+				"result": {
+					"spiritlore2.exp": 5
+				},
+				"dot": {
+					"duration": 30,
+					"tags": "t_seancebuff_dot",
+					"mod": {
+						"encounter.effect.scrolls": 0.1,
+						"encounter.effect.research": 4,
+						"self": {
+							"spirit.rate": -2,
+							"hp.max": "-5%",
+							"mana.rate": 0.5,
+							"element.rate": 0.5,
+							"barrier.max": 150,
+							"barrier.rate": 20,
+							"physdmg": -10,
+							"spelldmg": 15,
+							"dodge": -15,
+							"resist.mana": 10,
+							"resist.water": 5,
+							"resist.air": 5,
+							"resist.fire": 5,
+							"resist.earth": 5
+						}
+					}
+				}
+			},
+			{
+				"id": "seancebuff2_mage",
+				"name": "Echo Mage's Spirit",
+				"desc": "Draw upon the memories of a fallen mage, gaining their knowledge and magical might.",
+				"flavor": "No corners unexplored.",
+				"tags": "t_seancebuff",
+				"school": "spirit",
+				"keywords": {
+					"target": ["self"],
+					"special": ["stance"]
+				},
+				"require": "g.evt_mageghost_complete>0",
+				"cost": {
+					"scrolls": 1,
+					"spirit": 5
+				},
+				"cd": 120,
+				"result": {
+					"spiritlore2.exp": 5
+				},
+				"dot": {
+					"duration": 30,
+					"tags": "t_seancebuff_dot",
+					"mod": {
+						"encounter.effect.scrolls": 0.1,
+						"encounter.effect.research": 4,
+						"self": {
+							"spirit.rate": -2,
+							"mana.rate": 0.5,
+							"element.rate": 0.5,
+							"barrier.max": 150,
+							"barrier.rate": 20,
+							"spelldmg": 15,
+							"resist.mana": 10,
+							"resist.water": 5,
+							"resist.air": 5,
+							"resist.fire": 5,
+							"resist.earth": 5
+						}
+					}
+				}
+			}
+		],
+		"resources": [
+			{
+				"id": "warriorsoul_item",
+				"name": "Rusted Longsword",
+				"desc": "Belonged to a warrior slain in the Skittering Caverns.",
+				"extdesc": "A once fine blade, pitted with rust from the blood of spiders and its former owner.",
+				"flavor": "He would not rest. Not until his duty was complete. No matter who begged him to stop.",
+				"group": "reliquary",
+				"max": 1,
+				"mod": {
+					"reliquary.mod.spiritgem.max": 1
+				}
+			},
+			{
+				"id": "thiefsoul_item",
+				"name": "Faded Locket",
+				"desc": "Belonged to a thief who drowned searching Veldran's Wreck.",
+				"extdesc": "The picture inside has been worn away by the salty sea.",
+				"flavor": "He and his grew up with nothing. No matter how many riches he plundered, the fear of losing it all remained.",
+				"group": "reliquary",
+				"max": 1,
+				"mod": {
+					"reliquary.mod.spiritgem.max": 1
+				}
+			},
+			{
+				"id": "magesoul_item",
+				"name": "Tattered Grimoire",
+				"desc": "Belonged to a mage who perished in the Lost Menagerie.",
+				"extdesc": "Several of the pages are stuck together by what appears to be wyvern saliva.",
+				"flavor": "She needed to understand everything. Curiosity bloomed into passion, passion warped into obsession, obsession led to folly.",
+				"group": "reliquary",
+				"max": 1,
+				"mod": {
+					"reliquary.mod.spiritgem.max": 1
+				}
+			}
+		],
+		"tasks": [
+			{
+				"id": "up_warriorghost_unlock",
+				"name": "A Soul in Need",
+				"desc": "A fallen soul calls to you from a faraway cavern. If you can find them, you can learn how to set them free.",
+				"extdesc": "Perhaps there, you could find an item you could use as a medium.",
+				"group": "Spirit Communion",
+				"max": 1,
+				"require": "g.evt_warriorghost_start>0",
+				"need": ["g.warriorsoul_item>0", "summonsource"],
+				"needtext": ["Search the skittering caverns.", "Have a summonsource."],
+				"cost": {
+					"spiritgem": 10,
+					"research": 200,
+					"fire": 5,
+					"herbs": 20
+				},
+				"run": {
+					"stamina": 0.5,
+					"spirit": 1.5
+				},
+				"length": 30,
+				"result": {
+					"spiritlore2.exp": 100,
+					"lostsouls": 1
+				},
+				"mod": {
+					"lostsouls.max": 1,
+					"spiritlore2.max": 1
+				}
+			},
+			{
+				"id": "up_warriorghost_connect",
+				"name": "Connect with Warrior's Soul",
+				"desc": "This soul has years of battlefield experience. See what you can learn when that experience becomes your own.",
+				"extdesc": "Unlocks a new spell when completed.",
+				"flavor": "Just gotta let him borrow your body every now and then. Shouldn't be a problem, right?",
+				"group": "Spirit Communion",
+				"require": "up_warriorghost_unlock",
+				"max": 1,
+				"run": {
+					"spirit": 5
+				},
+				"length": 5,
+				"mod": {
+					"weaponlore.max": 1,
+					"warriorsoul_item.mod": {
+						"reliquary.mod.spirit.max": 0.5,
+						"reliquary.mod.spirit.rate": 0.01,
+						"reliquary.mod.vigor.max": 1
+					}
+				}
+			},
+			{
+				"id": "up_thiefghost_unlock",
+				"name": "Another Soul in Need",
+				"desc": "The wrecks of Veldran's fleet hold many lost souls, yet one seems much newer than the others.",
+				"extdesc": "Do some underwater exploration, and wade through the wreckage and angry spirits to find the one calling out.",
+				"group": "Spirit Communion",
+				"max": 1,
+				"require": "g.evt_thiefghost_start>0",
+				"need": ["g.thiefsoul_item>0", "summonsource"],
+				"needtext": ["Search Veldran's wreck.", "Have a summonsource."],
+				"cost": {
+					"spiritgem": 10,
+					"research": 200,
+					"fire": 5,
+					"herbs": 20
+				},
+				"run": {
+					"stamina": 0.5,
+					"spirit": 1.5
+				},
+				"length": 30,
+				"result": {
+					"spiritlore2.exp": 100,
+					"lostsouls": 1
+				},
+				"mod": {
+					"lostsouls.max": 1,
+					"spiritlore2.max": 1
+				}
+			},
+			{
+				"id": "up_thiefghost_connect",
+				"name": "Connect with Thief's Soul",
+				"desc": "He spent many years traveling bustling cities and crumbling ruins. Feel those memories as your own.",
+				"extdesc": "Unlocks a new spell when completed.",
+				"flavor": "If he sticks around, he promises not to steal too much gold. Not like he has any use for it.",
+				"group": "Spirit Communion",
+				"require": "up_thiefghost_unlock",
+				"max": 1,
+				"run": {
+					"spirit": 5
+				},
+				"length": 5,
+				"mod": {
+					"trickery.max": 1,
+					"thiefsoul_item.mod": {
+						"reliquary.mod.spirit.max": 0.5,
+						"reliquary.mod.spirit.rate": 0.01,
+						"reliquary.mod.luck": 1
+					}
+				}
+			},
+			{
+				"id": "up_mageghost_unlock",
+				"name": "One More Soul in Need",
+				"desc": "No one has been to the Lost Menagerie in centuries, or so you thought.",
+				"extdesc": "See to it that they aren't left behind.",
+				"group": "Spirit Communion",
+				"max": 1,
+				"require": "g.evt_mageghost_start>0",
+				"need": ["g.magesoul_item>0", "summonsource"],
+				"needtext": ["Search the Lost Menagerie.", "Have a summonsource."],
+				"cost": {
+					"spiritgem": 10,
+					"research": 200,
+					"fire": 5,
+					"herbs": 20
+				},
+				"run": {
+					"stamina": 0.5,
+					"spirit": 1.5
+				},
+				"length": 30,
+				"result": {
+					"spiritlore2.exp": 100,
+					"lostsouls": 1
+				},
+				"mod": {
+					"lostsouls.max": 1,
+					"spiritlore2.max": 1
+				}
+			},
+			{
+				"id": "up_mageghost_connect",
+				"name": "Connect with Mage's Soul",
+				"desc": "While not on your level, she learned quite a lot of interesting lore in her many studies. Now you can learn it from her, mind and soul.",
+				"extdesc": "Unlocks a new spell when completed.",
+				"flavor": "Maybe she'll stop pestering you about how your channeling works once she experiences it firsthand.",
+				"group": "Spirit Communion",
+				"require": "up_mageghost_unlock",
+				"max": 1,
+				"run": {
+					"spirit": 5
+				},
+				"length": 5,
+				"mod": {
+					"mysticism.max": 1,
+					"magesoul_item.mod": {
+						"reliquary.mod.spirit.max": 0.5,
+						"reliquary.mod.spirit.rate": 0.01,
+						"reliquary.mod.mana.rate": 0.05
+					}
+				}
+			}
+		],
+		"upgrades": [
+			{
+				"id": "psychopomplearn5",
+				"name": "Spirit Communion: Transcendence",
+				"desc": "",
+				"flavor": "",
+				"tags": "t_transcendence",
+				"group": "education",
+				"require": [
+					"g.spiritlore>=23",
+					"g.spiritlore.max>=25",
+					"g.spiritlorelearn4>0||g.up_spiritlearn_lockpick>0",
+					"g.psychopomp>0"
+				],
+				"cost": {
+					"tomes": 1,
+					"research": 2500
+				},
+				"result": {
+					"fame": 5
+				},
+				"mod": {
+					"spiritlore.rate": 0.7,
+					"spiritlore.mod.spirit.max": 0.5,
+					"spiritlore.mod.spirit.rate": 0.003,
+					"spiritlore.mod.spiritrune.max": 0.25,
+					"spiritlore.mod.spiritdmg": 0.7,
+					"spiritlore.mod.lostsouls.max": 1,
+					"spiritlore.mod.lostsouls.rate": 0.0025,
+					"spiritlore.mod.paidseance.effect.gold": 0.05,
+					"spiritlore.mod.allies.max": 1,
+					"spiritlore.mod.minions.t_minion_spirit.speed": 0.5
+				}
+			},
+			{
+				"id": "radiantsouls",
+				"name": "Radiant Souls",
+				"desc": "You and the souls you lead empower each other, creating an overwhelming spiritual pressure.",
+				"group": "magic",
+				"require": ["g.tier5>0", "g.channeler>0", "g.lostsouls>0"],
+				"cost": {
+					"spiritgem": 15,
+					"lostsouls": 30,
+					"research": 5000,
+					"codices": 35
+				},
+				"mod": {
+					"lostsouls.mod.spiritdmg": 0.25,
+					"minions.spirit.barrier.max": "15%",
+					"minions.spirit.recharge": 1
+				}
+			},
+			{
+				"id": "up_ghostquests_complete",
+				"name": "Soul Shepherd",
+				"desc": "You've done a lot of work helping lost souls finish what's left unfinished. This effort has not gone unnoticed.",
+				"group": "Spirit Communion",
+				"require": ["g.up_warriorghost_unlock>0", "g.up_thiefghost_unlock>0", "g.up_mageghost_unlock>0"],
+				"need": ["g.warriorghost_quest>0", "g.thiefghost_quest>0", "g.mageghost_quest>0", "g.tier6>0"],
+				"needtext": [
+					"Finish the fallen warrior's quest.",
+					"Achieve the fallen thief's mission.",
+					"Sate the fallen mage's hunger.",
+					"Reach tier 6."
+				],
+				"result": {
+					"title": "Shepherd of the Dead",
+					"fame": 5
+				},
+				"mod": {
+					"lostsouls.max": 5,
+					"lostsouls.mod.spirit.max": 0.1,
+					"guidelostsoul_locale.result.fame": 0.05
+				}
+			}
+		],
+		"quests": [
+			{
+				"id": "warriorghost_quest",
+				"name": "A Warrior's Last Wish",
+				"desc": "The warrior was compelled to fight until his last breath, just to see one of history's most violent villains brought to justice. One day, you may be able to grant him that peace.",
+				"extdesc": "More exploration and preparation may be needed to find this fiendish warlock and storm his lair.",
+				"group": "advancement",
+				"max": 1,
+				"require": "g.seancebuff_warrior.owned",
+				"need": "g.charredkeep>0",
+				"needtext": "Enter the charred keep and slay the Archlock within.",
+				"mod": {
+					"lostsouls.max": -1,
+					"warriorsoul_item.mod.reliquary.mod.stamina.rate": "1%"
+				}
+			},
+			{
+				"id": "thiefghost_quest",
+				"name": "A Thief's Last Wish",
+				"desc": "The thief's knack for finding and taking things brought him out of poverty, but by then the need for ever more riches had taken hold. Maybe he needs to see what unfathomable wealth really looks like.",
+				"extdesc": "You may need to start fencing or liquidating some of your collection.",
+				"group": "advancement",
+				"max": 1,
+				"require": "g.seancebuff_thief.owned",
+				"need": "g.splendorandriches>0",
+				"needtext": "Acquire great splendor and riches.",
+				"mod": {
+					"lostsouls.max": -1,
+					"thiefsoul_item.mod.reliquary.mod.gold.rate": 1
+				}
+			},
+			{
+				"id": "mageghost_quest",
+				"name": "A Mage's Last Wish",
+				"desc": "The mage spent her entire life trying to learn everything, and even though you now have all the time you could ever need, she remains impatient at your results. What impossible volume of knowledge could ever satisfy her?",
+				"extdesc": "A gateway to other planes might be the key to unlimited information.",
+				"group": "advancement",
+				"max": 1,
+				"require": "g.seancebuff_mage.owned",
+				"need": "g.tomes>=200",
+				"needtext": "Accumulate a vast library of at least 200 tomes.",
+				"mod": {
+					"lostsouls.max": -1,
+					"magesoul_item.mod.reliquary.mod.tomes.rate": "1%"
+				}
+			}
+		],
+		"events": [
+			{
+				"id": "evt_warriorghost_start",
+				"name": "A Feeling of Regret",
+				"desc": "While deep in meditation, you feel a lost soul's regret wash over you. The spiritual essence pulls you towards a faraway cave crawling with spiders and littered with the bones of fallen adventurers.",
+				"require": ["g.channeler>0", "g.spiritlore2>=3", "g.tier3>0"]
+			},
+			{
+				"id": "evt_warriorghost_unlock",
+				"name": "Fallen Warrior's Spirit",
+				"desc": "You bring calm and clarity to the lost soul. He explains that he was once a great warrior who felled many powerful foes, but he couldn't bring himself to let his blade rest...until one day, he had no choice. He agrees to help you in your studies, if you can help him find peace.",
+				"require": "up_warriorghost_unlock"
+			},
+			{
+				"id": "evt_warriorghost_complete",
+				"name": "Rest in Peace",
+				"desc": "You have struck a great blow against the forces of tyranny. There will always be more battles to fight, but seeing proof that others will take up arms for justice after his passing brings him relief and comfort. The warrior's soul thanks you for your help before departing this plane for good.",
+				"require": "g.warriorghost_quest>0",
+				"result": {
+					"lostsouls": -1
+				},
+				"lock": ["seancebuff_warrior"]
+			},
+			{
+				"id": "evt_thiefghost_start",
+				"name": "A Feeling of Desperation",
+				"desc": "Attuning your senses to Dhrune's spiritual landscape, you feel a lost soul call out. Its fear and panic radiate from a place under the crashing waves off the cliffs of Arazor.",
+				"require": ["g.channeler>0", "g.spiritlore2>=6", "g.tier4>0", "g.up_warriorghost_unlock>0"]
+			},
+			{
+				"id": "evt_thiefghost_unlock",
+				"name": "Fallen Thief's Spirit",
+				"desc": "Unlike the drowned souls in the wreckage, this one is much newer. He was once a thief and treasure hunter, who got himself out of sticky situations almost as well as he got himself into them. Lured in by the tales of Veldran's riches, he wasn't prepared for what he found.",
+				"require": "up_thiefghost_unlock"
+			},
+			{
+				"id": "evt_thiefghost_complete",
+				"name": "Infinite Wealth",
+				"desc": "Surrounded by more gold than he could possibly ever have spent in life, the thief reflects on how much his pursuit of riches really mattered. While you sense some regret, he seems ultimately content with his understanding, and his soul fades away to the hereafter with a smile.",
+				"require": "g.thiefghost_quest>0",
+				"result": {
+					"lostsouls": -1
+				},
+				"lock": ["seancebuff_thief"]
+			},
+			{
+				"id": "evt_mageghost_start",
+				"name": "A Feeling of Despair",
+				"desc": "Sorrow is a common feeling across the world, but not usually from somewhere so devoid of human life. Yet from deep in the wilderness, profound sadness emanates.",
+				"require": ["g.channeler>0", "g.spiritlore2.max>=9", "g.tier5>0", "g.up_thiefghost_unlock>0"]
+			},
+			{
+				"id": "evt_mageghost_unlock",
+				"name": "Fallen Mage's Spirit",
+				"desc": "The half-eaten tome you found was all that was left of a fallen mage, whose soul is now bound to you. She was caught unawares by the beasts of the Menagerie while trying to slake her never-ending thirst for knowledge. Her sorrow is not for her death, but for the things she will never learn.",
+				"require": "up_mageghost_unlock"
+			},
+			{
+				"id": "evt_mageghost_complete",
+				"name": "Turning the Page",
+				"desc": "Your otherworldly library is filled with the kinds of knowledge she had only ever dreamed of in life. Rather than departing to another realm, the mage's soul fades into the lexyrinth itself, from which you feel a strong aura of satisfaction. Perhaps this too is a kind of peace.",
+				"require": "g.mageghost_quest>0",
+				"result": {
+					"lostsouls": -1
+				},
+				"lock": ["seancebuff_mage"]
+			}
+		],
+		"locales": [
+			{
+				"id": "guidelostsoul_locale",
+				"name": "Finish Unfinished Business",
+				"desc": "Every lost soul has an unresolved story. You can help them find closure, by traveling the world and putting their regrets to rest.",
+				"tags": "site_of_learning",
+				"require": ["g.psychopomp>0"],
+				"need": "g.lostsouls>0",
+				"needtext": ["Have at least one lost soul to guide.", "Be able to clear the distance."],
+				"run": {
+					"stamina": 2.5,
+					"spirit": 2
+				},
+				"level": 28,
+				"length": 50,
+				"mod": {
+					"lostsouls.max": "100|100|10"
+				},
+				"result": {
+					"spiritrune": 15,
+					"arcana": 75
+				},
+				"boss": "e_spiritguide_setsoulfree",
+				"encs": [
+					["ghost2", "ghost2"],
+					["ghost2", "ghost2", "ghost2"],
+					["ghost1", "ghost1", "ghost1", "ghost1", "ghost1"],
+					{
+						"ids": "enc_dragonhoard",
+						"weight": 0.005
+					},
+					"foggydale",
+					"strangebones",
+					"murkywater",
+					{
+						"ids": "starrysky1",
+						"weight": 0.7
+					},
+					{
+						"ids": "sombersunset",
+						"weight": 0.3
+					},
+					"enc_battle1",
+					{
+						"ids": "enc_sandstorm",
+						"weight": 0.3
+					},
+					{
+						"ids": "enc_mirage",
+						"weight": 0.6
+					},
+					"enc_scrollpile",
+					"enc_tome",
+					"enc_flowermeadow",
+					"enc_blazingheat",
+					{
+						"ids": "enc_crashingwaves",
+						"weight": 0.8
+					},
+					"reedburgh_streets",
+					{
+						"ids": "reedburgh_lost",
+						"weight": 0.9
+					},
+					{
+						"ids": "enc_blackcat",
+						"weight": 0.5
+					},
+					"enc_smallcave",
+					{
+						"ids": "enc_madwinds",
+						"weight": 0.1
+					},
+					{
+						"ids": "e_spiritguide_nextlocation",
+						"weight": 2
+					},
+					{
+						"ids": "e_spiritguide_collectinginfo",
+						"weight": 1.6
+					},
+					{
+						"ids": "e_spiritguide_conversing",
+						"weight": 1.3
+					},
+					{
+						"ids": "e_spiritguide_communing",
+						"weight": 1.4
+					},
+					{
+						"ids": "e_spiritguide_boringtravel",
+						"weight": 1.8
+					}
+				]
+			}
+		],
+		"encounters": [
+			{
+				"id": "e_spiritguide_setsoulfree",
+				"name": "Lay to Rest",
+				"desc": "Finally, it comes to an end. Be at peace.",
+				"level": 5,
+				"effect": {
+					"weary": "2~4",
+					"spirit": -0.5
+				},
+				"result": {
+					"lostsouls": -1
+				}
+			},
+			{
+				"id": "e_spiritguide_nextlocation",
+				"name": "Deciding the next stop",
+				"desc": "Where to go next...",
+				"flavor": "The spirit has a couple ideas.",
+				"effect": {
+					"bf": "2~4",
+					"history.exp": 1
+				}
+			},
+			{
+				"id": "e_spiritguide_collectinginfo",
+				"name": "Gathering information",
+				"desc": "You'll need to do some research on the next step.",
+				"effect": {
+					"bf": "2~3",
+					"weary": "1~1.5",
+					"research": -5
+				},
+				"result": {
+					"scrolls": 5,
+					"codices": 1
+				}
+			},
+			{
+				"id": "e_spiritguide_conversing",
+				"name": "Having meaningful conversation",
+				"desc": "Some people may have known the departed in life, or perhaps seen them in records.",
+				"flavor": "Whether they have nice things to say about them isn't always certain...",
+				"effect": {
+					"weary": "2~4",
+					"rage": "1~2",
+					"charms.exp": 1,
+					"gold": "-2~0"
+				},
+				"result": {
+					"research": 15
+				}
+			},
+			{
+				"id": "e_spiritguide_communing",
+				"name": "Communing with the spirit",
+				"desc": "Another seance ritual is needed to learn more from the spirit.",
+				"effect": {
+					"spirit": -1,
+					"herbs": -0.2,
+					"spiritlore.exp": 1
+				},
+				"result": {
+					"arcana": 1
+				}
+			},
+			{
+				"id": "e_spiritguide_boringtravel",
+				"name": "Traveling",
+				"desc": "Days of travel along ordinary roads and unremarkable terrain.",
+				"effect": {
+					"weary": "2~5",
+					"stamina": -0.2,
+					"history.exp": 0.5
+				}
+			}
+		],
+		"tags": [
+			{
+				"id": "t_seancebuff",
+				"name": "Seance Buff",
+				"sharecd": true
+			},
+			{
+				"id": "t_seancebuff_dot",
+				"name": "Seance Buff"
+			}
+		],
+		"hall": {
+			"data": {
+				"upgrades": [
+					{
+						"id": "hall_spiritcandles",
+						"name": "Floating Candles",
+						"tags": ["spiritsource", "hall"],
+						"sym": "🏰",
+						"desc": "Hundreds of enchanted candles float around the hall, guiding wizards with their gentle glow.",
+						"flavor": "Sometimes they lead you down strange paths, but the path always ends where you need to be.",
+						"require": ["g.psychopomp>0", "g.tier6>0"],
+						"max": 1,
+						"cost": {
+							"prestige": 10
+						},
+						"mod": {
+							"spiritlore.mod.spirit.rate": 0.01,
+							"extracandles.max": 1,
+							"candle.mod.hp.rate": 0.02
+						},
+						"comment": "Max candles w/ this upgrade is 50, so +1 life rate at the end"
+					}
+				]
+			}
+		}
+	}
+}

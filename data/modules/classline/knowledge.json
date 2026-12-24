@@ -1,0 +1,650 @@
+{
+	"module": "knowledge",
+	"data": {
+		"classes": [
+			{
+				"id": "magician",
+				"name": "Magician",
+				"tags": "t_tier1,t_manaclass,t_knowledgeclass",
+				"desc": "Magic in its purest form.",
+				"actdesc": "Pursue the path of pure magic.",
+				"require": "g.t1unlocker>0&&g.lore>=6",
+				"cost": {
+					"research": 500,
+					"codices": 2
+				},
+				"mod": {
+					"research.max": 100,
+					"arcana.rate": 0.001,
+					"mana.max": 2,
+					"mana.rate": 0.4,
+					"mysticism.mod.mana.rate": 0.05,
+					"lore.max": 1,
+					"astronomy.max": 1,
+					"languages.max": 1
+				},
+				"sortOrder": 100
+			},
+			{
+				"id": "mage",
+				"name": "Mage",
+				"desc": "Member of an arcane order.",
+				"tags": "t_tier2,t_manaclass,t_knowledgeclass",
+				"require": "g.t2unlocker>0&&g.lore>=8",
+				"cost": {
+					"research": 1000,
+					"codices": 5
+				},
+				"mod": {
+					"research.max": 40,
+					"firelore.max": 1,
+					"mysticism.max": 2,
+					"enchanting.max": 1,
+					"lore.max": 2,
+					"mana.max": 3
+				},
+				"sortOrder": 158
+			},
+			{
+				"id": "highmage",
+				"name": "High mage",
+				"desc": "Elite of an arcane order.",
+				"tags": "t_tier3,t_manaclass,t_knowledgeclass",
+				"require": "g.t3unlocker>0&&g.lore>=10",
+				"cost": {
+					"research": 2000,
+					"tomes": 5
+				},
+				"mod": {
+					"research.max": 50,
+					"firelore.max": 1,
+					"mysticism.max": 2,
+					"alchemy.max": 1,
+					"spellcraft.max": 2,
+					"crafting.max": 1,
+					"lore.max": 2
+				},
+				"sortOrder": 205
+			},
+			{
+				"id": "wizard",
+				"name": "Wizard",
+				"desc": "Raw magic power.",
+				"tags": "t_tier4,t_manaclass,t_knowledgeclass",
+				"require": "g.t4unlocker>0&&g.lore>=15",
+				"cost": {
+					"research": 6000,
+					"tomes": 15,
+					"runestones": 5
+				},
+				"mod": {
+					"languages.max": 2,
+					"conjuration.max": 1,
+					"crafting.max": 1,
+					"lore.max": 3,
+					"spellcraft.max": 3,
+					"mana.max": 4,
+					"mana.rate": "5%",
+					"mysticism.max": 1,
+					"spelllist.max": 5
+				},
+				"flavor": "'Do not take me for some conjurer of cheap tricks.'",
+				"sortOrder": 254
+			},
+			{
+				"id": "wizard2",
+				"alias": "dhrunic wizard",
+				"name": "Dhrunic wizard",
+				"desc": "Raw magic power.",
+				"tags": "t_tier5,t_manaclass,t_knowledgeclass",
+				"require": "g.t5unlocker>0&&g.lore>=20",
+				"cost": {
+					"research": 15000,
+					"tomes": 10,
+					"runestones": 10
+				},
+				"mod": {
+					"languages.max": 2,
+					"firelore.max": 1,
+					"waterlore.max": 1,
+					"airlore.max": 1,
+					"lightlore.max": 1,
+					"crafting.max": 2,
+					"lore.max": 5,
+					"mana.max": 4,
+					"mana.rate": "10%",
+					"mysticism.max": 1,
+					"mysticism.mod.mana.rate": 0.05,
+					"spelllist.max": 5
+				},
+				"flavor": "In the end it was three Thule Wizards and The Necromancer who brought the locks to heel.",
+				"sortOrder": 300
+			},
+			{
+				"id": "wizard3",
+				"name": "Mythic wizard",
+				"desc": "Their names reappear throughout the ages, and few believe they ever existed.",
+				"tags": "t_tier6,t_manaclass,t_knowledgeclass",
+				"require": "g.t6unlocker>0&&g.lore>=25&&g.spellcraft>=6",
+				"cost": {
+					"research": 20000,
+					"tomes": 20,
+					"sindel": 3,
+					"runestones": 10
+				},
+				"mod": {
+					"spellcraft.max": 1,
+					"firelore.max": 1,
+					"enchanting.max": 1,
+					"waterlore.max": 1,
+					"earthlore.max": 1,
+					"crafting.max": 2,
+					"history.max": 1,
+					"potions.max": 1,
+					"alchemy.max": 1,
+					"mana.max": 5,
+					"mana.rate": "15%",
+					"mysticism.max": 2,
+					"spelllist.max": 5,
+					"userSpells.max": 3
+				},
+				"flavor": "After a mythic ascends, even the Archlocks curb their appetites.",
+				"sortOrder": 351
+			}
+		],
+		"skills": [
+			{
+				"id": "wizlore",
+				"name": "Wizard lore",
+				"require": "(g.t_knowledgeclass+g.tier5)>=2",
+				"school": "arcane",
+				"desc": "Many ask 'how?' Few think to ask, 'why?'",
+				"level": 15,
+				"buy": {
+					"arcana": 75
+				},
+				"run": {
+					"stamina": 1,
+					"research": 50,
+					"arcana": 0.5
+				},
+				"mod": {
+					"lore.rate": 0.1,
+					"mana.rate": "3%",
+					"research.rate": "2%",
+					"arcana.rate": "1%"
+				}
+			},
+			{
+				"id": "manalore2",
+				"name": "Arcane mastery",
+				"desc": "A mastery of pure magic.",
+				"require": "g.lore>=10&&g.t_knowledgeclass>0&&g.tier2>0",
+				"level": 15,
+				"buy": {
+					"arcana": 50
+				},
+				"run": {
+					"stamina": 1,
+					"mana": 0.5
+				},
+				"mod": {
+					"mana.max": 1,
+					"mana.rate": "1%",
+					"manadmg": 3
+				}
+			}
+		],
+		"homes": [
+			{
+				"id": "tower",
+				"name": "Tower",
+				"desc": "A stone tower in which to conduct your arcane investigations.",
+				"buy": {
+					"gold": 2500
+				},
+				"require": "g.t_knowledgeclass>0&&g.arcana>=20",
+				"tags": "airsource",
+				"mod": {
+					"space.max": 55,
+					"minions.max": 5,
+					"airlore.mod.air.max": 0.25
+				}
+			},
+			{
+				"id": "academy",
+				"name": "Academy",
+				"desc": "Austere house of learning.",
+				"buy": {
+					"gold": 1000,
+					"research": 500
+				},
+				"require": "g.research>=400&&g.t_knowledgeclass>0",
+				"mod": {
+					"space.max": 75,
+					"minions.max": 20,
+					"research.max": 50,
+					"research.rate": 0.4
+				}
+			},
+			{
+				"id": "magetower",
+				"name": "Mage tower",
+				"desc": "Nothing is more iconic to the craft than the wizard in a tower.",
+				"require": "g.tier4>0&&g.t_knowledgeclass>=2",
+				"buy": {
+					"gold": 7000,
+					"research": 5000,
+					"managem": 30,
+					"tomes": 10
+				},
+				"mod": {
+					"space.max": 420,
+					"minions.max": 10,
+					"mysticism.mod.prismatic.rate": 0.01,
+					"prismatic.rate": 0.05,
+					"history.mod.arcana.max": 0.9,
+					"arcana.rate": 0.0001
+				}
+			}
+		],
+		"tasks": [
+			{
+				"id": "headmasterpromotion",
+				"name": "Headmaster promotion",
+				"verb": "arguing",
+				"require": "g.t3_social>0&&(g.magician>0||g.t_knowledgeclass>=2)",
+				"desc": "Overcome your rival professors and win the promotion to headmaster for the sake of prestige and better lodgings.",
+				"tags": "t_construction",
+				"max": 1,
+				"length": 120,
+				"cost": {
+					"research": 500,
+					"codices": 10
+				},
+				"run": {
+					"gold": 75,
+					"research": 10,
+					"mana": 2,
+					"scrolls": 1,
+					"managem": 0.5
+				},
+				"result": {
+					"fame": 1
+				},
+				"mod": {
+					"academy.mod": {
+						"space.max": 225,
+						"lore.mod": {
+							"spelllist.max": 1
+						}
+					}
+				},
+				"group": "housing"
+			}
+		],
+		"upgrades": [
+			{
+				"id": "magelorelearn5",
+				"name": "Mage Lore: Transcendence",
+				"tags": "t_transcendence",
+				"desc": "",
+				"flavor": "",
+				"group": "education",
+				"require": "g.lore>=22&&g.lore.max>=25&&g.magelorelearn4>0&&g.wizard3>0",
+				"cost": {
+					"tomes": 1,
+					"research": 2500
+				},
+				"result": {
+					"fame": 5
+				},
+				"mod": {
+					"lore.rate": 0.7,
+					"lore.mod.research.max": "1%",
+					"lore.mod.arcana.max": 1,
+					"lore.mod.mana.max": 0.5,
+					"lore.mod.spelllist.max": 1,
+					"lore.mod.manadmg": 1
+				}
+			},
+			{
+				"id": "loreoverture",
+				"name": "Loremaster's beginning",
+				"desc": "A comprehensive catalog of Dhrune's greatest history and achievements. A target for you to surpass.",
+				"require": "g.tier4>0&&g.t_knowledgeclass>=2",
+				"max": 1,
+				"cost": {
+					"gold": 5000,
+					"research": 7500,
+					"scrolls": 100,
+					"codices": 30,
+					"managem": 60
+				},
+				"result": {
+					"fame": 5
+				},
+				"mod": {
+					"history.max": 2,
+					"research.max": "30%"
+				},
+				"group": "knowledge"
+			},
+			{
+				"id": "lorecoda",
+				"name": "Loremaster's triumph",
+				"desc": "A comprehensive work on Dhrune's history and achievements, large enough to fill a library.",
+				"require": "g.tier5>0&&g.t_knowledgeclass>=3",
+				"max": 1,
+				"cost": {
+					"gold": 15000,
+					"research": 50000,
+					"codices": 300,
+					"tomes": 150,
+					"runestones": 60
+				},
+				"result": {
+					"arcana": 150,
+					"fame": 10
+				},
+				"mod": {
+					"codices.rate": 0.02,
+					"tomes.rate": 0.01,
+					"runestones.rate": 0.005,
+					"codices.mod.research.rate": 0.03,
+					"tomes.mod.research.max": 1,
+					"research.max": "20%",
+					"potions.max": 2,
+					"lore.max": 5,
+					"lore.rate": "200%",
+					"history.max": 5,
+					"history.rate": "200%",
+					"mana.max": 15,
+					"mana.rate": 1
+				},
+				"group": "knowledge"
+			},
+			{
+				"id": "up_education_lockpick",
+				"name": "wizardly insight",
+				"tags": "t_know_lockpick",
+				"desc": "In the depths of your studies, you've plumbed truths about this world few would dare even to guess at.",
+				"extdesc": "Taking this will allow you to unlock a Supremancy education upgrade for a skill that you didn't specialize in, lowering the usual skill level requirement to 15 for the Mastery upgrade.",
+				"require": "g.t_knowledgeclass>0&&g.tier2>0",
+				"need": ["g.t_knowledgeclass>g.up_education_lockpick"],
+				"needtext": ["You can do this once per master of knowledge class you have, to a maximum of thrice"],
+				"max": 3,
+				"cost": {
+					"arcana": 10,
+					"codices": 3,
+					"research": 550
+				},
+				"result": { "res_education_lockpick": 1 }
+			},
+			{
+				"id": "up_firelearn_lockpick",
+				"name": "Pyromancy: Supremancy",
+				"tags": "t_supremancy,t_know_lockpick",
+				"desc": "",
+				"flavor": "",
+				"group": "education",
+				"require": "g.res_education_lockpick>0",
+				"need": ["g.t_fireclass==0", "g.t_elementalclass<2", "g.firelorelearn3>0"],
+				"needtext": [
+					"Must not already have a master of fire class",
+					"Must have fewer than 2 master of elements classes",
+					"Must have taken the Mastery upgrade for pyromancy"
+				],
+				"cost": { "res_education_lockpick": 1 },
+				"result": { "fame": 1 },
+				"mod": {
+					"firelore.rate": 0.6,
+					"firelore.mod.fire.max": 0.25,
+					"firelore.mod.fire.rate": 0.02,
+					"firelore.mod.firerune.max": 0.25,
+					"firelore.mod.firedmg": 0.5,
+					"firelore.mod.player.resist.fire": 1
+				},
+				"lock": "firelorelearn4"
+			},
+			{
+				"id": "up_waterlearn_lockpick",
+				"name": "Aquamancy: Supremancy",
+				"tags": "t_supremancy,t_know_lockpick",
+				"desc": "",
+				"flavor": "",
+				"group": "education",
+				"require": "g.res_education_lockpick>0",
+				"need": ["g.t_waterclass==0", "g.t_elementalclass<2", "g.waterlorelearn3>0"],
+				"needtext": [
+					"Must not already have a master of water class",
+					"Must have fewer than 2 master of elements classes",
+					"Must have taken the Mastery upgrade for aquamancy"
+				],
+				"cost": { "res_education_lockpick": 1 },
+				"result": { "fame": 1 },
+				"mod": {
+					"waterlore.rate": 0.6,
+					"waterlore.mod.water.max": 0.25,
+					"waterlore.mod.water.rate": 0.002,
+					"waterlore.mod.waterrune.max": 0.25,
+					"waterlore.mod.waterdmg": 0.5,
+					"waterlore.mod.player.resist.water": 1
+				},
+				"lock": "waterlorelearn4"
+			},
+			{
+				"id": "up_earthlearn_lockpick",
+				"name": "Geomancy: Supremancy",
+				"tags": "t_supremancy,t_know_lockpick",
+				"desc": "",
+				"flavor": "",
+				"group": "education",
+				"require": "g.res_education_lockpick>0",
+				"need": ["g.t_earthclass==0", "g.t_elementalclass<2", "g.earthlorelearn3>0"],
+				"needtext": [
+					"Must not already have a master of earth class",
+					"Must have fewer than 2 master of elements classes",
+					"Must have taken the Mastery upgrade for geomancy"
+				],
+				"cost": { "res_education_lockpick": 1 },
+				"result": { "fame": 1 },
+				"mod": {
+					"earthlore.rate": 0.6,
+					"earthlore.mod.earth.max": 0.25,
+					"earthlore.mod.earth.rate": 0.002,
+					"earthlore.mod.earthrune.max": 0.25,
+					"earthlore.mod.earthdmg": 0.5,
+					"earthlore.mod.player.resist.earth": 1
+				},
+				"lock": "earthlorelearn4"
+			},
+			{
+				"id": "up_airlearn_lockpick",
+				"name": "Aeromancy: Supremancy",
+				"tags": "t_supremancy,t_know_lockpick",
+				"desc": "",
+				"flavor": "",
+				"group": "education",
+				"require": "g.res_education_lockpick>0",
+				"need": ["g.t_airclass==0", "g.t_elementalclass<2", "g.airlorelearn3>0"],
+				"needtext": [
+					"Must not already have a master of air class",
+					"Must have fewer than 2 master of elements classes",
+					"Must have taken the Mastery upgrade for aeromancy"
+				],
+				"cost": { "res_education_lockpick": 1 },
+				"result": { "fame": 1 },
+				"mod": {
+					"airlore.rate": 0.6,
+					"airlore.mod.air.max": 0.25,
+					"airlore.mod.air.rate": 0.002,
+					"airlore.mod.airrune.max": 0.25,
+					"airlore.mod.airdmg": 0.5,
+					"airlore.mod.player.resist.air": 1
+				},
+				"lock": "airlorelearn4"
+			},
+			{
+				"id": "up_spiritlearn_lockpick",
+				"name": "Spirit Communion: Supremancy",
+				"tags": "t_supremancy,t_know_lockpick",
+				"desc": "",
+				"flavor": "",
+				"group": "education",
+				"require": "g.res_education_lockpick>0",
+				"need": ["g.t_spiritclass==0", "g.spirit_balanced==0", "g.spiritlorelearn3>0"],
+				"needtext": [
+					"Must not already have a master of spirit class",
+					"Must not have done the Spiritually Balanced morality task",
+					"Must have taken the Mastery upgrade for spirit communion"
+				],
+				"cost": { "res_education_lockpick": 1 },
+				"result": { "fame": 1 },
+				"mod": {
+					"spiritlore.rate": 0.6,
+					"spiritlore.mod.spirit.max": 0.25,
+					"spiritlore.mod.spirit.rate": 0.002,
+					"spiritlore.mod.spiritrune.max": 0.25,
+					"spiritlore.mod.spiritdmg": 0.5,
+					"spiritlore.mod.paidseance.effect.gold": 0.03,
+					"spiritlore.mod.player.resist.spirit": 1
+				},
+				"lock": "spiritlorelearn4"
+			},
+			{
+				"id": "up_naturelearn_lockpick",
+				"name": "Nature Studies: Supremancy",
+				"tags": "t_supremancy,t_know_lockpick",
+				"desc": "",
+				"flavor": "",
+				"group": "education",
+				"require": "g.res_education_lockpick>0",
+				"need": ["g.t_natureclass==0", "g.nature_balanced==0", "g.naturelorelearn3>0"],
+				"needtext": [
+					"Must not already have a master of nature class",
+					"Must not have done the Naturally Balanced morality task",
+					"Must have taken the Mastery upgrade for nature studies"
+				],
+				"cost": { "res_education_lockpick": 1 },
+				"result": { "fame": 1 },
+				"mod": {
+					"naturelore.rate": 0.6,
+					"naturelore.mod.nature.max": 0.25,
+					"naturelore.mod.nature.rate": 0.002,
+					"naturelore.mod.naturerune.max": 0.25,
+					"naturelore.mod.naturedmg": 0.5,
+					"naturelore.mod.player.resist.nature": 1
+				},
+				"lock": "naturelorelearn4"
+			},
+			{
+				"id": "up_lightlearn_lockpick",
+				"name": "Lumenology: Supremancy",
+				"tags": "t_supremancy,t_know_lockpick",
+				"desc": "",
+				"flavor": "",
+				"group": "education",
+				"require": "g.res_education_lockpick>0",
+				"need": ["g.t_lightclass==0", "g.benevolent==0", "g.lightlorelearn3>0"],
+				"needtext": [
+					"Must not already have a master of light class",
+					"Must not have done the Benevolent morality task",
+					"Must have taken the Mastery upgrade for lumenology"
+				],
+				"cost": { "res_education_lockpick": 1 },
+				"result": { "fame": 1 },
+				"mod": {
+					"lightlore.rate": 0.6,
+					"lightlore.mod.light.max": 0.25,
+					"lightlore.mod.light.rate": 0.002,
+					"lightlore.mod.lightrune.max": 0.25,
+					"lightlore.mod.lightdmg": 0.5,
+					"lightlore.mod.player.resist.light": 1
+				},
+				"lock": "lightlorelearn4"
+			},
+			{
+				"id": "up_shadowlearn_lockpick",
+				"name": "Umbramancy: Supremancy",
+				"tags": "t_supremancy,t_know_lockpick",
+				"desc": "",
+				"flavor": "",
+				"group": "education",
+				"require": "g.res_education_lockpick>0",
+				"need": ["g.t_shadowclass==0", "g.malevolent==0", "g.shadowlorelearn3>0"],
+				"needtext": [
+					"Must not already have a master of shadow class",
+					"Must not have done the Malevolent morality task",
+					"Must have taken the Mastery upgrade for umbramancy"
+				],
+				"cost": { "res_education_lockpick": 1 },
+				"result": { "fame": 1 },
+				"mod": {
+					"shadowlore.rate": 0.6,
+					"shadowlore.mod.shadow.max": 0.25,
+					"shadowlore.mod.shadow.rate": 0.002,
+					"shadowlore.mod.shadowrune.max": 0.25,
+					"shadowlore.mod.shadowdmg": 0.5,
+					"shadowlore.mod.player.resist.shadow": 1
+				},
+				"lock": "shadowlorelearn4"
+			},
+			{
+				"id": "up_divlearn_lockpick",
+				"name": "Divination: Supremancy",
+				"tags": "t_supremancy,t_know_lockpick",
+				"desc": "",
+				"flavor": "",
+				"group": "education",
+				"require": "g.res_education_lockpick>0",
+				"need": ["g.t_divinationclass==0", "g.divinationlearn3>0"],
+				"needtext": [
+					"Must not already have a master of divination class",
+					"Must have taken the Mastery upgrade for divination"
+				],
+				"cost": { "res_education_lockpick": 1 },
+				"result": { "fame": 1 },
+				"mod": {
+					"divination.rate": 0.6,
+					"divination.mod.spiritlore.rate": 0.1,
+					"divination.mod.scrying.rate": 0.1,
+					"divination.mod.spirit.rate": 0.005,
+					"divination.mod.readpalms.result.gold": 0.2,
+					"divination.mod.player.tohit": "0.1%"
+				},
+				"lock": "divinationlearn4"
+			},
+			{
+				"id": "education_lockpicks_complete",
+				"name": "Gnosis: Culmination",
+				"desc": "Your studies have borne their fruit, and now you can move on.",
+				"extdesc": "This will lock wizardly insight, unverified personal gnosis, and the unselected Supremancy upgrades once you have no further use for them.",
+				"require": "g.up_education_lockpick>=3",
+				"need": "g.res_education_lockpick==0",
+				"needtext": "Use up your unverified personal gnosis first.",
+				"lock": "t_know_lockpick",
+				"warn": true,
+				"cost": { "arcana": 1 },
+				"result": { "fame": 1 }
+			}
+		],
+		"resources": [
+			{
+				"id": "res_education_lockpick",
+				"name": "Unverified personal gnosis",
+				"tags": "t_know_lockpick",
+				"group": "knowledge",
+				"school": "arcane",
+				"max": 3
+			}
+		],
+		"tags": [
+			{
+				"id": "t_know_lockpick",
+				"name": "Gnosis",
+				"hide": true
+			}
+		]
+	}
+}

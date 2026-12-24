@@ -1,0 +1,783 @@
+{
+	"module": "summons",
+	"data": {
+		"monsters": [
+			{
+				"id": "sum_wisp",
+				"name": "Wisp",
+				"tags": "t_summon",
+				"level": 2,
+				"kind": "spirit",
+				"desc": "A ghostly wisp of summoned air.",
+				"hp": 0.1,
+				"barrier": 1,
+				"noproc": true,
+				"defense": 1,
+				"speed": -10,
+				"onSummon": [
+					{
+						"name": "ephemeral",
+						"id": "mon_selfdestruct5",
+						"targets": "self",
+						"dot": {
+							"targets": "self",
+							"duration": 10,
+							"onExpire": {
+								"name": "fade away",
+								"harmless": true,
+								"nodefense": true,
+								"targets": "self",
+								"damage": "100+a.hp"
+							}
+						}
+					},
+					{
+						"name": "Wispy Ward",
+						"id": "wisp_barrier",
+						"targets": "leader",
+						"dot": {
+							"duration": 1,
+							"effect": { "barrier": "Math.min(5,t.barrier.max*0.2)" }
+						}
+					}
+				],
+				"attack": {
+					"name": "Wispy Ward",
+					"id": "wisp_barrier",
+					"targets": "leader",
+					"dot": {
+						"duration": 1,
+						"effect": { "barrier": "Math.min(5,t.barrier.max*0.2)" }
+					}
+				}
+			},
+			{
+				"id": "sum_willowisp",
+				"name": "Will o' Wisp",
+				"tags": "t_summon",
+				"level": 8,
+				"kind": "spirit",
+				"desc": "A ghostly wisp of summoned air.",
+				"hp": 1,
+				"barrier": 25,
+				"noproc": true,
+				"dodge": 300,
+				"defense": 1,
+				"attack": {
+					"name": "flicker",
+					"kind": "spirit",
+					"damage": "11~15",
+					"dot": {
+						"duration": 10,
+						"kind": "fire",
+						"damage": "0.6~1.2"
+					}
+				},
+				"flavor": "Where they go, do not follow."
+			},
+			{
+				"id": "sum_hobgoblin",
+				"name": "Hobgoblin",
+				"tags": "t_summon",
+				"level": 10,
+				"kind": "goblinoid",
+				"desc": "",
+				"hp": 15,
+				"noproc": true,
+				"defense": 17,
+				"attack": {
+					"name": "dagger",
+					"kind": "pierce",
+					"damage": "1~5"
+				}
+			},
+			{
+				"id": "sum_lgspider",
+				"name": "Large Spider",
+				"tags": "t_summon,t_summon_beast",
+				"level": 6,
+				"kind": "beast",
+				"desc": "You can't tell if she looks hungry.",
+				"hp": 8,
+				"noproc": true,
+				"defense": 15,
+				"attack": {
+					"name": "bite",
+					"kind": "pierce",
+					"damage": "4~9",
+					"dot": {
+						"kind": "nature",
+						"id": "spider_venom",
+						"name": "Venom",
+						"tags": "t_venom",
+						"level": 1,
+						"damage": "1~2",
+						"duration": 3
+					}
+				},
+				"negate": {
+					"poison": 25,
+					"venom": 25
+				}
+			},
+			{
+				"id": "sum_unicorn",
+				"name": "Unicorn",
+				"tags": "t_summon,t_summon_beast",
+				"level": 18,
+				"kind": "magicbeast",
+				"desc": "Its horn is full of magic.",
+				"hp": 77,
+				"noproc": true,
+				"defense": 35,
+				"spells": "lightspear,lightregen1",
+				"attack": {
+					"name": "horn",
+					"kind": "pierce",
+					"damage": "7~14"
+				}
+			},
+			{
+				"id": "sum_queenbee",
+				"name": "Queen Bee",
+				"tags": "t_summon,t_summon_beast",
+				"level": 16,
+				"kind": "beast",
+				"desc": "Dbulm called them war wasps upon their discovery, thinking of their value in battle and tenacity in defense of their home. They've later been determined to be a type of bee, but the name has stuck as well as their honey.",
+				"hp": 85,
+				"noproc": true,
+				"defense": 30,
+				"spells": "mon_mk_stingybee",
+				"attack": {
+					"name": "sting",
+					"kind": "pierce",
+					"damage": "5~10",
+					"dot": {
+						"id": "bee_venom",
+						"name": "Venom",
+						"tags": "t_venom",
+						"level": 1,
+						"duration": 3,
+						"kind": "nature",
+						"damage": "1~2"
+					}
+				},
+				"negate": {
+					"poison": 80,
+					"venom": 80
+				}
+			},
+			{
+				"id": "sum_warwasp",
+				"name": "War Wasp",
+				"tags": "t_summon,t_summon_beast",
+				"level": 8,
+				"kind": "beast",
+				"desc": "Actually a type of bee, despite Dbulm's nomenclature.",
+				"hp": 20,
+				"noproc": true,
+				"defense": 15,
+				"attack": {
+					"name": "sting",
+					"kind": "pierce",
+					"damage": "5~10",
+					"dot": {
+						"id": "wasp_venom",
+						"name": "Venom",
+						"tags": "t_venom",
+						"level": 1,
+						"duration": 3,
+						"kind": "nature",
+						"damage": "1~2"
+					}
+				}
+			},
+			{
+				"id": "sum_stingybee",
+				"name": "Stingy Bee",
+				"tags": "t_summon,t_summon_beast",
+				"kind": "beast",
+				"level": 2,
+				"hp": 2,
+				"noproc": true,
+				"defense": 2,
+				"speed": -10,
+				"onSummon": {
+					"name": "ephemeral",
+					"id": "mon_selfdestruct5",
+					"targets": "self",
+					"dot": {
+						"duration": 5,
+						"onExpire": {
+							"name": "fade away",
+							"harmless": true,
+							"nodefense": true,
+							"targets": "self",
+							"damage": "100+a.hp"
+						}
+					}
+				}
+			},
+			{
+				"id": "sum_snek",
+				"name": "Arcane Serpent",
+				"tags": "t_summon,t_summon_beast",
+				"level": 12,
+				"kind": "magicbeast",
+				"desc": "Summoned by magic, now fiercely loyal to you.",
+				"flavor": "Boop as desired.",
+				"hp": 50,
+				"noproc": true,
+				"regen": 2,
+				"defense": 20,
+				"speed": 12,
+				"attack": [
+					{
+						"name": "constrict",
+						"kind": "blunt",
+						"damage": "6~14"
+					},
+					{
+						"id": "envenomate",
+						"name": "Envenomate",
+						"dot": {
+							"id": "snek_venom",
+							"name": "Venom",
+							"tags": "t_venom",
+							"level": 1,
+							"duration": 10,
+							"kind": "nature",
+							"damage": "1~3"
+						}
+					}
+				],
+				"negate": {
+					"poison": 80,
+					"venom": 80
+				}
+			},
+			{
+				"id": "sum_prism",
+				"name": "Fulminant Prism",
+				"tags": "t_summon",
+				"level": 32,
+				"kind": "construct",
+				"desc": "A floating prism of unstable magical power.",
+				"hp": 100,
+				"noproc": true,
+				"defense": 50,
+				"onSummon": {
+					"name": "ephemeral",
+					"id": "mon_selfdestruct5",
+					"targets": "self",
+					"dot": {
+						"duration": 5,
+						"onExpire": {
+							"name": "fade away",
+							"harmless": true,
+							"nodefense": true,
+							"targets": "self",
+							"damage": "100+a.hp"
+						}
+					}
+				},
+				"onDeath": {
+					"name": "radiant burst",
+					"targets": "enemies",
+					"maxTargets": 999,
+					"harmless": true,
+					"damage": 100,
+					"kind": "mana"
+				},
+				"resist": {
+					"mana": 200,
+					"spirit": 200
+				}
+			},
+			{
+				"id": "sum_hero_ancestor",
+				"name": "Heroic Ancestor",
+				"tags": "t_summon",
+				"level": 26,
+				"kind": "spirit",
+				"desc": "A great hero of yore, inspiring awe with each strike.",
+				"hp": 55,
+				"noproc": true,
+				"defense": 35,
+				"spells": "splendor,perfectstrike",
+				"resist": {
+					"physical": 50,
+					"slash": 50,
+					"blunt": 50,
+					"pierce": 50,
+					"spirit": 80
+				},
+				"attack": [
+					{
+						"name": "glorious blade",
+						"kind": "slash",
+						"damage": "36~45",
+						"dot": {
+							"id": "paralyze",
+							"kind": "paralysis",
+							"duration": 1
+						}
+					},
+					{
+						"name": "glorious hammer",
+						"kind": "blunt",
+						"damage": "36~45",
+						"dot": {
+							"id": "paralyze",
+							"kind": "paralysis",
+							"duration": 1
+						}
+					},
+					{
+						"name": "glorious spear",
+						"kind": "pierce",
+						"damage": "36~45",
+						"dot": {
+							"id": "silence",
+							"kind": "silence",
+							"duration": 1
+						}
+					}
+				]
+			},
+			{
+				"id": "sum_frostgiant",
+				"name": "Frost Giant",
+				"tags": "t_summon",
+				"level": 32,
+				"kind": "giant",
+				"desc": "",
+				"hp": 160,
+				"noproc": true,
+				"defense": 65,
+				"onSummon": {
+					"name": "stalwart",
+					"targets": "self",
+					"dot": {
+						"tags": "t_taunting",
+						"flags": "taunting"
+					}
+				},
+				"attack": {
+					"name": "punch",
+					"kind": "water",
+					"damage": "40~60"
+				},
+				"resist": {
+					"water": 75,
+					"air": 50
+				}
+			},
+			{
+				"id": "sum_phoenix",
+				"name": "Phoenix",
+				"tags": "t_summon,t_summon_beast",
+				"level": 14,
+				"desc": "It's more fire than bird.",
+				"kind": "magicbeast",
+				"hp": 47,
+				"noproc": true,
+				"defense": 40,
+				"onSummon": {
+					"name": "rebirth",
+					"targets": "self",
+					"dot": {
+						"onDeath": {
+							"name": "rebirth",
+							"targets": "leader",
+							"summon": [
+								{
+									"id": "sum_phoenixegg",
+									"count": 1,
+									"max": 3
+								}
+							]
+						}
+					}
+				},
+				"attack": {
+					"name": "flame wing",
+					"kind": "fire",
+					"damage": "11~20"
+				},
+				"resist": { "fire": 200 }
+			},
+			{
+				"id": "sum_phoenixegg",
+				"name": "Phoenix Egg",
+				"tags": "t_summon,t_summon_beast",
+				"level": 8,
+				"desc": "Guard it carefully and the hatched phoenix will be grateful.",
+				"kind": "magicbeast",
+				"hp": 10,
+				"noproc": true,
+				"defense": 30,
+				"onSummon": {
+					"name": "incubate",
+					"targets": "self",
+					"dot": {
+						"duration": 5,
+						"onExpire": {
+							"name": "hatch",
+							"hits": [
+								{
+									"name": "hatch",
+									"targets": "leader",
+									"summon": [
+										{
+											"id": "sum_phoenix",
+											"count": 1,
+											"max": 3
+										}
+									]
+								},
+								{
+									"name": "fade away",
+									"targets": "self",
+									"harmless": true,
+									"nodefense": true,
+									"damage": "100+a.hp"
+								}
+							]
+						}
+					}
+				},
+				"resist": { "fire": 200 }
+			},
+			{
+				"id": "sum_sandmite",
+				"name": "Sand Mite",
+				"tags": "t_summon,t_summon_beast",
+				"kind": "beast",
+				"level": 10,
+				"desc": "Oversized parasites of the dunes.",
+				"hp": 16,
+				"noproc": true,
+				"speed": 7,
+				"spells": "mon_dig",
+				"attack": {
+					"name": "burrow",
+					"kind": "pierce",
+					"damage": "7~14"
+				},
+				"resist": { "light": 50 }
+			},
+			{
+				"id": "sum_shadow",
+				"name": "Your own shadow",
+				"tags": "t_summon",
+				"kind": "shadow",
+				"level": 14,
+				"desc": "Your own shadow, severed to fight at your side. Take care- it remains part of you.",
+				"hp": 32,
+				"noproc": true,
+				"defense": 10,
+				"spells": "gloom,deathbolt",
+				"attack": {
+					"name": "swipe",
+					"kind": "shadow",
+					"targets": "enemies",
+					"maxTargets": 999,
+					"damage": "7~14",
+					"leech": 0.1
+				},
+				"onDeath": {
+					"name": "shadow price",
+					"targets": "leader",
+					"harmless": true,
+					"nodefense": true,
+					"damage": "5+t.hp.max*0.2"
+				},
+				"resist": {
+					"shadow": 125,
+					"physical": 50,
+					"slash": 50,
+					"pierce": 50,
+					"blunt": 50,
+					"mana": 25,
+					"light": -100
+				}
+			},
+			{
+				"id": "sum_painrune",
+				"name": "Rune of Agony",
+				"tags": "t_summon",
+				"kind": "rune",
+				"level": 20,
+				"desc": "Suffering made manifest, indiscriminately flooding its surroundings with dark power.",
+				"hp": 61,
+				"noproc": true,
+				"defense": 27,
+				"speed": -10,
+				"attack": {
+					"targets": "epicenter",
+					"maxTargets": 999,
+					"kind": "shadow",
+					"damage": "Math.min(t.hp/4, 50)"
+				},
+				"resist": {
+					"shadow": 200,
+					"physical": 80,
+					"slash": 80,
+					"pierce": 80,
+					"blunt": 80,
+					"mana": 80,
+					"air": 50,
+					"earth": 50,
+					"nature": 50,
+					"fire": 50,
+					"water": 50,
+					"spirit": 50,
+					"light": -200
+				}
+			},
+			{
+				"id": "sum_nova",
+				"name": "Nova",
+				"tags": "t_summon",
+				"level": 32,
+				"kind": "construct",
+				"desc": "A floating orb of unstable astral magic.",
+				"hp": 100,
+				"noproc": true,
+				"defense": 50,
+				"onSummon": {
+					"id": "mon_selfdestruct5",
+					"name": "ephemeral",
+					"targets": "self",
+					"dot": {
+						"duration": 5,
+						"onExpire": {
+							"name": "fade away",
+							"harmless": true,
+							"nodefense": true,
+							"targets": "self",
+							"damage": "100+a.hp"
+						}
+					}
+				},
+				"onDeath": {
+					"name": "supernova",
+					"hits": [
+						{
+							"targets": "minions",
+							"maxTargets": 999,
+							"harmless": true,
+							"healing": "20~25"
+						},
+						{
+							"targets": "enemies",
+							"maxTargets": 999,
+							"harmless": true,
+							"damage": "60~75",
+							"kind": "mana"
+						}
+					]
+				},
+				"resist": {
+					"mana": 200,
+					"light": 200,
+					"astral": 200
+				}
+			},
+			{
+				"id": "sum_black_hole",
+				"name": "Black Hole",
+				"tags": "t_summon",
+				"level": 32,
+				"kind": "construct",
+				"desc": "A floating orb of unstable void magic.",
+				"hp": 100,
+				"noproc": true,
+				"defense": 50,
+				"onSummon": {
+					"name": "ephemeral",
+					"id": "mon_selfdestruct5",
+					"targets": "self",
+					"dot": {
+						"duration": 5,
+						"onExpire": {
+							"name": "fade away",
+							"harmless": true,
+							"nodefense": true,
+							"targets": "self",
+							"damage": "100+a.hp"
+						}
+					}
+				},
+				"onDeath": {
+					"name": "event horizon",
+					"hits": [
+						{
+							"targets": "allies",
+							"maxTargets": 999,
+							"harmless": true,
+							"damage": "40~50",
+							"kind": "void"
+						},
+						{
+							"targets": "enemies",
+							"maxTargets": 999,
+							"harmless": true,
+							"damage": "100~150",
+							"kind": "void"
+						}
+					]
+				},
+				"resist": {
+					"mana": 200,
+					"shadow": 200,
+					"void": 200
+				}
+			},
+			{
+				"id": "sum_stone_barrier",
+				"desc": "Rock climbing's becoming popular these days.",
+				"name": "Stone Wall",
+				"tags": "t_summon",
+				"kind": "construct",
+				"noproc": true,
+				"level": 10,
+				"hp": 150,
+				"defense": 100,
+				"dodge": -100,
+				"speed": -200,
+				"damage": 0,
+				"onSummon": {
+					"name": "impassable",
+					"targets": "self",
+					"dot": {
+						"tags": "t_taunting",
+						"flags": "taunting"
+					}
+				},
+				"resist": { "all": 50 },
+				"loot": false
+			},
+			{
+				"id": "sum_beartrap",
+				"name": "Beartrap",
+				"tags": "t_summon",
+				"level": 10,
+				"kind": "construct",
+				"desc": "Don't tread on me.",
+				"hp": 10,
+				"noproc": true,
+				"defense": 15,
+				"onDeath": {
+					"name": "crunch",
+					"targets": "enemy",
+					"damage": "10~20",
+					"dot": {
+						"id": "mangle",
+						"damage": 5,
+						"mod": {
+							"self.speed": -5
+						},
+						"duration": 3
+					},
+					"tohit": 15,
+					"kind": "pierce"
+				},
+				"resist": { "spirit": 200 }
+			},
+			{
+				"id": "sum_mirror_image",
+				"name": "Mirror Image",
+				"tags": "t_summon",
+				"kind": "arcane",
+				"level": 1,
+				"speed": -200,
+				"hp": 1,
+				"damage": 0,
+				"barrier": 1,
+				"noproc": true,
+				"dodge": 500,
+				"loot": false
+			},
+			{
+				"id": "sum_magicblade",
+				"name": "Magic Blade",
+				"tags": "t_summon",
+				"level": 12,
+				"kind": "construct",
+				"desc": "It just floats there...",
+				"hp": 45,
+				"noproc": true,
+				"defense": 35,
+				"attack": {
+					"name": "magic sword",
+					"kind": "slash",
+					"damage": "4~10"
+				},
+				"resist": { "mana": 30 }
+			},
+			{
+				"id": "sillyrabbitcomp",
+				"tags": "t_animalcompanion,t_companion",
+				"slot": "companion",
+				"require": "g.rabbittrick>0",
+				"name": "Rabbit Companion",
+				"level": 20,
+				"kind": "beast",
+				"noproc": true,
+				"speed": 15,
+				"hp": 10,
+				"tohit": 20,
+				"defense": -1,
+				"dodge": 1400,
+				"regen": 1,
+				"onSummon": {
+					"name": "wascally",
+					"targets": "self",
+					"dot": {
+						"tags": "t_taunting",
+						"flags": "taunting"
+					}
+				},
+				"attack": [
+					{
+						"name": "vorpal bite",
+						"kind": "pierce",
+						"targets": "enemy",
+						"damage": "1+(Math.random()*Math.min(t.hp.max/10, 50))"
+					},
+					{
+						"name": "tomfoolery",
+						"kind": "chaos",
+						"targets": "enemy",
+						"damage": "1~7",
+						"dot": {
+							"mod": {
+								"self.resist.chaos": -20
+							},
+							"duration": 10
+						}
+					},
+					{
+						"name": "shenanigans",
+						"kind": "chaos",
+						"targets": "enemies",
+						"maxTargets": 999,
+						"damage": "1~7",
+						"dot": {
+							"name": "jinx",
+							"kind": "spirit",
+							"duration": 10,
+							"mod": {
+								"self.tohit": -2
+							}
+						}
+					}
+				],
+				"resist": { "chaos": 200 },
+				"flavor": "Loves childish tricks."
+			}
+		]
+	}
+}

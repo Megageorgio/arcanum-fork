@@ -1,0 +1,383 @@
+{
+	"module": "blood",
+	"data": {
+		"classes": [
+			{
+				"id": "bloodmage",
+				"name": "blood mage",
+				"tags": "t_tier3,t_bloodclass,t_manaclass",
+				"desc": "The magic in your veins.",
+				"require": "g.t3unlocker>0&&(g.battlemage>0||g.hp.max>=150)&&g.tier3==0",
+				"cost": {
+					"bloodgem": 20
+				},
+				"mod": {
+					"bloodgem.max": 10,
+					"bloodgem.mod.bloodsiphon.effect.hp": 0.02,
+					"mana.max": 2,
+					"mana.rate": 0.5,
+					"anatomy.max": 3,
+					"earthlore.max": 2,
+					"waterlore.max": 1
+				},
+				"sortOrder": 200
+			}
+		],
+		"skills": [
+			{
+				"id": "bloodlore",
+				"name": "blood magic",
+				"school": "blood",
+				"require": "g.t_bloodclass>0",
+				"level": 10,
+				"buy": {
+					"arcana": 40
+				},
+				"run": {
+					"stamina": 1,
+					"hp": 1
+				},
+				"mod": {
+					"anatomy.rate": 0.05,
+					"hp.max": "5%",
+					"hp.rate": 0.1
+				}
+			}
+		],
+		"tasks": [
+			{
+				"id": "bloodsiphon",
+				"name": "blood siphon",
+				"desc": "Leech blood from a body to restore your health.",
+				"require": "transfusions",
+				"perpetual": true,
+				"run": {
+					"bodies": 0.1
+				},
+				"effect": {
+					"hp": 5
+				},
+				"at": {
+					"900": {
+						"effect.hp": 2
+					},
+					"3600": {
+						"effect.hp": 3
+					}
+				}
+			}
+		],
+		"upgrades": [
+			{
+				"id": "bettersiphon",
+				"name": "better siphon",
+				"desc": "Allows you to extract life from corpses more efficiently.",
+				"group": "rest",
+				"require": "(g.t_bloodclass+g.evil2)>=2",
+				"max": 1,
+				"cost": {
+					"bloodgem": 50,
+					"research": 1000,
+					"bodies": 10
+				},
+				"mod": {
+					"bloodsiphon.effect.hp": 10
+				}
+			},
+			{
+				"id": "improvedvats",
+				"name": "improved vats",
+				"desc": "Make your vats more efficient.",
+				"group": "furniture",
+				"require": "(g.t_bloodclass+g.tier4)>=2&&g.vat.unlocked",
+				"max": 1,
+				"cost": {
+					"bloodgem": 20,
+					"bodies": 10,
+					"vat": 5
+				},
+				"mod": {
+					"vat.mod.bodies.rate": 0.05
+				}
+			},
+			{
+				"id": "transfusions",
+				"desc": "Learn to perform life-force transfusions.",
+				"group": "rest",
+				"require": "g.t_bloodclass>0||(g.darkadept>0&&g.evil1_floodgate>0)",
+				"max": 1,
+				"cost": {
+					"research": 100,
+					"arcana": 1,
+					"bloodgem": 20
+				}
+			},
+			{
+				"id": "manatrans",
+				"name": "energy Transfusion",
+				"desc": "Transfusions now draw magical energy from bodies.",
+				"group": "rest",
+				"require": "g.anatomy>=7&&g.lore>=8&&g.transfusions>0&&g.t_bloodclass>0",
+				"max": 1,
+				"cost": {
+					"research": 400,
+					"arcana": 1
+				},
+				"mod": {
+					"bloodsiphon.effect.prismatic": 0.5,
+					"bloodsiphon.effect.shadow": 1.5,
+					"bloodsiphon.effect.spirit": 2
+				}
+			},
+			{
+				"id": "bloodbag",
+				"name": "membranous pouch",
+				"desc": "A sack woven from living tissue helps preserve the gems.",
+				"require": "g.bloodlore>=5&&g.weaving>=5",
+				"tags": "t_craftedbag",
+				"max": 1,
+				"cost": {
+					"hp": 100,
+					"bloodgem": 5,
+					"bodies": 1
+				},
+				"mod": {
+					"bloodgem.max": 5
+				},
+				"group": "storage"
+			},
+			{
+				"id": "deepincisions",
+				"name": "deep incisions",
+				"desc": "The safest place to store your precious gems is by your heart.",
+				"group": "storage",
+				"require": "g.bloodbag>0&&g.anatomy>=15",
+				"max": 1,
+				"cost": {
+					"hp": 100,
+					"bloodgem": 15
+				},
+				"mod": {
+					"bloodbag.max": 3
+				}
+			}
+		],
+		"spells": [
+			{
+				"id": "downswinging",
+				"name": "down swinging",
+				"desc": "You won't go down without a fight.",
+				"flavor": "Am I more than you bargained for yet?",
+				"sortOrder": 210,
+				"level": 7,
+				"school": "blood",
+				"keywords": {
+					"type": ["recovery", "buff"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": "g.bloodmage>0",
+				"buy": {
+					"research": 1000,
+					"tomes": 1,
+					"bloodgem": 10
+				},
+				"cost": {
+					"mana": 10
+				},
+				"cd": 120,
+				"result": {
+					"hp": 75,
+					"bloodlore.exp": 1
+				},
+				"dot": {
+					"duration": 15,
+					"tags": "t_bloodbuff",
+					"mod": {
+						"self": {
+							"hp": {
+								"max": 150,
+								"rate": -2
+							},
+							"tohit": 10,
+							"physdmg": 30,
+							"spelldmg": 15
+						}
+					}
+				}
+			},
+			{
+				"id": "bodyisdry",
+				"name": "last stand",
+				"desc": "Before your body is dry.",
+				"flavor": "Don't lose your way.",
+				"sortOrder": 208,
+				"level": 10,
+				"school": "blood",
+				"keywords": {
+					"type": ["recovery", "buff"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": "g.t_bloodclass>=2&&g.tier5>0",
+				"buy": {
+					"research": 3000,
+					"tomes": 10,
+					"bloodgem": 30
+				},
+				"cost": {
+					"mana": 10
+				},
+				"cd": 120,
+				"result": {
+					"hp": 200,
+					"bloodlore.exp": 1
+				},
+				"dot": {
+					"duration": 15,
+					"tags": "t_bloodbuff",
+					"mod": {
+						"self": {
+							"hp": {
+								"max": 400,
+								"rate": -6
+							},
+							"tohit": 15,
+							"spelldmg": 35,
+							"physdmg": 20
+						}
+					}
+				}
+			},
+			{
+				"id": "bloodshot",
+				"desc": "A projectile made of your blood savagely mutilates the enemy.",
+				"extdesc": "Costs part of your hp, scaling with the amount of blood mastery classes you took. Deals damage based on your max hp, improved with use and blood classes taken.",
+				"flavor": "You would put it in a sausage instead, but you are not in the mood.",
+				"sortOrder": 202,
+				"level": 8,
+				"school": "blood",
+				"tags": "t_nospellcraft",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.bloodlore>=3",
+				"buy": {
+					"research": 1000,
+					"tomes": 5,
+					"bloodgem": 15
+				},
+				"cost": {
+					"hp": "a.hp/(2+0.5*g.t_bloodclass)"
+				},
+				"cd": 15,
+				"result": {
+					"bloodlore.exp": "a.hp/2"
+				},
+				"attack": {
+					"kind": "blood",
+					"damage": "15+20*Math.min(1,g.bloodshot/100)+(a.hp*(1+2*Math.min(1,g.bloodshot/100)))/(50-5*g.t_bloodclass)",
+					"potencies": ["spelldmg", "blooddmg"]
+				}
+			},
+			{
+				"id": "bloodspike",
+				"desc": "Blast all enemies with crystallized shards of magically charged blood.",
+				"sortOrder": 204,
+				"level": 5,
+				"school": "blood",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["multiple"],
+					"delivery": ["instant"]
+				},
+				"require": "g.bloodlore>=5",
+				"buy": {
+					"research": 1000,
+					"tomes": 5,
+					"bloodgem": 15
+				},
+				"cost": {
+					"hp": 30
+				},
+				"result": {
+					"bloodlore.exp": 3
+				},
+				"attack": {
+					"kind": "blood",
+					"damage": 16,
+					"targets": "enemies",
+					"maxTargets": 999,
+					"potencies": ["spelldmg", "blooddmg"]
+				},
+				"at": {
+					"100": {
+						"attack.damage": 7,
+						"cost.hp": 2
+					},
+					"500": {
+						"attack.damage": 7,
+						"cost.hp": 3
+					}
+				}
+			},
+			{
+				"id": "bloodgem_acquisition",
+				"name": "coagulant injection",
+				"desc": "Inject an enemy with a coagulant, allowing you to crystallize their blood.",
+				"extdesc": "Amount of blood gems acquired is approximately 1 per 250 maximum hp an opponent had",
+				"flavor": "A blood-curdling sight.",
+				"sortOrder": 206,
+				"level": 3,
+				"school": "blood",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["over time"],
+					"special": ["resource"]
+				},
+				"require": "g.bloodlore>=5",
+				"buy": {
+					"research": 500,
+					"codices": 10
+				},
+				"cost": {
+					"hp": 5
+				},
+				"result": {
+					"bloodlore.exp": 0.5
+				},
+				"attack": {
+					"targetspec": {
+						"notaffectedby": {
+							"condition": ["t_body_preparation"],
+							"strict": true,
+							"conditiontext": "body preparation"
+						}
+					},
+					"dot": {
+						"id": "bloodgem_acquisition_dot",
+						"tags": "t_body_preparation",
+						"kind": "blood",
+						"duration": 300,
+						"name": "coagulant poison",
+						"damage": 0.25,
+						"onDeath": {
+							"harmless": true,
+							"acquire": {
+								"bloodgem": "a.hp.max/250"
+							}
+						}
+					}
+				}
+			}
+		]
+	}
+}

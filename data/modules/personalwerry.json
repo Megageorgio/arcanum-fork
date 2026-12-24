@@ -1,0 +1,402 @@
+{
+	"module": "personalwerry",
+	"author": "barondoctor",
+	"data": {
+		"upgrades": [
+			{
+				"id": "werry_creation",
+				"name": "Breach the Veil",
+				"desc": "Open a door into nothingness and call it your own.",
+				"flavor": "Many other demiplanes already have a flag planted by adventurers or other wizards. It might be easier to make your own.",
+				"require": "gate",
+				"need": ["tier5", "planeslorelearn3"],
+				"cost": {
+					"research": 3000,
+					"gold": 3500,
+					"arcana": 40
+				},
+				"log": {
+					"name": "Personal Werry",
+					"desc": "It might be empty and desolate, but it's yours."
+				},
+				"group": "personal werry"
+			},
+			{
+				"id": "personalwerry",
+				"slot": "werry",
+				"name": "Personal Werry",
+				"tags": "t_werry",
+				"desc": "A werry created from nothing and given mass and mana.",
+				"require": "werry_habitation",
+				"buy": {
+					"runestones": 10,
+					"research": 2000,
+					"gold": 3000
+				},
+				"group": "personal plane"
+			},
+			{
+				"id": "attunewerry",
+				"name": "Attune Werry",
+				"desc": "Your personal werry can be made to resonate with up to two energies you have mastered.",
+				"extdesc": "Taking this will allow you to unlock an Attune Werry upgrade for any school of magic for which you have acquired the Mastery Upgrade.",
+				"require": "personalwerry",
+				"cost": {
+					"arcana": 10,
+					"codices": 3,
+					"research": 550
+				},
+				"result": { "res_attune_werry_vertex": 2 },
+				"group": "personal plane"
+			},
+			{
+				"id": "up_attune_werry_water",
+				"name": "Attune Werry (Water)",
+				"tags": "t_attune_werry",
+				"desc": "Attune your werry to the elemental energies of water you've mastered.",
+				"flavor": "*splish splash*",
+				"require": ["personalwerry", "res_attune_werry_vertex"],
+				"need": ["waterlorelearn3"],
+				"cost": {
+					"waterrune": 2,
+					"watergem": 30,
+					"research": 7500,
+					"res_attune_werry_vertex": 1
+				},
+				"mod": {
+					"personalwerry.mod.waterdmg": 15,
+					"personalwerry.mod.player.resist.water": "1+10%",
+					"personalwerry.mod.waterlore.mod.player.resist.water": 2
+				},
+				"group": "personal plane"
+			},
+			{
+				"id": "up_attune_werry_fire",
+				"name": "Attune Werry (Fire)",
+				"tags": "t_attune_werry",
+				"desc": "Attune your werry to the elemental energies of fire you've mastered.",
+				"flavor": "Is it hot in here?",
+				"require": ["personalwerry", "res_attune_werry_vertex"],
+				"need": ["firelorelearn3"],
+				"cost": {
+					"firerune": 2,
+					"firegem": 30,
+					"research": 7500,
+					"res_attune_werry_vertex": 1
+				},
+				"mod": {
+					"personalwerry.mod.firedmg": 15,
+					"personalwerry.mod.player.resist.fire": "1+10%",
+					"personalwerry.mod.firelore.mod.player.resist.fire": 2
+				},
+				"group": "personal plane"
+			},
+			{
+				"id": "up_attune_werry_earth",
+				"name": "Attune Werry (Earth)",
+				"tags": "t_attune_werry",
+				"desc": "Attune your werry to the elemental energies of earth you've mastered.",
+				"flavor": "This place rocks",
+				"require": ["personalwerry", "res_attune_werry_vertex"],
+				"need": ["earthlorelearn3"],
+				"cost": {
+					"earthrune": 2,
+					"earthgem": 30,
+					"research": 7500,
+					"res_attune_werry_vertex": 1
+				},
+				"mod": {
+					"personalwerry.mod.earthdmg": 15,
+					"personalwerry.mod.player.resist.earth": "1+10%",
+					"personalwerry.mod.earthlore.mod.player.resist.earth": 2
+				},
+				"group": "personal plane"
+			},
+			{
+				"id": "up_attune_werry_air",
+				"name": "Attune Werry (Air)",
+				"tags": "t_attune_werry",
+				"desc": "Attune your werry to the elemental energies of air you've mastered.",
+				"flavor": "Whoosh",
+				"require": ["personalwerry", "res_attune_werry_vertex"],
+				"need": ["airlorelearn3"],
+				"cost": {
+					"airrune": 2,
+					"airgem": 30,
+					"research": 7500,
+					"res_attune_werry_vertex": 1
+				},
+				"mod": {
+					"personalwerry.mod.airdmg": 15,
+					"personalwerry.mod.player.resist.air": "1+10%",
+					"personalwerry.mod.airlore.mod.player.resist.air": 2
+				},
+				"group": "personal plane"
+			},
+			{
+				"id": "up_attune_werry_spirit",
+				"name": "Attune Werry (Spirit)",
+				"tags": "t_attune_werry",
+				"desc": "Attune your werry to the primal energies of spirit you've mastered.",
+				"flavor": "Is this what being dead feels like?",
+				"require": ["personalwerry", "res_attune_werry_vertex"],
+				"need": ["spiritlorelearn3"],
+				"cost": {
+					"spiritrune": 2,
+					"spiritgem": 30,
+					"research": 7500,
+					"res_attune_werry_vertex": 1
+				},
+				"mod": {
+					"personalwerry.mod.spiritdmg": 15,
+					"personalwerry.mod.player.resist.spirit": "1+10%",
+					"personalwerry.mod.spiritlore.mod.player.resist.spirit": 2
+				},
+				"group": "personal plane"
+			},
+			{
+				"id": "up_attune_werry_light",
+				"name": "Attune Werry (Light)",
+				"tags": "t_attune_werry",
+				"desc": "Attune your werry to the primal energies of light you've mastered.",
+				"flavor": "Was there always an angelic choir here?",
+				"require": ["personalwerry", "res_attune_werry_vertex"],
+				"need": ["lightlorelearn3"],
+				"cost": {
+					"lightrune": 2,
+					"lightgem": 30,
+					"research": 7500,
+					"res_attune_werry_vertex": 1
+				},
+				"mod": {
+					"personalwerry.mod.lightdmg": 15,
+					"personalwerry.mod.player.resist.light": "1+10%",
+					"personalwerry.mod.lightlore.mod.player.resist.light": 2
+				},
+				"group": "personal plane"
+			},
+			{
+				"id": "up_attune_werry_shadow",
+				"name": "Attune Werry (Shadow)",
+				"tags": "t_attune_werry",
+				"desc": "Attune your werry to the primal energies of shadow you've mastered.",
+				"flavor": "The darkness doesn't bother you",
+				"require": ["personalwerry", "res_attune_werry_vertex"],
+				"need": ["shadowlorelearn3"],
+				"cost": {
+					"shadowrune": 2,
+					"shadowgem": 30,
+					"research": 7500,
+					"res_attune_werry_vertex": 1
+				},
+				"mod": {
+					"personalwerry.mod.shadowdmg": 15,
+					"personalwerry.mod.player.resist.shadow": "1+10%",
+					"personalwerry.mod.shadowlore.mod.player.resist.shadow": 2
+				},
+				"group": "personal plane"
+			},
+			{
+				"id": "up_attune_werry_nature",
+				"name": "Attune Werry (Nature)",
+				"tags": "t_attune_werry",
+				"desc": "Attune your werry to the primal energies of nature you've mastered.",
+				"flavor": "Greenest place you've ever been",
+				"require": ["personalwerry", "res_attune_werry_vertex"],
+				"need": ["naturelorelearn3"],
+				"cost": {
+					"naturerune": 2,
+					"naturegem": 30,
+					"research": 7500,
+					"res_attune_werry_vertex": 1
+				},
+				"mod": {
+					"personalwerry.mod.naturedmg": 15,
+					"personalwerry.mod.player.resist.nature": "1+10%",
+					"personalwerry.mod.naturelore.mod.player.resist.nature": 2
+				},
+				"group": "personal plane"
+			},
+			{
+				"id": "up_attune_werry_chaos",
+				"name": "Attune Werry (Chaos)",
+				"tags": "t_attune_werry",
+				"desc": "Attune your werry to the fundamental energies of chaos you've mastered.",
+				"flavor": "Never the same place twice",
+				"require": ["personalwerry", "res_attune_werry_vertex", "g.tier7>0"],
+				"need": ["chaoslorelearn3"],
+				"cost": {
+					"chaosrune": 2,
+					"chaosgem": 30,
+					"research": 7500,
+					"res_attune_werry_vertex": 1
+				},
+				"mod": {
+					"personalwerry.mod.chaosdmg": 15,
+					"personalwerry.mod.player.resist.chaos": "1+10%",
+					"personalwerry.mod.chaoslore.mod.player.resist.chaos": 2
+				},
+				"group": "personal plane"
+			},
+			{
+				"id": "attune_werry_complete",
+				"name": "Werry: Customized",
+				"desc": "Your personal plane has accepted all the energy it can sustain.",
+				"require": "g.t_attune_werry>=2",
+				"need": "g.res_attune_werry_vertex==0",
+				"needtext": "Fully attune your werry first.",
+				"lock": "t_attune_werry",
+				"cost": { "arcana": 1 },
+				"result": { "fame": 1 },
+				"group": "personal plane"
+			}
+		],
+		"tasks": [
+			{
+				"id": "werry_habitation",
+				"name": "Werry Habitation",
+				"desc": "Add air, ground, and mana into your werry, making it safe to enter.",
+				"flavor": "Be careful not to fall in!",
+				"require": "werry_creation",
+				"length": 10,
+				"max": 1,
+				"cost": {
+					"research": 1000,
+					"mana": 20,
+					"air": 16,
+					"earth": 16
+				},
+				"run": {
+					"gold": 50,
+					"stamina": 1,
+					"airrune": 0.1,
+					"earthrune": 0.1,
+					"runestones": 0.2
+				},
+				"mod": {
+					"personalwerry.mod.planeslore.mod.stamina.max": 0.2,
+					"personalwerry.mod.planeslore.mod.stamina.rate": 0.02
+				},
+				"group": "personal werry"
+			},
+			{
+				"id": "werry_grounding",
+				"name": "Werry Grounding",
+				"desc": "Add more structure, mass, and gravity to your personal werry.",
+				"flavor": "If you're going to be putting things here, it's going to need to support their weight.",
+				"require": "werry_habitation",
+				"length": 10,
+				"max": 1,
+				"cost": {
+					"research": 1000,
+					"mana": 20,
+					"earth": 16,
+					"water": 16
+				},
+				"run": {
+					"gold": 50,
+					"stamina": 1,
+					"earthrune": 0.1,
+					"waterrune": 0.1
+				},
+				"mod": { "personalwerry.mod.space.max": "10%" },
+				"group": "personal werry"
+			},
+			{
+				"id": "werry_mass",
+				"name": "Werry Stabilization",
+				"desc": "If you're going to be spending time here, it may as well be comfortable.",
+				"flavor": "Stabilized heating, some plants to freshen the air.  Homey touches.",
+				"require": "werry_grounding",
+				"length": 10,
+				"max": 1,
+				"cost": {
+					"research": 1500,
+					"mana": 20,
+					"fire": 16,
+					"nature": 16
+				},
+				"run": {
+					"research": 150,
+					"herbs": 10,
+					"naturegem": 2,
+					"managem": 2,
+					"waterrune": 0.1,
+					"firerune": 0.2,
+					"arcana": 2
+				},
+				"mod": { "personalwerry.mod.space.max": "10%" },
+				"group": "personal werry"
+			},
+			{
+				"id": "werry_storage",
+				"name": "Dedicated storage space",
+				"desc": "Adding shelves and boxes to maximize the storage space.",
+				"flavor": "Some things need darkness.  Some things need light.  Some things need movement.",
+				"require": "werry_mass",
+				"length": 10,
+				"max": 1,
+				"cost": {
+					"research": 500,
+					"gold": 750,
+					"runestones": 1,
+					"light": 16,
+					"shadow": 16,
+					"spirit": 16
+				},
+				"run": {
+					"gold": 500,
+					"mana": 1,
+					"lightgem": 2,
+					"shadowgem": 2,
+					"spiritgem": 2,
+					"airrune": 0.1
+				},
+				"mod": { "personalwerry.mod.space.max": "10%" },
+				"group": "personal werry"
+			},
+			{
+				"id": "werry_border",
+				"name": "Personal Plane Outer Limits",
+				"desc": "Carefully research and chart where it is and is not possible to go.",
+				"flavor": "Just because it feels limitless doesn't mean it is.",
+				"require": "werry_storage",
+				"length": 60,
+				"max": 1,
+				"cost": { "research": 1000 },
+				"run": {
+					"research": 50,
+					"gems": 5,
+					"mana": 2,
+					"arcana": 1,
+					"hp": 5
+				},
+				"result": {
+					"title": "Planar Cartographer",
+					"fame": 2
+				},
+				"log": {
+					"name": "Personal Plane Expansion Complete",
+					"desc": "Seems like you can only push out so far from your door..."
+				},
+				"group": "personal werry"
+			}
+		],
+		"resources": [
+			{
+				"id": "res_attune_werry_vertex",
+				"name": "Werry Attunement Vertex",
+				"tags": "t_attune_werry",
+				"group": "knowledge",
+				"max": 2
+			}
+		],
+		"tags": [
+			{
+				"id": "t_attune_werry",
+				"name": "Werry Tuning",
+				"hide": true
+			}
+		]
+	}
+}

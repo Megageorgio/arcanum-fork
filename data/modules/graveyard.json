@@ -1,0 +1,178 @@
+{
+	"module": "graveyard",
+	"author": "BaconBuster",
+	"comment": "Author is a strong word; this also includes the stuff originally in shadow.json",
+	"data": {
+		"furniture": [
+			{
+				"id": "graveyard",
+				"name": "Graveyard",
+				"desc": "A resting place for the dead.",
+				"tags": "shadowsource,spiritsource",
+				"require": ["g.space.max>=50", "g.souls>0||g.lostsouls>0"],
+				"cost": {
+					"gold": 700,
+					"spiritgem": 20,
+					"research": 1000
+				},
+				"mod": {
+					"bonedust.max": 10,
+					"bodies.max": 20,
+					"bones.max": 50,
+					"souls.max": 20,
+					"lostsouls.max": 15,
+					"reanimation.rate": 0.2,
+					"spiritlore.rate": 0.3,
+					"spiritlore2.rate": 0.15,
+					"space": 25
+				}
+			}
+		],
+		"upgrades": [
+			{
+				"id": "graveyard_columbarium",
+				"name": "Graveyard Columbarium",
+				"desc": "A building for cremated remains.",
+				"group": "furniture",
+				"require": ["g.fire>=5", "g.graveyard>0", "g.urn>0||g.glassware>0"],
+				"cost": {
+					"research": 20,
+					"gold": 2060,
+					"gems": 10,
+					"fire": 10
+				},
+				"mod": {
+					"urn.max": 2,
+					"glassware.max": 2
+				}
+			},
+			{
+				"warn": true,
+				"id": "graveyard_landscaping",
+				"name": "Graveyard Landscaping",
+				"desc": "Redesign many areas of your graveyard to be more respectful to the dead.",
+				"extdesc": "No longer can spirits be shackled here against their will. Not like a medium has any use for trapped souls anyway.",
+				"group": "furniture",
+				"tags": "t_graveyard_remodel",
+				"require": ["g.spiritlore>=10", "g.graveyard>0", "g.tier2>0"],
+				"need": "g.t_spiritclass>0||g.shian>0",
+				"needtext": "Must be a master of spirits.",
+				"cost": {
+					"gold": 5000,
+					"gems": 10
+				},
+				"lock": "t_graveyard_remodel",
+				"mod": {
+					"graveyard.mod.spiritlore.rate": 1,
+					"graveyard.mod.lostsouls.rate": 0.015,
+					"graveyard.mod.lostsouls.max": 10,
+					"graveyard.mod.souls.max": -20
+				}
+			},
+			{
+				"warn": true,
+				"id": "graveyard_soulkeeping",
+				"name": "Graveyard Soul Binding",
+				"desc": "Tie the dead souls forcefully to your graveyard area.",
+				"extdesc": "No lost spirit would remain here willingly. Of course, that's of no concern to a necromancer.",
+				"group": "furniture",
+				"tags": "t_graveyard_remodel",
+				"require": ["g.spiritlore>=10", "g.graveyard>0", "g.tier2>0"],
+				"need": "g.t_necroclass>0||g.shian>0",
+				"needtext": "Must be a master of necromancy.",
+				"cost": {
+					"gold": 3000,
+					"gems": 30
+				},
+				"lock": "t_graveyard_remodel",
+				"mod": {
+					"graveyard.mod.spiritlore.rate": 0.5,
+					"graveyard.mod.reanimation.rate": 1,
+					"graveyard.mod.necromancy.rate": 0.5,
+					"graveyard.mod.souls.rate": 0.02,
+					"graveyard.mod.souls.max": 15,
+					"graveyard.mod.lostsouls.max": -15
+				}
+			},
+			{
+				"warn": true,
+				"id": "graveyard_warding",
+				"name": "Retune Graveyard Warding",
+				"desc": "With your knowledge of both necromancy and spirit communion, you can use magical barriers to separate the lost from the damned as you remodel your graveyard.",
+				"extdesc": "It won't be quite as appealing as landscaping, nor will it be as efficient as soul binding.",
+				"group": "furniture",
+				"tags": "t_graveyard_remodel",
+				"require": ["g.spiritlore>=10", "g.graveyard>0", "g.tier2>0"],
+				"need": ["g.t_necroclass>0||g.shian>0", "g.t_spiritclass>0||g.shian>0"],
+				"needtext": ["Must be a master of necromancy.", "Must be a master of spirits."],
+				"cost": {
+					"gold": 4000,
+					"gems": 20
+				},
+				"lock": "t_graveyard_remodel",
+				"mod": {
+					"graveyard.mod.spiritlore.rate": 1,
+					"graveyard.mod.reanimation.rate": 0.5,
+					"graveyard.mod.souls.rate": 0.01,
+					"graveyard.mod.lostsouls.rate": 0.005,
+					"graveyard.mod.souls.max": 10,
+					"graveyard.mod.lostsouls.max": 5
+				}
+			}
+		],
+		"tasks": [
+			{
+				"id": "releasetrappedsoul",
+				"name": "Release Trapped Soul",
+				"verb": "releasing trapped souls",
+				"desc": "Free a soul trapped in a spirit gem.",
+				"group": "materials",
+				"require": ["g.graveyard_landscaping>0||g.graveyard_warding>0", "g.t_necroclass>0"],
+				"cost": {
+					"souls": 1,
+					"research": 25
+				},
+				"run": {
+					"stamina": 0.25,
+					"spirit": 0.75
+				},
+				"length": 10,
+				"effect": {
+					"spiritlore.exp": 1,
+					"spiritlore2.exp": 0.5
+				},
+				"result": {
+					"gemstones": 1,
+					"virtue": 1
+				}
+			},
+			{
+				"id": "traplostsoul",
+				"name": "Trap Lost Soul",
+				"verb": "betraying souls",
+				"desc": "Twist one of your lost souls to a shape suitable for necromancy.",
+				"group": "materials",
+				"require": ["g.graveyard_soulkeeping>0||g.graveyard_warding>0", "g.t_spiritclass>0"],
+				"fill": "souls",
+				"cost": {
+					"lostsouls": 1,
+					"research": 25,
+					"spirit": 10
+				},
+				"run": {
+					"stamina": 0.25,
+					"shadow": 0.75
+				},
+				"length": 10,
+				"effect": {
+					"spiritlore.exp": 1,
+					"shademastery.exp": 0.5
+				},
+				"result": {
+					"souls": 1,
+					"evil": 1
+				}
+			}
+		]
+	}
+}

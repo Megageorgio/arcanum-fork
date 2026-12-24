@@ -1,0 +1,1492 @@
+{
+	"module": "shapeshift",
+	"author": "HawthornCircle",
+	"data": {
+		"classes": [
+			{
+				"id": "shapechanger",
+				"name": "Shapechanger",
+				"desc": "A shaper of flesh.",
+				"tags": "t_basicclass,t_shapeshiftclass",
+				"actdesc": "Turn your magic inward. Become more than you are.",
+				"require": "g.anatomy>=3&&g.alchemy>=3",
+				"mod": {
+					"anatomy.max": 1,
+					"stamina.max": "10%",
+					"vigor.max": "10%",
+					"anatomy.mod.shiftdmg": 1
+				},
+				"sortOrder": 110,
+				"flavor": "\"Rawr\" means \"I maul you\" in dinosaur."
+			},
+			{
+				"id": "protean",
+				"name": "Protean",
+				"desc": "Ever changing, ever new.",
+				"tags": "t_advancedclass,t_shapeshiftclass",
+				"require": "g.anatomy>=10&&g.t_shapeshiftclass>=1",
+				"mod": {
+					"stretchself.max": 2,
+					"alchemy.max": 1,
+					"anatomy.max": 2,
+					"alchemy.mod.hp.max": 1.5,
+					"anatomy.mod.stamina.max": 0.5,
+					"anatomy.mod.vigor.max": 0.5
+				},
+				"sortOrder": 214,
+				"flavor": "Now, which spleen to wear today?"
+			},
+			{
+				"id": "autopoet",
+				"name": "Autopoet",
+				"desc": "Truly your own creation.",
+				"tags": "t_expertclass,t_shapeshiftclass",
+				"require": "g.anatomy>=13&&g.t_shapeshiftclass>=2&&g.naturelore>3&&g.weaponlore>3",
+				"mod": {
+					"stretchself.max": 2,
+					"composure.max": 1,
+					"concentrate.max": 1,
+					"vivification.max": 1,
+					"anatomy.max": 3,
+					"alchemy.mod.hp.rate": 0.01,
+					"anatomy.mod.shiftdmg": 0.5
+				},
+				"sortOrder": 310,
+				"flavor": "Some craft spells and some craft worlds, but true mastery is the craft of the self."
+			}
+		],
+		"upgrades": [
+			{
+				"id": "malleableform",
+				"name": "Malleable Vitality",
+				"desc": "Train your flesh to mend injuries more proactively.",
+				"group": "body",
+				"require": "g.t_shapeshiftunlock>0",
+				"max": 1,
+				"cost": {
+					"research": 300,
+					"herbs": 20,
+					"codices": 1,
+					"scrolls": 5
+				},
+				"mod": {
+					"hp.max.mod.hp.rate": 0.001
+				}
+			},
+			{
+				"id": "flexiblemetabolism",
+				"name": "Flexible Metabolism",
+				"desc": "Tune your body to make the best use of what it has.",
+				"group": "body",
+				"require": "g.t_shapeshiftclass>=3&&g.malleableform>0",
+				"max": 1,
+				"cost": {
+					"research": 10000,
+					"scrolls": 50,
+					"codices": 20,
+					"tomes": 10,
+					"stamina": "Math.floor(g.stamina.max)"
+				},
+				"mod": {
+					"stamina.max.mod.stamina.rate": 0.0025,
+					"vigor.max.mod.vigor.rate": 0.00025
+				}
+			},
+			{
+				"id": "animalshapes",
+				"name": "Animal Shapes",
+				"desc": "Take the form of animals, to use their strengths or learn their ways.",
+				"group": "knowledge",
+				"require": "g.t_shapeshiftclass>=2&&g.animals>=8&&g.naturelore>=10",
+				"max": 1,
+				"cost": {
+					"research": 1000,
+					"herbs": 20,
+					"codices": 5
+				},
+				"mod": {
+					"animals.max": 1,
+					"naturelore.max": 1
+				}
+			},
+			{
+				"id": "esotericshapes",
+				"name": "Esoteric Shapes",
+				"desc": "Take the form of a cloud, or a shadow, or an insect hive. See the world in a whole new light.",
+				"group": "knowledge",
+				"require": "g.t_shapeshiftclass>=3&&g.animalshapes>0&&g.anatomy>=15&&g.magicbeasts>=8",
+				"max": 1,
+				"cost": {
+					"gold": 2500,
+					"research": 5000,
+					"runestones": 10,
+					"tomes": 10
+				},
+				"mod": {
+					"planeslore.max": 1,
+					"alchemy.max": 1,
+					"magicbeasts.max": 1
+				}
+			},
+			{
+				"id": "bearshape",
+				"name": "Form: Bear",
+				"desc": "An ursine form, unable to use most armor or weapons but menacing in its own right.",
+				"group": "shapeshifting",
+				"require": "g.animalshapes>0",
+				"tags": "t_bodyplan",
+				"max": 1,
+				"slot": "bodyplan",
+				"buy": {
+					"research": 100
+				},
+				"mod": {
+					"mainhand.max": -99,
+					"offhand.max": -99,
+					"head.max": 1,
+					"back.max": 1,
+					"waist.max": 1,
+					"neck.max": 3,
+					"trinket.max": 1,
+					"player.defense": 50,
+					"hp.max": "60%",
+					"hp.rate": "120%",
+					"physdmg": 10
+				},
+				"flavor": "Punch them with your big bear fists!"
+			},
+			{
+				"id": "monkeyshape",
+				"name": "Form: Monkey",
+				"desc": "A simian form, nimble and quick but not able to use some equipment.",
+				"group": "shapeshifting",
+				"require": "g.animalshapes>0",
+				"tags": "t_bodyplan",
+				"max": 1,
+				"slot": "bodyplan",
+				"buy": {
+					"research": 100
+				},
+				"mod": {
+					"head.max": 1,
+					"back.max": 1,
+					"waist.max": 1,
+					"neck.max": 3,
+					"trinket.max": 1,
+					"fingers.max": 4,
+					"chest.max": 1,
+					"dodge": 30,
+					"player.tohit": 10,
+					"chainhit": 0.2
+				},
+				"flavor": "So long, suckers! I'm heading back to the trees!"
+			},
+			{
+				"id": "dragonshape",
+				"name": "Form: Dragon",
+				"desc": "A draconic form, surrendering almost all conventional equipment for raw might and fury.",
+				"group": "shapeshifting",
+				"require": "g.esotericshapes>0",
+				"tags": "t_bodyplan",
+				"max": 1,
+				"slot": "bodyplan",
+				"buy": {
+					"research": 1000
+				},
+				"mod": {
+					"mainhand.max": -99,
+					"offhand.max": -99,
+					"back.max": 1,
+					"neck.max": 3,
+					"trinket.max": 1,
+					"player.defense": 75,
+					"player.resist.fire": 100,
+					"fire.rate": 1,
+					"hp.max": "100%",
+					"physdmg": 20,
+					"firedmg": 20
+				},
+				"flavor": "Not very practical, but the sheer power is intoxicating nonetheless."
+			},
+			{
+				"id": "hekatoncheiresshape",
+				"name": "Form: Hekatoncheires",
+				"desc": "A monstrous shape with a hundred hands, though most of them are too awkwardly positioned to be usable.",
+				"group": "shapeshifting",
+				"require": "g.esotericshapes>0",
+				"tags": "t_bodyplan",
+				"max": 1,
+				"slot": "bodyplan",
+				"buy": {
+					"research": 1000
+				},
+				"mod": {
+					"head.max": 1,
+					"hands.max": 5,
+					"waist.max": 1,
+					"neck.max": 3,
+					"trinket.max": 1,
+					"fingers.max": 4,
+					"shins.max": 1,
+					"feet.max": 1
+				},
+				"flavor": "And coordinating all those limbs is a pain in the... wrist."
+			},
+			{
+				"id": "extralimb",
+				"name": "Shapeshifting: Extra Limbs",
+				"desc": "Why limit yourself to a traditional body plan? All it takes is some practice and control...",
+				"group": "shapeshifting",
+				"require": "g.anatomy>=15&&g.t_shapeshiftclass>=2",
+				"max": 1,
+				"cost": {
+					"research": 1000,
+					"bloodgem": 10
+				},
+				"mod": {
+					"limb.max": 1
+				}
+			}
+		],
+		"tasks": [
+			{
+				"id": "limbunlock",
+				"name": "Shapeshifting: Limbs",
+				"desc": "Learn to shape and grow appendages for various purposes.",
+				"tags": "t_shapeshiftunlock",
+				"verb": "growing limbs",
+				"group": "shapeshifting",
+				"require": "g.t_shapeshiftclass>0",
+				"max": 1,
+				"length": 30,
+				"cost": {
+					"research": 100,
+					"bloodgem": 5
+				},
+				"run": {
+					"hp": 1,
+					"stamina": 0.5,
+					"research": 5
+				},
+				"mod": {
+					"limb.max": 1
+				},
+				"flavor": "Wings? Claws? Tentacles? So many options..."
+			},
+			{
+				"id": "senseunlock",
+				"name": "Shapeshifting: Senses",
+				"desc": "Learn to see as eagles see, or listen as owls listen.",
+				"tags": "t_shapeshiftunlock",
+				"verb": "expanding sensorium",
+				"group": "shapeshifting",
+				"require": "g.t_shapeshiftunlock>0",
+				"max": 1,
+				"length": 90,
+				"cost": {
+					"research": 500,
+					"bloodgem": 5,
+					"scrolls": 10
+				},
+				"run": {
+					"hp": 1.5,
+					"stamina": 0.75,
+					"research": 5
+				},
+				"mod": {
+					"sense.max": 1
+				},
+				"flavor": "Or maybe even things that aren't birds..."
+			},
+			{
+				"id": "gutsunlock",
+				"name": "Shapeshifting: Guts",
+				"desc": "Reshape your own internal organs for greater power.",
+				"tags": "t_shapeshiftunlock",
+				"verb": "twisting guts",
+				"group": "shapeshifting",
+				"require": "g.t_shapeshiftclass>=2&&g.t_shapeshiftunlock>=2",
+				"need": ["g.alchemy>=8"],
+				"needtext": ["Alchemy 8"],
+				"max": 1,
+				"length": 120,
+				"cost": {
+					"gold": 500,
+					"research": 1000,
+					"bloodgem": 15,
+					"codices": 15
+				},
+				"run": {
+					"hp": 3,
+					"stamina": 0.75,
+					"research": 15
+				},
+				"mod": {
+					"guts.max": 1
+				},
+				"flavor": "Was it something I ate?"
+			},
+			{
+				"id": "skinunlock",
+				"name": "Shapeshifting: Skin",
+				"desc": "Transform your skin into a rainbow of integuments.",
+				"tags": "t_shapeshiftunlock",
+				"verb": "shedding skin",
+				"group": "shapeshifting",
+				"require": "g.t_shapeshiftclass>=2&&g.t_shapeshiftunlock>=2",
+				"need": ["g.alchemy>=8"],
+				"needtext": ["Alchemy 8"],
+				"max": 1,
+				"length": 120,
+				"cost": {
+					"gold": 500,
+					"research": 1000,
+					"bloodgem": 15,
+					"codices": 15
+				},
+				"run": {
+					"hp": 3,
+					"stamina": 0.75,
+					"research": 15
+				},
+				"mod": {
+					"skin.max": 1
+				},
+				"flavor": "But it's only skin deep."
+			},
+			{
+				"id": "brainunlock",
+				"name": "Shapeshifting: Brains",
+				"desc": "Twist your own brain out of shape to access esoteric powers or alien thoughts.",
+				"tags": "t_shapeshiftunlock",
+				"verb": "rethinking brain",
+				"group": "shapeshifting",
+				"require": "g.t_shapeshiftclass>=3&&g.t_shapeshiftunlock>=4",
+				"need": ["g.alchemy>=13", "g.anatomy>=15"],
+				"needtext": ["Alchemy 13", "Anatomy 20"],
+				"max": 1,
+				"length": 240,
+				"cost": {
+					"gold": 1000,
+					"research": 5000,
+					"bloodgem": 30,
+					"tomes": 10,
+					"runestones": 5
+				},
+				"run": {
+					"hp": 5,
+					"stamina": 0.9,
+					"research": 20
+				},
+				"mod": {
+					"brain.max": 1
+				},
+				"flavor": "There is no part of you that you have not made your own."
+			},
+			{
+				"id": "surrenderflesh",
+				"name": "Surrender Flesh",
+				"desc": "Give up your own substance for working materials.",
+				"verb": "shedding",
+				"group": "materials",
+				"require": "g.t_shapeshiftclass>0&&g.tier2>0",
+				"perpetual": true,
+				"run": {
+					"hp": 1,
+					"stamina": 0.8
+				},
+				"at": {
+					"250": {
+						"effect.gems": 0.03,
+						"effect.herbs": 0.1,
+						"run.hp": 0.1
+					},
+					"750": {
+						"effect.gems": 0.06,
+						"effect.bloodgem": 0.02,
+						"effect.herbs": 0.4,
+						"effect.gold": 0.2,
+						"run.hp": 0.2,
+						"run.stamina": 0.1
+					},
+					"3500": {
+						"effect.gems": 0.1,
+						"effect.gold": 0.3,
+						"effect.bloodgem": 0.05,
+						"run.hp": 0.4,
+						"run.stamina": 0.3
+					}
+				},
+				"effect": {
+					"bloodgem": 0.03,
+					"gems": 0.01,
+					"bones": { "value": 0.05, "skipLocked": true },
+					"bonedust": { "value": 0.1, "skipLocked": true }
+				},
+				"flavor": "Of his bones are coral made/Those are pearls that were his eyes..."
+			},
+			{
+				"id": "stretchself",
+				"name": "Stretch Yourself",
+				"desc": "Press against the limits of your flesh. Find them, and exceed them.",
+				"verb": "contorting",
+				"group": "knowledge",
+				"max": 2,
+				"comment": "Increased maximum with later classes in the line",
+				"require": "g.t_shapeshiftunlock>0",
+				"need": ["g.anatomy>=g.stretchself*3"],
+				"needtext": ["You must have three Anatomy for every time you have already stretched your limits."],
+				"length": 90,
+				"cost": {
+					"research": 400,
+					"hp": "g.hp.max * 0.5"
+				},
+				"run": {
+					"stamina": 1,
+					"hp": 0.6
+				},
+				"mod": {
+					"stretchself.run.stamina": 0.2,
+					"stretchself.run.hp": 0.4,
+					"stretchself.cost.research": 200,
+					"anatomy.mod.hp.max": 0.6,
+					"hp.rate": 0.02,
+					"stamina.max": 2,
+					"vigor.max": 2,
+					"player.dodge": 1
+				},
+				"flavor": "Put your feet behind your head. Good. Now, keeping them there, put your head behind your feet..."
+			},
+			{
+				"id": "birdsecrets",
+				"name": "Secrets of the Birds",
+				"desc": "There are truths known to birds that they would never tell another soul. Learn them.",
+				"verb": "tweeting",
+				"group": "knowledge",
+				"max": 1,
+				"require": "g.animalshapes>0&&g.speakbirds>0&&g.airlore>=10",
+				"need": "airlorelearn3",
+				"length": 150,
+				"cost": {
+					"gold": 250,
+					"research": 1000,
+					"codices": 5
+				},
+				"run": {
+					"research": 10,
+					"stamina": 0.8
+				},
+				"effect": {
+					"animals.exp": 3
+				},
+				"mod": {
+					"airlore.max": 1,
+					"animals.max": 1,
+					"animals.mod.dodge": 1
+				},
+				"flavor": "The hard part is buying enough birdseed to satisfy them."
+			},
+			{
+				"id": "fishsecrets",
+				"name": "Secrets of the Fishes",
+				"desc": "Most people never even think of talking to a fish. Learn what they've been missing out on.",
+				"verb": "schooling",
+				"group": "knowledge",
+				"max": 1,
+				"require": "g.animalshapes>0&&g.waterlore>=10",
+				"need": "waterlorelearn3",
+				"length": 150,
+				"cost": {
+					"gold": 250,
+					"research": 1000,
+					"codices": 5
+				},
+				"run": {
+					"research": 10,
+					"stamina": 0.8
+				},
+				"effect": {
+					"animals.exp": 3
+				},
+				"mod": {
+					"waterlore.max": 1,
+					"animals.max": 1,
+					"animals.mod.barrier.max": 15
+				},
+				"flavor": "Most fish never even think of talking to a person, either."
+			},
+			{
+				"id": "wormsecrets",
+				"name": "Secrets of the Worms",
+				"desc": "Even the lowliest of creatures may have something to teach the mighty.",
+				"verb": "crawling",
+				"group": "knowledge",
+				"max": 1,
+				"require": "g.animalshapes>0&&g.earthlore>=10",
+				"need": "earthlorelearn3",
+				"length": 150,
+				"cost": {
+					"gold": 250,
+					"research": 1000,
+					"codices": 5
+				},
+				"run": {
+					"research": 10,
+					"stamina": 0.8
+				},
+				"effect": {
+					"animals.exp": 3
+				},
+				"mod": {
+					"earthlore.max": 1,
+					"animals.max": 1,
+					"animals.mod.defense": 1
+				},
+				"flavor": "What's the latest flavour of dirt? How's that corpse-rotting coming along? And what is the deal with birds, anyway?"
+			},
+			{
+				"id": "dragonsecrets",
+				"name": "Secrets of the Dragons",
+				"desc": "The dragons know your true nature, but your prowess has proved to them that you are a dragon nonetheless.",
+				"verb": "roaring",
+				"group": "knowledge",
+				"max": 1,
+				"require": "g.esotericshapes>0&&g.firelore>=10&&g.shapeshift_dragon_clash>0&&g.dragontongue>0",
+				"need": "firelorelearn3",
+				"length": 150,
+				"cost": {
+					"gold": 250,
+					"research": 1000,
+					"codices": 5
+				},
+				"run": {
+					"research": 10,
+					"stamina": 0.8
+				},
+				"effect": {
+					"magicbeasts.exp": 3
+				},
+				"mod": {
+					"firelore.max": 1,
+					"magicbeasts.max": 1,
+					"magicbeasts.mod.physdmg": 1,
+					"magicbeasts.mod.spelldmg": 1
+				},
+				"flavor": "The highest honor that can be afforded by dragon to wizard is to treat them as an equal."
+			},
+			{
+				"id": "worldsecrets",
+				"name": "Secrets of the World",
+				"desc": "Your mastery is such now that you can become every part of an ecosystem in turn. What secrets does a forest know? Or an ocean?",
+				"verb": "being",
+				"group": "knowledge",
+				"max": 1,
+				"require": "g.esotericshapes>0",
+				"need": ["birdsecrets", "fishsecrets", "wormsecrets", "dragonsecrets"],
+				"length": 300,
+				"cost": {
+					"gold": 500,
+					"research": 5000,
+					"tomes": 5
+				},
+				"run": {
+					"research": 5,
+					"codices": 0.3,
+					"stamina": 1
+				},
+				"mod": {
+					"history.max": 1,
+					"naturelore.max": 1,
+					"history.mod.encounter.rate": "1%",
+					"naturelore.mod.shiftdmg": 0.5
+				},
+				"flavor": "Great, slow secrets full of scurrying quick secrets. Secrets farther than any eye can see."
+			},
+			{
+				"id": "unshaped",
+				"name": "Unshaped",
+				"desc": "Shed the mortal conceit of 'true form' entirely. Wear a thousand shapes, and be all of them and none.",
+				"verb": "becoming",
+				"tags": "t_permanent_transformation",
+				"require": "g.t_shapeshiftclass>=2&&g.tier4>0",
+				"need": "g.stretchself>=4",
+				"needtext": "Must have stretched yourself to your limits four times.",
+				"lock": "t_permanent_transformation",
+				"group": "transformation",
+				"warn": true,
+				"length": 240,
+				"max": 1,
+				"cost": {
+					"research": 7500,
+					"tomes": 5,
+					"runestones": 5
+				},
+				"run": {
+					"bloodgem": 0.3,
+					"hp": 10,
+					"stamina": 2
+				},
+				"mod": {
+					"limb.max": 1,
+					"sense.max": 1,
+					"hp.max": "10%",
+					"stamina.max": "10%",
+					"stamina.rate": "20%",
+					"vigor.max": "10%",
+					"vigor.rate": "20%"
+				},
+				"flavor": "And yet all of them, in the end, are you."
+			},
+			{
+				"id": "strangefruits",
+				"name": "Domain: Strange Fruits",
+				"desc": "Produce curious plants that grow useful substances from your own flesh.",
+				"flavor": "The farmers will get used to them in time.",
+				"verb": "extruding",
+				"require": "g.t_domain>0&&g.surrenderflesh.locked==0",
+				"need": "g.surrenderflesh>=250",
+				"needtext": "Must have surrendered your flesh enough to learn more advanced techniques",
+				"tags": "t_domain",
+				"group": "domain",
+				"length": 90,
+				"max": 1,
+				"cost": {
+					"research": 1500,
+					"bloodgem": 10,
+					"domain_happiness": 50
+				},
+				"run": {
+					"stamina": 1.5,
+					"hp": 3
+				},
+				"mod": {
+					"domain_happiness.mod.gold.rate": -0.005,
+					"domain_happiness.mod.bloodgem.rate": 0.0005
+				}
+			}
+		],
+		"furniture": [
+			{
+				"id": "dragonnest",
+				"name": "Dragon Roost",
+				"desc": "Offer living space to a young, rootless dragon in return for defending your domain. Some amount of tribute from the locals is, of course, expected.",
+				"flavor": "\"And your hoard will start at four thousand...\"",
+				"tags": "t_infrastructure,t_domain_defense",
+				"require": "g.shapeshift_dragon_clash>0&&g.t_domain>0",
+				"max": 1,
+				"cost": {
+					"gold": 4000,
+					"gems": 40
+				},
+				"sell": {
+					"gold": 2000,
+					"gems": 20
+				},
+				"mod": {
+					"space": 0,
+					"z_outside.conditions.first.attrition.health.min": 3,
+					"z_outside.conditions.first.attrition.health.max": 5,
+					"zone_guardpost.length": 20,
+					"domain_happiness.mod.gold.rate.base": "-20%"
+				}
+			}
+		],
+		"materials": [
+			{
+				"id": "mat_shapeshifting",
+				"name": "Shifted",
+				"adj": "%i",
+				"level": 1,
+				"kind": "flesh",
+				"only": "t_shapeshift",
+				"cost": {
+					"bloodgem": 3,
+					"research": 50,
+					"hp": 50
+				},
+				"require": "g.t_shapeshiftunlock>0",
+				"alter": {
+					"sell": { "bloodgem": 1 }
+				}
+			}
+		],
+		"equipslots": [
+			{
+				"id": "limb",
+				"name": "Limbs",
+				"slotgroup": "equip",
+				"max": 0,
+				"sortOrder": 1300
+			},
+			{
+				"id": "sense",
+				"name": "Senses",
+				"slotgroup": "equip",
+				"max": 0,
+				"sortOrder": 1400
+			},
+			{
+				"id": "skin",
+				"name": "Skin",
+				"slotgroup": "equip",
+				"max": 0,
+				"sortOrder": 1500
+			},
+			{
+				"id": "guts",
+				"name": "Guts",
+				"slotgroup": "equip",
+				"max": 0,
+				"sortOrder": 1600
+			},
+			{
+				"id": "brain",
+				"name": "Brain",
+				"slotgroup": "equip",
+				"max": 0,
+				"sortOrder": 1700
+			}
+		],
+		"weapons": [
+			{
+				"id": "shiftclaws",
+				"name": "Claws",
+				"level": 1,
+				"type": "weapon",
+				"slot": "limb",
+				"tags": "t_shapeshift,t_naturalweapon",
+				"require": "g.limbunlock>0",
+				"only": "flesh",
+				"attack": {
+					"name": "Swipe",
+					"kind": "slash",
+					"damage": "1.5~2",
+					"potencies": ["physdmg", "shiftdmg", "slashdmg"],
+					"repeathits": 2
+				},
+				"alter": {
+					"mod": {
+						"mainhand.max": -99,
+						"offhand.max": -99
+					}
+				}
+			},
+			{
+				"id": "shiftclaws2",
+				"name": "Fearsome Claws",
+				"level": 3,
+				"type": "weapon",
+				"slot": "limb",
+				"tags": "t_shapeshift,t_naturalweapon",
+				"require": "g.limbunlock>0&&g.t_shapeshiftclass>=2",
+				"only": "flesh",
+				"craftcostmult": 2,
+				"attack": {
+					"name": "Hard Swipe",
+					"kind": "slash",
+					"damage": "2~3.5",
+					"potencies": ["physdmg", "shiftdmg", "slashdmg"],
+					"repeathits": 2
+				},
+				"alter": {
+					"mod": {
+						"mainhand.max": -99,
+						"offhand.max": -99
+					}
+				}
+			},
+			{
+				"id": "shiftclaws3",
+				"name": "Perfect Claws",
+				"level": 5,
+				"type": "weapon",
+				"slot": "limb",
+				"tags": "t_shapeshift,t_naturalweapon",
+				"require": "g.limbunlock>0&&g.t_shapeshiftclass>=3",
+				"only": "flesh",
+				"craftcostmult": 5,
+				"attack": {
+					"name": "Flurry of Swipes",
+					"kind": "slash",
+					"damage": "2~3.5",
+					"potencies": ["physdmg", "shiftdmg", "slashdmg"],
+					"repeathits": 3
+				},
+				"alter": {
+					"mod": {
+						"mainhand.max": -99,
+						"offhand.max": -99
+					}
+				}
+			},
+			{
+				"id": "shifttentacles",
+				"name": "Tentacles",
+				"level": 1,
+				"slot": "limb",
+				"tags": "t_shapeshift,t_naturalweapon",
+				"require": "g.limbunlock>0",
+				"only": "flesh",
+				"freeaction": true,
+				"attack": {
+					"name": "Flail",
+					"kind": "blunt",
+					"%": "25%",
+					"damage": "1~2",
+					"potencies": ["physdmg", "shiftdmg", "bluntdmg"],
+					"maxTargets": 999
+				}
+			},
+			{
+				"id": "shiftstinger",
+				"name": "Stinger",
+				"level": 3,
+				"slot": "limb",
+				"tags": "t_shapeshift,t_naturalweapon",
+				"require": "g.limbunlock>0&&g.t_shapeshiftclass>=2",
+				"only": "flesh",
+				"freeaction": true,
+				"craftcostmult": 2,
+				"cost": {
+					"naturegem": 1
+				},
+				"attack": {
+					"name": "Sting",
+					"kind": "pierce",
+					"%": "10%",
+					"damage": "2~4",
+					"potencies": ["physdmg", "shiftdmg", "piercedmg"],
+					"dot": {
+						"name": "venom",
+						"duration": 4,
+						"kind": "nature",
+						"damage": "0.25~0.75",
+						"potencies": ["physdmg", "shiftdmg"],
+						"secondaryPotencies": ["naturedmg"]
+					}
+				}
+			},
+			{
+				"id": "shiftmidas",
+				"name": "Golden Touch",
+				"level": 5,
+				"slot": "limb",
+				"tags": "t_shapeshift",
+				"require": "g.limbunlock>0&&g.t_shapeshiftclass>=3",
+				"only": "flesh",
+				"freeaction": true,
+				"craftcostmult": 5,
+				"cost": {
+					"earthrune": 0.4
+				},
+				"attack": {
+					"name": "Touch",
+					"targetspec": {
+						"notaffectedby": {
+							"condition": ["t_body_preparation"],
+							"strict": true,
+							"conditiontext": "body preparation"
+						}
+					},
+					"dot": {
+						"id": "midasdot",
+						"name": "golden touch",
+						"tags": "t_body_preparation",
+						"kind": "earth",
+						"duration": 300,
+						"damage": "0.2~0.3",
+						"potencies": ["spelldmg", "shiftdmg", "earthdmg"],
+						"onDeath": {
+							"harmless": true,
+							"acquire": {
+								"gold": "a.hp.max * 0.1"
+							}
+						}
+					}
+				}
+			},
+			{
+				"id": "shiftlaser",
+				"name": "Laser Eyes",
+				"level": 5,
+				"slot": "sense",
+				"tags": "t_shapeshift,t_naturalweapon",
+				"require": "g.senseunlock>0&&g.t_shapeshiftclass>=3",
+				"only": "flesh",
+				"freeaction": true,
+				"craftcostmult": 5,
+				"cost": {
+					"managem": 6
+				},
+				"attack": {
+					"name": "Eye Beam",
+					"kind": "pure",
+					"%": "10%",
+					"damage": "4~6",
+					"potencies": ["physdmg", "shiftdmg"]
+				}
+			},
+			{
+				"id": "shiftdevour",
+				"name": "Devouring Maw",
+				"level": 3,
+				"slot": "guts",
+				"tags": "t_shapeshift,t_naturalweapon",
+				"require": "g.gutsunlock>0",
+				"only": "flesh",
+				"freeaction": true,
+				"craftcostmult": 2,
+				"attack": {
+					"name": "Chomp",
+					"kind": "pierce",
+					"%": "20%",
+					"damage": "1~2",
+					"potencies": ["physdmg", "shiftdmg"],
+					"dot": {
+						"%": "25%",
+						"name": "swallowed whole",
+						"duration": 5,
+						"id": "paralyze",
+						"kind": "paralysis",
+						"onApply": {
+							"name": "bloat",
+							"target": "self",
+							"harmless": true,
+							"dot": {
+								"name": "bloated",
+								"duration": 5,
+								"mod": {
+									"self.speed": -5
+								}
+							}
+						}
+					}
+				}
+			},
+			{
+				"id": "shiftdragonbreath",
+				"name": "Fiery Breath",
+				"level": 5,
+				"slot": "guts",
+				"tags": "t_shapeshift,t_naturalweapon",
+				"require": "g.gutsunlock>0&&g.t_shapeshiftclass>=3",
+				"only": "flesh",
+				"freeaction": true,
+				"craftcostmult": 5,
+				"cost": {
+					"firerune": 0.2
+				},
+				"attack": {
+					"name": "Fire Breath",
+					"kind": "fire",
+					"%": "5%",
+					"damage": "5~10",
+					"targets": "enemies",
+					"maxTargets": 999,
+					"potencies": ["physdmg", "shiftdmg"],
+					"secondaryPotencies": ["firedmg"]
+				}
+			}
+		],
+		"armors": [
+			{
+				"id": "shiftscales",
+				"name": "Scales",
+				"level": 3,
+				"slot": "skin",
+				"tags": "t_shapeshift",
+				"require": "g.skinunlock>0",
+				"only": "flesh",
+				"craftcostmult": 2,
+				"alter": { "mod.self.resist.fire": 20 },
+				"armor": 6
+			},
+			{
+				"id": "shiftfur",
+				"name": "Fur",
+				"level": 3,
+				"slot": "skin",
+				"tags": "t_shapeshift",
+				"require": "g.skinunlock>0",
+				"only": "flesh",
+				"craftcostmult": 2,
+				"alter": { "mod.self.resist.water": 20 },
+				"evasion": 6
+			},
+			{
+				"id": "shiftspines",
+				"name": "Spines",
+				"level": 3,
+				"slot": "skin",
+				"tags": "t_shapeshift",
+				"require": "g.skinunlock>0",
+				"only": "flesh",
+				"craftcostmult": 2,
+				"alter": { "mod.self.stat_thorns": 5 }
+			},
+			{
+				"id": "shiftshadow",
+				"name": "Shadow-Skin",
+				"level": 5,
+				"slot": "skin",
+				"tags": "t_shapeshift",
+				"require": "g.skinunlock>0&&g.t_shapeshiftclass>=3",
+				"only": "flesh",
+				"craftcostmult": 5,
+				"cost": { "shadowgem": 2 },
+				"alter": {
+					"mod.player.resist.light": -50,
+					"mod.player.resist.dark": 50
+				},
+				"evasion": 20
+			},
+			{
+				"id": "shiftslime",
+				"name": "Slime Layer",
+				"level": 5,
+				"slot": "skin",
+				"tags": "t_shapeshift",
+				"require": "g.skinunlock>0&&g.t_shapeshiftclass>=3",
+				"only": "flesh",
+				"craftcostmult": 5,
+				"cost": { "watergem": 2 },
+				"alter": {
+					"mod.hp.max.mod.barrier.max": 0.05,
+					"mod.hp.rate.mod.barrier.rate": 0.05
+				}
+			},
+			{
+				"id": "shifteagleeyes",
+				"name": "Eagle Eyes",
+				"level": 1,
+				"slot": "sense",
+				"tags": "t_shapeshift",
+				"require": "g.senseunlock>0",
+				"only": "flesh",
+				"alter": { "mod.player.tohit": 4 }
+			},
+			{
+				"id": "shiftecholocation",
+				"name": "Echolocation",
+				"level": 1,
+				"slot": "sense",
+				"tags": "t_shapeshift",
+				"require": "g.senseunlock>0",
+				"only": "flesh",
+				"alter": { "mod.self.immunities.blind": 1 },
+				"evasion": 4
+			},
+			{
+				"id": "shiftnose",
+				"name": "Keen Nose",
+				"level": 1,
+				"slot": "sense",
+				"tags": "t_shapeshift",
+				"require": "g.senseunlock>0",
+				"only": "flesh",
+				"alter": {
+					"mod": {
+						"encounter.effect.herbs": 0.1,
+						"encounter.effect.gold": 0.05,
+						"encounter.effect.gems": 0.025
+					}
+				}
+			},
+			{
+				"id": "shiftreflexes",
+				"name": "Shifter's Reflexes",
+				"level": 3,
+				"slot": "sense",
+				"tags": "t_shapeshift",
+				"require": "g.senseunlock>0&&g.t_shapeshiftclass>=2",
+				"only": "flesh",
+				"craftcostmult": 2,
+				"evasion": 5,
+				"alter": { "mod.player.tohit": 5 }
+			},
+			{
+				"id": "shiftattunement",
+				"name": "Arcane Attunement",
+				"level": 3,
+				"slot": "sense",
+				"tags": "t_shapeshift",
+				"require": "g.senseunlock>0&&g.t_shapeshiftclass>=2",
+				"only": "flesh",
+				"craftcostmult": 2,
+				"cost": { "managem": 1 },
+				"alter": { "mod.prismatic.rate": 0.3 }
+			},
+			{
+				"id": "shiftinstinct",
+				"name": "Hunter's Instincts",
+				"level": 5,
+				"slot": "sense",
+				"tags": "t_shapeshift",
+				"require": "g.senseunlock>0&&g.t_shapeshiftclass>=3",
+				"only": "flesh",
+				"craftcostmult": 5,
+				"alter": { "mod.shiftdmg": 10 }
+			},
+			{
+				"id": "shiftclimb",
+				"name": "Climbing Pads",
+				"level": 1,
+				"slot": "limb",
+				"tags": "t_shapeshift",
+				"require": "g.limbunlock>0",
+				"only": "flesh",
+				"evasion": 4
+			},
+			{
+				"id": "shiftwings",
+				"name": "Wings",
+				"level": 3,
+				"slot": "limb",
+				"tags": "t_shapeshift",
+				"require": "g.limbunlock>0&&g.t_shapeshiftclass>=2",
+				"only": "flesh",
+				"craftcostmult": 2,
+				"cost": { "airgem": 1 },
+				"alter": { "mod.self.speed": 2 },
+				"evasion": 5
+			},
+			{
+				"id": "shiftcasterhands",
+				"name": "Casting Hands",
+				"level": 5,
+				"slot": "limb",
+				"tags": "t_shapeshift",
+				"require": "g.limbunlock>0&&g.t_shapeshiftclass>=3",
+				"only": "flesh",
+				"craftcostmult": 5,
+				"cost": { "runestones": 1 },
+				"alter": { "mod.self.chaincast": 0.3 }
+			},
+			{
+				"id": "shiftamorphous",
+				"name": "Amorphous Interior",
+				"level": 3,
+				"slot": "guts",
+				"tags": "t_shapeshift",
+				"require": "g.gutsunlock>0",
+				"only": "flesh",
+				"craftcostmult": 2,
+				"alter": { "mod.hp.rate": 0.3 }
+			},
+			{
+				"id": "shiftbiglungs",
+				"name": "Capacious Lungs",
+				"level": 3,
+				"slot": "guts",
+				"tags": "t_shapeshift",
+				"require": "g.gutsunlock>0",
+				"only": "flesh",
+				"craftcostmult": 2,
+				"alter": {
+					"mod.breath.max": 15,
+					"mod.breath.rate": 1,
+					"mod.stamina.max": 10,
+					"mod.vigor.max": 10
+				}
+			},
+			{
+				"id": "shiftrefinery",
+				"name": "Internal Refinery",
+				"level": 5,
+				"slot": "guts",
+				"tags": "t_shapeshift",
+				"require": "g.gutsunlock>0&&g.t_shapeshiftclass>=3",
+				"only": "flesh",
+				"craftcostmult": 5,
+				"cost": { "ichor": 0.2 },
+				"alter": {
+					"mod.gems.rate": 0.1,
+					"mod.potionessence.rate": 0.00028,
+					"mod.ichor.rate": 0.00025,
+					"mod.herbs.rate": -1
+				}
+			},
+			{
+				"id": "shiftgenius",
+				"name": "Arcane Genius",
+				"level": 5,
+				"slot": "brain",
+				"tags": "t_shapeshift",
+				"require": "g.brainunlock",
+				"only": "flesh",
+				"craftcostmult": 5,
+				"cost": {
+					"tomes": 2,
+					"runestones": 1
+				},
+				"alter": {
+					"mod.research.rate": "30%",
+					"mod.spelldmg": 20
+				}
+			},
+			{
+				"id": "shiftshifting",
+				"name": "Extended Transformation",
+				"level": 5,
+				"slot": "brain",
+				"tags": "t_shapeshift",
+				"require": "g.brainunlock",
+				"only": "flesh",
+				"craftcostmult": 5,
+				"cost": { "bloodgem": 10 },
+				"alter": {
+					"mod.limb.max": 1,
+					"mod.sense.max": 1,
+					"mod.skin.max": 1,
+					"mod.guts.max": 1
+				}
+			},
+			{
+				"id": "shiftpsychic",
+				"name": "Psychic Awareness",
+				"level": 5,
+				"slot": "brain",
+				"tags": "t_shapeshift",
+				"require": "g.brainunlock",
+				"only": "flesh",
+				"craftcostmult": 5,
+				"cost": {
+					"managem": 4,
+					"research": 300
+				},
+				"onHit": {
+					"name": "Charming Aura",
+					"%": "5%",
+					"dot": {
+						"name": "Charmed",
+						"id": "charmed",
+						"duration": 2
+					}
+				},
+				"alter": {
+					"mod.player.tohit": 5,
+					"mod.stress.rate": -0.1
+				},
+				"evasion": 5
+			}
+		],
+		"spells": [
+			{
+				"id": "clawinsight",
+				"name": "Fierce Mien",
+				"desc": "Become red in tooth and claw.",
+				"sortOrder": 950,
+				"level": 3,
+				"school": "nature",
+				"keywords": {
+					"type": ["buff"],
+					"target": ["self"],
+					"targets": ["single"],
+					"delivery": ["over time"]
+				},
+				"require": "g.shiftdmg>100&&g.t_shapeshiftclass>=2&&g.naturelore>=5",
+				"buy": {
+					"research": 200,
+					"codices": 1,
+					"naturegem": 1
+				},
+				"cost": { "nature": 3 },
+				"cd": 30,
+				"result": { "naturelore.exp": 0.4 },
+				"dot": {
+					"duration": 45,
+					"mod": { "shiftdmg": "20%" }
+				}
+			},
+			{
+				"id": "claw_simple",
+				"name": "Shifter's Lunge",
+				"desc": "Lash out with your malleable flesh.",
+				"sortOrder": 400,
+				"level": 2,
+				"school": "martial",
+				"tags": ["t_nospellcraft"],
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant"],
+					"special": ["weapon"]
+				},
+				"require": "g.weaponlore>=1&&g.t_shapeshiftunlock>0",
+				"buy": { "vigor": 4 },
+				"caststoppers": [1],
+				"need": "s.equip.hasTag(\"t_naturalweapon\")",
+				"needtext": "Must have a natural weapon equipped",
+				"cost": { "vigor": 3 },
+				"cd": 0.25,
+				"result": { "weaponlore.exp": 0.3 },
+				"attack": {
+					"kind": "slash",
+					"tohit": 1,
+					"damage": "3~7",
+					"potencies": ["physdmg", "shiftdmg"]
+				}
+			},
+			{
+				"id": "claw_aoe",
+				"name": "Protean Fury",
+				"desc": "Become a whirlwind of fangs and claws, devastating all in your path.",
+				"sortOrder": 500,
+				"level": 5,
+				"school": "martial",
+				"tags": ["t_nospellcraft"],
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["multiple"],
+					"delivery": ["instant"]
+				},
+				"require": "g.weaponlore>=4&&g.t_shapeshiftunlock>=4&&g.protean>0",
+				"buy": {
+					"vigor": 6,
+					"codices": 5,
+					"research": 500
+				},
+				"cd": 30,
+				"caststoppers": [1],
+				"cost": {
+					"vigor": 6,
+					"hp": "g.hp.max * 0.1"
+				},
+				"attack": {
+					"targets": "enemies",
+					"maxTargets": 999,
+					"kind": "slash",
+					"damage": "10~20",
+					"potencies": ["physdmg", "shiftdmg"]
+				}
+			},
+			{
+				"id": "claw_perfect",
+				"name": "Autopoet's Touch",
+				"desc": "Strike precisely as you mean to. And in so doing, destroy your foe.",
+				"sortOrder": 600,
+				"level": 8,
+				"school": "martial",
+				"tags": ["t_nospellcraft"],
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": "g.weaponlore>=6&&g.t_shapeshiftunlock>=5&&g.autopoet>0",
+				"buy": {
+					"vigor": 9,
+					"tomes": 5,
+					"research": 1000
+				},
+				"cd": 30,
+				"caststoppers": [1],
+				"cost": { "vigor": 10 },
+				"attack": {
+					"harmless": true,
+					"kind": "pierce",
+					"damage": "20~40",
+					"potencies": ["physdmg", "shiftdmg"]
+				}
+			}
+		],
+		"clashes": [
+			{
+				"id": "shapeshift_dragon_clash",
+				"name": "Dracomachy",
+				"unreturnable": true,
+				"desc": "You may have the shape of a dragon, but to be accepted among them you must prove yourself in that shape.",
+				"require": "g.dragonshape.owned",
+				"need": "dragonshape",
+				"level": 15,
+				"dist": 1400,
+				"run": { "stamina": 1 },
+				"result": { "title": "Dragon" },
+				"once": { "fame": 2 },
+				"length": 2,
+				"boss": {
+					"1": ["maturereddragon", "reddragon", "reddragon", "greendragon", "greendragon"],
+					"2": ["furiousreddragon", "reddragon", "reddragon"]
+				},
+				"runmod": {
+					"t_rest.effect.hp": "-100%",
+					"t_bodyplan.mod.hp.rate": -100,
+					"dragonshape.mod.hp.rate": 100
+				}
+			}
+		],
+		"monsters": [
+			{
+				"id": "furiousreddragon",
+				"name": "Furious Red Dragon",
+				"desc": "Come to destroy the interloper.",
+				"level": 75,
+				"hp": 1000,
+				"defense": 110,
+				"resist": { "fire": 120 },
+				"attack": [
+					{
+						"name": "rend",
+						"kind": "slash",
+						"targets": "enemyleader",
+						"damage": "100~150",
+						"dot": {
+							"name": "shredded scales",
+							"duration": 5,
+							"mod": {
+								"self.resist.fire": "-50%",
+								"self.defense": "-50%"
+							}
+						}
+					},
+					{
+						"name": "fire breath",
+						"kind": "fire",
+						"targets": "enemies",
+						"maxTargets": 999,
+						"damage": "90~140"
+					}
+				],
+				"loot": { "dragonscale": "1~24" }
+			}
+		],
+		"tags": [
+			{
+				"id": "t_shapeshiftclass",
+				"name": "master of forms"
+			},
+			{
+				"id": "t_shapeshiftunlock",
+				"name": "Shapeshifting"
+			},
+			{
+				"id": "t_shapeshift",
+				"name": "Shifted Organ"
+			},
+			{
+				"id": "t_naturalweapon",
+				"name": "Natural Weapon"
+			}
+		],
+		"hall": {
+			"data": {
+				"upgrades": [
+					{
+						"id": "hall_of_forms",
+						"name": "Hall of Forms",
+						"tags": "hall",
+						"sym": "🏰",
+						"require": "g.autopoet>0",
+						"desc": "An enchanted gallery showing each student all the potential that lies within.",
+						"cost": { "prestige": 10 },
+						"mod": { "composure.max": 1 },
+						"flavor": "Every one of us has a spark of greatness. We only need to be shown it to start the flame."
+					}
+				]
+			}
+		}
+	}
+}

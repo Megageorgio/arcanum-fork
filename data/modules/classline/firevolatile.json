@@ -1,0 +1,1038 @@
+{
+	"module": "inferno",
+	"author": "nagshell",
+	"origin": "Old Firelord by Regallion",
+	"email": "",
+	"git": "",
+	"data": {
+		"tags": [
+			{
+				"id": "t_pyrovolatile",
+				"name": "Volatile "
+			},
+			{
+				"id": "t_volatilegems",
+				"name": "Volatile gems"
+			}
+		],
+		"classes": [
+			{
+				"id": "scorchcaller",
+				"name": "Scorchcaller",
+				"desc": "Reach for an intensity of flames beyond the ken of cooler heads.",
+				"flavor": "The flame yearns to be unleashed.",
+				"tags": "t_advancedclass,t_pyrovolatile,t_fireclass",
+				"require": "g.decipherpyronotes>0&&g.wordsoffire>0",
+				"mod": { "firelore2.max": 1 },
+				"sortOrder": 220
+			},
+			{
+				"id": "infernalist",
+				"name": "Infernalist",
+				"desc": "Become one with the flame that consumes you.",
+				"flavor": "The flame shall consume all!",
+				"tags": "t_expertclass,t_pyrovolatile,t_fireclass",
+				"require": "g.scorchlimit4>0",
+				"cost": { "scorchedcodices": 40 },
+				"mod": {
+					"firelore.max": 1,
+					"firelore2.max": 1
+				},
+				"sortOrder": 320
+			}
+		],
+		"spells": [
+			{
+				"id": "magmabolt",
+				"name": "magma bolt",
+				"desc": "A bolt of liquid-hot magma.",
+				"sortOrder": 702,
+				"level": 5,
+				"school": "fire",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": "g.searingbolt.owned&&g.t_pyrovolatile>0",
+				"buy": {
+					"research": 100,
+					"tomes": 1,
+					"firegem": 10
+				},
+				"cost": { "fire": 9 },
+				"result": { "firelore.exp": 0.9 },
+				"attack": {
+					"damage": "9~11",
+					"tohit": 15,
+					"kind": "fire",
+					"potencies": ["spelldmg", "firedmg"],
+					"dot": {
+						"damage": "4~6",
+						"kind": "fire",
+						"duration": 20
+					}
+				},
+				"at": {
+					"30": {
+						"attack.tohit": 5
+					},
+					"100": {
+						"attack.damage.max": 1,
+						"attack.tohit": 7
+					},
+					"300": {
+						"attack.damage.min": 1,
+						"attack.tohit": 13
+					}
+				}
+			},
+			{
+				"id": "firestorm",
+				"desc": "Rain hell from above.",
+				"sortOrder": 700,
+				"level": 6,
+				"school": "fire",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["self", "ally", "enemy"],
+					"targets": ["multiple"],
+					"delivery": ["over time"]
+				},
+				"require": "g.fireball.owned&&g.t_pyrovolatile>0",
+				"buy": { "research": 1 },
+				"cost": {
+					"fire": 30,
+					"kindling": 10
+				},
+				"result": { "firelore.exp": 5 },
+				"dot": {
+					"duration": 25,
+					"applyinstanced": true,
+					"attack": {
+						"targets": "enemies",
+						"maxTargets": 999,
+						"kind": "fire",
+						"damage": "3~4",
+						"potencies": ["spelldmg", "firedmg"]
+					}
+				}
+			},
+			{
+				"id": "cauterizewounds",
+				"name": "Cauterize Wounds",
+				"desc": "Remove an undesired injury to your well-being in a more... unconventional manner.",
+				"sortOrder": 700,
+				"level": 6,
+				"school": "fire",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["self", "ally", "enemy"],
+					"targets": ["multiple"],
+					"delivery": ["over time"]
+				},
+				"require": "g.t_pyrovolatile>0",
+				"buy": { "research": 1 },
+				"cost": {
+					"fire": 6,
+					"hp": 5
+				},
+				"result": { "firelore.exp": 5 },
+				"dot": {
+					"duration": 25,
+					"healing": 3,
+					"potencies": ["spellheal", "firedmg"],
+					"mod": {
+						"self.defense": -5,
+						"self.resist.water": 10,
+						"self.resist.nature": 20,
+						"self.resist.shadow": 10
+					}
+				}
+			},
+			{
+				"id": "solaroblivion",
+				"name": "Solar Oblivion",
+				"desc": "A mass of flame formed from multiple magma bolts, empowered and concentrated, radiating with a brilliance stronger than the sun.",
+				"flavor": "Looking at the sun burns one's eyes. You just took that concept to the next level and applied it directly to your enemy's forehead.",
+				"sortOrder": 702,
+				"level": 5,
+				"school": "fire",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": "g.magmabolt.owned&&g.t_pyrovolatile>=2",
+				"buy": {
+					"research": 100,
+					"tomes": 1,
+					"firegem": 10
+				},
+				"cost": { "fire": 36 },
+				"result": { "firelore.exp": 3.6 },
+				"cd": 9,
+				"attack": {
+					"targets": "enemyleader",
+					"damage": "48~60",
+					"harmless": true,
+					"kind": "fire",
+					"potencies": ["spelldmg", "firedmg"],
+					"dot": {
+						"damage": "24~30",
+						"kind": "fire",
+						"duration": 2
+					}
+				}
+			},
+			{
+				"id": "eternalcinders",
+				"name": "Eternal Cinders",
+				"desc": "Envelop all fools who dare stand before you in eternal cinders. The moment one foe succumbs to your flames, the cinders will explode, scattering destruction across the entire battlefield.",
+				"flavor": "Let them feel a fraction of your own personal inferno.",
+				"sortOrder": 703,
+				"level": 6,
+				"school": "fire",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": "g.firestorm.owned&&g.t_pyrovolatile>=2",
+				"buy": {
+					"research": 100,
+					"codices": 10,
+					"firegem": 3
+				},
+				"cost": { "kindling": 6 },
+				"result": { "firelore.exp": 2 },
+				"cd": 20,
+				"attack": {
+					"targets": "enemies",
+					"maxTargets": 999,
+					"kind": "fire",
+					"damage": "4~6",
+					"potencies": ["spelldmg", "firedmg"],
+					"dot": {
+						"duration": 90,
+						"kind": "fire",
+						"damage": "0.5~1",
+						"applyinstanced": true,
+						"onDeath": {
+							"name": "cinder explosion",
+							"targets": "allies",
+							"maxTargets": 999,
+							"kind": "fire",
+							"damage": "14~22",
+							"potencies": ["spelldmg", "firedmg"],
+							"harmless": true
+						}
+					}
+				}
+			},
+			{
+				"id": "volcanicshield",
+				"name": "Volcanic Shield",
+				"desc": "Intensify your barrier with a bundle of roaring flames.",
+				"sortOrder": 700,
+				"level": 6,
+				"school": "fire",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["self", "ally", "enemy"],
+					"targets": ["multiple"],
+					"delivery": ["over time"]
+				},
+				"require": "g.t_pyrovolatile>=2",
+				"buy": { "research": 1 },
+				"cost": {
+					"fire": 5,
+					"kindling": 5
+				},
+				"result": { "firelore.exp": 2.5 },
+				"cd": 20,
+				"dot": {
+					"duration": 10,
+					"restore": 2,
+					"potencies": ["spellrestore", "firedmg"],
+					"effect": { "fire": -1 },
+					"mod": { "self.defense": 15 },
+					"attack": {
+						"kind": "fire",
+						"damage": "2~3",
+						"potencies": ["spelldmg", "firedmg"]
+					}
+				}
+			}
+		],
+		"potions": [
+			{
+				"id": "pot_inferno",
+				"name": "Infernal Cocktail",
+				"tags": "t_combatpot,t_explodypot",
+				"desc": "A dangerous blend of flammable alcohols which smokelessly burns at a luminosity far too low to see in a dungeon.",
+				"school": "battle",
+				"require": "g.hellfiretinctures>0",
+				"level": 5,
+				"cd": 20,
+				"buy": {},
+				"cost": { "infernalgems": 1 },
+				"use": {
+					"attack": {
+						"targets": "enemy",
+						"dot": {
+							"name": "invisible fire",
+							"kind": "fire",
+							"damage": "18~22",
+							"potencies": ["firedmg"],
+							"duration": 120
+						}
+					}
+				}
+			},
+			{
+				"id": "pot_dragonfire",
+				"name": "Dragonfire Phial",
+				"tags": "t_combatpot,t_explodypot",
+				"desc": "An imminent chain-reaction kept in delicate suspension. Its flames stick to the target until no flesh remains.",
+				"school": "battle",
+				"require": "g.hellfiretinctures>0",
+				"level": 5,
+				"cd": 20,
+				"buy": {},
+				"cost": { "infernalgems": 2 },
+				"use": {
+					"attack": {
+						"targets": "enemies",
+						"dot": {
+							"name": "dragonfire",
+							"kind": "fire",
+							"damage": "11~15",
+							"potencies": ["firedmg"],
+							"duration": 120
+						}
+					}
+				}
+			}
+		],
+		"resources": [
+			{
+				"id": "scorch",
+				"name": "Scorch",
+				"desc": "Feel the burn...",
+				"color": "#F66",
+				"tags": "specialty",
+				"sortOrder": 155,
+				"max": 100,
+				"mod": {
+					"fire.rate": 0.1,
+					"hp.rate": -0.5,
+					"barrier.rate": -0.5,
+					"stamina.rate": -0.5,
+					"vigor.rate": -0.5,
+					"water.rate": -0.5
+				}
+			},
+			{
+				"id": "inferno",
+				"name": "Inferno",
+				"desc": "...burn the feel!",
+				"color": "#F14",
+				"tags": "specialty",
+				"sortOrder": 157,
+				"max": 100,
+				"mod": {
+					"fire.rate": 0.7,
+					"scorch.rate": 0.1,
+					"prismatic.rate": -0.5
+				}
+			},
+			{
+				"id": "burningcodices",
+				"name": "Burning Codices",
+				"desc": "A libram now bearing an eternal flame instead of more conventional text.",
+				"group": "pyromancy",
+				"max": 20,
+				"sortOrder": 821,
+				"mod": { "research.rate": 0.1 }
+			},
+			{
+				"id": "scorchedcodices",
+				"name": "Scorched Codices",
+				"desc": "Even the flame has died away. But what remains has its own value...",
+				"group": "pyromancy",
+				"max": 50,
+				"sortOrder": 822,
+				"mod": { "research.rate": 0.04 }
+			},
+			{
+				"id": "burninggems",
+				"name": "Burning Gems",
+				"tags": "t_volatilegems",
+				"desc": "This fire gem has been sparked into life, burning merrily away.",
+				"group": "pyromancy",
+				"max": 8,
+				"sortOrder": 841,
+				"mod": {}
+			},
+			{
+				"id": "blazinggems",
+				"name": "Blazing Gems",
+				"tags": "t_volatilegems",
+				"desc": "The flame has been stoked to dangerous levels, rendering this gem so bright you can hardly bear to look on it.",
+				"group": "pyromancy",
+				"max": 8,
+				"sortOrder": 842,
+				"mod": {}
+			},
+			{
+				"id": "infernalgems",
+				"name": "Infernal Gems",
+				"tags": "t_volatilegems",
+				"desc": "What is left, when you burn fire itself down to ashes? It might be something like this.",
+				"group": "pyromancy",
+				"max": 60,
+				"sortOrder": 843,
+				"mod": {}
+			}
+		],
+		"tasks": [
+			{
+				"id": "scorchlimit2",
+				"name": "Scorch: Channel it!",
+				"desc": "Master the ability to channel scorching heat away from your arcane pathways. Quickly. No rush.",
+				"flavor": "Although you have to admit, the flaming barrier has some beauty to it.",
+				"verb": "Channeling Scorch",
+				"group": "pyromancy",
+				"require": "g.scorchlimit1>0",
+				"max": 1,
+				"length": 30,
+				"run": { "fire": 20 },
+				"mod": {
+					"scorch.rate": -1,
+					"scorch.mod.hp.rate": 0.15,
+					"scorch.mod.barrier.rate": 0.5,
+					"scorch.mod.water.rate": 0.5,
+					"scorch.mod.fire.rate": -0.1,
+					"firelore.max": 0.5
+				}
+			},
+			{
+				"id": "scorchlimit3",
+				"name": "Scorch: Compromise with it!",
+				"desc": "You hear the whispers, crackling, sizzling. They ask. They hunger. They could be quenched, given a worthy offering.",
+				"verb": "Compromising",
+				"group": "pyromancy",
+				"require": "g.scorchlimit1>0",
+				"max": 1,
+				"length": 30,
+				"cost": { "burningcodices": 5 },
+				"run": { "fire": 3, "blaze": 1 },
+				"mod": {
+					"scorch.rate": -1,
+					"scorch.mod.hp.rate": 0.15,
+					"scorch.mod.stamina.rate": 0.5,
+					"scorch.mod.vigor.rate": 0.5,
+					"firelore.max": 0.5
+				}
+			},
+			{
+				"id": "makeburningcodices",
+				"name": "Burn Codex",
+				"desc": "It takes serious effort to ignite this condensation of knowledge.",
+				"flavor": "Makes you think what else could burn.",
+				"verb": "\"Gathering\" Knowledge",
+				"group": "pyromancy",
+				"require": "g.scorch>30",
+				"need": "g.blaze>50",
+				"needtext": "More than 50 Blaze",
+				"fill": "burningcodices",
+				"perpetual": true,
+				"run": {
+					"codices": 0.2,
+					"fire": 3
+				},
+				"effect": { "burningcodices": 0.2 }
+			},
+			{
+				"id": "makescorchedcodices",
+				"name": "Absorb Burning Codex",
+				"desc": "Listen deeply, and hear secrets whispered by the fire.",
+				"flavor": "Fire of the Book, what is your wisdom?",
+				"verb": "\"Extracting\" Knowledge",
+				"group": "pyromancy",
+				"require": "g.scorchlimit3>0",
+				"need": "g.blaze<50",
+				"needtext": "Less than 50 Blaze",
+				"fill": "scorchedcodices",
+				"perpetual": true,
+				"run": { "burningcodices": 0.2 },
+				"effect": {
+					"scorchedcodices": 0.2,
+					"fire": 2,
+					"research": 50
+				},
+				"mod": {
+					"firelore2.rate": "0.002//1000/",
+					"scorchedcodices.mod.research.max": "0.02//1000/"
+				}
+			},
+			{
+				"id": "lavafishing",
+				"name": "Lava fishing",
+				"verb": "lava dredging",
+				"desc": "Fish for obsidianfish, flarefin koi and various other lava creatures. Leave valuable parts for your own use, sell the rest.",
+				"flavor": "There is a surprisingly big market for salamander steaks, who knew....",
+				"group": "affluence",
+				"require": "g.burningcodices>0",
+				"need": "t_lava_furniture",
+				"fill": ["gold", "gems", "firegem", "rubies", "adamant"],
+				"length": 60,
+				"cost": { "burningcodices": 1 },
+				"run": {
+					"stamina": 1,
+					"fire": 1
+				},
+				"result": {
+					"gold": 180,
+					"gems": 20,
+					"firegem": 10,
+					"rubies": 4,
+					"adamant": 1
+				}
+			},
+			{
+				"id": "infernoharvest",
+				"name": "Infernal research",
+				"desc": "It resists your efforts. Your efforts didn't satisfy it.\nTime for a more direct approach then. Learn from it. Benefit from it. You are confident it's not going to reign supreme forever.",
+				"flavor": "Improvise. Adapt.",
+				"group": "pyromancy",
+				"require": "g.changekindling>0",
+				"max": 1,
+				"cost": { "research": 4000 },
+				"run": { "research": 50, "fire": 50 },
+				"length": 30,
+				"mod": {
+					"inferno.mod.firedmg": "0.25%",
+					"firelore2.max": 1
+				}
+			},
+			{
+				"id": "makeburninggems",
+				"name": "Ignite Fire Gems",
+				"desc": "Burn away all impurities from the fire gems.",
+				"flavor": "Makes you think what else may ignite.",
+				"verb": "Igniting Gems",
+				"group": "pyromancy",
+				"require": "infernolimit",
+				"need": "g.blaze>75",
+				"needtext": "More than 75 Blaze",
+				"fill": "burninggems",
+				"perpetual": true,
+				"run": {
+					"firegem": 0.2,
+					"fire": 6
+				},
+				"effect": { "burninggems": 0.2 }
+			},
+			{
+				"id": "makeblazinggems",
+				"name": "Intensify Burning Gem",
+				"desc": "Burn away even inferior fires from the burning gems.",
+				"flavor": "Makes you think what else could immolate.",
+				"verb": "Scorching Gems",
+				"group": "pyromancy",
+				"require": "g.makeburninggems>0",
+				"need": "g.scorch>75",
+				"needtext": "More than 75 Scorch",
+				"fill": "blazinggems",
+				"perpetual": true,
+				"run": {
+					"burninggems": 0.2,
+					"fire": 9
+				},
+				"result": { "blazinggems": 0.2 }
+			},
+			{
+				"id": "makeinfernalgems",
+				"name": "Smother Blazing Gem",
+				"desc": "After reaching critical temperature, the gems are ready to be used as soon as you channel away the outer layer of flame.",
+				"flavor": "Makes you think what else should stop burning.",
+				"verb": "Smothering Gems",
+				"group": "pyromancy",
+				"require": "g.makeblazinggems>0",
+				"need": "g.inferno>75",
+				"needtext": "More than 75 Inferno",
+				"fill": ["infernalgems"],
+				"perpetual": true,
+				"run": {
+					"blazinggems": 0.2,
+					"fire": 5
+				},
+				"result": { "infernalgems": 0.2 }
+			},
+			{
+				"id": "craftfireruneinferno",
+				"name": "Command Flame (Rune)",
+				"desc": "Command your flames to solidify around a piece of the infernal gem.",
+				"group": "imbuement",
+				"require": "g.infernalgems>5",
+				"fill": "firerune",
+				"length": 10,
+				"cost": { "infernalgems": 0.1 },
+				"run": { "fire": 4 },
+				"result": { "firerune": 1 }
+			},
+			{
+				"id": "makeefreetschain",
+				"name": "Efreet's Chain",
+				"desc": "Give physical form to the flames that live within you. Make them submit to your prowess.",
+				"verb": "Creating Masterpiece",
+				"group": "weapon",
+				"need": "g.inv.max-g.inv._used>=1",
+				"needtext": "Must have at least 1 inventory space free.",
+				"max": 1,
+				"require": "g.infernolimit>0",
+				"length": 180,
+				"cost": {
+					"rubies": 80,
+					"firegem": 80,
+					"firerune": 50,
+					"infernalgems": 50,
+					"scorchedcodices": 30
+				},
+				"run": {
+					"stamina": 4,
+					"fire": 12
+				},
+				"loot": { "ifritchain": 1 }
+			},
+			{
+				"id": "remakeefreetschain",
+				"name": "Call Efreet's Chain",
+				"desc": "The flames never die, they merely dissipate.",
+				"verb": "Recalling",
+				"group": "weapon",
+				"need": ["g.inv.max-g.inv._used>0", "!g.ifritchain.maxed()"],
+				"needtext": ["Must have at least 1 inventory space free.", "Do not already possess Efreet's Chain."],
+				"require": "g.makeefreetschain>0",
+				"length": 10,
+				"cost": {
+					"rubies": 50,
+					"firegem": 10,
+					"firerune": 10,
+					"infernalgems": 10
+				},
+				"run": {
+					"stamina": 4,
+					"fire": 12
+				},
+				"loot": { "ifritchain": 1 }
+			}
+		],
+		"upgrades": [
+			{
+				"id": "pyrovolatilelearn5",
+				"alias": "firelorelearn5",
+				"name": "Pyromancy: Infernalism",
+				"tags": "t_transcendence",
+				"desc": "",
+				"flavor": "",
+				"group": "education",
+				"require": "g.firelore>=23&&g.firelore.max>=25&&(g.firelorelearn4>0||g.up_firelearn_lockpick>0)&&g.infernalist>0",
+				"cost": {
+					"tomes": 1,
+					"research": 2500
+				},
+				"result": {
+					"fame": 5
+				},
+				"mod": {
+					"firelore.rate": 0.7,
+					"firelore.mod.fire.max": 0.5,
+					"firelore.mod.fire.rate": 0.03,
+					"firelore.mod.firerune.max": 0.25,
+					"firelore.mod.firedmg": 0.7,
+					"t_volatilegems.mod.kindling.max": 1
+				}
+			},
+			{
+				"id": "scorchstart",
+				"name": "Unleash the fire",
+				"desc": "Common sense shall limit you no more. Let your blaze burn ever-brightly!",
+				"flavor": "A drop of your own fiery blood should do nicely. Or maybe two...",
+				"group": "pyromancy",
+				"require": "g.t_pyrovolatile>0",
+				"need": "g.anatomy>=5",
+				"needtext": "5 levels of Anatomy",
+				"max": 1,
+				"cost": {
+					"hp": 50,
+					"fire": 15
+				},
+				"mod": {
+					"firelore.max": 1,
+					"firelore2.max": 1,
+					"blaze.max": 50,
+					"blaze.mod.blaze.rate": 0.1,
+					"blaze.mod.scorch.rate": 0.1
+				}
+			},
+			{
+				"id": "scorchlimit1",
+				"name": "Scorch: Control it!",
+				"desc": "Scorch overwhelms you, yet the feeling of unlimited fire mana coursing through you is rapturous. Certainly, you can understand why others have lost themselves to this feeling.\nYou must learn how to control it.",
+				"flavor": "This is fine.",
+				"group": "pyromancy",
+				"require": "g.scorch>50",
+				"max": 1,
+				"cost": { "blaze": 80 },
+				"mod": {
+					"scorch.rate": -1,
+					"scorch.mod.hp.rate": 0.15
+				}
+			},
+			{
+				"id": "scorchlimit4",
+				"name": "Scorch: Limit your 'enthusiasm'",
+				"desc": "It was meant to be a painful breakthrough. But if this isn't stopped you're gonna stay bedridden for the rest of your life. As depressing as this is, you need to start limiting yourself. Slightly.",
+				"group": "pyromancy",
+				"require": ["scorchlimit2", "scorchlimit3"],
+				"max": 1,
+				"cost": { "blaze": 80 },
+				"mod": {
+					"scorch.rate": -2,
+					"scorch.mod.blaze.rate": -0.1
+				}
+			},
+			{
+				"id": "infernostart",
+				"name": "Unleash the fire once more",
+				"desc": "With your deepening knowledge you are ready to feed your flame once more.",
+				"flavor": "So much unused oxygen flows through you.",
+				"group": "pyromancy",
+				"require": "g.t_pyrovolatile>=2",
+				"need": "g.anatomy>=10",
+				"needtext": "10 levels of Anatomy",
+				"max": 1,
+				"cost": {
+					"hp": 100,
+					"fire": 100
+				},
+				"result": { "scorch": 10 },
+				"mod": {
+					"scorch.rate": 5,
+					"scorch.mod.fire.rate": "1%",
+					"scorch.mod.inferno.rate": 0.1,
+					"firelore.max": 3,
+					"firelore2.max": 1
+				}
+			},
+			{
+				"id": "changekindling",
+				"name": "Negotiate with Flame",
+				"desc": "You can hear it. You can talk with it. It may be stubborn, willful and hard to control. But you can finally converse with it.\nIt asks for more kindling, and a... different means of delivery.",
+				"flavor": "Yummy.",
+				"group": "pyromancy",
+				"require": "g.inferno>10",
+				"max": 1,
+				"cost": { "kindling": 20 },
+				"mod": {
+					"kindling.rate": -0.1,
+					"kindling.mod.blaze.rate": "-0.1+1%",
+					"kindling.mod.scorch.rate": "+1%",
+					"kindling.mod.inferno.rate": "+1%",
+					"firelore.rate": "+10%",
+					"firelore2.rate": "+10%"
+				}
+			},
+			{
+				"id": "infernolimit",
+				"name": "Flame contract",
+				"desc": "Flame is still coursing through your veins. It still eats your mana reserves away.\nBut you stand next to it as its equal. Convincing it to exercise some restraint shouldn't be too troublesome.",
+				"extdesc": "You'll have to give up on a portion of its power though.",
+				"flavor": "Bad flame! Drop it!",
+				"group": "pyromancy",
+				"require": "fireinnerbattle",
+				"max": 1,
+				"cost": { "hp": 1 },
+				"mod": {
+					"inferno.mod.fire.rate": -0.7,
+					"inferno.mod.prismatic.rate": "0.5-0.1%",
+					"inferno.mod.scorch.rate": -0.2,
+					"inferno.mod.blaze.rate": 0.1,
+					"blaze.mod.inferno.rate": -0.1,
+					"firelore2.max": 1
+				}
+			},
+			{
+				"id": "infernobenefit",
+				"name": "Flame Siphon",
+				"desc": "Learn to consume the flame just like it consumes you.",
+				"flavor": "Oh how the flames have turned.",
+				"group": "pyromancy",
+				"require": "g.makeinfernalgems>0&&g.firelore2>=10",
+				"max": 1,
+				"cost": { "infernalgems": 10 },
+				"mod": {
+					"inferno.mod.stamina.rate": "0.5%",
+					"inferno.mod.vigor.rate": "0.5%",
+					"firelore.max": 2
+				}
+			},
+			{
+				"id": "flowingflames",
+				"name": "flowing flames",
+				"desc": "The flames flicker and dance, and so do you.",
+				"group": "body",
+				"require": "g.scorchedcodices>0",
+				"max": 1,
+				"cost": {
+					"runestones": 10,
+					"research": 2500,
+					"scorchedcodices": 10
+				},
+				"mod": {
+					"speed": 2,
+					"dodge": "10%"
+				}
+			},
+			{
+				"id": "hellfiretinctures",
+				"name": "hellfire tinctures",
+				"desc": "Most alchemists would advise running upon encountering the concoctions you can produce.",
+				"extdesc": "Replaces Flame Potion and Volatile Concoction with superior potions.",
+				"flavor": "...it is also hypergolic with such things as cloth, wood, and hapless apprentices, not to mention asbestos, sand, and water-with which it reacts explosively.",
+				"group": "pyromancy",
+				"require": "g.infernalgems>0&&g.potions>=9",
+				"max": 1,
+				"cost": {
+					"firerune": 15,
+					"infernalgems": 8,
+					"pot_ignition": 1,
+					"pot_explodium": 1
+				},
+				"disable": ["pot_ignition", "pot_explodium"]
+			},
+			{
+				"id": "firebranding",
+				"name": "Brand of Fire",
+				"desc": "Brand yourself with sigils of fire.",
+				"flavor": "Those in the know will recognize it.",
+				"require": "g.t_pyrovolatile>0",
+				"cost": {
+					"hp": 200,
+					"fire": 150
+				},
+				"result": { "fame": 10 },
+				"mod": { "scorch.mod.hp.rate": 0.01 }
+			}
+		],
+		"furniture": [
+			{
+				"id": "burningcoals",
+				"name": "Burning Coals",
+				"desc": "Bed of burning coals.",
+				"tags": "bed",
+				"slot": "bed",
+				"require": "g.t_pyrovolatile>0",
+				"cost": {
+					"fire": 10,
+					"kindling": 12
+				},
+				"mod": {
+					"blaze.mod.firedmg": "0.1%",
+					"firelore.mod.fire.max": 0.1,
+					"t_rest": {
+						"effect": {
+							"stamina": 0.6,
+							"vigor": 0.06,
+							"prismatic": 0.1,
+							"fire": 0.5,
+							"stress": -0.5
+						}
+					},
+					"space": 2
+				}
+			},
+			{
+				"id": "archivalpyre",
+				"name": "Archival Pyre",
+				"desc": "Small, but incredibly potent pyre. It can turn whatever remains of scorched codices into embers containing scraps worth a few pennies.",
+				"require": "g.scorchedcodices>=40",
+				"max": 1,
+				"cost": {
+					"codices": 10,
+					"kindling": 5,
+					"scorchedcodices": 1
+				},
+				"mod": {
+					"space": 1,
+					"firelore.rate": 1,
+					"firelore2.rate": 1
+				},
+				"convert": {
+					"input": { "scorchedcodices": 0.1 },
+					"output": {
+						"effect": {
+							"gold": 1.1,
+							"gems": 0.04
+						}
+					}
+				}
+			}
+		],
+		"rares": [
+			{
+				"id": "ifritchain",
+				"name": "efreet's chain",
+				"desc": "Made by granting flames that live within you a physical form. The true pinnacle of your mastery over fire.",
+				"type": "armor",
+				"slot": "neck",
+				"tags": "t_artifact,t_accessory,t_necklace",
+				"unique": true,
+				"level": 10,
+				"sell": { "rubies": 50 },
+				"enchants": 0,
+				"alter": {
+					"mod": {
+						"firedmg": 10,
+						"fire.rate": 0.5,
+						"fire.max": 10,
+						"self.resist.fire": 100,
+						"scorch.mod.hp.rate": 0.02
+					}
+				}
+			}
+		],
+		"events": [
+			{
+				"id": "evt_inferno_block",
+				"name": "Flame has contained you.",
+				"desc": "You cannot adventure until you resolve the ongoing Inferno situation.",
+				"require": "infernostart",
+				"attack": {
+					"targets": 0,
+					"harmless": true,
+					"dot": {
+						"id": "inferno_block",
+						"name": "Inferno Lock",
+						"desc": "You cannot adventure until you resolve the ongoing Inferno situation.",
+						"kind": "fire",
+						"mod": { "dist": "-1000%" }
+					}
+				}
+			},
+			{
+				"id": "evt_inferno_unblock",
+				"name": "The contract with flame is sealed.",
+				"desc": "You can go out and adventure freely once more.",
+				"require": "infernolimit",
+				"attack": {
+					"targets": 0,
+					"harmless": true,
+					"cure": { "dottype": "inferno_block" }
+				}
+			},
+			{
+				"id": "evt_inferno_unblock2",
+				"name": "The contract with flame is resealed.",
+				"desc": "Odd that it didn't work the first time. TECHNICAL EVENT IN CASE OF SHENANIGAN",
+				"hide": true,
+				"require": "!g.evt_inferno_unblock.locked&&g.player.hasDot('inferno_block')",
+				"attack": {
+					"targets": 0,
+					"harmless": true,
+					"cure": { "dottype": "inferno_block" }
+				}
+			}
+		],
+		"clashes": [
+			{
+				"id": "fireinnerbattle",
+				"name": "The Pyre Within",
+				"desc": "It's time to rein in the flame.",
+				"flavor": "Overcome!",
+				"difficulty": "🔥🔥🔥🔥🔥",
+				"unreturnable": true,
+				"require": "infernoharvest",
+				"dist": 0,
+				"length": 1,
+				"max": 1,
+				"boss": "infernalflame",
+				"run": { "arcana": 0.1 },
+				"runmod": { "t_rest.effect.hp": "-100%" }
+			}
+		],
+		"monsters": [
+			{
+				"id": "infernalflame",
+				"name": "Infernal Flame",
+				"desc": "What was once a simple flame has been nourished to disastrous heights.",
+				"level": 70,
+				"noproc": true,
+				"kind": "inferno",
+				"hp": 5000,
+				"defense": 0,
+				"dodge": 0,
+				"speed": -70,
+				"immune": "slash,pierce,blunt",
+				"attack": {
+					"hits": [
+						{
+							"name": "Nourish",
+							"targets": "self",
+							"dot": {
+								"name": "Nourishing",
+								"kind": "fire",
+								"duration": 30,
+								"mod": { "self.hp.rate": 50 }
+							}
+						},
+						{
+							"name": "Burn",
+							"dot": {
+								"name": "Burning away",
+								"kind": "fire",
+								"duration": 30,
+								"mod": {
+									"scorch.mod.hp.rate": -0.2,
+									"inferno.mod.barrier.rate": -2
+								}
+							}
+						}
+					]
+				},
+				"loot": {}
+			}
+		],
+		"hall": {
+			"data": {
+				"upgrades": [
+					{
+						"id": "firelord_pyre",
+						"name": "ageless pyre",
+						"tags": "hall",
+						"sym": "🏰",
+						"desc": "Ever-bright, it acts as a stark reminder of the inevitable end.",
+						"require": "g.infernalist>0",
+						"max": 3,
+						"cost": {
+							"prestige": 30,
+							"scorchedcodices": 50,
+							"infernalgems": 60
+						},
+						"mod": {
+							"firedmg": 3,
+							"fire.rate": 0.2,
+							"sublore.mod.research.max": 5
+						}
+					}
+				]
+			}
+		}
+	}
+}

@@ -1,0 +1,1113 @@
+{
+	"module": "spirit",
+	"author": "BaconBuster",
+	"data": {
+		"classes": [
+			{
+				"sortOrder": 150,
+				"id": "medium",
+				"name": "Medium",
+				"desc": "Speaker for the dead.",
+				"actdesc": "A mage specializing in spirit communion and interpretation.",
+				"flavor": "I see dead people.",
+				"tags": ["t_basicclass", "t_spiritclass", "t_minionclass"],
+				"require": "g.spiritlore>=7",
+				"mod": {
+					"spiritlore.max": 2,
+					"planeslore.max": 1
+				}
+			}
+		],
+		"skills": [
+			{
+				"id": "spiritlore2",
+				"name": "Spirit Channeling",
+				"desc": "Letting the dead speak through you.",
+				"flavor": "Or at least, what remains of them.",
+				"require": ["g.spiritlore>=10", "g.t_spiritclass>0", "g.tier2>0"],
+				"need": "summonsource",
+				"buy": {
+					"arcana": 50
+				},
+				"run": {
+					"stamina": 1,
+					"spirit": 0.5
+				},
+				"level": 15,
+				"mod": {
+					"spiritrune.max": 2,
+					"spirit.max": 1,
+					"spirit.rate": "1%",
+					"spiritdmg": 3,
+					"minions.t_minion_spirit.barrier.max": "5%",
+					"minions.t_minion_spirit.recharge": "10%",
+					"minions.t_minion_spirit.defense": "5%"
+				}
+			}
+		],
+		"spells": [
+			{
+				"sortOrder": 1070,
+				"id": "knowledge_exploration2",
+				"name": "ancient conversation",
+				"desc": "Open yourself up further to the voices of local spirits.",
+				"flavor": "They're surprisingly good conversationalists.",
+				"school": "spirit",
+				"keywords": {
+					"delivery": ["over time"],
+					"special": ["explore", "resource"]
+				},
+				"require": "g.soultravelparty>0",
+				"cost": {
+					"spirit": 5,
+					"mana": 2
+				},
+				"cd": 30,
+				"level": 1,
+				"result": {
+					"spiritlore.exp": 0.7,
+					"spiritlore2.exp": 0.1
+				},
+				"dot": {
+					"duration": 60,
+					"mod": {
+						"spiritlore.mod.encounter.effect.research": 1,
+						"encounter.effect.arcana": 0.05
+					}
+				}
+			},
+			{
+				"sortOrder": 1011,
+				"id": "spiritflame",
+				"name": "Ritual Flames",
+				"desc": "A flame lit from a spark from the soul.",
+				"school": "spirit",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": ["g.t_spiritclass>0", "g.spiritlore>=8", "g.firelore>=6"],
+				"buy": {
+					"research": 250,
+					"scrolls": 5,
+					"herbs": 10,
+					"fire": 5
+				},
+				"cost": {
+					"spirit": 5,
+					"herbs": 1,
+					"fire": 2
+				},
+				"level": 4,
+				"attack": {
+					"damage": "2~4",
+					"kind": "spirit",
+					"tohit": 3,
+					"potencies": ["spelldmg", "spiritdmg"],
+					"secondaryPotencies": ["firedmg"],
+					"dot": {
+						"duration": 7,
+						"kind": "fire",
+						"potencies": ["spelldmg", "spiritdmg"],
+						"secondaryPotencies": ["firedmg"],
+						"damage": "2~6"
+					}
+				},
+				"result": {
+					"spiritlore.exp": 0.5,
+					"firelore.exp": 0.1
+				}
+			},
+			{
+				"id": "seversoul",
+				"alias": "wrench_soul",
+				"name": "Sever Soul",
+				"desc": "Directly attack the bond between an enemy's soul and its body, causing massive damage.",
+				"flavor": "A painless way to die, but agonizing to survive.",
+				"school": "spirit",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": ["g.t_spiritclass>=2", "g.spiritlore>=15", "g.shadowlore>=5"],
+				"buy": {
+					"research": 500,
+					"codices": 15,
+					"spiritgem": 5,
+					"shadowgem": 1
+				},
+				"cost": {
+					"spirit": 10
+				},
+				"cd": 15,
+				"level": 9,
+				"attack": {
+					"kind": "spirit",
+					"damage": "35~50",
+					"potencies": ["spelldmg", "spiritdmg"]
+				}
+			},
+			{
+				"sortOrder": 1004,
+				"id": "soultorrent",
+				"name": "Torrent of Souls",
+				"desc": "A swarm of souls harasses and confounds your foes.",
+				"school": "spirit",
+				"keywords": {
+					"type": ["damage", "debuff"],
+					"target": ["enemy"],
+					"targets": ["multiple"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": ["g.spiritconfuse.owned", "g.t_spiritclass>0", "g.tier3>0"],
+				"buy": {
+					"research": 3500,
+					"tomes": 10,
+					"spiritgem": 15
+				},
+				"cost": {
+					"spirit": 10
+				},
+				"need": "g.lostsouls>=15",
+				"needtext": "You must have no less than 15 lost souls",
+				"level": 10,
+				"result": {
+					"spiritlore.exp": 1
+				},
+				"attack": {
+					"tohit": 15,
+					"targets": "enemies",
+					"maxTargets": 999,
+					"dot": {
+						"name": "Harassed by Spirits",
+						"kind": "spirit",
+						"duration": 15,
+						"damage": "2~6",
+						"potencies": ["spelldmg", "spiritdmg"],
+						"mod": {
+							"self.tohit": -2
+						}
+					}
+				},
+				"at": {
+					"10": {
+						"attack.dot.damage.max": 2
+					},
+					"30": {
+						"attack.dot.damage.min": 2,
+						"attack.dot.damage.max": 1
+					},
+					"50": {
+						"attack.dot.damage.max": 1,
+						"attack.dot.damage.min": 2,
+						"attack.tohit": 2
+					}
+				}
+			},
+			{
+				"sortOrder": 1007,
+				"id": "lostsoulpossess",
+				"name": "Spiritual Harassment",
+				"desc": "Have one of your lost souls harass an enemy.",
+				"flavor": "It's like a form of enrichment for them.",
+				"school": "spirit",
+				"keywords": {
+					"type": ["damage"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"tags": "t_silencespell",
+				"require": ["g.spiritlore>=15", "g.tier3>0", "g.lostsouls>0"],
+				"buy": {
+					"research": 3000,
+					"tomes": 10,
+					"spiritgem": 25
+				},
+				"cost": {
+					"spirit": 10,
+					"lostsouls": 1
+				},
+				"cd": 40,
+				"level": 10,
+				"result": {
+					"spiritlore.exp": 1.1
+				},
+				"attack": {
+					"damage": "10~15",
+					"potencies": ["spelldmg", "spiritdmg"],
+					"dot": {
+						"flags": "silence",
+						"name": "possessed",
+						"kind": "spirit",
+						"duration": 10,
+						"damage": "2~5",
+						"potencies": ["spelldmg", "spiritdmg"],
+						"onExpire": {
+							"harmless": true,
+							"acquire": { "lostsouls": 1 }
+						},
+						"onDeath": {
+							"harmless": true,
+							"acquire": { "lostsouls": 1 }
+						}
+					}
+				}
+			},
+			{
+				"id": "mk_basicghost",
+				"name": "Materialize Ghost",
+				"desc": "Perform a ritual to give one of your lost souls a form.",
+				"flavor": "They linger between worlds, tethered to this plane by regret.",
+				"tags": ["t_nospellcraft", "t_nomemorize"],
+				"school": "spirit",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"need": "summonsource",
+				"require": ["g.spiritlore>=10", "g.t_spiritclass>0", "g.tier1>0"],
+				"buy": {
+					"research": 500,
+					"spiritgem": 5,
+					"tomes": 1
+				},
+				"cost": {
+					"lostsouls": 1,
+					"herbs": 10
+				},
+				"level": 1,
+				"summon": [
+					{
+						"id": "sum_basicghost",
+						"count": 1,
+						"max": 6,
+						"keep": true
+					}
+				]
+			},
+			{
+				"id": "mk_soldierghost",
+				"name": "Materialize Soldier",
+				"desc": "Solidify the echoes of a fallen soldier.",
+				"flavor": "Their spirit remains bound to the battlefield. In a metaphorical sense, at least.",
+				"tags": ["t_nospellcraft", "t_nomemorize"],
+				"school": "spirit",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"need": "summonsource",
+				"require": ["g.spiritlore2>=2", "g.t_spiritclass>0"],
+				"buy": {
+					"research": 500,
+					"gold": 500,
+					"spiritgem": 5,
+					"tomes": 1
+				},
+				"cost": {
+					"lostsouls": 1,
+					"herbs": 10,
+					"spiritgem": 5
+				},
+				"level": 1,
+				"summon": [
+					{
+						"id": "sum_soldierghost",
+						"count": 1,
+						"max": 3,
+						"keep": true
+					}
+				]
+			},
+			{
+				"id": "mk_madmanghost",
+				"name": "Materialize Madman",
+				"desc": "Solidify the echoes of a raving madman.",
+				"flavor": "Death seems to have granted them little clarity.",
+				"tags": ["t_nospellcraft", "t_nomemorize"],
+				"school": "spirit",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"need": "summonsource",
+				"require": ["g.spiritlore2>=7", "g.t_spiritclass>0", "g.tier3>0"],
+				"buy": {
+					"research": 4000,
+					"spiritgem": 25,
+					"runestones": 5,
+					"tomes": 1
+				},
+				"cost": {
+					"lostsouls": 1,
+					"herbs": 10,
+					"spiritgem": 5,
+					"arcana": 1
+				},
+				"level": 1,
+				"summon": [
+					{
+						"id": "sum_madmanghost",
+						"count": 1,
+						"max": 1,
+						"keep": true
+					}
+				]
+			},
+			{
+				"sortOrder": 1005,
+				"id": "mon_spiritconfuse",
+				"name": "Gibbering Madness",
+				"desc": "Confuse the mind of the target.",
+				"school": "spirit",
+				"tags": "t_confusespell",
+				"keywords": {
+					"type": ["damage", "debuff"],
+					"target": ["enemy"],
+					"targets": ["single"],
+					"delivery": ["instant", "over time"]
+				},
+				"require": "g.spiritlore>9999",
+				"cd": 30,
+				"level": 7,
+				"attack": {
+					"targetspec": {
+						"notaffectedby": {
+							"condition": ["t_confused"],
+							"strict": true,
+							"conditiontext": "confuse"
+						}
+					},
+					"dot": {
+						"id": "minion_confuse",
+						"name": "confused",
+						"flags": "confused",
+						"tags": "t_confused",
+						"kind": "spirit",
+						"damage": "0.8~1.5",
+						"duration": 10
+					}
+				}
+			},
+			{
+				"id": "mk_poetghost",
+				"name": "Materialize Poet",
+				"desc": "Solidify the echoes of a long-gone writer.",
+				"flavor": "They probably upset the wrong nobleman.",
+				"tags": ["t_nospellcraft", "t_nomemorize"],
+				"school": "spirit",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"need": "summonsource",
+				"require": ["g.spiritlore2>=9", "g.t_spiritclass>0", "g.tier4>0"],
+				"buy": {
+					"research": 700,
+					"spiritgem": 5,
+					"scrolls": 100,
+					"codices": 20,
+					"tomes": 2
+				},
+				"cost": {
+					"lostsouls": 1,
+					"herbs": 10,
+					"spiritgem": 5,
+					"gems": 10
+				},
+				"level": 1,
+				"summon": [
+					{
+						"id": "sum_poetghost",
+						"count": 1,
+						"max": 1,
+						"keep": true
+					}
+				]
+			},
+			{
+				"id": "revivespirit",
+				"name": "Reconstitute Spirit",
+				"desc": "When you've awakened a spirit once, doing so again is fairly simple.",
+				"flavor": "Just need to burn some more incense...",
+				"school": "spirit",
+				"tags": "rez",
+				"keywords": {
+					"type": ["summon"],
+					"target": ["ally"],
+					"targets": ["single"],
+					"delivery": ["instant"]
+				},
+				"require": ["g.spiritlore2>=1"],
+				"buy": {
+					"research": 500,
+					"spiritgem": 10,
+					"tomes": 1
+				},
+				"need": "summonsource",
+				"cost": {
+					"lostsouls": 1,
+					"herbs": 5,
+					"spirit": 1,
+					"fire": 1
+				},
+				"level": 3,
+				"resurrect": {
+					"only": "spirit",
+					"maxlevel": 99,
+					"count": 1
+				}
+			},
+			{
+				"sortOrder": 1240,
+				"id": "healspirits",
+				"name": "Empower Spirits",
+				"desc": "Revitalize your spirit minions with fresh spectral energy.",
+				"school": "spirit",
+				"keywords": {
+					"type": ["recovery", "buff"],
+					"target": ["ally"],
+					"targets": ["multiple"],
+					"delivery": ["over time"]
+				},
+				"require": ["g.spiritlore>=12", "g.spiritlore2>=3", "g.t_spiritclass>=2"],
+				"buy": {
+					"research": 1000,
+					"spiritgem": 5,
+					"tomes": 1
+				},
+				"cost": {
+					"spirit": 15,
+					"lostsouls": 2
+				},
+				"cd": 45,
+				"level": 6,
+				"attack": {
+					"only": "spirit",
+					"targets": "minions",
+					"maxTargets": 999,
+					"dot": {
+						"duration": 10,
+						"mod": {
+							"self.speed": 5,
+							"self.recharge": 25,
+							"self.regen": 2
+						}
+					}
+				}
+			}
+		],
+		"resources": [
+			{
+				"sortOrder": 726,
+				"id": "lostsouls",
+				"name": "Lost Souls",
+				"desc": "Wandering souls of living creatures.",
+				"extdesc": "Contracted to stay by your side, until their business is resolved.",
+				"group": "reliquary",
+				"max": 5,
+				"mod": {
+					"spirit.rate": 0.002,
+					"spiritlore.rate": 0.01
+				}
+			}
+		],
+		"tasks": [
+			{
+				"id": "beckonsoul",
+				"name": "Beckon Soul",
+				"verb": "beckoning souls",
+				"desc": "Perform a ritual to call forth a lost soul.",
+				"extdesc": "Less efficient than taking the dead by force.",
+				"group": "materials",
+				"require": "g.t_spiritclass>0",
+				"need": "summonsource",
+				"fill": "lostsouls",
+				"cost": {
+					"fire": 1,
+					"herbs": 5,
+					"spiritgem": 1,
+					"research": 30
+				},
+				"run": {
+					"stamina": 0.25,
+					"spirit": 0.5
+				},
+				"length": 20,
+				"effect": {
+					"lostsouls": "0~0.05",
+					"spiritlore.exp": 2
+				},
+				"result": {
+					"dreams": {
+						"value": 0.0015,
+						"skipLocked": true
+					}
+				}
+			},
+			{
+				"id": "lemurlexicon_sequel",
+				"name": "Lemurian Lexicon Vol. II",
+				"desc": "Your studies into spirits have granted you deeper insights. Record them for later use.",
+				"extdesc": "It's hotly debated in academic and wizardly circles whether ghosts and spirits are truly the lost souls of the departed, or merely echoes of their memories left behind after the soul passes on.",
+				"tags": ["t_languagework", "t_book"],
+				"require": ["g.t_spiritclass>=2", "g.tier3>0", "g.lemurlexicon>0"],
+				"max": 1,
+				"length": 85,
+				"cost": {
+					"tomes": 2
+				},
+				"run": {
+					"research": 2.5
+				},
+				"mod": {
+					"research.max": 25,
+					"arcana.max": 1,
+					"spiritlore.max": 1,
+					"spiritlore.rate": 0.25
+				},
+				"group": "knowledge"
+			},
+			{
+				"warn": true,
+				"id": "ghostrite",
+				"name": "Half-Ethereal",
+				"desc": "Take on a less material existence, becoming more like the spirits you surround yourself with.",
+				"extdesc": "The strength of your soul can more than make up for the weakness of your body.",
+				"verb": "Disincorporating",
+				"flavor": "An undead rite imbues the dead with the animation of the living. You can achieve longevity with the opposite: imbue your living form with the permanence of death.",
+				"tags": "t_permanent_transformation",
+				"group": "transformation",
+				"require": ["g.tier3>0", "g.t_spiritclass>0"],
+				"need": ["g.tier4>0", "g.spiritlore>=18", "wardsource"],
+				"needtext": ["Be tier 4 or higher", "Have at least 18 levels in spirit communion", "Own a wardsource"],
+				"max": 1,
+				"cost": {
+					"arcana": 10,
+					"tomes": 5,
+					"research": 4000,
+					"gold": 5000
+				},
+				"run": {
+					"hp": 5,
+					"herbs": 0.5,
+					"spiritrune": 0.05,
+					"spirit": 1,
+					"fire": 0.2
+				},
+				"length": 210,
+				"lock": "t_permanent_transformation",
+				"mod": {
+					"spiritlore.max": 2,
+					"spiritlore2.max": 2,
+					"planeslore.max": 1,
+					"spiritlore.mod.self.dodge": "0.5%",
+					"spirit.rate": "15%",
+					"hp.max": "-30%",
+					"lostsouls.max": 25,
+					"self.resist.blunt": 50,
+					"self.resist.pierce": 50,
+					"self.resist.slash": 50,
+					"self.resist.spirit": 25,
+					"self.resist.light": -50,
+					"self.resist.shadow": -50,
+					"spiritdmg": 15
+				}
+			},
+			{
+				"id": "domain_wanderingspirits",
+				"name": "Domain: Spooky Sentries",
+				"desc": "Your domain has begun to attract wandering spirits. See if you can get them to work for you by aiding your guilds and harassing intruders.",
+				"flavor": "Frequent yet unpredictable jumpscares are tough on one's morale.",
+				"tags": "t_domain",
+				"group": "domain",
+				"require": ["g.t_spiritclass>=2", "g.tier4>0", "g.domain_village>0"],
+				"need": "g.graveyard>0",
+				"needtext": "Own a graveyard",
+				"max": 1,
+				"cost": {
+					"arcana": 5,
+					"research": 1000,
+					"spiritgem": 10
+				},
+				"run": {
+					"stamina": 0.5,
+					"spirit": 1,
+					"herbs": 1.25
+				},
+				"length": 15,
+				"mod": {
+					"zone_approach.attrition.all.morale": "0~0.2",
+					"domain_mysticism.mod.spiritgem.rate": 0.0001,
+					"domain_industry.mod.rubies.rate": 0.0005,
+					"domain_education.mod.arcana.rate": 0.005
+				}
+			}
+		],
+		"upgrades": [
+			{
+				"id": "up_ghostwriterbuff1",
+				"name": "Medium Management",
+				"desc": "Even more spirits to command means even more power at your fingertips. Or at least, even more scrolls to be copied.",
+				"extdesc": "Unlocks a new type of bookbinding spirit when purchased.",
+				"group": "Spirit Communion",
+				"require": ["g.t_spiritclass>=2", "g.tier3>0"],
+				"need": ["g.unseenscribe>=10", "g.ghostcompiler>=10", "g.up_ghostlyassist>0"],
+				"needtext": ["At least ten unseen scribes", "At least ten ghost compilers", "Have ghostly assistants"],
+				"cost": {
+					"research": 2000,
+					"spiritgem": 5,
+					"lostsouls": 5
+				},
+				"max": 1,
+				"mod": {
+					"unseenscribe.mod.scrolls.rate": 0.025,
+					"ghostcompiler.convert.output.effect.codices": 0.005,
+					"up_ghostlyassist.mod.scrolls.rate": "2.5%",
+					"up_ghostlyassist.mod.codices.rate": "1.5%",
+					"up_ghostlyassist.mod.tomes.rate": "1%"
+				}
+			},
+			{
+				"id": "up_ghostwriterbuff2",
+				"name": "Channeler Coordination",
+				"desc": "Your library is bustling with constant paranormal activity, of the productive kind.",
+				"flavor": "It's not a sweatshop if they can't sweat, right?",
+				"group": "Spirit Communion",
+				"require": ["g.t_spiritclass>=3", "g.tier5>0", "g.up_ghostwriterbuff1>0", "g.spectralbookbinder>=6"],
+				"max": 1,
+				"cost": {
+					"research": 5000,
+					"spiritrune": 5,
+					"lostsouls": 25
+				},
+				"mod": {
+					"unseenscribe.mod.scrolls.rate": 0.075,
+					"ghostcompiler.convert.output.effect.codices": 0.015,
+					"spectralbookbinder.convert.output.effect.tomes": 0.00125,
+					"spectralbookbinder.max": 6,
+					"up_ghostlyassist.mod.scrolls.rate": "2.5%",
+					"up_ghostlyassist.mod.codices.rate": "1.5%",
+					"up_ghostlyassist.mod.tomes.rate": "1%",
+					"tomes.mod.spirit.rate": 0.0005
+				}
+			},
+			{
+				"id": "spectralbookbinder",
+				"name": "Spectral Bookbinder",
+				"desc": "A helpful ghost compiles your codices into tomes.",
+				"flavor": "Chapter by chapter, the books pile up.",
+				"group": "materials",
+				"require": ["g.up_ghostwriterbuff1>0"],
+				"max": 6,
+				"cost": {
+					"spirit": 8,
+					"lostsouls": 1,
+					"research": 350
+				},
+				"convert": {
+					"input": {
+						"codices": 0.00125
+					},
+					"output": {
+						"effect": {
+							"tomes": 0.00125
+						}
+					}
+				}
+			},
+			{
+				"id": "moresombercandles",
+				"name": "Ritual Candles",
+				"desc": "A bit more mood lighting couldn't hurt.",
+				"group": "magic",
+				"max": 1,
+				"require": ["g.t_spiritclass>0", "sombercandle"],
+				"cost": {
+					"spirit": 5,
+					"research": 250
+				},
+				"mod": {
+					"sombercandle.max": 7,
+					"sombercandle.mod.spiritlore.rate": 0.01,
+					"sombercandle.mod.spirit.max": 0.2,
+					"sombercandle.mod.spirit.rate": 0.005
+				}
+			},
+			{
+				"id": "skilledseance",
+				"name": "Skilled Seance",
+				"desc": "You've opened yourself further to the whispers of the dead, and wealthier patrons seek your talents.",
+				"group": "affluence",
+				"max": 1,
+				"require": ["g.medium>0, g.lostsouls>0"],
+				"cost": {
+					"spirit": 10,
+					"gems": 5,
+					"research": 500
+				},
+				"mod": {
+					"paidseance.effect.gold": 1
+				}
+			},
+			{
+				"id": "betterincense",
+				"name": "Better Incense",
+				"desc": "Find a smell that even the dead can't resist.",
+				"group": "materials",
+				"require": ["g.t_spiritclass>0", "g.tier3>0", "summonsource"],
+				"cost": {
+					"herbs": 30,
+					"spiritgem": 10,
+					"watergem": 5,
+					"fire": 10,
+					"naturegem": 5,
+					"research": 1000
+				},
+				"mod": {
+					"beckonsoul.effect.lostsouls.min": 0.05,
+					"beckonsoul.effect.lostsouls.max": 0.05,
+					"herbalism.max": 1,
+					"spiritlore.max": 1
+				}
+			},
+			{
+				"id": "cloudofsouls",
+				"name": "Cloud of Souls",
+				"desc": "Your menagerie of souls hovers around you as a protective cloud.",
+				"group": "magic",
+				"require": ["g.t_spiritclass>=2", "g.lostsouls>0"],
+				"cost": {
+					"spirit": 10,
+					"lostsouls": 15,
+					"research": 750,
+					"scrolls": 35
+				},
+				"mod": {
+					"lostsouls.mod.barrier.max": "0.1%",
+					"lostsouls.mod.barrier.rate": 0.05
+				}
+			},
+			{
+				"id": "soultravelparty",
+				"name": "Guiding Hands",
+				"desc": "Travel goes much smoother when you have the right company.",
+				"extdesc": "Replaces Ancient Communion with a better version of the spell.",
+				"group": "exploration",
+				"require": ["g.t_spiritclass>0", "g.tier2>0", "g.knowledge_exploration.owned"],
+				"cost": {
+					"spirit": 10,
+					"lostsouls": 15,
+					"research": 750,
+					"scrolls": 35
+				},
+				"mod": {
+					"lostsouls.mod.encounter.rate": "0.05%",
+					"lostsouls.mod.encounter.effect.scrolls": 0.015
+				},
+				"lock": "knowledge_exploration"
+			},
+			{
+				"id": "up_spirit_defense",
+				"name": "Sturdy Soul",
+				"desc": "Your spirit's power resonates, dampening the pain of injuries.",
+				"group": "body",
+				"require": ["g.tier3>0", "g.spiritlore>=10", "g.spiritlore2>=1"],
+				"cost": {
+					"gold": 500,
+					"spiritgem": 10,
+					"research": 2500,
+					"runestones": 3,
+					"tomes": 5
+				},
+				"mod": {
+					"spiritlore2.mod.self.defense": 1
+				}
+			},
+			{
+				"id": "cairn_gold_gen",
+				"name": "Spiritual Community",
+				"desc": "You've gained a reputation among the restless dead, and some have taken to leaving you offerings of thanks.",
+				"extdesc": "Leaving offerings at a cairn is a common practice among the living. Perhaps the dead are merely repeating what they remember.",
+				"flavor": "You're not quite sure where they get the coins...",
+				"group": "furniture",
+				"require": ["g.tier4>0", "g.medium>0", "g.shopkeeping>=5"],
+				"need": "cairn",
+				"cost": {
+					"gold": 1000,
+					"spiritrune": 5,
+					"research": 5000,
+					"spirit": 10
+				},
+				"mod": {
+					"spiritlore.max": 2,
+					"cairn.mod.lostsouls.mod.gold.rate": 0.01
+				}
+			},
+			{
+				"id": "talkingboard",
+				"name": "Talking Board",
+				"desc": "Simply place your hand on the planchette, and let the spirits speak to you.",
+				"flavor": "'Goodbye.'",
+				"group": "furniture",
+				"require": ["g.medium>0", "g.tier4>0"],
+				"need": "spiritroom",
+				"cost": {
+					"gold": 2500,
+					"research": 2500,
+					"arcana": 5,
+					"spiritrune": 5
+				},
+				"mod": {
+					"spiritroom.mod.lostsouls.rate": 0.05
+				}
+			},
+			{
+				"id": "up_spiritspeed",
+				"name": "Unbound Form",
+				"desc": "Unburdened by mass, uncaring of gravity, uncontained by solid objects.",
+				"flavor": "Your soul is lighter than a feather.",
+				"group": "body",
+				"require": ["g.t_spiritclass>0", "g.tier5>0"],
+				"cost": {
+					"research": 2000,
+					"spiritrune": 5,
+					"arcana": 40
+				},
+				"mod": {
+					"speed": 1.5,
+					"dodge": 2
+				}
+			}
+		],
+		"furniture": [
+			{
+				"id": "soultrap_boneless",
+				"name": "Modified Soul Trap",
+				"desc": "Not all souls are eager to work with a medium. Their consent, however, isn't strictly necessary.",
+				"extdesc": "Unlocks trapping souls, if you don't already have it.",
+				"flavor": "Necromancy has never been less dusty!",
+				"require": ["g.t_spiritclass>0", "g.t_necroclass>0"],
+				"cost": {
+					"spirit": 5,
+					"shadow": 5
+				},
+				"need": "wardsource",
+				"mod": {
+					"trapsoul.run.bonedust": -0.2,
+					"trapsoul.run.stamina": 0.2,
+					"trapsoul.run.spirit": 0.2
+				}
+			}
+		],
+		"monsters": [
+			{
+				"id": "sum_basicghost",
+				"name": "Ghost",
+				"desc": "A lost soul, given form and substance.",
+				"kind": "spirit",
+				"tags": "t_minion,t_minion_spirit",
+				"noproc": true,
+				"level": 4,
+				"hp": 25,
+				"speed": 7,
+				"barrier": 75,
+				"defense": 75,
+				"dodge": 100,
+				"attack": [
+					{
+						"name": "chill touch",
+						"kind": "spirit",
+						"damage": "2~7"
+					},
+					{
+						"name": "spirit shield",
+						"targets": "minion",
+						"result": { "barrier": 25 }
+					}
+				],
+				"onDeath": {
+					"acquire": { "lostsouls": 1 }
+				}
+			},
+			{
+				"id": "sum_soldierghost",
+				"name": "Soldier's Ghost",
+				"flavor": "Marching ever onward, even in death.",
+				"tags": "t_minion,t_minion_spirit",
+				"kind": "spirit",
+				"level": 10,
+				"noproc": true,
+				"hp": 25,
+				"barrier": 300,
+				"tohit": 7.5,
+				"dodge": 20,
+				"defense": 200,
+				"attack": [
+					{
+						"name": "spectral spear",
+						"kind": "spirit",
+						"damage": "5~8"
+					},
+					{
+						"name": "form ranks",
+						"targets": "minion",
+						"dot": {
+							"duration": 15,
+							"mod": {
+								"self.defense": "10%"
+							}
+						}
+					},
+					{
+						"name": "shields up",
+						"targets": "self",
+						"result": { "barrier": 45 },
+						"dot": {
+							"duration": 15,
+							"mod": { "self.defense": "10%" }
+						}
+					}
+				],
+				"onDeath": {
+					"acquire": { "lostsouls": 1 }
+				}
+			},
+			{
+				"id": "sum_madmanghost",
+				"name": "Madman's Ghost",
+				"desc": "The spirit of a raving lunatic, or perhaps one too smart for their own good.",
+				"extdesc": "Can cast a single-target confusion spell once a minute.",
+				"kind": "spirit",
+				"tags": "t_minion,t_minion_spirit",
+				"noproc": true,
+				"level": 13,
+				"hp": 5,
+				"barrier": 100,
+				"defense": 200,
+				"speed": 2,
+				"spells": "mon_spiritconfuse",
+				"attack": [
+					{
+						"name": "Forbidden Knowledge",
+						"kind": "spirit",
+						"damage": "5~20"
+					},
+					{
+						"name": "Ancient Secrets",
+						"targets": "leader",
+						"dot": {
+							"duration": 5,
+							"mod": {
+								"self.spiritdmg": "5%",
+								"barrier.rate": 5
+							}
+						}
+					},
+					{
+						"name": "Mad Ramblings",
+						"targets": "minion",
+						"dot": {
+							"duration": 5,
+							"mod": { "recharge": 5 }
+						}
+					}
+				],
+				"onDeath": {
+					"acquire": { "lostsouls": 1 }
+				}
+			},
+			{
+				"id": "sum_poetghost",
+				"name": "Poet's Ghost",
+				"desc": "Even the echoes of their wit and wisdom can embolden one's heart.",
+				"kind": "spirit",
+				"tags": "t_minion,t_minion_spirit",
+				"noproc": true,
+				"level": 15,
+				"hp": 5,
+				"barrier": 250,
+				"defense": 200,
+				"speed": 5,
+				"attack": [
+					{
+						"name": "Wise Words",
+						"targets": "leader",
+						"dot": {
+							"duration": 10,
+							"mod": {
+								"self.speed": 3,
+								"self.tohit": 3,
+								"hp.max.mod.hp.rate": 0.01
+							}
+						}
+					},
+					{
+						"name": "Witty Retort",
+						"kind": "spirit",
+						"dot": {
+							"duration": 15,
+							"damage": "2~3.5",
+							"kind": "spirit",
+							"mod": {
+								"self.defense": -1
+							}
+						}
+					}
+				],
+				"onDeath": {
+					"acquire": { "lostsouls": 1 }
+				}
+			}
+		],
+		"tags": [
+			{
+				"id": "t_minion_spirit",
+				"name": "Conjured Spirit"
+			},
+			{
+				"id": "t_advanced_spiritclass",
+				"name": "Master of Spirits (Advanced)",
+				"hide": true
+			}
+		],
+		"hall": {
+			"data": {
+				"upgrades": [
+					{
+						"id": "hall_mausoleum",
+						"name": "Mausoleum",
+						"tags": ["spiritsource", "hall"],
+						"sym": "🏰",
+						"desc": "A place to entomb deceased friends and family.",
+						"require": ["g.t_spiritclass>=3", "g.tier6>0", "g.tier7>0"],
+						"comment": "TO-DO: add to the hypothetical ancestor-focused branch",
+						"max": 1,
+						"cost": {
+							"prestige": 25
+						},
+						"mod": {
+							"embalm.effect.gems": 0.005,
+							"spiritlore.mod.barrier.max": 1,
+							"spiritlore.buy.arcana": "-100%"
+						},
+						"flavor": "Most wizards plan to never die. Most wizards' plans fall short."
+					}
+				]
+			}
+		}
+	}
+}

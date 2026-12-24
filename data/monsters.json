@@ -1,0 +1,4389 @@
+[
+	{
+		"id": "newt",
+		"name": "Newt",
+		"level": 2,
+		"kind": "beast",
+		"flavor": "Wriggly.",
+		"hp": 2,
+		"defense": 1,
+		"attack": {
+			"name": "newting",
+			"kind": "blunt",
+			"damage": "1~2"
+		},
+		"biome": ["swamp", "plains", "woods", "hills"]
+	},
+	{
+		"id": "kakapo",
+		"name": "Kakapo",
+		"level": 4,
+		"kind": "beast",
+		"flavor": "Better leave it. They're endangered.",
+		"hp": 5,
+		"defense": 2,
+		"attack": {
+			"name": "beak",
+			"type": "pierce",
+			"damage": "1~2"
+		}
+	},
+	{
+		"id": "wisp",
+		"name": "Wisp",
+		"level": 2,
+		"kind": "spirit",
+		"desc": "A ghostly wisp of air.",
+		"hp": 1,
+		"defense": 1,
+		"attack": {
+			"name": "shiver",
+			"kind": "spirit",
+			"damage": "0.5~1",
+			"dot": {
+				"%": "20%",
+				"adj": "shivering",
+				"flags": "noattack",
+				"duration": 3
+			}
+		}
+	},
+	{
+		"id": "gremlin",
+		"name": "Gremlin",
+		"flavor": "Na-na-na-na-Na-na Na-na-na-na-Na-na...",
+		"kind": "goblinoid",
+		"level": 2,
+		"hp": 5,
+		"regen": 0.25,
+		"attack": {
+			"name": "claws",
+			"kind": "slash",
+			"damage": "1~1.5"
+		}
+	},
+	{
+		"id": "twikman",
+		"name": "Twik-Man",
+		"desc": "Tiny vicious humanoid riding a dragonfly.",
+		"kind": "humanoid",
+		"level": 3,
+		"hp": 5,
+		"attack": {
+			"name": "spear",
+			"kind": "slash",
+			"damage": "0.8~1.3"
+		}
+	},
+	{
+		"id": "bat",
+		"name": "Bat",
+		"kind": "beast",
+		"biome": ["hills", "cave", "woods"],
+		"level": 1,
+		"hp": 3,
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"damage": "0.25~0.5"
+		}
+	},
+	{
+		"id": "lgmouse",
+		"name": "Large Mouse",
+		"kind": "beast",
+		"level": 1,
+		"hp": 2,
+		"attack": {
+			"name": "nibble",
+			"kind": "pierce",
+			"damage": "0.2~0.7"
+		}
+	},
+	{
+		"id": "stingybee",
+		"name": "Stingy Bee",
+		"kind": "beast",
+		"level": 2,
+		"hp": 2,
+		"defense": 2,
+		"speed": 3,
+		"attack": {
+			"name": "sting",
+			"kind": "nature",
+			"damage": "0.5~1.5"
+		}
+	},
+	{
+		"id": "bigstone",
+		"name": "Big Stone",
+		"kind": "natural",
+		"level": 1,
+		"hp": 5,
+		"defense": 100,
+		"damage": 0
+	},
+	{
+		"id": "cave_bigstone",
+		"name": "Exposed Vein",
+		"kind": "natural",
+		"level": 3,
+		"hp": 10,
+		"defense": 100,
+		"damage": 0,
+		"loot": {
+			"iron": { "%": "25%", "value": "1~2" },
+			"gold": { "value": "3~6" },
+			"gems": { "%": "15%", "value": "1~2" }
+		}
+	},
+	{
+		"id": "gardengnome",
+		"name": "Garden Gnome",
+		"desc": "Standard variety garden gnome.",
+		"kind": "humanoid",
+		"biome": ["town", "plains", "hills"],
+		"level": 3,
+		"hp": 3,
+		"attack": {
+			"name": "magic missile",
+			"kind": "mana",
+			"damage": "1~2",
+			"dot": {
+				"name": "wink",
+				"%": "20%",
+				"duration": 1,
+				"id": "paralyze",
+				"kind": "paralysis"
+			}
+		},
+		"loot": [{ "scrolls": 1 }]
+	},
+	{
+		"id": "homunculus",
+		"name": "Homunculus",
+		"desc": "Must have escaped its jar.",
+		"kind": "construct",
+		"level": 6,
+		"hp": 7,
+		"attack": {
+			"name": "nasty bite",
+			"kind": "pierce",
+			"damage": "1~2"
+		}
+	},
+	{
+		"id": "jackal",
+		"name": "Jackal",
+		"level": 2,
+		"kind": "beast",
+		"desc": "They're tricksy.",
+		"hp": 5,
+		"defense": 8,
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"damage": "1~1.5"
+		},
+		"biome": "plains"
+	},
+	{
+		"id": "lgsnail",
+		"name": "Large Snail",
+		"kind": "beast",
+		"level": 4,
+		"hp": 7,
+		"defense": 4,
+		"attack": {
+			"name": "slime",
+			"kind": "nature",
+			"damage": "1~1.3"
+		},
+		"speed": -1
+	},
+	{
+		"id": "lgrat",
+		"name": "Large Rat",
+		"kind": "beast",
+		"level": 3,
+		"hp": 4,
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"damage": "0~2.5"
+		}
+	},
+	{
+		"id": "lgbird",
+		"name": "Angry Bird",
+		"kind": "beast",
+		"level": 3,
+		"hp": 5,
+		"attack": {
+			"name": "peck",
+			"kind": "pierce",
+			"damage": "0~2.5"
+		},
+		"loot": { "airgem": "20%" }
+	},
+	{
+		"id": "lgsnake",
+		"name": "Big Snake",
+		"desc": "Intensely venomous.",
+		"kind": "beast",
+		"level": 30,
+		"hp": 50,
+		"attack": {
+			"dot": {
+				"id": "lgsnake_venom",
+				"name": "Venom",
+				"tag": "t_venom",
+				"level": 2,
+				"duration": 5,
+				"kind": "nature",
+				"damage": "9~13"
+			}
+		},
+		"resist": { "nature": 25 },
+		"loot": { "serpentskin": { "%": "30%", "value": "2~4" } }
+	},
+	{
+		"id": "cavesnake",
+		"name": "White Serpent",
+		"desc": "Glimmering and venomous.",
+		"kind": "beast",
+		"unique": true,
+		"level": 9,
+		"hp": 30,
+		"attack": [
+			{
+				"name": "bite",
+				"kind": "pierce",
+				"damage": "0.5~1",
+				"dot": {
+					"id": "cavesnake_venom",
+					"name": "Venom",
+					"tags": "t_venom",
+					"level": 1,
+					"duration": 3,
+					"kind": "nature",
+					"damage": "0.5~1"
+				}
+			},
+			{
+				"name": "constrict",
+				"kind": "blunt",
+				"damage": "2~3"
+			},
+			{
+				"name": "molt",
+				"kind": "nature",
+				"targets": "self",
+				"healing": 3
+			}
+		],
+		"resist": { "shadow": 25 },
+		"loot": { "serpentskin": { "%": "20%", "value": "3~4" } }
+	},
+	{
+		"id": "cave_shrooms",
+		"name": "Glowing Shrooms",
+		"kind": "plant",
+		"level": 6,
+		"desc": "A small cluster of glowing mushrooms.",
+		"hp": 8,
+		"loot": {},
+		"attack": {
+			"name": "spores",
+			"kind": "nature",
+			"damage": "0.25~1"
+		}
+	},
+	{
+		"id": "cave_shrooms_rat",
+		"name": "Fungal Rat",
+		"kind": "plant",
+		"level": 5,
+		"desc": "A large rat covered in glowing spores.",
+		"hp": 6,
+		"loot": {},
+		"attack": [
+			{
+				"name": "spores",
+				"kind": "nature",
+				"damage": "0.25~1"
+			},
+			{
+				"name": "bite",
+				"kind": "pierce",
+				"damage": "0~2"
+			}
+		]
+	},
+	{
+		"id": "ratskeleton",
+		"name": "Skeletal Rat",
+		"desc": "Even the dead rats are a problem...",
+		"kind": "undead",
+		"level": 2,
+		"hp": 3,
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"damage": "0~1.5"
+		}
+	},
+	{
+		"id": "raven",
+		"name": "Raven",
+		"kind": "beast",
+		"level": 4,
+		"hp": 3,
+		"speed": 4,
+		"defense": 3,
+		"attack": {
+			"kind": "pierce",
+			"name": "peck",
+			"damage": "1~1.7"
+		},
+		"flavor": "Like a writing desk."
+	},
+	{
+		"id": "wombat",
+		"name": "Wombat",
+		"desc": "Just wombatting around.",
+		"kind": "beast",
+		"level": 4,
+		"hp": 6,
+		"attack": {
+			"name": "wombatting",
+			"kind": "blunt",
+			"damage": "1~1.6"
+		}
+	},
+	{
+		"id": "coyote",
+		"name": "Coyote",
+		"kind": "beast",
+		"level": 16,
+		"hp": 15,
+		"dodge": 30,
+		"attack": {
+			"name": "claws",
+			"kind": "slash",
+			"damage": "2.5~3"
+		},
+		"loot": {
+			"leather": { "%": "30%", "value": "2~4" }
+		}
+	},
+	{
+		"id": "hawk",
+		"name": "Hawk",
+		"kind": "beast",
+		"level": 4,
+		"hp": 6,
+		"attack": {
+			"name": "claws",
+			"kind": "slash",
+			"damage": "1.2~1.5"
+		}
+	},
+	{
+		"id": "willowisp",
+		"name": "Will o' Wisp",
+		"desc": "A gleaming orb of light.",
+		"kind": "spirit",
+		"level": 42,
+		"dodge": 60,
+		"attack": {
+			"name": "flicker",
+			"kind": "spirit",
+			"damage": "35~45"
+		},
+		"loot": { "lightrune": { "%": "25%", "value": "1~2" } }
+	},
+	{
+		"id": "warthog",
+		"name": "Warthog",
+		"kind": "beast",
+		"level": 6,
+		"hp": 7,
+		"defense": 4,
+		"attack": {
+			"name": "bite",
+			"damage": "1~2",
+			"kind": "pierce"
+		}
+	},
+	{
+		"id": "mutantrat",
+		"name": "Mutant Rat",
+		"kind": "magicbeast",
+		"level": 6,
+		"hp": 4,
+		"defense": 3,
+		"attack": {
+			"name": "bite",
+			"damage": "1.3~1.8",
+			"kind": "pierce"
+		}
+	},
+	{
+		"id": "skeleton",
+		"name": "Skeleton",
+		"kind": "undead",
+		"desc": "It appears to be missing all its fleshy bits.",
+		"level": 11,
+		"hp": 11,
+		"attack": {
+			"name": "slash",
+			"kind": "slash",
+			"damage": "1~3"
+		},
+		"loot": {
+			"iron": { "%": "30%", "value": "2~5" },
+			"bones": { "value": "2~5", "skipLocked": true }
+		}
+	},
+	{
+		"id": "badexperiment",
+		"name": "Failed Experiment",
+		"desc": "Apparently some sort of long lost arcane experiment, with a mind of its own. It doesn't look friendly.",
+		"kind": "arcane",
+		"level": 4,
+		"hp": 4,
+		"attack": {
+			"name": "psychic blast",
+			"damage": "1.2~1.6",
+			"kind": "mana"
+		}
+	},
+	{
+		"id": "ratking",
+		"name": "Rat King",
+		"kind": "magicbeast",
+		"unique": true,
+		"level": 6,
+		"hp": 30,
+		"regen": 0.25,
+		"attack": {
+			"name": "kingly bite",
+			"damage": "1~1.7",
+			"kind": "pierce"
+		}
+	},
+	{
+		"id": "m_scarab",
+		"name": "Scarab",
+		"desc": "Massive shimmering beetle with a projecting horn.",
+		"kind": "beast",
+		"level": 17,
+		"hp": 16,
+		"defense": 30,
+		"attack": {
+			"name": "charge",
+			"kind": "blunt",
+			"damage": "2~4"
+		}
+	},
+	{
+		"id": "goblin",
+		"name": "Goblin",
+		"kind": "goblinoid",
+		"level": 5,
+		"hp": 5,
+		"dodge": 20,
+		"attack": [
+			{
+				"name": "dagger stab",
+				"kind": "pierce",
+				"damage": "0.5~1.5"
+			},
+			{
+				"name": "dagger slash",
+				"kind": "slash",
+				"damage": "0.5~1.5"
+			},
+			{
+				"name": "reckless attacking",
+				"targets": "self",
+				"dot": {
+					"duration": 7,
+					"mod": {
+						"self.defense": -20,
+						"self.dodge": -20,
+						"self.speed": 10
+					}
+				}
+			}
+		],
+		"loot": { "iron": { "%": "10%", "value": 1 } }
+	},
+	{
+		"id": "gobwarrior",
+		"name": "Goblin Warrior",
+		"kind": "goblinoid",
+		"level": 15,
+		"hp": 10,
+		"defense": 20,
+		"dodge": 20,
+		"attack": [
+			{
+				"name": "shortsword stab",
+				"kind": "pierce",
+				"damage": "2~3"
+			},
+			{
+				"name": "shortsword slash",
+				"kind": "slash",
+				"damage": "2~3"
+			},
+			{
+				"name": "reckless charging",
+				"targets": "self",
+				"dot": {
+					"duration": 7,
+					"mod": {
+						"self.defense": -15,
+						"self.dodge": -15,
+						"self.speed": 10
+					}
+				}
+			}
+		],
+		"loot": { "iron": { "%": "50%", "value": "2~3" } }
+	},
+	{
+		"id": "gobpriest",
+		"name": "Goblin Shaman",
+		"desc": "Covered from top to bottom in animal leathers.",
+		"flavor": "Tries to divine headache in your future",
+		"kind": "goblinoid",
+		"level": 8,
+		"hp": 9,
+		"regen": 0.5,
+		"dodge": 20,
+		"attack": [
+			{
+				"name": "bone club",
+				"kind": "blunt",
+				"damage": "1~3"
+			},
+			{
+				"name": "curses",
+				"kind": "shadow",
+				"damage": "0~3"
+			}
+		],
+		"loot": { "leather": { "%": "50%", "value": "2~3" }, "bones": { "%": "5%", "value": 1, "skipLocked": true } }
+	},
+	{
+		"id": "gobshaman",
+		"name": "Goblin Shaman",
+		"desc": "A goblin with a crude magic totems casting protection and curses.",
+		"flavor": "The curses seem to be more verbal then magical",
+		"kind": "goblinoid",
+		"level": 11,
+		"hp": 9,
+		"regen": 0.15,
+		"barrier": 5,
+		"recharge": 0.15,
+		"dodge": 10,
+		"attack": [
+			{
+				"name": "Totem Trap",
+				"dot": {
+					"id": "totem_gaze",
+					"name": "Totem Gaze",
+					"duration": 5,
+					"mod": {
+						"self.speed": -5
+					}
+				}
+			},
+			{
+				"name": "place wards",
+				"targets": "leader",
+				"dot": {
+					"tags": "protective_ward",
+					"duration": 5,
+					"mod": {
+						"self.recharge": 0.25,
+						"self.defense": 10
+					}
+				}
+			}
+		],
+		"loot": {
+			"herbs": { "%": "10%", "value": "1~2" },
+			"managem": { "%": "5%", "value": 1 },
+			"pot_heal1": { "%": "1%", "value": 1 }
+		}
+	},
+	{
+		"id": "gobchief",
+		"name": "Goblin Chief",
+		"kind": "goblinoid",
+		"unique": true,
+		"level": 10,
+		"hp": 32,
+		"defense": 10,
+		"barrier": 3,
+		"recharge": 0,
+		"attack": {
+			"name": "rusty cleaver",
+			"kind": "slash",
+			"damage": "1~3"
+		}
+	},
+	{
+		"id": "gobchief2",
+		"name": "Elder Goblin Chief",
+		"desc": "Older cousin of the gobchief you found on the treffil woods edges",
+		"extdesc": "Looks angrier, too",
+		"kind": "goblinoid",
+		"unique": true,
+		"level": 20,
+		"hp": 70,
+		"defense": 30,
+		"barrier": 5,
+		"recharge": 0,
+		"attack": {
+			"name": "two rusty cleavers",
+			"kind": "slash",
+			"damage": "2~5"
+		},
+		"loot": { "iron": "5~12" }
+	},
+	{
+		"id": "gobchamp",
+		"name": "Goblin Champion",
+		"kind": "humanoid",
+		"level": 12,
+		"hp": 10,
+		"defense": 16,
+		"attack": {
+			"damage": "2~2.2",
+			"kind": "slash"
+		}
+	},
+	{
+		"id": "gobking",
+		"name": "Goblin King",
+		"kind": "humanoid",
+		"level": 14,
+		"hp": 10,
+		"defense": 23,
+		"attack": {
+			"name": "magic missle",
+			"damage": "2~3",
+			"kind": "mana"
+		},
+		"flavor": "You remind me of the babe."
+	},
+	{
+		"id": "warg",
+		"name": "Warg",
+		"kind": "magicbeast",
+		"level": 25,
+		"hp": 24,
+		"dodge": 35,
+		"attack": {
+			"name": "Bite",
+			"kind": "pierce",
+			"damage": "5~8"
+		},
+		"loot": { "leather": { "%": "30%", "value": "5~7" } }
+	},
+	{
+		"id": "giantspider",
+		"name": "Giant Spider",
+		"kind": "beast",
+		"level": 34,
+		"hp": 70,
+		"resist": { "nature": 25 },
+		"attack": {
+			"name": "Bite",
+			"kind": "pierce",
+			"damage": "13~17",
+			"dot": {
+				"%": "20%",
+				"name": "Paralysing Venom",
+				"duration": 3,
+				"id": "paralyze",
+				"kind": "nature",
+				"damage": "1~3"
+			}
+		},
+		"loot": { "spidersilk": { "%": "30%", "value": "3~5" } }
+	},
+	{
+		"id": "kobold",
+		"name": "Kobold",
+		"flavor": "You no take candle!",
+		"kind": "humanoid",
+		"biome": ["mountains", "hills", "swamp"],
+		"level": 4,
+		"hp": 4,
+		"attack": {
+			"name": "Pointy Stick",
+			"kind": "pierce",
+			"damage": "1~1.7"
+		},
+		"loot": { "gold": "1~3" }
+	},
+	{
+		"id": "orc",
+		"name": "Orc",
+		"kind": "humanoid",
+		"flavor": "For the Horde!",
+		"level": 26,
+		"hp": 34,
+		"attack": {
+			"name": "spear",
+			"kind": "pierce",
+			"damage": "6~9"
+		},
+		"loot": {
+			"gold": "4~5",
+			"cotton": { "%": "30%", "value": "3~5" }
+		}
+	},
+	{
+		"id": "orcpriest",
+		"name": "Orc Shaman",
+		"kind": "humanoid",
+		"level": 25,
+		"hp": 25,
+		"regen": 0.5,
+		"dodge": 30,
+		"attack": [
+			{
+				"name": "curse",
+				"kind": "shadow",
+				"damage": "7~10"
+			},
+			{
+				"name": "silence",
+				"dot": {
+					"duration": 2,
+					"id": "silence"
+				}
+			}
+		],
+		"loot": {
+			"managem": "30%",
+			"cotton": { "%": "30%", "value": "5~7" },
+			"leather": { "%": "30%", "value": "5~7" }
+		}
+	},
+	{
+		"id": "orcchief",
+		"name": "Orc Chieftain",
+		"desc": "The strongest orc in the whole tribe.",
+		"kind": "humanoid",
+		"unique": true,
+		"level": 28,
+		"hp": 80,
+		"defense": 40,
+		"dodge": 30,
+		"attack": {
+			"name": "broadsword",
+			"kind": "slash",
+			"damage": "8~9.5"
+		}
+	},
+	{
+		"id": "zombie",
+		"name": "Zombie",
+		"desc": "Slow and rotting corpse.",
+		"kind": "undead",
+		"level": 11,
+		"hp": 14,
+		"speed": 0,
+		"attack": {
+			"name": "smash",
+			"kind": "blunt",
+			"damage": "3~5"
+		},
+		"loot": { "bodies": { "%": "10%", "value": 1, "skipLocked": true } }
+	},
+	{
+		"id": "vulture",
+		"name": "Vulture",
+		"kind": "beast",
+		"level": 23,
+		"hp": 15,
+		"dodge": 35,
+		"attack": {
+			"name": "peck",
+			"kind": "pierce",
+			"damage": "5~6"
+		}
+	},
+	{
+		"id": "cutpurse",
+		"name": "Cutpurse",
+		"desc": "Wants to steal your stuff.",
+		"kind": "humanoid",
+		"biome": "town",
+		"level": 11,
+		"hp": 7,
+		"attack": {
+			"name": "dagger",
+			"kind": "pierce",
+			"damage": "2~2.5"
+		},
+		"loot": {
+			"gold": "3~5",
+			"cotton": { "%": "30%", "value": "2~4" }
+		}
+	},
+	{
+		"id": "elf",
+		"name": "Elf",
+		"desc": "So lithe. So graceful.",
+		"kind": "humanoid",
+		"level": 30,
+		"attack": [
+			{
+				"name": "bow",
+				"kind": "pierce",
+				"damage": "a.damage"
+			},
+			{
+				"dot": {
+					"%": "20%",
+					"duration": 4,
+					"id": "entangle"
+				}
+			}
+		]
+	},
+	{
+		"id": "slinger",
+		"name": "Hobbit Slinger",
+		"flavor": "How much damage could he do with just a sling?",
+		"kind": "humanoid",
+		"biome": ["town", "plains"],
+		"level": 7,
+		"hp": 7,
+		"attack": {
+			"name": "sling",
+			"kind": "blunt",
+			"damage": "Math.pow(Math.random(), 3)*10"
+		}
+	},
+	{
+		"id": "direbat",
+		"name": "Dire Bat",
+		"desc": "That's one large bat.",
+		"kind": "magicbeast",
+		"level": 31,
+		"hp": 40,
+		"dodge": 25,
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"damage": "10~15",
+			"leech": 0.1
+		}
+	},
+	{
+		"id": "direrat",
+		"name": "Dire Rat",
+		"desc": "Red eyes... that's different.",
+		"kind": "magicbeast",
+		"level": 13,
+		"hp": 10,
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"damage": "1~5"
+		},
+		"loot": { "leather": { "%": "50%", "value": 2 } }
+	},
+	{
+		"id": "scrapling",
+		"name": "Scrapling",
+		"desc": "Tiny creature made from random pieces of scrap metal, animated by residual magical energy",
+		"flavor": "Surprisingly swift, but fragile",
+		"kind": "animated",
+		"level": 7,
+		"hp": 6,
+		"speed": 40,
+		"attack": {
+			"name": "scratch",
+			"kind": "slash",
+			"damage": "0.5~1.2"
+		},
+		"loot": { "iron": { "%": "75%", "value": "2~3" } }
+	},
+	{
+		"id": "eel",
+		"name": "Spark Eel",
+		"desc": "So wriggly.",
+		"flavor": "Water near them turns spicy",
+		"kind": "beast",
+		"biome": "swamp",
+		"level": 36,
+		"hp": 80,
+		"resist": { "water": 20 },
+		"attack": {
+			"name": "shock",
+			"kind": "air",
+			"damage": "0~33"
+		}
+	},
+	{
+		"id": "piranha",
+		"name": "Piranha School",
+		"desc": "It's bitey.",
+		"kind": "beast",
+		"biome": "swamp",
+		"level": 40,
+		"resist": { "water": 20 },
+		"speed": 80,
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"damage": 15
+		}
+	},
+	{
+		"id": "jellyfish",
+		"name": "Jellyfish Swarm",
+		"flavor": "No touchy.",
+		"kind": "beast",
+		"biome": "swamp",
+		"level": 41,
+		"resist": { "water": 20 },
+		"attack": {
+			"name": "sting",
+			"kind": "nature",
+			"damage": "28~32",
+			"dot": {
+				"%": "30%",
+				"duration": 1,
+				"id": "paralyze",
+				"kind": "paralysis"
+			}
+		}
+	},
+	{
+		"id": "icewalker",
+		"name": "Icewalker",
+		"desc": "They say those who die on the cold heights search the passes for mortals to join them.",
+		"kind": "undead",
+		"level": 30,
+		"hp": 50,
+		"attack": {
+			"name": "frozen claws",
+			"kind": "water",
+			"damage": "10~13"
+		},
+		"resist": {
+			"water": 25,
+			"air": 25
+		}
+	},
+	{
+		"id": "ranger",
+		"name": "Ranger",
+		"desc": "Rangers aren't very good with people.",
+		"kind": "humanoid",
+		"level": 34,
+		"attack": {
+			"name": "longbow",
+			"kind": "pierce",
+			"damage": "a.damage*(0.8+0.4*Math.random())"
+		}
+	},
+	{
+		"id": "highelf",
+		"name": "High Elf",
+		"desc": "Other elves are as newborns to their elder kin.",
+		"kind": "humanoid",
+		"level": 36,
+		"attack": [
+			{
+				"name": "enchanted bow",
+				"kind": "air",
+				"damage": "a.damage*(0.8+0.4*Math.random())"
+			},
+			{
+				"name": "stone fling",
+				"kind": "earth",
+				"damage": "a.damage*(0.8+0.4*Math.random())"
+			}
+		]
+	},
+	{
+		"id": "highranger",
+		"name": "Thangmor Ranger",
+		"desc": "All rangers travel far. Some farther than others.",
+		"kind": "humanoid",
+		"level": 41,
+		"attack": {
+			"name": "rain of arrows",
+			"kind": "air",
+			"targets": "enemies",
+			"maxTargets": 3,
+			"damage": "a.damage*(0.6+0.2*Math.random())"
+		}
+	},
+	{
+		"id": "eledin",
+		"name": "Eledin Strongbow",
+		"desc": "When Tenwick told Eledin the Ettinmoors couldn't be crossed in safety, the ranger picked up his bow and headed east.",
+		"kind": "humanoid",
+		"unique": true,
+		"level": 43,
+		"hp": 500,
+		"attack": {
+			"name": "explosive greatarrows",
+			"kind": "fire",
+			"targets": "enemies",
+			"maxTargets": 2,
+			"damage": 25
+		}
+	},
+	{
+		"id": "gildella",
+		"name": "Gildella the Lighthearted",
+		"desc": "The elf Gildella had roamed the Ettinmoors for centuries when Eledin first crossed her path. Their path has been the same since then.",
+		"flavor": "'I thought the moors too wild for decent folk,' said Eledin in surprise. 'Oh?' replied Gildella, 'I hadn't noticed.'",
+		"kind": "humanoid",
+		"unique": true,
+		"level": 43,
+		"hp": 500,
+		"speed": 60,
+		"attack": [
+			{
+				"name": "arrow of light",
+				"kind": "light",
+				"damage": "20~25"
+			},
+			{
+				"name": "arrow of nature",
+				"kind": "nature",
+				"damage": "20~25"
+			},
+			{
+				"name": "arrow of mana",
+				"kind": "mana",
+				"damage": "20~25"
+			}
+		]
+	},
+	{
+		"id": "thrall",
+		"name": "Thrall",
+		"level": 8,
+		"kind": "undead",
+		"desc": "One isn't too bad. 100 can be a problem.",
+		"hp": 8,
+		"defense": 5,
+		"attack": {
+			"name": "axe",
+			"kind": "slash",
+			"damage": "1.5~2"
+		}
+	},
+	{
+		"id": "bandit",
+		"name": "Bandit",
+		"desc": "Wants to steal your stuff.",
+		"kind": "humanoid",
+		"level": 15,
+		"hp": 14,
+		"defense": 10,
+		"dodge": 10,
+		"attack": {
+			"name": "short sword",
+			"kind": "slash",
+			"damage": "2.5~3"
+		},
+		"loot": {
+			"gold": "10~15",
+			"cotton": { "%": "60%", "value": "2~3" }
+		}
+	},
+	{
+		"id": "electriceel",
+		"name": "Electric Eel",
+		"desc": "So wriggly.",
+		"kind": "beast",
+		"biome": "sea",
+		"level": 43,
+		"resist": {
+			"water": 25,
+			"air": 25
+		},
+		"attack": {
+			"name": "zap",
+			"kind": "air",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"damage": "0~47"
+		}
+	},
+	{
+		"id": "orcwarrior",
+		"name": "Orc Warrior",
+		"kind": "humanoid",
+		"level": 27,
+		"hp": 34,
+		"defense": 30,
+		"attack": {
+			"name": "orc hammer",
+			"kind": "blunt",
+			"damage": "7~9.25"
+		}
+	},
+	{
+		"id": "hobgoblin",
+		"name": "Hobgoblin",
+		"kind": "goblinoid",
+		"level": 6,
+		"hp": 9,
+		"defense": 17,
+		"attack": {
+			"name": "dagger",
+			"kind": "pierce",
+			"damage": "1.3~1.7"
+		}
+	},
+	{
+		"id": "snek",
+		"name": "Arcane Serpent",
+		"desc": "Fiercely loyal when summoned by magic.",
+		"flavor": "Do not boop.",
+		"kind": "magicbeast",
+		"level": 12,
+		"hp": 10,
+		"regen": 0.5,
+		"defense": 20,
+		"attack": [
+			{
+				"id": "constrict",
+				"name": "Constrict",
+				"kind": "blunt",
+				"damage": "1~1.5"
+			},
+			{
+				"id": "envenomate",
+				"name": "Envenomate",
+				"dot": {
+					"id": "snek_venom",
+					"name": "Venom",
+					"tags": "t_venom",
+					"level": 1,
+					"duration": 7,
+					"kind": "nature",
+					"damage": "0.2~0.3"
+				}
+			}
+		]
+	},
+	{
+		"id": "barracuda",
+		"name": "Great Barracuda",
+		"desc": "It's bitey.",
+		"kind": "beast",
+		"biome": "sea",
+		"level": 40,
+		"resist": { "water": 20 },
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"damage": "31~35"
+		}
+	},
+	{
+		"id": "giantcentipede",
+		"name": "Giant Centipede",
+		"kind": "beast",
+		"level": 10,
+		"desc": "Creepy crawly.",
+		"hp": 8,
+		"defense": 15,
+		"attack": {
+			"name": "sting",
+			"kind": "pierce",
+			"damage": "1~2",
+			"dot": {
+				"id": "centipede_venom",
+				"name": "Venom",
+				"tags": "t_venom",
+				"level": 1,
+				"kind": "nature",
+				"damage": "0.2~0.3",
+				"duration": 3
+			}
+		}
+	},
+	{
+		"id": "wolf",
+		"name": "Wolf",
+		"level": 18,
+		"kind": "beast",
+		"hp": 16,
+		"dodge": 30,
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"damage": "2~4"
+		},
+		"loot": { "leather": { "%": "40%", "value": "2~4" } }
+	},
+	{
+		"id": "leech",
+		"name": "Leech",
+		"kind": "beast",
+		"desc": "Blood sucking leech.",
+		"level": 28,
+		"attack": {
+			"name": "suck",
+			"kind": "pierce",
+			"damage": "8~11",
+			"leech": 0.5
+		}
+	},
+	{
+		"id": "slime",
+		"name": "Slime",
+		"kind": "magicbeast",
+		"desc": "You see some undigested bones and jewels in its... 'belly'? Gross.",
+		"flavor": "Eww, it doesn't even try to hold its form, just splashes acid everywhere.",
+		"level": 21,
+		"hp": 30,
+		"attack": {
+			"name": "squelch",
+			"kind": "nature",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"damage": "1~4"
+		},
+		"loot": {
+			"skulls": { "%": "20%", "value": 1, "skipLocked": true },
+			"bones": { "value": "3~5", "skipLocked": true },
+			"gems": "2~3"
+		}
+	},
+	{
+		"id": "corpse",
+		"name": "Bloated Corpse",
+		"kind": "undead",
+		"level": 30,
+		"resist": { "shadow": 20 },
+		"attack": {
+			"name": "body slam",
+			"kind": "blunt",
+			"damage": "9~13"
+		},
+		"loot": { "bodies": { "value": 1, "skipLocked": true } }
+	},
+	{
+		"id": "banditlord",
+		"name": "Bandit Lord",
+		"desc": "Armed, agile, and deadly. His purses are certainly filled to the brim.",
+		"flavor": "All your loot are belong to him.",
+		"kind": "humanoid",
+		"level": 17,
+		"hp": 50,
+		"defense": 20,
+		"dodge": 30,
+		"attack": {
+			"name": "short sword",
+			"kind": "slash",
+			"damage": "2~5"
+		},
+		"loot": {
+			"gems": "3~6",
+			"gold": "5~10"
+		}
+	},
+	{
+		"id": "ghoul",
+		"name": "Ghoul",
+		"kind": "undead",
+		"level": 29,
+		"resist": { "shadow": 20 },
+		"attack": {
+			"name": "infectious bite",
+			"kind": "shadow",
+			"damage": "a.damage*(0.7+0.4*Math.random())",
+			"dot": {
+				"name": "infection",
+				"duration": 15,
+				"damage": 1
+			}
+		}
+	},
+	{
+		"id": "mechswordsman",
+		"name": "Mechanical Swordsman",
+		"level": 10,
+		"kind": "construct",
+		"evil": 0,
+		"desc": "Durable, but not very good at its job.",
+		"hp": 12,
+		"defense": 28,
+		"attack": {
+			"name": "short sword",
+			"kind": "slash",
+			"damage": "1.5~2"
+		},
+		"resist": { "spirit": 200 }
+	},
+	{
+		"id": "crab",
+		"name": "Scuttling Crab",
+		"desc": "A massive scuttling crab.",
+		"kind": "beast",
+		"biome": "sea",
+		"level": 35,
+		"attack": {
+			"name": "claws",
+			"kind": "blunt",
+			"damage": "18~21"
+		}
+	},
+	{
+		"id": "crocodile",
+		"name": "Crocodile",
+		"biome": "swamp",
+		"level": 10,
+		"kind": "beast",
+		"flavor": "They're wild!",
+		"hp": 14,
+		"defense": 20,
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"damage": "1.5~2"
+		},
+		"resist": {
+			"water": 15,
+			"nature": 20
+		}
+	},
+	{
+		"id": "snowleopard",
+		"name": "Snow Leopard",
+		"kind": "beast",
+		"level": 32,
+		"hp": 30,
+		"dodge": 50,
+		"attack": {
+			"name": "claws",
+			"kind": "water",
+			"damage": "13~16"
+		},
+		"resist": { "water": 20 }
+	},
+	{
+		"id": "minotaur",
+		"name": "Minotaur",
+		"kind": "humanoid",
+		"level": 28,
+		"hp": 30,
+		"defense": 30,
+		"attack": {
+			"name": "mallet",
+			"kind": "blunt",
+			"damage": "8~11"
+		},
+		"loot": {
+			"iron": { "%": "30%", "value": "5~7" },
+			"leather": { "%": "30%", "value": "5~7" }
+		}
+	},
+	{
+		"id": "werewolf",
+		"name": "Werewolf",
+		"level": 12,
+		"kind": "humanoid",
+		"evil": 5,
+		"hp": 22,
+		"regen": 0.5,
+		"defense": 25,
+		"attack": {
+			"name": "claws",
+			"kind": "slash",
+			"damage": "3~6"
+		}
+	},
+	{
+		"id": "lion",
+		"name": "Lion",
+		"level": 12,
+		"kind": "beast",
+		"desc": "",
+		"hp": 20,
+		"defense": 18,
+		"attack": {
+			"name": "claws",
+			"kind": "slash",
+			"damage": 2
+		}
+	},
+	{
+		"id": "harpy",
+		"name": "Harpy",
+		"desc": "She doesn't look harpy to see you.",
+		"kind": "humanoid",
+		"level": 31,
+		"hp": 30,
+		"dodge": 30,
+		"speed": 40,
+		"attack": {
+			"name": "claws",
+			"kind": "slash",
+			"damage": "9~12"
+		}
+	},
+	{
+		"id": "drunkenboxer",
+		"name": "Drunken Boxer",
+		"level": 12,
+		"kind": "humanoid",
+		"evil": -2,
+		"desc": "This monk has had a bit too much to drink...",
+		"hp": 15,
+		"defense": 29,
+		"attack": {
+			"name": "fists",
+			"kind": "blunt",
+			"damage": "2~2.5"
+		}
+	},
+	{
+		"id": "imp",
+		"name": "Imp",
+		"desc": "Little demonic bastards.",
+		"kind": "demon",
+		"level": 37,
+		"regen": 1,
+		"attack": [
+			{
+				"name": "fiery tongue",
+				"kind": "fire",
+				"damage": "a.damage*(1+0.4*Math.random())"
+			},
+			{
+				"name": "voice thievery",
+				"dot": {
+					"%": "20%",
+					"id": "silence",
+					"kind": "silence",
+					"duration": 1
+				}
+			}
+		],
+		"resist": { "fire": 20 }
+	},
+	{
+		"id": "lgspider",
+		"name": "Large Spider",
+		"desc": "You can't tell if she looks hungry. Or what a spider the size of a dog would eat.",
+		"kind": "beast",
+		"biome": ["swamp", "woods", "mountains"],
+		"level": 30,
+		"hp": 40,
+		"resist": { "nature": 25 },
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"damage": "10~12",
+			"dot": {
+				"id": "spider_venom",
+				"name": "Venom",
+				"tags": "t_venom",
+				"level": 1,
+				"duration": 3,
+				"kind": "nature",
+				"damage": 1
+			}
+		},
+		"loot": { "spidersilk": { "%": "30%", "value": "2~4" } }
+	},
+	{
+		"id": "vampirebat",
+		"name": "Vampire Bat",
+		"level": 8,
+		"kind": "magicbeast",
+		"evil": 5,
+		"desc": "It vants to zuck your blood.",
+		"hp": 7,
+		"defense": 25,
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"leech": 0.2,
+			"damage": "1.5~2"
+		}
+	},
+	{
+		"id": "sandmite",
+		"name": "Sand Mite",
+		"desc": "Oversized parasites of the dunes.",
+		"kind": "beast",
+		"level": 29,
+		"hp": 40,
+		"attack": {
+			"name": "burrow",
+			"kind": "pierce",
+			"damage": "7~13"
+		}
+	},
+	{
+		"id": "vrrek",
+		"name": "Vrrek",
+		"desc": "An intelligent scavenger with the features of a vulture.",
+		"flavor": "Vrrek is what most of their words sound like.",
+		"kind": "humanoid",
+		"level": 20,
+		"hp": 20,
+		"attack": {
+			"name": "talons",
+			"kind": "slash",
+			"damage": "3.5~5"
+		}
+	},
+	{
+		"id": "callodiper",
+		"name": "Callodiper",
+		"desc": "Their globed hands glow with pale, unearthly light.",
+		"flavor": "It is said they feed on darkness.",
+		"biome": "cave",
+		"kind": "humanoid",
+		"level": 55,
+		"resist": { "light": 20 },
+		"attack": {
+			"name": "light burst",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"kind": "light",
+			"damage": "a.damage*(0.5+0.2*Math.random())"
+		}
+	},
+	{
+		"id": "direwolf",
+		"name": "Dire Wolf",
+		"level": 10,
+		"kind": "magicbeast",
+		"evil": 7,
+		"desc": "",
+		"hp": 17,
+		"defense": 20,
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"damage": "1.7~2.1"
+		}
+	},
+	{
+		"id": "wight",
+		"name": "Wight",
+		"kind": "undead",
+		"level": 29,
+		"hp": 30,
+		"defense": 40,
+		"resist": {
+			"spirit": 15,
+			"shadow": 15
+		},
+		"attack": {
+			"name": "spectral claws",
+			"kind": "spirit",
+			"damage": "0~20"
+		}
+	},
+	{
+		"id": "doppelganger",
+		"name": "Doppelganger",
+		"desc": "Such a good-looking fellow!",
+		"kind": "humanoid",
+		"level": 32,
+		"hp": 25,
+		"defense": 50,
+		"dodge": 50,
+		"speed": 10,
+		"attack": [
+			{
+				"name": "fire dart",
+				"kind": "fire",
+				"damage": "13~15"
+			},
+			{
+				"name": "zap",
+				"kind": "air",
+				"damage": "11~17"
+			},
+			{
+				"name": "light spear",
+				"kind": "light",
+				"damage": "12~16"
+			}
+		]
+	},
+	{
+		"id": "ghost",
+		"name": "Ghost",
+		"flavor": "Boo!",
+		"kind": "undead",
+		"level": 12,
+		"hp": 10,
+		"defense": 20,
+		"attack": {
+			"name": "death touch",
+			"kind": "shadow",
+			"damage": "1~3.2"
+		},
+		"resist": {
+			"slash": 50,
+			"pierce": 50,
+			"blunt": 50
+		}
+	},
+	{
+		"id": "ghost2",
+		"name": "Ghost",
+		"flavor": "Boooooo!",
+		"kind": "undead",
+		"level": 33,
+		"hp": 60,
+		"resist": {
+			"slash": 50,
+			"pierce": 50,
+			"blunt": 50
+		},
+		"attack": [
+			{
+				"name": "death swipe",
+				"kind": "shadow",
+				"damage": "13~18"
+			},
+			{
+				"dot": {
+					"name": "death grab",
+					"%": "10%",
+					"duration": 2,
+					"id": "paralyze",
+					"kind": "paralysis",
+					"damage": 5
+				}
+			}
+		]
+	},
+	{
+		"id": "salamander",
+		"name": "Salamander",
+		"level": 12,
+		"kind": "magicbeast",
+		"hp": 10,
+		"defense": 23,
+		"spells": "firebolt",
+		"attack": {
+			"name": "flame claws",
+			"kind": "fire",
+			"damage": "0.5~1.5",
+			"dot": {
+				"kind": "fire",
+				"name": "burning",
+				"damage": "0.4~0.6",
+				"duration": 3
+			}
+		},
+		"resist": { "fire": 40 },
+		"statedata": {
+			"firebolt": {
+				"need": null,
+				"cd": 3,
+				"result": null,
+				"damage": "4~5",
+				"attack": {
+					"damage": "i.damage||0",
+					"tohit": 5,
+					"kind": "fire",
+					"potencies": ["spelldmg", "firedmg"]
+				}
+			}
+		}
+	},
+	{
+		"id": "giantsnake",
+		"name": "Giant Snake",
+		"desc": "Not venomous at all.",
+		"kind": "beast",
+		"level": 35,
+		"hp": 80,
+		"defense": 20,
+		"attack": {
+			"name": "constrict",
+			"kind": "blunt",
+			"damage": "18~20"
+		},
+		"resist": { "nature": 25 }
+	},
+	{
+		"id": "bugbear",
+		"name": "Bugbear",
+		"kind": "humanoid",
+		"level": 22,
+		"hp": 18,
+		"defense": 25,
+		"attack": {
+			"name": "mace",
+			"kind": "blunt",
+			"damage": "4.5~5.5"
+		}
+	},
+	{
+		"id": "evilpriest",
+		"name": "Evil Priest",
+		"desc": "He worships evil.",
+		"kind": "human",
+		"level": 42,
+		"hp": 60,
+		"regen": 5,
+		"barrier": 60,
+		"resist": { "shadow": 20 },
+		"attack": {
+			"name": "dark bolt",
+			"kind": "shadow",
+			"damage": "40~45"
+		},
+		"loot": {
+			"spidersilk": { "%": "30%", "value": "2~4" },
+			"rubies": { "%": "30%", "value": "3~4" }
+		}
+	},
+	{
+		"id": "blasphemer",
+		"name": "Blasphemer",
+		"desc": "She screams black obscenities.",
+		"kind": "humanoid",
+		"level": 40,
+		"resist": { "shadow": 20 },
+		"attack": {
+			"name": "screech",
+			"kind": "shadow",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"damage": "14~20"
+		}
+	},
+	{
+		"id": "m_hierophant",
+		"name": "Wicked Hierophant",
+		"desc": "Leader of wicked congregation",
+		"kind": "humanoid",
+		"level": 42,
+		"hp": 100,
+		"regen": 5,
+		"barrier": 50,
+		"resist": {
+			"shadow": 15,
+			"light": 15
+		},
+		"attack": {
+			"name": "sunset spears",
+			"kind": "light",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"damage": "20~22"
+		},
+		"loot": {
+			"spidersilk": { "%": "50%", "value": "4~5" },
+			"rubies": { "%": "50%", "value": "3~4" }
+		}
+	},
+	{
+		"id": "palus",
+		"name": "Palus the Sinner",
+		"desc": "Palus was a mere dabbler before unearthing the remains of a Dhrozen knight. Now he leads the Barrow priests.",
+		"kind": "humanoid",
+		"unique": true,
+		"level": 44,
+		"hp": 350,
+		"defense": 75,
+		"attack": {
+			"name": "harm",
+			"kind": "shadow",
+			"damage": "50~56"
+		}
+	},
+	{
+		"id": "magicblade",
+		"name": "Magic Blade",
+		"desc": "It just floats there...",
+		"kind": "construct",
+		"level": 40,
+		"hp": 100,
+		"defense": 30,
+		"resist": { "mana": 30 },
+		"attack": {
+			"name": "itself",
+			"kind": "slash",
+			"damage": 34
+		},
+		"loot": { "quicksteel": { "%": "30%", "value": "2~4" } }
+	},
+	{
+		"id": "bear",
+		"name": "Bear",
+		"desc": "He's angry now!!!",
+		"kind": "beast",
+		"biome": ["woods", "hills", "mountains"],
+		"level": 28,
+		"attack": {
+			"name": "claws",
+			"kind": "slash",
+			"damage": "a.damage*(0.8+0.4*Math.random())"
+		}
+	},
+	{
+		"id": "ghast",
+		"name": "Ghast",
+		"kind": "undead",
+		"level": 29,
+		"resist": { "shadow": 20 },
+		"attack": {
+			"name": "claws",
+			"kind": "slash",
+			"damage": "a.damage*(0.8+0.4*Math.random())"
+		}
+	},
+	{
+		"id": "berserker",
+		"name": "Berserker",
+		"flavor": "You gotta... dance.",
+		"kind": "humanoid",
+		"level": 14,
+		"hp": 25,
+		"defense": 29,
+		"attack": {
+			"name": "claymore",
+			"kind": "slash",
+			"damage": "2~3"
+		}
+	},
+	{
+		"id": "quasit",
+		"name": "Quasit",
+		"desc": "Like a demonic humanoid vulture.",
+		"kind": "demon",
+		"level": 51,
+		"regen": 1,
+		"attack": {
+			"name": "Poisonous Claws",
+			"kind": "nature",
+			"damage": "95~110"
+		},
+		"loot": { "aetherhide": { "%": "60%", "value": "2~3" } }
+	},
+	{
+		"id": "greaterzombie",
+		"name": "Greater Zombie",
+		"level": 14,
+		"kind": "undead",
+		"evil": 13,
+		"desc": "It ate up all the smaller zombies.",
+		"hp": 42,
+		"defense": 22,
+		"regen": 1,
+		"attack": {
+			"name": "slam",
+			"kind": "blunt",
+			"damage": "2~3"
+		},
+		"loot": {
+			"bodies": { "value": 1, "skipLocked": true }
+		}
+	},
+	{
+		"id": "shriekingeel",
+		"name": "Shrieking Eel",
+		"desc": "Oversized eel with bladed teeth and a terrifying screach.",
+		"kind": "beast",
+		"biome": "sea",
+		"level": 42,
+		"resist": { "water": 20 },
+		"attack": {
+			"name": "scream",
+			"kind": "air",
+			"damage": "35~50"
+		}
+	},
+	{
+		"id": "dwarp",
+		"name": "Dwarp",
+		"desc": "Its contorted purple body can hide in the smallest crevices.",
+		"flavor": "A dwarp can hear the drip of water through 100 feet of solid rock.",
+		"kind": "humanoid",
+		"biome": "cave",
+		"level": 57,
+		"hp": 200,
+		"dodge": 200,
+		"attack": {
+			"name": "strangle",
+			"kind": "blunt",
+			"damage": "200~230"
+		}
+	},
+	{
+		"id": "ogre",
+		"name": "Ogre",
+		"flavor": "Ever wonder how orcs would look if they were three times as large?",
+		"kind": "giant",
+		"level": 31,
+		"hp": 44,
+		"defense": 20,
+		"speed": 20,
+		"attack": {
+			"name": "club",
+			"kind": "blunt",
+			"damage": "16~20"
+		}
+	},
+	{
+		"id": "ogrewarrior",
+		"name": "Ogre Warrior",
+		"flavor": "Ever wonder how ogres would look if they were twice as strong?",
+		"kind": "giant",
+		"level": 33,
+		"hp": 54,
+		"defense": 20,
+		"speed": 20,
+		"attack": {
+			"name": "magic club",
+			"kind": "mana",
+			"damage": "22~26"
+		},
+		"loot": { "quicksteel": { "%": "30%", "value": "2~4" } }
+	},
+	{
+		"id": "ogrechief",
+		"name": "Chief of Ogres",
+		"flavor": "Ever wonder how ettins would look if they lead a tribe for years?",
+		"kind": "giant",
+		"unique": true,
+		"level": 37,
+		"hp": 240,
+		"defense": 20,
+		"regen": 0.75,
+		"speed": 20,
+		"attack": [
+			{
+				"name": "totem pole",
+				"kind": "blunt",
+				"damage": "35~45"
+			},
+			{
+				"name": "ice wave",
+				"kind": "water",
+				"targets": "enemies",
+				"maxTargets": 999,
+				"damage": "15~25"
+			},
+			{
+				"name": "life's boon",
+				"kind": "nature",
+				"targets": "self",
+				"healing": 5
+			}
+		],
+		"loot": { "quicksteel": "3~4" }
+	},
+	{
+		"id": "frixie",
+		"name": "Frixie",
+		"desc": "A nasty fey of cold disposition.",
+		"kind": "fey",
+		"level": 31,
+		"hp": 45,
+		"dodge": 20,
+		"attack": {
+			"name": "frost bolt",
+			"kind": "water",
+			"damage": "12~13"
+		},
+		"resist": {
+			"water": 25,
+			"nature": 25
+		}
+	},
+	{
+		"id": "claygolem",
+		"name": "Clay Golem",
+		"desc": "Bulky little fellow, but very sluggish.",
+		"flavor": "I made you out of clay...",
+		"kind": "construct",
+		"level": 24,
+		"hp": 24,
+		"defense": 20,
+		"speed": 0,
+		"attack": {
+			"name": "smash",
+			"kind": "blunt",
+			"damage": "10~20"
+		}
+	},
+	{
+		"id": "direcrocodile",
+		"name": "Dire Crocodile",
+		"kind": "magicbeast",
+		"biome": "swamp",
+		"level": 35,
+		"attack": {
+			"name": "bite",
+			"kind": "nature",
+			"damage": "17~20"
+		}
+	},
+	{
+		"id": "spiderqueen",
+		"name": "Spider Queen",
+		"kind": "beast",
+		"unique": true,
+		"level": 38,
+		"hp": 200,
+		"attack": [
+			{
+				"name": "web throw",
+				"dot": {
+					"name": "webbed",
+					"duration": 3,
+					"mod": { "self.speed": -5 }
+				}
+			},
+			{
+				"name": "call spider",
+				"targets": "self",
+				"summon": {
+					"id": "lgspider",
+					"count": 1,
+					"max": 2
+				}
+			}
+		],
+		"loot": { "spidersilk": "3~5" }
+	},
+	{
+		"id": "ettin",
+		"name": "Ettin",
+		"flavor": "Ever wonder how ogre warriors would look if they had twice as many heads? And used magic?",
+		"kind": "giant",
+		"biome": ["hills", "woods", "swamp", "mountains"],
+		"level": 35,
+		"hp": 57,
+		"defense": 20,
+		"regen": 0.75,
+		"speed": 20,
+		"attack": [
+			{
+				"name": "magic club",
+				"kind": "mana",
+				"damage": "25~34"
+			},
+			{
+				"name": "fire wave",
+				"kind": "fire",
+				"targets": "enemies",
+				"maxTargets": 999,
+				"damage": "12~16"
+			}
+		],
+		"loot": { "quicksteel": { "%": "30%", "value": "2~4" } }
+	},
+	{
+		"id": "shark",
+		"name": "Shark",
+		"level": 18,
+		"kind": "beast",
+		"biome": "sea",
+		"desc": "It's bitey.",
+		"hp": 58,
+		"speed": 11,
+		"defense": 18,
+		"attack": {
+			"name": "bite",
+			"kind": "pierce",
+			"damage": "3~4",
+			"leech": 0.2
+		},
+		"resist": {
+			"water": 50
+		}
+	},
+	{
+		"id": "shade",
+		"name": "Shade",
+		"kind": "undead",
+		"level": 62,
+		"hp": 600,
+		"dodge": 50,
+		"resist": {
+			"shadow": 50,
+			"spirit": 50
+		},
+		"attack": {
+			"name": "otherwordly touch",
+			"kind": "spirit",
+			"damage": "300~410",
+			"leech": 0.05
+		},
+		"loot": { "spiritrune": { "%": "25%", "value": "1" } }
+	},
+	{
+		"id": "stalker",
+		"name": "Invisible Stalker",
+		"desc": "You don't see a thing.",
+		"kind": "humanoid",
+		"level": 41,
+		"hp": 90,
+		"dodge": 60,
+		"attack": {
+			"name": "something invisible",
+			"kind": "mana",
+			"damage": "35~40"
+		}
+	},
+	{
+		"id": "m_druid",
+		"name": "Druid",
+		"desc": "Ardent of nature.",
+		"kind": "humanoid",
+		"level": 34,
+		"resist": { "nature": 25 },
+		"regen": 3,
+		"attack": {
+			"name": "leafstorm",
+			"kind": "nature",
+			"damage": "15~20"
+		}
+	},
+	{
+		"id": "steelgolem",
+		"name": "Steel Golem",
+		"desc": "Much more sophisticated magic and materials went into this creation, as you see it swiftly rolling around",
+		"kind": "construct",
+		"level": 34,
+		"hp": 50,
+		"defense": 50,
+		"attack": {
+			"name": "attached blade",
+			"kind": "slash",
+			"damage": "16~19"
+		},
+		"loot": { "quicksteel": "4~7" }
+	},
+	{
+		"id": "masterswordsman",
+		"name": "Master Swordsman",
+		"flavor": "He's looking for a six-fingered man.",
+		"kind": "humanoid",
+		"level": 51,
+		"hp": 150,
+		"defense": 50,
+		"dodge": 50,
+		"attack": {
+			"name": "longsword of highest quality",
+			"kind": "slash",
+			"damage": "a.damage*(0.9+0.2*Math.random())"
+		},
+		"loot": { "adamant": { "%": "60%", "value": "2~3" } }
+	},
+	{
+		"id": "pegasus",
+		"name": "Pegasus",
+		"level": 16,
+		"kind": "magicbeast",
+		"evil": -13,
+		"desc": "It's a unicorn with wings and no horn.",
+		"hp": 12,
+		"defense": 27,
+		"attack": {
+			"name": "trample",
+			"kind": "blunt",
+			"damage": "2.5~3.5"
+		},
+		"resist": {
+			"air": 20
+		}
+	},
+	{
+		"id": "earthelemental",
+		"name": "Earth Elemental",
+		"desc": "How do you fight dirt?",
+		"kind": "elemental",
+		"level": 23,
+		"hp": 25,
+		"resist": { "earth": 20 },
+		"speed": 0,
+		"attack": {
+			"name": "pound",
+			"kind": "earth",
+			"damage": "11~15"
+		},
+		"loot": { "earthgem": "10%" }
+	},
+	{
+		"id": "airelemental",
+		"name": "Air Elemental",
+		"desc": "It must have been the wind",
+		"kind": "elemental",
+		"level": 23,
+		"hp": 25,
+		"resist": { "air": 20 },
+		"speed": 40,
+		"attack": {
+			"name": "air whip",
+			"kind": "air",
+			"damage": "3~3.5"
+		},
+		"loot": { "airgem": "10%" }
+	},
+	{
+		"id": "stonegolem",
+		"name": "Stone Golem",
+		"desc": "The head stone's connected to the... spine stone.",
+		"kind": "construct",
+		"level": 28,
+		"hp": 30,
+		"defense": 30,
+		"speed": 0,
+		"attack": {
+			"name": "smash",
+			"kind": "earth",
+			"damage": "20~30"
+		}
+	},
+	{
+		"id": "unicorn",
+		"name": "Unicorn",
+		"desc": "Its horn is full of magic.",
+		"kind": "magicbeast",
+		"biome": ["plains", "woods"],
+		"level": 35,
+		"attack": {
+			"name": "magic horn",
+			"kind": "mana",
+			"damage": "18~21"
+		}
+	},
+	{
+		"id": "vampire",
+		"name": "Vampire",
+		"desc": "Standard blood sucking variety.",
+		"kind": "undead",
+		"level": 38,
+		"resist": { "shadow": 20 },
+		"attack": {
+			"name": "bite",
+			"kind": "shadow",
+			"damage": "25~29",
+			"leech": 0.1
+		}
+	},
+	{
+		"id": "wraith",
+		"name": "Wraith",
+		"desc": "A ghostly black form.",
+		"kind": "undead",
+		"level": 29,
+		"hp": 30,
+		"defense": 40,
+		"resist": {
+			"spirit": 20,
+			"shadow": 20
+		},
+		"attack": {
+			"name": "death touch",
+			"kind": "shadow",
+			"damage": "3~17"
+		},
+		"loot": { "souls": { "%": "30%", "value": "2~4", "skipLocked": true } }
+	},
+	{
+		"id": "magicmirror",
+		"name": "Magic Mirror",
+		"kind": "construct",
+		"level": 33,
+		"hp": 52,
+		"attack": {
+			"name": "light beam",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"kind": "light",
+			"damage": "0~16"
+		},
+		"resist": { "light": 30 }
+	},
+	{
+		"id": "phoenix",
+		"name": "Phoenix",
+		"level": 14,
+		"desc": "It's more fire than bird.",
+		"kind": "magicbeast",
+		"evil": -13,
+		"hp": 10,
+		"defense": 40,
+		"attack": {
+			"name": "flame wing",
+			"kind": "fire",
+			"damage": "2~3"
+		},
+		"loot": [{ "firegem": "1~3" }]
+	},
+	{
+		"id": "iceelemental",
+		"name": "Ice Elemental",
+		"desc": "What's so scary about a bunch of icicles?",
+		"kind": "elemental",
+		"level": 23,
+		"hp": 25,
+		"resist": { "water": 20 },
+		"attack": {
+			"name": "ice shard",
+			"kind": "water",
+			"damage": "4~7"
+		},
+		"loot": { "watergem": "10%" }
+	},
+	{
+		"id": "roc",
+		"name": "Fledgling Roc",
+		"desc": "An avian terror of mythic repute.",
+		"extdesc": "This one looks pretty young.",
+		"kind": "magicbeast",
+		"unique": true,
+		"biome": "mountains",
+		"level": 19,
+		"hp": 40,
+		"dodge": 50,
+		"attack": [
+			{
+				"name": "beak",
+				"kind": "pierce",
+				"damage": "3.5~4"
+			},
+			{
+				"name": "razor feathers",
+				"kind": "slash",
+				"targets": "enemies",
+				"maxTargets": 999,
+				"damage": "1.5~3.5"
+			}
+		]
+	},
+	{
+		"id": "roc2",
+		"name": "Roc",
+		"desc": "An avian terror of mythic repute.",
+		"kind": "magicbeast",
+		"unique": true,
+		"biome": "mountains",
+		"level": 29,
+		"hp": 80,
+		"dodge": 50,
+		"attack": [
+			{
+				"name": "beak",
+				"kind": "pierce",
+				"damage": "9~11"
+			},
+			{
+				"name": "razor feathers",
+				"kind": "slash",
+				"targets": "enemies",
+				"maxTargets": 999,
+				"damage": "3.5~6.5"
+			}
+		]
+	},
+	{
+		"id": "incubus",
+		"name": "Incubus",
+		"desc": "You could bounce a coin off those abs.",
+		"kind": "demon",
+		"level": 50,
+		"regen": 2,
+		"attack": {
+			"name": "seduction",
+			"kind": "shadow",
+			"targets": "enemies",
+			"damage": "a.damage"
+		},
+		"loot": { "aetherhide": { "%": "60%", "value": "2~3" } }
+	},
+	{
+		"id": "medusa",
+		"name": "Medusa",
+		"desc": "Kind of ugly.",
+		"kind": "humanoid",
+		"level": 42,
+		"hp": 100,
+		"defense": 30,
+		"dodge": 30,
+		"attack": {
+			"name": "stare",
+			"kind": "mana",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"damage": "15~20",
+			"dot": {
+				"%": "20%",
+				"name": "Petrified",
+				"duration": 2,
+				"id": "paralyze",
+				"kind": "paralysis"
+			}
+		},
+		"loot": {
+			"serpentskin": { "%": "60%", "value": "4~6" },
+			"rubies": { "%": "50%", "value": "3~4" }
+		}
+	},
+	{
+		"id": "orcchampion",
+		"name": "Orc Champion",
+		"level": 16,
+		"kind": "humanoid",
+		"desc": "A champion among orcs.",
+		"hp": 10,
+		"defense": 40,
+		"attack": {
+			"name": "broadsword",
+			"kind": "slash",
+			"damage": "2.5~3.5"
+		}
+	},
+	{
+		"id": "direbear",
+		"name": "Dire Bear",
+		"desc": "He's angrier now!!!",
+		"biome": ["hills", "woods"],
+		"kind": "magicbeast",
+		"level": 41,
+		"attack": {
+			"name": "magical claws",
+			"kind": "nature",
+			"damage": "a.damage*(0.8+0.4*Math.random())"
+		}
+	},
+	{
+		"id": "undeadhorror",
+		"name": "Undead Horror",
+		"desc": "You need to stop looking at it before you go insane.",
+		"kind": "undead",
+		"level": 34,
+		"resist": { "shadow": 20 },
+		"attack": {
+			"name": "chill touch",
+			"kind": "water",
+			"damage": "a.damage*(0.8+0.4*Math.random())"
+		}
+	},
+	{
+		"id": "dullahan",
+		"name": "Dullahan",
+		"level": 16,
+		"evil": 20,
+		"desc": "It doesn't have a head. But you do.",
+		"kind": "humanoid",
+		"hp": 10,
+		"defense": 45,
+		"attack": {
+			"name": "vorpal sword",
+			"kind": "slash",
+			"damage": "a.damage*(0.8+0.4*Math.random())"
+		},
+		"biome": ["town", "woods", "plains"],
+		"resist": { "spirit": 25 }
+	},
+	{
+		"id": "naga",
+		"name": "Naga",
+		"desc": "From the waist up, it doesn't look that bad.",
+		"kind": "humanoid",
+		"level": 42,
+		"hp": 100,
+		"defense": 30,
+		"dodge": 30,
+		"attack": [
+			{
+				"name": "scimitars",
+				"kind": "slash",
+				"damage": "17~25"
+			},
+			{
+				"name": "fangs",
+				"kind": "nature",
+				"dot": {
+					"id": "naga_venom",
+					"name": "Venom",
+					"tags": "t_venom",
+					"level": 2,
+					"duration": 4,
+					"kind": "nature",
+					"damage": "7~13"
+				}
+			}
+		],
+		"loot": {
+			"quicksteel": { "%": "30%", "value": "4~8" },
+			"serpentskin": { "%": "60%", "value": "4~7" }
+		}
+	},
+	{
+		"id": "poltergeist",
+		"name": "Poltergeist",
+		"desc": "Only the objects flying at your head alert you to its presence.",
+		"kind": "undead",
+		"level": 16,
+		"hp": 60,
+		"defense": 40,
+		"attack": {
+			"name": "chill touch",
+			"kind": "shadow",
+			"damage": "2~4"
+		}
+	},
+	{
+		"id": "fireelemental",
+		"name": "Fire Elemental",
+		"desc": "Too hot to get close to.",
+		"kind": "elemental",
+		"level": 23,
+		"hp": 25,
+		"resist": { "fire": 20 },
+		"attack": {
+			"name": "scorch",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"kind": "fire",
+			"damage": "2~3.5"
+		},
+		"loot": { "firegem": "10%" }
+	},
+	{
+		"id": "lightelem",
+		"name": "Light Elemental",
+		"desc": "Too bright to see.",
+		"flavor": "My eyeeees!!!!",
+		"kind": "elemental",
+		"level": 32,
+		"hp": 30,
+		"dodge": 50,
+		"attack": {
+			"name": "light beam",
+			"kind": "light",
+			"damage": "10~18",
+			"dot": {
+				"name": "blind",
+				"duration": 20,
+				"tags": "t_tohitdown",
+				"kind": "blind",
+				"mod": { "self.tohit": -20 }
+			}
+		},
+		"loot": { "lightgem": "10%" }
+	},
+	{
+		"id": "cavetroll",
+		"name": "Cave Troll",
+		"level": 18,
+		"evil": 15,
+		"kind": "giant",
+		"biome": ["hills", "mountains", "cave"],
+		"flavor": "They have a cave troll...",
+		"hp": 13,
+		"defense": 35,
+		"regen": 0.5,
+		"attack": {
+			"name": "club",
+			"kind": "blunt",
+			"damage": "3~4"
+		}
+	},
+	{
+		"id": "irongolem",
+		"name": "Iron Golem",
+		"desc": "It moves with heavy clonking steps.",
+		"level": 33,
+		"kind": "construct",
+		"hp": 45,
+		"defense": 45,
+		"speed": 0,
+		"attack": {
+			"name": "smash",
+			"kind": "blunt",
+			"damage": "45~60"
+		},
+		"resist": {
+			"slash": 10,
+			"pierce": 10,
+			"blunt": 10
+		},
+		"loot": { "iron": "8~12" }
+	},
+	{
+		"id": "succubus",
+		"name": "Succubus",
+		"kind": "demon",
+		"flavor": "Oh my!",
+		"level": 50,
+		"regen": 2,
+		"attack": {
+			"name": "seduction",
+			"kind": "shadow",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"damage": "a.damage*0.6"
+		},
+		"loot": { "aetherhide": { "%": "60%", "value": "2~3" } }
+	},
+	{
+		"id": "drunkenmaster",
+		"name": "Drunken Master",
+		"level": 20,
+		"evil": -10,
+		"kind": "humanoid",
+		"hp": 15,
+		"flavor": "Master Wong Fei-Hung.",
+		"defense": 44,
+		"attack": {
+			"name": "fists",
+			"kind": "blunt",
+			"damage": "4~4.5"
+		},
+		"resist": {
+			"physical": 20,
+			"light": 20
+		}
+	},
+	{
+		"id": "yeti",
+		"name": "Yeti",
+		"flavor": "You ain't seen nothing yeti.",
+		"kind": "giant",
+		"biome": "mountains",
+		"level": 32,
+		"hp": 60,
+		"attack": {
+			"name": "frozen claws",
+			"kind": "water",
+			"damage": "12~16"
+		}
+	},
+	{
+		"id": "lightningelemental",
+		"name": "Lightning Elemental",
+		"flavor": "All your hairs feel prickly.",
+		"kind": "elemental",
+		"level": 28,
+		"hp": 40,
+		"attack": {
+			"name": "lightning",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"kind": "light",
+			"damage": "4~5.5"
+		},
+		"loot": {
+			"firegem": "25%",
+			"airgem": "25%",
+			"lightgem": "25%"
+		}
+	},
+	{
+		"id": "mindslayer",
+		"name": "Mind Slayer",
+		"level": 22,
+		"evil": 24,
+		"desc": "It licks your brain with its mind.",
+		"kind": "humanoid",
+		"hp": 49,
+		"defense": 44,
+		"attack": {
+			"name": "mind flay",
+			"kind": "mana",
+			"damage": 5,
+			"dot": {
+				"id": "silence",
+				"kind": "silence",
+				"duration": 10
+			}
+		}
+	},
+	{
+		"id": "lesserwyrm",
+		"name": "Lesser Wyrm",
+		"desc": "A cross between a worm and a dragon.",
+		"kind": "magicbeast",
+		"level": 40,
+		"attack": {
+			"name": "bite",
+			"kind": "fire",
+			"damage": "30~35"
+		}
+	},
+	{
+		"id": "basilisk",
+		"name": "Basilisk",
+		"level": 22,
+		"kind": "magicbeast",
+		"desc": "A large lizard with a petrifying bite.",
+		"hp": 20,
+		"defense": 32,
+		"speed": 8,
+		"attack": [
+			{
+				"name": "bite",
+				"kind": "earth",
+				"damage": "6~7",
+				"dot": {
+					"id": "paralyze",
+					"kind": "paralysis",
+					"duration": 1
+				}
+			},
+			{
+				"name": "claws",
+				"kind": "slash",
+				"damage": "5~12"
+			}
+		],
+		"loot": { "basiliskhide": { "%": "30%", "value": "2~4" } },
+		"negate": {
+			"poison": 80,
+			"venom": 80
+		}
+	},
+	{
+		"id": "m_cordyceps",
+		"name": "Cordyceps",
+		"kind": "plant",
+		"level": 26,
+		"desc": "A writhing fungus chokes the air with spores.",
+		"hp": 65,
+		"defense": 80,
+		"attack": {
+			"name": "spores",
+			"kind": "nature",
+			"damage": "7~8",
+			"dot": {
+				"id": "charm",
+				"duration": 1
+			}
+		}
+	},
+	{
+		"id": "m_stranglevine",
+		"name": "Stranglevine",
+		"kind": "plant",
+		"level": 34,
+		"desc": "Writhing tendrils seek to ensnare fresh prey.",
+		"spells": "vinewhip",
+		"attack": {
+			"name": "strangle",
+			"kind": "blunt",
+			"damage": "10~15",
+			"dot": [
+				{
+					"id": "stranglingvine",
+					"name": "strangulation",
+					"duration": 20,
+					"damage": "4~6"
+				},
+				{
+					"id": "entangle",
+					"name": "tangled",
+					"duration": 10
+				}
+			]
+		}
+	},
+	{
+		"id": "cockatrice",
+		"name": "Cockatrice",
+		"level": 30,
+		"kind": "magicbeast",
+		"desc": "The stare of the cockatrice is death.",
+		"speed": 8,
+		"attack": {
+			"name": "gaze",
+			"kind": "earth",
+			"damage": "20~30",
+			"dot": {
+				"id": "paralyze",
+				"kind": "paralysis",
+				"duration": 0.75
+			}
+		},
+		"negate": { "paralyze": 80 }
+	},
+	{
+		"id": "basilisk2",
+		"name": "Greater Basilisk",
+		"level": 34,
+		"kind": "magicbeast",
+		"desc": "A massive lizard with a petrifying bite.",
+		"attack": [
+			{
+				"name": "bite",
+				"kind": "earth",
+				"damage": "10~15",
+				"dot": {
+					"%": "30%",
+					"id": "paralyze",
+					"kind": "paralysis",
+					"duration": 4
+				}
+			},
+			{
+				"name": "claws",
+				"kind": "slash",
+				"damage": "15~20"
+			}
+		],
+		"loot": { "basiliskhide": { "%": "30%", "value": "3~5" } },
+		"negate": {
+			"poison": 80,
+			"venom": 80,
+			"paralyze": 80
+		}
+	},
+	{
+		"id": "hillgiant",
+		"name": "Hill Giant",
+		"level": 22,
+		"biome": "hills",
+		"kind": "giant",
+		"evil": 17,
+		"desc": "You've seen bigger.",
+		"hp": 20,
+		"defense": 45,
+		"attack": {
+			"name": "club",
+			"kind": "blunt",
+			"damage": "4~6"
+		},
+		"resist": { "earth": 20 }
+	},
+	{
+		"id": "troll",
+		"name": "Troll",
+		"flavor": "Tro lo lo.",
+		"kind": "giant",
+		"biome": ["woods", "hills", "mountains", "swamp"],
+		"level": 35,
+		"regen": 2,
+		"speed": 10,
+		"attack": {
+			"name": "claws",
+			"kind": "blunt",
+			"damage": "44~50"
+		}
+	},
+	{
+		"id": "vampiremaster",
+		"name": "Vampire Master",
+		"desc": "Worked his way up the vampire ranks, and has his very own brood now.",
+		"kind": "undead",
+		"unique": true,
+		"level": 43,
+		"hp": 340,
+		"attack": {
+			"name": "bite",
+			"kind": "shadow",
+			"damage": "45~50",
+			"leech": 0.2
+		}
+	},
+	{
+		"id": "desillaconcubine",
+		"name": "Desilla's Concubine",
+		"desc": "A devoted follower of the sorceress Desilla.",
+		"kind": "humanoid",
+		"unique": true,
+		"level": 54,
+		"hp": 600,
+		"defense": 50,
+		"dodge": 50,
+		"regen": 6,
+		"attack": {
+			"name": "claws",
+			"damage": "140~176",
+			"type": "slash"
+		},
+		"loot": {
+			"ecdysiastwrap": 1,
+			"amberroot": "2~4"
+		}
+	},
+	{
+		"id": "firegolem",
+		"name": "Fire Golem",
+		"level": 22,
+		"kind": "construct",
+		"desc": "Crafted from only the finest phlogiston.",
+		"hp": 18,
+		"defense": 53,
+		"attack": {
+			"name": "fire punch",
+			"kind": "fire",
+			"damage": "3.5~6.5"
+		},
+		"resist": {
+			"fire": 200,
+			"spirit": 200
+		},
+		"negate": {
+			"sleep": 80,
+			"fear": 80,
+			"paralysis": 80
+		}
+	},
+	{
+		"id": "grimstalk",
+		"name": "Grimstalk",
+		"biome": "woods",
+		"desc": "A wooden demon with fingers like blades.",
+		"kind": "demon",
+		"level": 41,
+		"hp": 100,
+		"defense": 40,
+		"regen": 5,
+		"attack": {
+			"name": "claws",
+			"kind": "slash",
+			"damage": "37~41"
+		}
+	},
+	{
+		"id": "valkyrie",
+		"name": "Valkyrie",
+		"flavor": "She'll take you to Valhalla.",
+		"kind": "humanoid",
+		"level": 35,
+		"hp": 45,
+		"defense": 30,
+		"dodge": 30,
+		"attack": {
+			"name": "claymore",
+			"kind": "slash",
+			"damage": "16~23"
+		},
+		"loot": {
+			"ichor": "1%",
+			"quicksteel": { "%": "75%", "value": "4~5" },
+			"rubies": { "%": "75%", "value": "2~3" }
+		}
+	},
+	{
+		"id": "trow",
+		"name": "Trow",
+		"level": 24,
+		"evil": 5,
+		"desc": "A towering giant of stone.",
+		"flavor": "You should have stayed out of the cloudspine.",
+		"kind": "giant",
+		"hp": 20,
+		"defense": 50,
+		"attack": {
+			"name": "kick",
+			"kind": "blunt",
+			"damage": "5~7"
+		}
+	},
+	{
+		"id": "gryffon",
+		"name": "Gryffon",
+		"desc": "Body of a lion. Face of a giant eagle.",
+		"kind": "magicbeast",
+		"level": 36,
+		"attack": {
+			"name": "beak",
+			"kind": "pierce",
+			"damage": "a.damage*(0.8+0.4*Math.random())"
+		}
+	},
+	{
+		"id": "bloodgolem",
+		"name": "Blood Golem",
+		"level": 24,
+		"kind": "construct",
+		"desc": "A creature of pure blood.",
+		"hp": 22,
+		"defense": 45,
+		"attack": {
+			"name": "slam",
+			"kind": "blunt",
+			"damage": "5.5~6.5",
+			"leech": 0.3
+		},
+		"resist": {
+			"blood": 200,
+			"spirit": 200
+		},
+		"negate": {
+			"sleep": 80,
+			"fear": 80,
+			"paralysis": 80
+		}
+	},
+	{
+		"id": "manticore",
+		"name": "Manticore",
+		"level": 24,
+		"kind": "magicbeast",
+		"evil": 5,
+		"hp": 18,
+		"defense": 48,
+		"attack": {
+			"name": "sting",
+			"damage": "2~4",
+			"kind": "pierce",
+			"dot": {
+				"kind": "nature",
+				"damage": "1.5~2.5",
+				"duration": 5
+			}
+		}
+	},
+	{
+		"id": "bogwitch",
+		"name": "Bog Witch",
+		"kind": "humanoid",
+		"desc": "Vicious witch in the waters of the Great Bog.",
+		"unique": true,
+		"biome": "swamp",
+		"level": 44,
+		"hp": 600,
+		"defense": 48,
+		"regen": 3,
+		"resist": { "nature": 20 },
+		"attack": {
+			"name": "claws",
+			"kind": "slash",
+			"damage": "30~36",
+			"dot": {
+				"name": "black blood",
+				"duration": 20,
+				"kind": "nature",
+				"damage": "6~10"
+			}
+		},
+		"loot": { "rubies": { "%": "50%", "value": "6~8" } }
+	},
+	{
+		"id": "skellord",
+		"name": "Skeleton Lord",
+		"desc": "Are those rubies in its eyes?",
+		"kind": "undead",
+		"unique": true,
+		"level": 45,
+		"hp": 600,
+		"defense": 30,
+		"attack": {
+			"name": "longsword",
+			"kind": "slash",
+			"damage": "55~64"
+		},
+		"loot": {
+			"bones": { "value": 10, "skipLocked": true },
+			"rubies": 2
+		}
+	},
+	{
+		"id": "ent",
+		"name": "Ent",
+		"flavor": "Out cruising for some ent-wives.",
+		"kind": "giant",
+		"biome": "woods",
+		"level": 42,
+		"hp": 120,
+		"defense": 50,
+		"resist": { "nature": 30 },
+		"regen": 4,
+		"speed": 0,
+		"attack": {
+			"name": "trunk slam",
+			"kind": "nature",
+			"damage": "160~200"
+		}
+	},
+	{
+		"id": "wyvern",
+		"name": "Wyvern",
+		"desc": "Not a dragon.",
+		"flavor": "Except the part where it kills you like a proper dragon would.",
+		"kind": "magicbeast",
+		"level": 61,
+		"resist": { "water": 50 },
+		"attack": {
+			"name": "ice spikes",
+			"kind": "water",
+			"damage": "300~350"
+		}
+	},
+	{
+		"id": "wyvern2",
+		"name": "Vicious Wyvern",
+		"level": 40,
+		"kind": "magicbeast",
+		"hp": 85,
+		"defense": 42,
+		"attack": [
+			{
+				"name": "bite",
+				"kind": "pierce",
+				"damage": "15~25",
+				"dot": {
+					"kind": "nature",
+					"duration": 20,
+					"damage": "10~20"
+				}
+			}
+		],
+		"resist": { "air": 200 },
+		"negate": {
+			"poison": 80,
+			"venom": 80
+		}
+	},
+	{
+		"id": "jabberwocky",
+		"name": "Jabberwocky",
+		"level": 50,
+		"unique": true,
+		"kind": "magicbeast",
+		"hp": 732,
+		"defense": 42,
+		"attack": [
+			{
+				"name": "bite",
+				"kind": "pierce",
+				"damage": "70~90",
+				"dot": {
+					"kind": "nature",
+					"duration": 20,
+					"damage": "25~35"
+				}
+			}
+		],
+		"resist": { "air": 200 },
+		"negate": {
+			"poison": 80,
+			"venom": 80
+		}
+	},
+	{
+		"id": "greendragon",
+		"name": "Green Dragon",
+		"desc": "Just your standard green dragon.",
+		"kind": "dragon",
+		"level": 50,
+		"hp": 210,
+		"defense": 50,
+		"resist": { "fire": 25 },
+		"attack": [
+			{
+				"name": "fire breath",
+				"targets": "enemies",
+				"maxTargets": 999,
+				"kind": "fire",
+				"damage": "45~55"
+			}
+		],
+		"loot": { "dragonscale": "1~16" }
+	},
+	{
+		"id": "sandwyrm",
+		"name": "Sand Wyrm",
+		"kind": "beast",
+		"level": 28,
+		"desc": "Terror of the desert wastes.",
+		"hp": 28,
+		"defense": 50,
+		"attack": [
+			{
+				"name": "crush",
+				"kind": "blunt",
+				"damage": "9~11"
+			},
+			{
+				"name": "quake",
+				"targets": "enemies",
+				"maxTargets": 999,
+				"kind": "earth",
+				"damage": "4~6"
+			}
+		],
+		"resist": { "earth": 30 }
+	},
+	{
+		"id": "beholder",
+		"name": "Beholder",
+		"kind": "magicbeast",
+		"desc": "It seeeeees you.",
+		"level": 72,
+		"hp": 1300,
+		"defense": 50,
+		"attack": [
+			{
+				"name": "Evil eye of silence",
+				"dot": { "duration": 2, "id": "silence" }
+			},
+			{
+				"name": "Evil eye of paralysis",
+				"dot": { "duration": 2, "id": "paralyze", "kind": "paralysis" }
+			},
+			{
+				"name": "Evil eye of entaglement",
+				"dot": { "duration": 2, "id": "entangle" }
+			},
+			{
+				"name": "Evil eye of torment",
+				"dot": {
+					"name": "Psychic torment",
+					"duration": 5,
+					"kind": "mana",
+					"damage": "600~900"
+				}
+			}
+		]
+	},
+	{
+		"id": "angel",
+		"name": "Angel",
+		"desc": "It has wings and a halo of light.",
+		"kind": "celestial",
+		"level": 38,
+		"hp": 45,
+		"defense": 45,
+		"dodge": 45,
+		"resist": { "light": 20 },
+		"attack": {
+			"name": "light sword",
+			"kind": "light",
+			"damage": "a.damage*(0.9+0.2*Math.random())"
+		},
+		"loot": { "ichor": "30%" }
+	},
+	{
+		"id": "m_lich",
+		"name": "Lich",
+		"level": 28,
+		"kind": "undead",
+		"evil": 30,
+		"desc": "It was a wizard, once.",
+		"hp": 25,
+		"defense": 68,
+		"attack": {
+			"name": "death touch",
+			"kind": "shadow",
+			"leech": 0.2,
+			"damage": "8~10"
+		},
+		"loot": { "ichor": "2%" }
+	},
+	{
+		"id": "demon",
+		"name": "Demon",
+		"kind": "demon",
+		"level": 63,
+		"hp": 466,
+		"defense": 80,
+		"resist": {
+			"shadow": 100,
+			"fire": 50
+		},
+		"regen": 14,
+		"attack": {
+			"name": "darksword",
+			"kind": "shadow",
+			"damage": "380~410"
+		},
+		"loot": { "aetherhide": { "%": "60%", "value": "4~7" } }
+	},
+	{
+		"id": "cyclops",
+		"name": "Cyclops",
+		"level": 28,
+		"kind": "giant",
+		"evil": 9,
+		"hp": 27,
+		"defense": 65,
+		"attack": {
+			"name": "punch",
+			"kind": "blunt",
+			"damage": "9~9.5"
+		},
+		"loot": { "ichor": "5%" }
+	},
+	{
+		"id": "reddragon",
+		"name": "Red Dragon",
+		"kind": "dragon",
+		"level": 56,
+		"hp": 400,
+		"defense": 60,
+		"resist": { "fire": 50 },
+		"attack": {
+			"name": "fire breath",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"kind": "fire",
+			"damage": "90~100"
+		},
+		"loot": { "dragonscale": "1~24" }
+	},
+	{
+		"id": "behemoth",
+		"name": "Behemoth",
+		"desc": "Such an incredible vitality.",
+		"flavor": "Much wow",
+		"kind": "beast",
+		"level": 74,
+		"hp": 1200,
+		"defense": 100,
+		"regen": 15,
+		"attack": {
+			"name": "trample",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"kind": "earth",
+			"damage": "450~500"
+		}
+	},
+	{
+		"id": "vampirelord",
+		"name": "Vampire Lord",
+		"level": 30,
+		"kind": "undead",
+		"evil": 40,
+		"desc": "Master Vampires are its lackeys.",
+		"hp": 35,
+		"defense": 70,
+		"attack": {
+			"name": "bite",
+			"kind": "shadow",
+			"damage": "10~13",
+			"leech": 0.2
+		},
+		"loot": {
+			"ichor": "5%",
+			"bloodgem": "1~3"
+		},
+		"resist": { "shadow": 40 }
+	},
+	{
+		"id": "frostgiant",
+		"name": "Frost Giant",
+		"kind": "giant",
+		"unique": true,
+		"level": 44,
+		"hp": 400,
+		"defense": 65,
+		"regen": 4,
+		"speed": 0,
+		"attack": {
+			"name": "ice quake",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"kind": "water",
+			"damage": "100~140"
+		}
+	},
+	{
+		"id": "m_lichlord",
+		"name": "Lich Lord",
+		"desc": "It was a wizard, once.",
+		"kind": "undead",
+		"level": 72,
+		"hp": 1,
+		"barrier": 2000,
+		"recharge": 20,
+		"attack": {
+			"name": "death touch",
+			"kind": "shadow",
+			"damage": "800~860"
+		}
+	},
+	{
+		"id": "mithrilgolem",
+		"name": "Mithril Golem",
+		"level": 34,
+		"kind": "construct",
+		"desc": "Would be worth a fortune if you could even make a dent in it.",
+		"hp": 40,
+		"defense": 100,
+		"attack": {
+			"name": "pound",
+			"kind": "blunt",
+			"damage": "13~22"
+		},
+		"resist": {
+			"earth": 30,
+			"physical": 70,
+			"blunt": 70,
+			"pierce": 70,
+			"slash": 70,
+			"spirit": 200
+		},
+		"negate": {
+			"sleep": 80,
+			"fear": 80,
+			"paralysis": 80
+		}
+	},
+	{
+		"id": "ancientvampire",
+		"name": "Ancient Vampire",
+		"kind": "undead",
+		"level": 61,
+		"hp": 280,
+		"defense": 75,
+		"dodge": 75,
+		"resist": { "shadow": 50 },
+		"attack": {
+			"name": "bite",
+			"kind": "shadow",
+			"damage": "290~360",
+			"leech": 0.02
+		},
+		"loot": { "shadowrune": { "%": "50%", "value": "1~2" } }
+	},
+	{
+		"id": "mon_leviathan",
+		"name": "Leviathan",
+		"level": 36,
+		"kind": "beast",
+		"desc": "A mountain moves in the depths of the sea.",
+		"hp": 55,
+		"defense": 75,
+		"attack": {
+			"name": "crush",
+			"kind": "blunt",
+			"damage": "20~24"
+		},
+		"resist": { "water": 200 }
+	},
+	{
+		"id": "balrog",
+		"name": "Balrog",
+		"flavor": "Would happily serve Morgoth if it wandered elsewhere.",
+		"kind": "maiar",
+		"level": 63,
+		"hp": 600,
+		"defense": 80,
+		"resist": { "fire": 50 },
+		"attack": {
+			"name": "flame whip",
+			"kind": "fire",
+			"damage": "470~520"
+		},
+		"loot": {
+			"firegem": 10,
+			"aetherhide": { "%": "60%", "value": "4~6" }
+		}
+	},
+	{
+		"id": "archon",
+		"name": "Archon",
+		"kind": "celestial",
+		"desc": "It has wings and a halo of light.",
+		"extdesc": "And more wings and another halo...",
+		"flavor": "And more wings and another halo...",
+		"unique": true,
+		"level": 45,
+		"hp": 270,
+		"defense": 90,
+		"regen": 5,
+		"resist": { "light": 50 },
+		"speed": -20,
+		"attack": {
+			"name": "glimpse of the apocalypse",
+			"kind": "light",
+			"damage": 700
+		},
+		"loot": { "ichor": "50%" }
+	},
+	{
+		"id": "adamantgolem",
+		"name": "Adamant Golem",
+		"desc": "Unbreakable.",
+		"kind": "construct",
+		"level": 61,
+		"hp": 450,
+		"defense": 150,
+		"resist": { "physical": 100 },
+		"attack": {
+			"name": "smash",
+			"kind": "blunt",
+			"damage": "a.damage*(0.7+0.4*Math.random())"
+		},
+		"loot": { "adamant": 25 }
+	},
+	{
+		"id": "maturereddragon",
+		"name": "Mature Red Dragon",
+		"kind": "dragon",
+		"level": 61,
+		"hp": 500,
+		"defense": 80,
+		"resist": { "fire": 90 },
+		"attack": {
+			"name": "fire breath",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"kind": "fire",
+			"damage": "130~180"
+		}
+	},
+	{
+		"id": "mythicvampire",
+		"name": "Mythic Vampire",
+		"level": 38,
+		"kind": "undead",
+		"evil": 60,
+		"hp": 50,
+		"defense": 110,
+		"resist": { "shadow": 80 },
+		"attack": {
+			"name": "bite",
+			"kind": "shadow",
+			"damage": "26~29",
+			"leech": 0.1
+		},
+		"loot": {
+			"bloodgem": "2~5",
+			"shadowrune": "0~2"
+		}
+	},
+	{
+		"id": "karnivex",
+		"name": "Karnivex the BloodLock",
+		"desc": "The weakest of the Archlocks built his reputation upon sheer slaughter.",
+		"flavor": "Subtlety was lost on karnivex.",
+		"kind": "humanoid",
+		"unique": true,
+		"level": 64,
+		"hp": 2400,
+		"barrier": 1200,
+		"attack": [
+			{
+				"name": "fire storm",
+				"log": { "%": "10%", "desc": "I have no equals!" },
+				"targets": "enemies",
+				"maxTargets": 999,
+				"dot": {
+					"kind": "fire",
+					"duration": 20,
+					"damage": "90~110"
+				}
+			},
+			{
+				"name": "fire bolt",
+				"log": { "%": "10%", "desc": "I will not be mocked!" },
+				"kind": "fire",
+				"damage": "200~300"
+			}
+		],
+		"loot": { "karnivexcrown": "100%", "diamonds": "8~12" }
+	},
+	{
+		"id": "desilla",
+		"name": "Desilla the Vicious",
+		"level": 40,
+		"evil": 27,
+		"desc": "Among the Archlocks, desilla was more inclined to indulgence than conquest.",
+		"kind": "humanoid",
+		"hp": 250,
+		"defense": 133,
+		"unique": true,
+		"attack": [
+			{
+				"name": "red haze",
+				"log": {
+					"%": "10%",
+					"desc": "Don't be clouded by desires."
+				},
+				"targets": "enemies",
+				"maxTargets": 999,
+				"dot": {
+					"name": "Red Haze",
+					"id": "charmed",
+					"duration": 1
+				}
+			},
+			{
+				"name": "red bolt",
+				"damage": "30~38",
+				"log": {
+					"%": "10%",
+					"desc": "Now for some fun."
+				},
+				"kind": "shadow"
+			}
+		]
+	},
+	{
+		"id": "bodias",
+		"name": "Bodias the Grim",
+		"level": 50,
+		"evil": 27,
+		"kind": "humanoid",
+		"hp": 550,
+		"unique": true,
+		"defense": 150,
+		"attack": [
+			{
+				"name": "quake",
+				"targets": "enemies",
+				"maxTargets": 999,
+				"kind": "earth",
+				"log": {
+					"%": "10%",
+					"desc": "Does Dhroz still slumber?"
+				},
+				"dot": {
+					"duration": 30,
+					"damage": "55~70"
+				}
+			},
+			{
+				"name": "disintegrate",
+				"damage": "80~125",
+				"log": {
+					"%": "10%",
+					"desc": "You are dismissed."
+				},
+				"kind": "earth"
+			}
+		]
+	},
+	{
+		"id": "narz",
+		"name": "Narz, the Black Spindle",
+		"level": 42,
+		"unused": true,
+		"unique": true,
+		"kind": "humanoid",
+		"hp": 200,
+		"defense": 200,
+		"attack": [
+			{
+				"name": "void shroud",
+				"targets": "enemies",
+				"maxTargets": 999,
+				"log": {
+					"%": "10%",
+					"desc": "Even Dhroz feared the void."
+				},
+				"dot": {
+					"kind": "void",
+					"duration": 20,
+					"damage": "20~25"
+				},
+				"kind": "void"
+			},
+			{
+				"name": "void bolt",
+				"damage": "40~45",
+				"kind": "void"
+			}
+		]
+	},
+	{
+		"id": "natureswrath",
+		"name": "Nature's Wrath",
+		"level": 44,
+		"kind": "spirit",
+		"evil": 20,
+		"hp": 80,
+		"regen": 5,
+		"defense": 120,
+		"attack": {
+			"name": "lifestorm",
+			"kind": "nature",
+			"damage": "50~56"
+		},
+		"loot": {
+			"naturerune": "1~3"
+		},
+		"resist": { "nature": 200 },
+		"negate": {
+			"poison": 80,
+			"venom": 80
+		}
+	},
+	{
+		"id": "m_avatar",
+		"name": "Avatar",
+		"level": 46,
+		"kind": "deity",
+		"desc": "Incarnation of a god.",
+		"hp": 110,
+		"defense": 120,
+		"regen": 4,
+		"attack": {
+			"name": "holy shine",
+			"kind": "light",
+			"damage": "60~72"
+		},
+		"loot": { "lightrune": "1~3" },
+		"resist": { "light": 200 }
+	},
+	{
+		"id": "cthulhu",
+		"name": "Cthulhu",
+		"flavor": "In his house at R'lyeh dead Cthulhu waits dreaming.",
+		"kind": "outsider",
+		"unique": true,
+		"level": 75,
+		"hp": 4000,
+		"defense": 125,
+		"regen": 25,
+		"attack": {
+			"name": "madness",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"kind": "spirit",
+			"damage": "450~550"
+		}
+	},
+	{
+		"id": "jazid",
+		"name": "Jazid",
+		"desc": "Jazid's sole purpose is to kill the bearer of his compass.",
+		"flavor": "Tales of Jazid were already ancient when Dhroze was entombed.",
+		"kind": "kell",
+		"unique": true,
+		"require": "g.jazidscompass.isEquipped()",
+		"level": 52,
+		"hp": 2000,
+		"speed": -50,
+		"attack": {
+			"name": "The Claw",
+			"tohit": 999,
+			"targets": "enemyleader",
+			"kind": "pure",
+			"damage": 86400
+		},
+		"loot": { "naturerune": "1~3" }
+	},
+	{
+		"id": "m_ancientlich",
+		"name": "Ancient Lich",
+		"level": 46,
+		"kind": "undead",
+		"evil": 30,
+		"desc": "Not one lich in a hundred live to reach such heights.",
+		"hp": 140,
+		"defense": 120,
+		"attack": {
+			"name": "death touch",
+			"kind": "shadow",
+			"damage": "50~82",
+			"leech": 0.05
+		},
+		"resist": {
+			"shadow": 50,
+			"mana": 25,
+			"water": 40,
+			"spirit": 25
+		},
+		"loot": { "ichor": "10%" }
+	},
+	{
+		"id": "strativax1",
+		"name": "Strativax, slumbering",
+		"desc": "He does not appear to notice your presence.",
+		"kind": "dragon",
+		"unique": true,
+		"level": 68,
+		"hp": 10000,
+		"regen": 50
+	},
+	{
+		"id": "strativax2",
+		"name": "Strativax, waking",
+		"desc": "The dragon's eyes begin to open.",
+		"level": 68,
+		"unique": true,
+		"kind": "dragon",
+		"hp": 50000,
+		"speed": 0,
+		"attack": [
+			{
+				"name": "tail flick",
+				"kind": "pierce",
+				"damage": "700~900"
+			},
+			{
+				"name": "burning yawn",
+				"targets": "enemies",
+				"maxTargets": 999,
+				"kind": "fire",
+				"damage": "350~450"
+			}
+		]
+	},
+	{
+		"id": "strativax3",
+		"name": "Strativax, awakened",
+		"desc": "Strativax now furious at your impetuous intrusion.",
+		"kind": "dragon",
+		"unique": true,
+		"level": 68,
+		"hp": 50000,
+		"speed": 40,
+		"attack": [
+			{
+				"name": "talon crush",
+				"kind": "blunt",
+				"damage": "850~1050"
+			},
+			{
+				"name": "fire breath",
+				"targets": "enemies",
+				"maxTargets": 999,
+				"kind": "fire",
+				"damage": "420~480"
+			}
+		],
+		"loot": { "dragonscale": 500 }
+	},
+	{
+		"id": "gorborung",
+		"name": "The Gorborung",
+		"desc": "The gargantuan entity in the depths of Mt. Gorbu never seen by mortal eyes.",
+		"flavor": "Most agree it's best the Gorborung reside in darkness.",
+		"unique": true,
+		"level": 77,
+		"hp": 5000,
+		"defense": 100,
+		"attack": {
+			"name": "gorboring",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"kind": "air",
+			"damage": "540~600"
+		}
+	},
+	{
+		"id": "brittelwort",
+		"name": "Brittelwort the Watcher",
+		"kind": "kell",
+		"level": 54,
+		"unique": true,
+		"desc": "The silent Brittelwort watches in the Felkill mountains, punishing all transgressions.",
+		"hp": 600,
+		"defense": 100,
+		"attack": [
+			{
+				"name": "siphon",
+				"kind": "shadow",
+				"leech": 0.05,
+				"damage": "140~175"
+			},
+			{
+				"dot": {
+					"id": "paralyze",
+					"kind": "paralysis",
+					"duration": 15
+				}
+			}
+		],
+		"flavor": "It bears a striking similarity to the lesser mummers."
+	},
+	{
+		"id": "dhrozenknight",
+		"name": "Dhrozen Knight",
+		"level": 50,
+		"evil": 70,
+		"desc": "An immortal knight of Dhroz. Of fifty slain, one is knighted.",
+		"attack": {
+			"name": "nether blade",
+			"kind": "shadow",
+			"damage": "100~105"
+		},
+		"flavor": "To escape Sarnagar one had only collect the pieces of a single set of Dhrozen armor.",
+		"negate": {
+			"sleep": 80,
+			"charm": 80
+		}
+	},
+	{
+		"id": "mummer",
+		"name": "Mummer",
+		"level": 48,
+		"kind": "spirit",
+		"desc": "A voiceless form with a bare and twisted skull.",
+		"hp": 180,
+		"defense": 70,
+		"attack": [
+			{
+				"name": "soul siphon",
+				"kind": "shadow",
+				"leech": 0.05,
+				"damage": "80~85"
+			},
+			{
+				"dot": {
+					"id": "paralyze",
+					"kind": "paralysis",
+					"duration": 1
+				}
+			}
+		],
+		"flavor": "Believed to be a corrupted form of lesser Kell.",
+		"negate": { "charm": 80 }
+	},
+	{
+		"id": "netherwraith",
+		"name": "Netherwraith",
+		"level": 52,
+		"kind": "spirit",
+		"desc": "A spirit cloaked in noxious nether.",
+		"hp": 300,
+		"defense": 40,
+		"dodge": 30,
+		"attack": {
+			"name": "nether touch",
+			"kind": "spirit",
+			"damage": "50~80",
+			"dot": {
+				"duration": 10,
+				"kind": "shadow",
+				"damage": 80
+			}
+		},
+		"loot": { "souls": { "value": 1, "skipLocked": true } },
+		"resist": { "spirit": 50 },
+		"negate": { "paralysis": 80 }
+	},
+	{
+		"id": "reaper",
+		"name": "Reaper",
+		"level": 60,
+		"evil": 50,
+		"noproc": true,
+		"unused": true,
+		"desc": "a raw manifestation of death is fleeting, but terrible beyond measure.",
+		"kind": "shade",
+		"hp": 6666,
+		"defense": 200,
+		"regen": -100,
+		"attack": [
+			{
+				"name": "deathly presence",
+				"targets": "enemies",
+				"maxTargets": 999,
+				"dot": {
+					"kind": "shadow",
+					"duration": 500,
+					"damage": "90~120"
+				}
+			},
+			{
+				"name": "reap",
+				"kind": "shadow",
+				"damage": "300~400"
+			}
+		],
+		"loot": { "spiritrune": "1~3" }
+	},
+	{
+		"id": "fetigern",
+		"name": "Fetigern",
+		"level": 60,
+		"unique": true,
+		"unused": true,
+		"evil": 100,
+		"kind": "humanoid",
+		"desc": "The terror before the Wind Age.",
+		"hp": 500,
+		"regen": 6,
+		"defense": 400,
+		"attack": {
+			"name": "bite",
+			"kind": "nature",
+			"dot": {
+				"kind": "nature",
+				"duration": 10,
+				"damage": "130~200"
+			},
+			"damage": "100~200"
+		}
+	},
+	{
+		"id": "ouroboros",
+		"level": 80,
+		"name": "Ouroboros",
+		"kind": "deity",
+		"unused": true,
+		"unique": true,
+		"desc": "The serpent that grips the earth in its scales.",
+		"hp": 130000,
+		"defense": 200,
+		"attack": {
+			"name": "crush",
+			"kind": "blunt",
+			"damage": "1000~1600"
+		},
+		"resist": { "earth": 200 }
+	},
+	{
+		"id": "iceelemental2",
+		"name": "Greater Ice Elemental",
+		"desc": "What's so scary about a bunch of icicles? Well... this.",
+		"kind": "elemental",
+		"level": 46,
+		"resist": { "water": 50 },
+		"attack": {
+			"name": "ice avalanche",
+			"kind": "water",
+			"damage": "a.damage*(0.8+0.4*Math.random())"
+		},
+		"loot": {
+			"watergem": "1~3",
+			"amberroot": { "%": "60%", "value": "2~3" }
+		}
+	},
+	{
+		"id": "airelemental2",
+		"name": "Greater Air Elemental",
+		"desc": "It must have been a lot, a lot of wind",
+		"kind": "elemental",
+		"level": 46,
+		"resist": { "air": 50 },
+		"speed": 40,
+		"attack": {
+			"name": "wind blades",
+			"kind": "air",
+			"damage": "a.damage*(0.8+0.4*Math.random())"
+		},
+		"loot": {
+			"airgem": "1~3",
+			"amberroot": { "%": "60%", "value": "2~3" }
+		}
+	},
+	{
+		"id": "fireelemental2",
+		"name": "Greater Fire Elemental",
+		"desc": "Too hot to even look at.",
+		"kind": "elemental",
+		"level": 46,
+		"resist": { "fire": 50 },
+		"attack": {
+			"name": "fireball",
+			"targets": "enemies",
+			"maxTargets": 6,
+			"kind": "fire",
+			"damage": "a.damage*(0.3+0.4*Math.random())"
+		},
+		"loot": {
+			"firegem": "1~3",
+			"amberroot": { "%": "60%", "value": "2~3" }
+		}
+	},
+	{
+		"id": "earthelemental2",
+		"name": "Greater Earth Elemental",
+		"desc": "How do you fight dirt the very ground you stand on?",
+		"kind": "elemental",
+		"level": 46,
+		"resist": { "earth": 20 },
+		"speed": 0,
+		"attack": {
+			"name": "earthquake",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"kind": "earth",
+			"damage": "a.damage*(0.4+0.2*Math.random())"
+		},
+		"loot": {
+			"earthgem": "1~3",
+			"amberroot": { "%": "60%", "value": "2~3" }
+		}
+	},
+	{
+		"id": "tempestelemental",
+		"name": "Tempest Elemental",
+		"desc": "Deafening, violent and unforgiving. One can only hope it'll pass in another direction. Truly an untamed disaster.",
+		"kind": "elemental",
+		"level": 52,
+		"resist": { "fire": 20 },
+		"speed": 80,
+		"attack": [
+			{
+				"name": "lightning",
+				"kind": "air",
+				"damage": "a.damage*0.6"
+			},
+			{
+				"name": "torrent",
+				"kind": "water",
+				"damage": "a.damage*0.6"
+			}
+		],
+		"loot": {
+			"airrune": "1~2",
+			"waterrune": "1~2",
+			"lightrune": "0~1",
+			"amberroot": { "%": "60%", "value": "4~6" }
+		}
+	},
+	{
+		"id": "mudelemental",
+		"name": "Mud Elemental",
+		"desc": "Hulking mass, constantly shifting and dripping. Slow, but immense. Truly an untamed disaster.",
+		"kind": "elemental",
+		"level": 52,
+		"resist": { "air": 20 },
+		"speed": 20,
+		"attack": {
+			"name": "entomb",
+			"targets": "enemies",
+			"maxTargets": 999,
+			"kind": "earth",
+			"damage": "60~80",
+			"dot": {
+				"name": "entombed",
+				"duration": 4,
+				"kind": "water",
+				"damage": 40,
+				"mod": { "self.speed": -5 }
+			}
+		},
+		"loot": {
+			"earthrune": "1~2",
+			"waterrune": "1~2",
+			"naturerune": "0~1",
+			"amberroot": { "%": "60%", "value": "4~6" }
+		}
+	},
+	{
+		"id": "magmaelemental",
+		"name": "Magma Elemental",
+		"desc": "Relentless and everflowing. But calm and serene... at least until it's provoked. Truly an untamed disaster.",
+		"kind": "elemental",
+		"level": 52,
+		"resist": { "earth": 20 },
+		"speed": 40,
+		"attack": {
+			"name": "magma surge",
+			"kind": "earth",
+			"damage": "100~140",
+			"dot": {
+				"name": "burning",
+				"duration": 4,
+				"kind": "fire",
+				"damage": 40
+			}
+		},
+		"loot": {
+			"earthrune": "1~2",
+			"firerune": "1~2",
+			"shadowrune": "0~1",
+			"amberroot": { "%": "60%", "value": "2~3" }
+		}
+	},
+	{
+		"id": "ashelemental",
+		"name": "Ash Elemental",
+		"desc": "Weight of what was lost, and hope of what shall be born anew. Aftermath of the disaster is never pretty.",
+		"flavor": "Plin plin plon...",
+		"kind": "elemental",
+		"unique": true,
+		"level": 55,
+		"hp": 1500,
+		"speed": 0,
+		"resist": {
+			"water": 25,
+			"air": 25,
+			"fire": 25,
+			"earth": 25
+		},
+		"attack": [
+			{
+				"name": "Tide of Regret",
+				"dot": {
+					"name": "Burning regret",
+					"duration": 4,
+					"kind": "fire",
+					"damage": "230~270"
+				}
+			},
+			{
+				"name": "Sting of Sorrow",
+				"dot": {
+					"name": "Piercing sorrow",
+					"duration": 4,
+					"kind": "air",
+					"damage": "210~290"
+				}
+			},
+			{
+				"name": "Cover of Longing",
+				"kind": "nature",
+				"targets": "self",
+				"healing": "30~50"
+			}
+		],
+		"loot": {
+			"airrune": "1~2",
+			"firerune": "1~2",
+			"spiritrune": "0~1",
+			"runestones": "3~4"
+		}
+	},
+	{
+		"id": "abyssal_dreg",
+		"name": "Dreg of the Abyss",
+		"kind": "abyssal",
+		"noproc": true,
+		"level": 58,
+		"hp": 500,
+		"dodge": 30,
+		"attack": {
+			"name": "pale struggle",
+			"kind": "shadow",
+			"damage": "180~300"
+		}
+	},
+	{
+		"id": "abyssal_lesser_shadow",
+		"name": "Lesser Shadow of the Abyss",
+		"kind": "abyssal",
+		"noproc": true,
+		"level": 63,
+		"hp": 650,
+		"defense": 25,
+		"dodge": 30,
+		"attack": {
+			"name": "spectral wallop",
+			"kind": "spirit",
+			"damage": "330~450"
+		}
+	},
+	{
+		"id": "abyssal_rat_mother",
+		"name": "Rat Mother of the Abyss",
+		"kind": "abyssal",
+		"noproc": true,
+		"level": 63,
+		"hp": 600,
+		"dodge": 30,
+		"attack": {
+			"name": "tainted slam",
+			"kind": "nature",
+			"damage": "350~440"
+		}
+	},
+	{
+		"id": "abyssal_rat",
+		"name": "Rat of the Abyss",
+		"kind": "abyssal",
+		"noproc": true,
+		"level": 48,
+		"hp": 200,
+		"dodge": 30,
+		"attack": {
+			"name": "tainted bite",
+			"kind": "nature",
+			"damage": "5~155"
+		}
+	},
+	{
+		"id": "abyssal_raven_flock",
+		"name": "Raven Flock of the Abyss",
+		"kind": "abyssal",
+		"noproc": true,
+		"level": 64,
+		"hp": 750,
+		"dodge": 40,
+		"attack": {
+			"name": "swarming assault",
+			"kind": "air",
+			"damage": "400~460"
+		}
+	},
+	{
+		"id": "abyssal_cinder_golem",
+		"name": "Cinder Golem of the Abyss",
+		"kind": "abyssal",
+		"noproc": true,
+		"level": 70,
+		"hp": 1200,
+		"defense": 160,
+		"speed": 20,
+		"attack": [
+			{
+				"name": "boulder sling",
+				"kind": "earth",
+				"damage": "1800~2250"
+			},
+			{
+				"name": "heatwave",
+				"kind": "fire",
+				"targets": "enemies",
+				"damage": "750~950"
+			}
+		]
+	},
+	{
+		"id": "abyssal_proselyte",
+		"name": "Proselyte of the Abyss",
+		"kind": "abyssal",
+		"noproc": true,
+		"level": 74,
+		"hp": 1200,
+		"dodge": 30,
+		"attack": {
+			"name": "lightless burst",
+			"kind": "light",
+			"damage": "450~480",
+			"targets": "enemies"
+		}
+	},
+	{
+		"id": "abyssal_soldier",
+		"name": "Soldier of the Abyss",
+		"kind": "abyssal",
+		"noproc": true,
+		"level": 74,
+		"hp": 1200,
+		"defense": 25,
+		"dodge": 35,
+		"attack": {
+			"name": "piercing thrust",
+			"kind": "pierce",
+			"damage": "900~950"
+		}
+	},
+	{
+		"id": "abyssal_knight",
+		"name": "Knight of the Abyss",
+		"kind": "abyssal",
+		"noproc": true,
+		"level": 78,
+		"hp": 1300,
+		"defense": 50,
+		"dodge": 35,
+		"attack": {
+			"name": "square off",
+			"kind": "slash",
+			"damage": "1150~1250"
+		}
+	}
+]
