@@ -158,6 +158,18 @@ try {
 
     assert.deepEqual(press(elm({ card: task })), all(false), 'normal clicks are not touched');
     assert.equal(RollOver.item, null);
+    // a touch opens no card, a mouse on the same device does. Inspecting by touch is below.
+    const enter = card => ItemOver({ currentTarget: elm(), isTrusted: true }, card);
+    send('pointerover', elm(), { pointerType: 'touch' });
+    enter(task);
+    assert.equal(RollOver.item, null, 'a touch leaves no card above the buttons');
+    for (const pointerType of ['mouse', 'pen']) {
+        send('pointerover', elm(), { pointerType });
+        enter(task);
+        assert.equal(toRaw(RollOver.item), task, pointerType);
+        ItemOut();
+        send('pointerover', elm(), { pointerType: 'touch' });
+    }
     ItemOver({ currentTarget: elm() }, upgrade); // a stale hover card
     inspect.startInspect(button);
     assert.equal(RollOver.item, null);

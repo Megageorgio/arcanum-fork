@@ -28,6 +28,16 @@ export const RollOver = reactive({
 });
 let pins = 0;
 
+let touching = false;
+/**
+ * A touch also sends the events of a mouse which comes to the element and stays there. The card would open
+ * and cover the buttons around until the next press, so only a real pointer opens it. A touch has the "?" button.
+ * @param {PointerEvent} event - pointerover, which comes before the events of the mouse.
+ */
+export const TrackPointer = event => {
+	touching = event.pointerType === "touch";
+};
+
 // Determine the sign of an effect value: +1 positive, -1 negative, 0 ambiguous.
 // After data parsing, plain numbers become Stat objects, strings become FValues or Ranges.
 function effectSign(val) {
@@ -125,6 +135,8 @@ function setupResourceLists(item) {
 
 export const ItemOver = (evt, it, { source = Game.player, title = "", log = false } = {}) => {
 	if (!it || RollOver.pinned) return;
+	// inspecting and the keyboard send events of their own, which are not trusted.
+	if (touching && evt.isTrusted) return;
 	const next = {};
 	if (it instanceof Object) next.item = it;
 	else next.text = it.toString();
@@ -187,9 +199,31 @@ const COLUMN_WIDTH = 17.5;
 const EDGE = 4;
 
 /**
+ * @param {HTMLElement} popup
+ * @param {number} cols - columns the card has room for.
+ * @returns {number} columns up to the last one with text.
+ */
+function usedColumns(popup, cols) {
+	const step = popup.clientWidth / cols;
+	const start = popup.getBoundingClientRect().left + popup.clientLeft;
+	const range = document.createRange();
+	const texts = document.createTreeWalker(popup.querySelector(".popup-content"), NodeFilter.SHOW_TEXT);
+	let used = 1;
+	while (texts.nextNode()) {
+		if (!texts.currentNode.data.trim()) continue;
+		range.selectNodeContents(texts.currentNode);
+		for (const { left, width } of range.getClientRects()) {
+			if (width > 0) used = Math.max(used, Math.floor((left - start) / step) + 1);
+		}
+	}
+	return Math.min(used, cols);
+}
+
+/**
  * This fixes "Tooltip too long" by applying a column style to any window that's a bit too tall.
  * The text always keeps its size. If the screen has no room for enough columns, the card is cut
  * and tells how to pin it: a pinned card has a single column and scrolls.
+ * Columns which stay empty are removed: the text may not flow into them, or only a margin does not fit.
  * @param {HTMLElement} popup
  * @param {boolean} pinned
  */
@@ -206,13 +240,24 @@ function fitPopup(popup, pinned) {
 
 	const maxCols = Math.max(1, Math.floor(window.innerWidth / (width + 20)));
 	const fits = () => popup.scrollHeight <= popup.clientHeight + 1 && popup.scrollWidth <= popup.clientWidth + 1;
-	for (let cols = 1; cols <= maxCols; cols++) {
+	const setColumns = cols => {
 		style.columnWidth = cols > 1 ? width + "px" : "auto";
 		style.columnCount = cols > 1 ? cols : "auto";
+	};
+	let cols = 0;
+	let cut = true;
+	while (cut && cols < maxCols) {
+		setColumns(++cols);
 		style.maxWidth = cols > 1 ? cols * (width + 20) + "px" : width + "px";
-		if (fits()) return;
+		cut = !fits();
 	}
-	popup.classList.add("cut");
+	const used = usedColumns(popup, cols);
+	if (used < cols) {
+		setColumns(used);
+		// not narrower than the column was, or the same text would need more lines.
+		style.maxWidth = used * (width + 20) + "px";
+	}
+	popup.classList.toggle("cut", cut);
 }
 
 /**

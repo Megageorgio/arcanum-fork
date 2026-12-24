@@ -1,5 +1,5 @@
 import { reactive, watch } from "vue";
-import { RollOver, ItemOver, ItemOut, PinItem } from "@/ui/popups/itemPopup.vue";
+import { RollOver, ItemOver, ItemOut, PinItem, TrackPointer } from "@/ui/popups/itemPopup.vue";
 
 /**
  * Inspect mode: a press pins the description of what is under the pointer and never uses it.
@@ -138,7 +138,15 @@ export function listenInspect(getButton, root = window) {
 		else if (!PinItem() && !pinElement(e.target)) startInspect(button);
 	};
 
-	const events = { pointerdown: press, mousedown: press, pointerup: release, mouseup: release, click, keydown: key };
+	const events = {
+		pointerover: TrackPointer,
+		pointerdown: press,
+		mousedown: press,
+		pointerup: release,
+		mouseup: release,
+		click,
+		keydown: key,
+	};
 	for (const p in events) root.addEventListener(p, events[p], true);
 	// a window which opens closes the card itself. The mode must not outlive the card.
 	const unwatch = watch(

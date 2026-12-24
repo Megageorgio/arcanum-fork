@@ -246,7 +246,234 @@ try {
     assert.equal(await toggleBar.getAttribute('aria-expanded'), 'false');
     await showBar();
     assert.equal(await slots.nth(2).innerText(), filled, 'the slot is still there after a reload');
+
+    // A phone: fingers instead of a mouse, from a new game to the pouch and the purse.
+    async function phone(viewport, lang) {
+        const context = await browser.newContext({ viewport, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+        const page = await context.newPage();
+        page.on('pageerror', err => errors.push(`${viewport.width} ${lang}: ${err.message}`));
+        await page.route('https://**', route => route.abort());
+        await page.goto('http://127.0.0.1:4193/arcanum-fork/', { waitUntil: 'domcontentloaded' });
+        const button = id => page.locator(`.main-tasks [data-key="${id}"]`);
+        const card = page.locator('.item-popup');
+        const inspect = page.locator('.inspect-btn');
+        await button('cleanstables').waitFor();
+        await page.locator('select.language').selectOption(lang);
+        await page.locator(`html[lang="${lang}"]`).waitFor();
+        const owned = () => page.evaluate(() => {
+            const get = id => window.game.state.getData(id);
+            return { gold: +get('gold').value, max: +get('gold').max, pouch: +get('pouch').value, purse: +get('purse').value };
+        });
+        // Results of a task come with the next tick. Wait for them and then a little longer, to see a second use as well.
+        const becomes = async (expected, what) => {
+            for (let i = 0; i < 40 && JSON.stringify(await owned()) !== JSON.stringify(expected); i++) await page.waitForTimeout(50);
+            await page.waitForTimeout(500);
+            assert.deepEqual(await owned(), expected, `${viewport.width} ${lang}: ${what}`);
+        };
+        // One tap, one result, and no card left above the buttons.
+        const tap = async (id, change) => {
+            const before = await owned();
+            await button(id).tap();
+            await becomes({ ...before, ...change }, `one tap on ${id}`);
+            assert.equal(await card.isVisible(), false, `${viewport.width} ${lang}: a card stays after a tap on ${id}`);
+        };
+        const earn = async gold => {
+            for (let now = await owned(); now.gold < gold; now = await owned()) {
+                await page.locator('.main-tasks [data-key="cleanstables"]:not(.disabled)').waitFor(); // stamina comes back
+                await tap('cleanstables', { gold: now.gold + 2.5 });
+            }
+        };
+        assert.deepEqual(await owned(), { gold: 0, max: 5, pouch: 0, purse: 0 });
+        assert.equal(await button('pouch').count(), 0);
+        await earn(5);
+
+        // A finger which scrolls the page from the button buys nothing.
+        await button('pouch').scrollIntoViewIfNeeded();
+        const place = async () => {
+            const { x, y, width, height } = await button('pouch').boundingBox();
+            return [x + width / 2, y + height / 2];
+        };
+        const [x, y] = await place();
+        const touch = await context.newCDPSession(page);
+        const finger = (type, ...touchPoints) => touch.send('Input.dispatchTouchEvent', { type, touchPoints });
+        await finger('touchStart', { x, y });
+        for (let up = 15; up <= 120; up += 15) await finger('touchMove', { x, y: y - up });
+        await finger('touchEnd');
+        await page.waitForTimeout(300);
+        assert.ok((await place())[1] < y - 20, 'the page has scrolled');
+        await becomes({ gold: 5, max: 5, pouch: 0, purse: 0 }, 'scrolling');
+
+        // Inspecting describes the pouch, a tap after it buys the pouch.
+        await inspect.tap();
+        await button('pouch').tap();
+        await page.locator('.item-popup.pinned .item-actions').waitFor();
+        assert.match(await card.innerText(), lang === 'ru' ? /Кошель/ : /pouch/i);
+        await becomes({ gold: 5, max: 5, pouch: 0, purse: 0 }, 'inspecting');
+        await card.locator('.card-close').tap();
+        await card.waitFor({ state: 'hidden' });
+        assert.equal(await inspect.getAttribute('aria-pressed'), 'false');
+        await tap('pouch', { gold: 0, max: 15, pouch: 1 });
+        await tap('pouch', {}); // no gold
+
+        // Two quick taps with gold for one.
+        await earn(5);
+        await button('pouch').scrollIntoViewIfNeeded();
+        const at = await place();
+        await page.touchscreen.tap(...at);
+        await page.touchscreen.tap(...at);
+        await becomes({ gold: 0, max: 25, pouch: 2, purse: 0 }, 'two quick taps');
+
+        assert.equal(await button('purse').count(), 0);
+        await earn(20);
+        await tap('purse', { gold: 5, max: 45, purse: 1 });
+        await tap('purse', {}); // no gold
+        assert.equal(await page.locator('.rsrc[data-key="gold"] .num-align').innerText(), '5/45');
+
+        // A mouse connected to the same device still opens the card, the next tap closes it.
+        await button('pouch').hover();
+        await card.waitFor();
+        await page.keyboard.press('i');
+        await page.locator('.item-popup.pinned').waitFor();
+        await page.mouse.move(0, 0); // or the button under the pointer opens its card again
+        await page.keyboard.press('Escape');
+        await card.waitFor({ state: 'hidden' });
+        await button('rest').hover();
+        await card.waitFor();
+        await tap('cleanstables', { gold: 7.5 });
+        await context.close();
+    }
+    await phone({ width: 390, height: 844 }, 'ru');
+    await phone({ width: 360, height: 640 }, 'en');
+
+    // A tall card takes more columns only for text: never an empty one, on any height of the window.
+    async function tallCard(lang, name) {
+        const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+        const page = await context.newPage();
+        page.on('pageerror', err => errors.push(`card ${lang}: ${err.message}`));
+        await page.route('https://**', route => route.abort());
+        await page.goto('http://127.0.0.1:4193/arcanum-fork/', { waitUntil: 'domcontentloaded' });
+        const task = page.locator('.main-tasks [data-key="cleanstables"]');
+        const card = page.locator('.item-popup');
+        const pinned = page.locator('.item-popup.pinned');
+        const inspect = page.locator('.inspect-btn');
+        await task.waitFor();
+        await page.locator('select.language').selectOption(lang);
+        await page.locator(`html[lang="${lang}"]`).waitFor();
+        await inspect.click();
+        await task.click();
+        await pinned.locator('.item-actions .slots button').first().click();
+        await page.keyboard.press('Escape');
+        await card.waitFor({ state: 'hidden' });
+        await page.evaluate(() => window.game.state.setQuickSlot(window.game.state.getData('pilfer_gold'), 1));
+        const slot = page.locator('.quickbar .quickslot .container').first();
+
+        const close = async () => {
+            await page.mouse.move(0, 0);
+            await card.waitFor({ state: 'hidden' });
+        };
+        const open = async (target, title) => {
+            await target.hover();
+            await card.locator('.item-name').filter({ hasText: title }).first().waitFor();
+        };
+        const look = () => card.evaluate(el => {
+            const box = el.getBoundingClientRect();
+            const content = el.querySelector('.popup-content');
+            const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+            const range = document.createRange();
+            const texts = [];
+            while (walker.nextNode()) {
+                if (!walker.currentNode.data.trim()) continue;
+                range.selectNodeContents(walker.currentNode);
+                texts.push(...[...range.getClientRects()].filter(r => r.width > 0));
+            }
+            const right = Math.max(...texts.map(r => r.right));
+            return {
+                place: [box.left, box.top, box.right, box.bottom].map(Math.round),
+                width: Math.round(box.width),
+                height: Math.round(box.height),
+                empty: Math.round(box.right - right), // the room beside the last text
+                columns: new Set(texts.map(r => Math.floor((r.left - box.left) / 295))).size,
+                cut: el.classList.contains('cut'),
+                whole: right <= box.right && Math.max(...texts.map(r => r.bottom)) <= box.bottom,
+                inside: box.left >= 0 && box.top >= 0 && box.right <= innerWidth && box.bottom <= innerHeight,
+                own: el.clientHeight - content.offsetHeight, // height which is not from the contents
+            };
+        });
+        const sweep = async (width, what) => {
+            const seen = [];
+            for (let height = 1000; height >= 600; height -= 10) {
+                await page.setViewportSize({ width, height });
+                await open(slot, name);
+                const now = await look();
+                const where = `${lang} ${what} ${width}x${height}: ${JSON.stringify(now)}`;
+                assert.ok(now.empty < 150, `an empty column: ${where}`);
+                assert.ok(now.whole || now.cut, `hidden text without a note: ${where}`);
+                assert.ok(now.inside, `outside of the screen: ${where}`);
+                seen.push(now);
+                await close();
+            }
+            return seen;
+        };
+        // The fonts of the game come a little later and have higher lines. The first card asks for all of them.
+        await open(slot, name);
+        await page.evaluate(async () => { await document.fonts.ready; });
+        await close();
+        const usual = await sweep(1440, 'usual');
+        assert.ok(usual.some(s => s.columns === 1) && usual.some(s => s.columns === 2), 'one column and two');
+        assert.ok(usual.every(s => !s.cut), 'columns show the whole text');
+        // One column has no more room on a narrow screen: the note tells how to read the rest.
+        const narrow = await sweep(390, 'narrow');
+        assert.ok(narrow.every(s => s.columns === 1) && narrow.some(s => s.cut));
+
+        // From a tall card straight to a short one: nothing of the columns or of the height stays.
+        await page.setViewportSize({ width: 1440, height: 700 });
+        const short = lang === 'ru' ? 'Чистить конюшни' : /clean stables/i;
+        await open(task, short);
+        const fresh = await look();
+        await close();
+        await open(slot, name);
+        assert.equal((await look()).columns, 2);
+        await open(task, short);
+        const after = await look();
+        assert.deepEqual([after.width, after.height, after.columns, after.cut], [fresh.width, fresh.height, 1, false], `${lang}: short card`);
+        assert.ok(after.own <= 1, `${lang}: a short card is not stretched: ${after.own}`);
+        await close();
+
+        // A pinned card has one column and scrolls to its last line.
+        const readPinned = async what => {
+            await pinned.locator('.item-actions').waitFor();
+            const now = await look();
+            assert.ok(now.columns === 1 && now.empty < 150 && now.inside, `${lang} ${what}: ${JSON.stringify(now)}`);
+            const last = await card.evaluate(el => {
+                el.scrollTop = el.scrollHeight;
+                const box = el.getBoundingClientRect();
+                const content = el.querySelector('.popup-content').getBoundingClientRect();
+                return { scrolls: el.scrollTop > 0, below: content.bottom - box.bottom };
+            });
+            assert.ok(last.scrolls && last.below <= 0, `${lang} ${what}: ${JSON.stringify(last)}`);
+            await page.mouse.move(0, 0);
+            await page.keyboard.press('Escape');
+            await card.waitFor({ state: 'hidden' });
+        };
+        await open(slot, name);
+        await page.keyboard.press('i');
+        await readPinned('pinned by the key');
+        await page.setViewportSize({ width: 390, height: 844 });
+        await inspect.click();
+        await slot.click();
+        await readPinned('pinned by inspecting');
+
+        // Text which does not flow into the next column gets one narrow card instead of an empty wide one.
+        await page.addStyleTag({ content: '.item-popup:not(.pinned) .popup-content { display: inline-block; break-inside: avoid; }' });
+        const solid = await sweep(1440, 'solid');
+        assert.ok(solid.every(s => s.columns === 1) && solid.some(s => s.cut));
+        await context.close();
+    }
+    await tallCard('ru', 'Стянуть ценности');
+    await tallCard('en', /pilfer/i);
     assert.deepEqual(errors, []);
+    console.log('OK: a tall card has no empty columns, a short one after it keeps its size, a pinned one scrolls to the end');
+    console.log('OK: a phone buys the pouch and the purse, one for each tap, and no card stays above the buttons');
     console.log('OK: inspecting without use, pinned card, resource strip and list, hiding the bar of quick slots');
 } finally {
     await browser?.close();
