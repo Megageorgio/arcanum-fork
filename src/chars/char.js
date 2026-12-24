@@ -355,7 +355,7 @@ export default class Char {
 	cure(state, count = 999, consume = false, source) {
 		if (Array.isArray(state)) {
 			for (let i = state.length - 1; i >= 0; i--) {
-				this.cure(state[i], count);
+				this.cure(state[i], count, consume, source);
 			}
 			return;
 		}
@@ -734,7 +734,7 @@ export default class Char {
 					logged = true;
 				}
 				if (s.mod) {
-					this.context.applyMods(this.mod);
+					this.context.applyMods(s.mod);
 					if (!logged) {
 						Events.emit(EVT_COMBAT, this.name + " uses " + s.name);
 						logged = true;

@@ -103,7 +103,8 @@ export default {
 	 * @param {*} data
 	 */
 	setSettings(data) {
-		this.vars = Object.assign({}, Defaults);
+		// sub-objects are edited in place, so the defaults themselves must not be shared.
+		this.vars = structuredClone(Defaults);
 
 		for (let p in data) {
 			this.vars[p] = data[p];

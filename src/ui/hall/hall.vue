@@ -45,7 +45,7 @@ export default {
 		},
 
 		dismiss(slot, name) {
-			this.emit("warn", `Dismiss ${name}`, () => {
+			this.emit("warn", `${this.$tr("Dismiss")} ${name}`, () => {
 				this.dispatch("dismiss-char", slot);
 			});
 		},
@@ -171,5 +171,21 @@ div.wizhall .chars {
 	display: flex;
 	flex-flow: row wrap;
 	justify-content: space-evenly;
+}
+
+@media (max-width: 800px) {
+	div.wizhall {
+		max-width: 96vw;
+	}
+
+	div.wizhall .separate,
+	div.header {
+		flex-wrap: wrap;
+	}
+
+	div.header .fld-name {
+		width: 100%;
+		min-width: 0;
+	}
 }
 </style>

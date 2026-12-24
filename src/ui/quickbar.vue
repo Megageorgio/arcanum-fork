@@ -113,4 +113,18 @@ export default {
 	line-height: 1.4em;
 	margin-left: 27.5%;
 }
+
+@media (max-width: 800px) {
+	.quickslot {
+		min-width: 0;
+		flex: 1 1 0;
+		margin: var(--tiny-gap);
+		font-size: medium;
+	}
+
+	.info-text {
+		margin: 0;
+		font-size: 0.9em;
+	}
+}
 </style>

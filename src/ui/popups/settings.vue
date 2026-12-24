@@ -248,6 +248,9 @@ export default {
 	min-height: 17rem;
 	min-width: 30%;
 	max-width: 60%;
+	max-height: calc(100vh - 4rem);
+	display: flex;
+	flex-direction: column;
 	position: absolute;
 	z-index: 10000;
 	top: 3rem;
@@ -258,7 +261,8 @@ export default {
 }
 
 hr {
-	margin-bottom: 2.2rem;
+	width: 100%;
+	flex-shrink: 0;
 }
 
 .menu-content > h3 {
@@ -272,14 +276,27 @@ hr {
 div.full div.game-mid {
 	border-left: 0;
 	border-right: 0;
+	/* only the options scroll, the buttons below stay reachable */
+	flex: 0 1 auto;
+	height: auto;
+	min-height: 0;
 }
 
 .buttons {
 	display: flex;
-	position: absolute;
-	bottom: var(--md-gap);
-	right: var(--md-gap);
-	left: var(--md-gap);
+	flex-flow: row wrap;
+	flex-shrink: 0;
 	justify-content: space-between;
+	margin-top: auto;
+}
+
+.buttons .close {
+	margin-left: auto;
+}
+
+@media (max-width: 800px) {
+	.settings {
+		max-width: calc(100vw - 1rem);
+	}
 }
 </style>

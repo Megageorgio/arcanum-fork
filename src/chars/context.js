@@ -302,7 +302,7 @@ export default class Context {
 	applyVars(vars, dt = 1, amt = 1, valueactor = null, valuetarget = null) {
 		if (Array.isArray(vars)) {
 			for (let e of vars) {
-				this.applyVars(e, dt, amt);
+				this.applyVars(e, dt, amt, valueactor, valuetarget);
 			}
 		} else if (typeof vars === "object") {
 			let target,

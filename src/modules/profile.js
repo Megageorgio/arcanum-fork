@@ -175,8 +175,11 @@ export default {
 	 * @param {number} slot
 	 */
 	dismiss(slot) {
+		// the slot forgets its id once dismissed.
+		const id = this.hall.getSlot(slot)?.pid;
 		if (this.hall.dismiss(slot)) {
-			Persist.deleteChar(this.hall.charId(slot));
+			// the same save file can be loaded into several slots.
+			if (id && this.hall.pidSlot(id) < 0) Persist.deleteChar(id);
 			this.saveHall();
 		}
 	},
@@ -302,7 +305,10 @@ export default {
 	 * Wipe current player data and settings.
 	 */
 	async clearActive() {
-		return Persist.deleteChar(this.curId);
+		const id = this.hall.curId;
+		// the same save file can be loaded into several slots.
+		if (!id || this.hall.chars.filter(c => c.pid === id).length > 1) return;
+		return Persist.deleteChar(id);
 	},
 
 	/**

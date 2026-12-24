@@ -92,21 +92,23 @@ export default {
 <style scoped>
 .top-bar {
 	display: inline-flex;
-	flex-flow: row nowrap;
+	flex-flow: row wrap;
+	flex-shrink: 0;
 	justify-content: flex-start;
 	align-content: center;
 	border-bottom: 1px solid var(--separator-color);
-	height: 52px;
+	min-height: 52px;
 }
 
 .top-bar .load-opts {
 	display: inline-flex;
-	flex-direction: row;
-	width: 25%;
+	flex-flow: row wrap;
+	min-width: 25%;
+	max-width: 100%;
 }
 
 .top-bar .load-opts button {
-	width: 100%;
+	flex: 1 1 auto;
 }
 
 .top-bar .items {
@@ -115,7 +117,9 @@ export default {
 	justify-self: flex-end;
 	margin-left: var(--md-gap);
 	text-transform: capitalize;
-	flex: 1 1 auto;
+	/* status effects scroll inside, they must not push the settings button away */
+	flex: 1 1 8rem;
+	min-width: 0;
 }
 
 .top-bar .link-bar {
@@ -143,7 +147,7 @@ export default {
 	}
 
 	.top-bar .load-opts {
-		width: auto;
+		min-width: 0;
 	}
 }
 

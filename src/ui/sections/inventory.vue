@@ -1,6 +1,7 @@
 <script>
 import Game from "@/game";
 import FilterBox from "@/ui/components/filterbox.vue";
+import { searchRegex } from "@/util/search";
 import { USE } from "@/events";
 import { canTarget } from "@/values/consts";
 
@@ -85,7 +86,7 @@ export default {
 			this.$emit("update:modelValue", it);
 		},
 		searchIt(it, t) {
-			const regex = new RegExp(t, "i");
+			const regex = searchRegex(t);
 			if (regex.test(it.name)) return true;
 			if (regex.test(it.slot)) return true;
 			if (it.tags) {

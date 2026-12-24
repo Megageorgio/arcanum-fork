@@ -449,6 +449,7 @@ div.filters {
 div.inputgroup {
 	width: 100%;
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
 }
 
@@ -486,12 +487,14 @@ div.keytitle {
 div.keywordgroup {
 	width: 100%;
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
 }
 
 div.buttongroup {
 	width: 100%;
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
 }
 
@@ -503,6 +506,12 @@ div.spells .bottom {
 div.spells .spellbook {
 	flex-basis: 80%;
 	flex-grow: 1;
+}
+
+@media (max-width: 800px) {
+	div.spells .bottom {
+		flex-direction: column-reverse;
+	}
 }
 
 div.spells .spelllist {

@@ -439,6 +439,12 @@ export default {
 	flex-direction: row;
 }
 
+@media (max-width: 800px) {
+	.lower {
+		flex-direction: column;
+	}
+}
+
 /* current list of spells to scraft */
 .currentCraft {
 	display: flex;
@@ -478,6 +484,7 @@ div.filters {
 div.inputgroup {
 	width: 100%;
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
 }
 
@@ -515,12 +522,14 @@ div.keytitle {
 div.keywordgroup {
 	width: 100%;
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
 }
 
 div.buttongroup {
 	width: 100%;
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
 }
 

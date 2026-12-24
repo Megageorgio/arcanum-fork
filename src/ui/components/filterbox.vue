@@ -1,6 +1,7 @@
 <script>
 import { onBeforeMount } from "vue";
 import { ref, computed, watch } from "vue";
+import { matchesDisplayName } from "@/util/search";
 
 export default {
 	name: "FilterBox",
@@ -38,6 +39,7 @@ export default {
 			}
 
 			return props.items.filter(item => {
+				if (matchesDisplayName(item, filterText.value)) return true;
 				if (typeof props.prop === "function") {
 					return props.prop(item, filterText.value);
 				} else {

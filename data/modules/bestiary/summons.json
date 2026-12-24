@@ -304,7 +304,7 @@
 				"hp": 55,
 				"noproc": true,
 				"defense": 35,
-				"spells": "splendor,perfectstrike",
+				"spells": "Splendor,perfectstrike",
 				"resist": {
 					"physical": 50,
 					"slash": 50,

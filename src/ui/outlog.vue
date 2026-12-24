@@ -109,26 +109,21 @@ div.log-view div.top-span {
 	max-height: unset;
 	border-bottom: 1px solid var(--separator-color);
 	display: flex;
-	flex-flow: row nowrap;
+	/* the filters get their own line when their labels don't fit beside the button */
+	flex-flow: row wrap;
 	margin: var(--tiny-gap) 0;
 	padding-bottom: var(--tiny-gap);
 }
 
 div.log-view div.top-span .checks {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
-	grid-template-rows: 1fr 1fr;
-	height: 4em;
-	align-items: center;
+	grid-template-columns: auto auto;
+	flex: 1 1 auto;
+	align-content: center;
 	font-size: 0.8em;
-	display: flex;
-	flex-flow: row wrap;
-	align-items: flex-start;
 }
 
 div.log-view div.top-span .checks span {
-	flex-basis: 50%;
-	overflow: hidden;
 	white-space: nowrap;
 }
 

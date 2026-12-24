@@ -486,7 +486,10 @@ export default class GData {
 		if (this.summon) for (let i = 0; i < count; i++) g.summon(this.summon, g.self);
 		if (this.resurrect) {
 			const minions = g.getData("minions");
-			const validminions = minions.filter(v => this.canRez(v) && !v.alive);
+			const chosen = minions.rezTargets.splice(0);
+			const validminions = minions
+				.filter(v => this.canRez(v) && !v.alive)
+				.sort((a, b) => chosen.includes(b.id) - chosen.includes(a.id));
 			let repeats = (this.resurrect.count || 1) * count;
 			for (let a of validminions) {
 				a.hp = a.hp.max / 2;

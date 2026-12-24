@@ -30,6 +30,13 @@ import { precise } from "@/util/format.js";
  * @const {number} SAVE_TIME  - time in seconds between auto-saves.
  */
 const SAVE_TIME = 30;
+
+/**
+ * @const {string} TEXT_FIELDS - elements which use key presses for text.
+ */
+const TEXT_FIELDS =
+	"textarea, [contenteditable], input:not([type=checkbox], [type=radio], [type=button], [type=range], [type=file])";
+
 const SAVE_MSG =
 	"As you currently own the Wizard hall, exporting the character file will not allow you to bring any hall progression over. Are you sure you want to export only the character data?";
 
@@ -211,8 +218,7 @@ export default {
 
 		startAutoSave() {
 			if (!this.isMainLoopActive()) return;
-			const s = Settings;
-			let setting = s.get("autosave");
+			if (Settings.getSubVars("saves").autosave === false) return;
 
 			if (!this.saver) {
 				this.saver = setInterval(() => this.dispatch("autosave"), 1000 * SAVE_TIME);
@@ -317,6 +323,8 @@ export default {
 		},
 		keyDown(e) {
 			if (!this.isMainLoopActive()) return;
+			// typing in a text field must not trigger shortcuts.
+			if (e.target instanceof Element && e.target.closest(TEXT_FIELDS)) return;
 
 			if (e.key === "t") {
 				if (!this.timed) this.timed = true;

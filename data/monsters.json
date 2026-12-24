@@ -2826,7 +2826,7 @@
 				"duration": 0.75
 			}
 		},
-		"negate": { "paralyze": 80 }
+		"negate": { "paralysis": 80 }
 	},
 	{
 		"id": "basilisk2",
@@ -2856,7 +2856,7 @@
 		"negate": {
 			"poison": 80,
 			"venom": 80,
-			"paralyze": 80
+			"paralysis": 80
 		}
 	},
 	{

@@ -116,6 +116,14 @@ div.home-mid div.menu-items {
 	width: 100%;
 }
 
+/* the tabs above the list must not push its last rows out of the panel */
+div.home-mid {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	min-width: 0;
+}
+
 div.home-mid div.home-furniture {
 	display: flex;
 	overflow-y: auto;
@@ -139,5 +147,23 @@ div.pick-slots {
 	margin-top: 0.9em;
 	margin-right: 1rem;
 	flex-basis: 5rem;
+}
+
+@media (max-width: 800px) {
+	div.home-view {
+		flex-direction: column;
+		padding: 0 var(--sm-gap);
+	}
+
+	div.home-view .content {
+		flex: 1;
+		min-height: 0;
+	}
+
+	div.pick-slots {
+		flex: 0 0 auto;
+		flex-flow: row wrap;
+		margin: 0;
+	}
 }
 </style>

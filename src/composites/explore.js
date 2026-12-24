@@ -119,9 +119,9 @@ export default class Explore {
 		}
 		if (this.exhausted) {
 			let statCheck = [...this.player.defeators, ...Object.keys(locale.run || {}).map(key => g.getData(key))];
-			if (statCheck.find(it => it == null)) {
+			if (statCheck.some(it => it == null)) {
 				console.warn("Nullish value found in canContinue");
-				statCheck = statCheck.filter(it => it == null);
+				statCheck = statCheck.filter(it => it != null);
 			}
 
 			// @note the max check is not the same as some of the max checks since some of them also take delta into consideration.

@@ -2,6 +2,7 @@
 import Game from "@/game";
 import ItemBase from "@/ui/itemsBase";
 import FilterBox from "@/ui/components/filterbox.vue";
+import { searchRegex } from "@/util/search";
 import { TRY_USE } from "@/events";
 import { NpcLoreLevels } from "@/values/craftVars";
 import Menu from "@/ui/components/menu.vue";
@@ -41,20 +42,20 @@ export default {
 			else this.sortBy = by;
 		},
 		searchIt(it, t) {
-			const regex = new RegExp(t, "i");
+			const regex = searchRegex(t);
 			if (regex.test(it.name)) return true;
 			if (regex.test(it.kind)) return true;
 			if (it.tags) for (let tag of it.tags) if (tag.includes(t)) return true;
 			if (it.result) {
 				for (let p in it.result) {
-					let data = game.state.getData(p);
+					let data = Game.state.getData(p);
 					if (data == null) continue;
 					if (data.name.toLowerCase().includes(t.toLowerCase())) return true;
 				}
 			}
 			if (it.loot) {
 				for (let p in it.loot) {
-					let data = game.state.getData(p);
+					let data = Game.state.getData(p);
 					if (data == null) continue;
 					if (data.name.toLowerCase().includes(t.toLowerCase())) return true;
 				}
@@ -68,7 +69,7 @@ export default {
 			return m.canUse(this.game) && this.minions.freeSpace() > 0;
 		},
 		isSummon(m) {
-			if (m.hasTag("t_summon")) return " (Summon)";
+			if (m.hasTag("t_summon")) return " " + this.$tr("(Summon)");
 			else return "";
 		},
 	},

@@ -6,6 +6,7 @@ import Settings from "@/modules/settings";
 import SlotPick from "@/ui/components/slotpick.vue";
 import ProgBar from "@/ui/components/progbar.vue";
 import FilterBox from "@/ui/components/filterbox.vue";
+import { searchRegex } from "@/util/search";
 import Explore from "@/ui/items/explore.vue";
 import { LOG_COMBAT } from "@/events";
 import { EXPLORE, DUNGEON, LOCALE, CLASH } from "@/values/consts";
@@ -44,7 +45,7 @@ export default {
 	},
 	methods: {
 		searchIt(it, t) {
-			const regex = new RegExp(t, "i");
+			const regex = searchRegex(t);
 			if (regex.test(it.name)) return true;
 			if (it.tags) {
 				let tags = it.tags;
@@ -264,8 +265,11 @@ div.adventure {
 }
 
 div.adventure .content {
+	display: flex;
+	flex-direction: column;
 	flex-basis: 70%;
 	flex-grow: 1;
+	min-height: 0;
 	overflow: hidden;
 }
 
@@ -281,9 +285,10 @@ div.locales {
 	grid-gap: 0;
 	flex-grow: 1;
 	justify-content: space-between;
+	align-content: flex-start;
 	overflow-y: auto;
-	min-height: 50%;
-	height: 100%;
+	min-height: 0;
+	flex-basis: 0;
 	padding: var(--tiny-gap) var(--md-gap);
 }
 

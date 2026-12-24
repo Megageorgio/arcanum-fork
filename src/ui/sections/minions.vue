@@ -50,7 +50,8 @@ export default {
 		 * @param {Npc}
 		 */
 		useRez(rez, b) {
-			Game.tryItem(rez);
+			this.minions.rezTargets.push(b.id);
+			if (Game.tryItem(rez) === false) this.minions.rezTargets.pop();
 		},
 
 		/**
@@ -173,13 +174,16 @@ div.minions .warn-text {
 }
 
 div.minions {
+	display: flex;
+	flex-direction: column;
 	padding-left: 1rem;
 	padding-top: var(--tiny-gap);
 	height: 100%;
 }
 
 .char-list {
-	height: 85%;
+	flex: 1;
+	min-height: 0;
 	overflow-y: auto;
 }
 
@@ -205,5 +209,42 @@ th {
 
 td.num-align {
 	padding: var(--md-gap);
+}
+
+@media (max-width: 800px) {
+	div.minions {
+		height: auto;
+		padding-left: 0;
+	}
+
+	div.minions .minion-title {
+		max-width: none;
+		flex-wrap: wrap;
+		gap: 0 var(--md-gap);
+	}
+
+	.char-list {
+		flex: none;
+	}
+
+	/* one wrapped block per minion instead of a row wider than the screen. */
+	table {
+		display: block;
+	}
+
+	tr:not(.char-row) {
+		display: none;
+	}
+
+	tr.char-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		border-bottom: 1px solid var(--separator-color);
+	}
+
+	tr.char-row .fld-name {
+		width: 10rem;
+	}
 }
 </style>

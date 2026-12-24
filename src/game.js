@@ -968,10 +968,12 @@ export default {
 			if (this.state.getSlot(it.slot) === it) this.state.setSlot(it.slot, null);
 		}
 
+		// amt can be the value of the item itself, which is about to change.
+		const removed = +amt;
 		it.remove(amt);
 
-		if (it.mod) this.applyMods(it.mod, -amt);
-		if (it.lock) this.unlock(it.lock, amt);
+		if (it.mod) this.applyMods(it.mod, -removed);
+		if (it.lock) this.unlock(it.lock, removed);
 
 		Changed.add(it);
 	},
@@ -1038,7 +1040,7 @@ export default {
 	applyVars(vars, dt = 1, amt = 1, valueactor = null, valuetarget = null) {
 		if (Array.isArray(vars)) {
 			for (let e of vars) {
-				this.applyVars(e, dt, amt);
+				this.applyVars(e, dt, amt, valueactor, valuetarget);
 			}
 		} else if (typeof vars === "object") {
 			let target,
@@ -1412,9 +1414,10 @@ export default {
 	/**
 	 * Decrement lock count on an Item or array of items, etc.
 	 * @param {string|string[]|GData|GData[]} id
+	 * @param {number} [amt=1]
 	 */
-	unlock(id) {
-		this.lock(id, -1);
+	unlock(id, amt = 1) {
+		this.lock(id, -amt);
 	},
 
 	/**

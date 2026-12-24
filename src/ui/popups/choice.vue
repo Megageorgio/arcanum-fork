@@ -160,7 +160,7 @@ export default {
 
 .popup {
 	z-index: var(--md-depth);
-	max-width: 50vw;
+	max-width: max(50vw, min(24rem, calc(100vw - 1rem)));
 }
 
 .content {
@@ -184,7 +184,6 @@ export default {
 }
 
 .task-btn {
-	max-height: 2em;
 	width: 100%;
 }
 

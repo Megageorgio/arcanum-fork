@@ -435,6 +435,20 @@ table .nameheader {
 	text-align: center;
 }
 
+@media (max-width: 800px) {
+	table .count,
+	table .space,
+	table .spaceheader {
+		min-width: 0;
+	}
+
+	table .name,
+	table .nameheader {
+		min-width: 0;
+		padding-left: var(--sm-gap);
+	}
+}
+
 table tr:nth-child(2n) {
 	background: var(--odd-list-color);
 }

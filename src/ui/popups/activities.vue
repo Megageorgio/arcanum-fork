@@ -220,7 +220,7 @@ export default {
 
 <style scoped>
 div.activities {
-	min-width: 28rem;
+	min-width: min(28rem, calc(100vw - 1rem));
 	width: fit-content;
 	padding-top: 1em;
 	padding: 1.5em;
@@ -245,6 +245,8 @@ button.stop {
 
 span.task-name {
 	flex-grow: 1;
+	min-width: 0;
+	overflow-wrap: break-word;
 	vertical-align: center;
 }
 

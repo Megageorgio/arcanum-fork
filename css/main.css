@@ -118,6 +118,9 @@ div.popup {
 	background-color: var(--background-color);
 	border: var(--popup-border);
 	border-radius: 0.2rem;
+	max-width: calc(100vw - 1rem);
+	max-height: 90vh;
+	overflow-y: auto;
 }
 
 div.bar {
@@ -307,7 +310,43 @@ div.full div.game-mid {
 	height: 100%;
 	flex-basis: 45%;
 	flex-grow: 1;
+	/* long labels must wrap or scroll inside the panel instead of pushing its neighbours off-screen */
+	min-width: 0;
 	align-content: space-around;
+}
+
+/* four columns don't fit on narrow screens: stack them, with the current section first */
+@media (max-width: 800px) {
+	div.full div.game-main {
+		flex-direction: column;
+		justify-content: flex-start;
+		max-height: none;
+		overflow-y: auto;
+	}
+
+	div.full div.game-main > div {
+		flex: 0 0 auto;
+		width: auto;
+		max-width: none;
+		border-left: none;
+		border-right: none;
+	}
+
+	div.full div.game-main > div.game-mid {
+		order: -1;
+		flex-basis: 80%;
+		height: 80%;
+		border-bottom: 2px solid var(--separator-color);
+	}
+
+	div.full div.game-main > div.res-list {
+		order: 1;
+	}
+
+	div.full div.game-main > div.log-view {
+		order: 2;
+		max-height: 60%;
+	}
 }
 
 div.full div.game-mid .menu-content {
@@ -551,6 +590,10 @@ div.log-item {
 	z-index: var(--md-high);
 	top: 0;
 	background: inherit;
+	overflow: hidden;
+	overflow-wrap: break-word;
+	/* the popup may overlap its target on narrow screens and must not steal the pointer from it */
+	pointer-events: none;
 }
 
 .log-title {
@@ -685,6 +728,11 @@ div.top {
 	display: flex;
 	flex-direction: row;
 	align-items: center;
+}
+
+div.top,
+.search {
+	flex-wrap: wrap;
 }
 
 div.top > input {

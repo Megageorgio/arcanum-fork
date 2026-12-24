@@ -149,9 +149,10 @@ export default {
 			return (slot.sortOrder ?? 999) + (slot.max > 0 ? 0 : 9000);
 		},
 		slotTitle(slot) {
-			if (slot.max == 1) return slot.name + ":";
+			const name = this.$trName(slot);
+			if (slot.max == 1) return name + ":";
 			const current = slot.item ? slot.item.length : 0;
-			return slot.name + " (" + current + "/" + Math.max(slot.max, 0) + "):";
+			return name + " (" + current + "/" + Math.max(slot.max, 0) + "):";
 		},
 		slotFilter(slot) {
 			if (slot.max > 0) return true;
@@ -286,7 +287,7 @@ export default {
 			</div>
 			<div class="slot" v-for="slot in slots">
 				<div class="title">
-					{{ $tr(slotTitle(slot)) }}
+					{{ slotTitle(slot) }}
 					<button type="button" @click="selectSlot(slot)">{{ slot == selectedSlot ? "<" : ">" }}</button>
 				</div>
 				<div v-if="slot.item.length == 0 && slot.emptyDesc">{{ $tr(slot.emptyDesc) }}</div>
@@ -405,6 +406,17 @@ export default {
 	padding: var(--tiny-gap);
 	overflow-y: auto;
 	scrollbar-gutter: stable;
+}
+
+@media (max-width: 800px) {
+	.equipment {
+		flex-direction: column;
+		height: auto;
+	}
+
+	.slots {
+		width: auto;
+	}
 }
 
 .slots-title {

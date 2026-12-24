@@ -1746,7 +1746,7 @@
 				"level": 27,
 				"hp": 175,
 				"stat_thorns": 2,
-				"immune": "drain,paralyze",
+				"immune": "drain,paralysis",
 				"attack": [
 					{
 						"name": "sharp thorns",

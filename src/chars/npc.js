@@ -375,7 +375,7 @@ export default class Npc extends Char {
 					logged = true;
 				}
 				if (s.mod) {
-					this.context.applyMods(this.mod);
+					this.context.applyMods(s.mod);
 					if (!logged) {
 						Events.emit(EVT_COMBAT, this.name + " uses " + s.name);
 						logged = true;

@@ -7,6 +7,7 @@ import { lowFixed } from "@/util/format";
 import { alphasort } from "@/util/util";
 
 import FilterBox from "@/ui/components/filterbox.vue";
+import { searchRegex } from "@/util/search";
 
 export default {
 	props: ["state"],
@@ -80,12 +81,13 @@ export default {
 			}
 
 			if (maxWidth > 0) {
-				let width = Math.floor(this.getWidth(gridElm) / maxWidth);
+				// a panel narrower than a single skill still needs one column.
+				let width = Math.max(1, Math.floor(this.getWidth(gridElm) / maxWidth));
 				gridElm.style = `grid-template-columns: repeat( auto-fit, minmax(calc(100% / ${width}), 0.5fr) )`;
 			}
 		},
 		searchIt(it, t) {
-			const regex = new RegExp(t, "i");
+			const regex = searchRegex(t);
 			if (regex.test(it.name)) return true;
 			if (it.tags) {
 				let tags = it.tags;
@@ -149,6 +151,7 @@ div.skills .title > span {
 
 .separate {
 	width: 90%;
+	flex-wrap: wrap;
 }
 
 div.subs {

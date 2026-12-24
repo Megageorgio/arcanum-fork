@@ -64,6 +64,11 @@ export default class Minions extends Inventory {
 			saveMode: SAVE_IDS,
 		});
 		this.mods = new Map();
+		/**
+		 * @property {string[]} rezTargets - ids of minions the player chose to revive.
+		 * Used up by the next resurrection, not saved.
+		 */
+		this.rezTargets = [];
 		//this.keep = new Set();
 	}
 	/* Deprecating class keep

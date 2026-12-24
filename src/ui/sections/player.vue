@@ -371,6 +371,7 @@ div.player-view input[type="text"] {
 	cursor: text;
 	font-size: 1em;
 	margin: 10px;
+	max-width: calc(100% - 20px);
 	position: relative;
 }
 
@@ -419,5 +420,15 @@ button.titleConfig::after {
 
 .stat span {
 	float: right;
+}
+
+@media (max-width: 800px) {
+	.player-view {
+		grid-template-columns: 100%;
+	}
+
+	.player-view .stat-block {
+		grid-template-columns: 50% 50%;
+	}
 }
 </style>

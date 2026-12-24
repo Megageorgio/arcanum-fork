@@ -164,6 +164,36 @@ export const ItemOut = event => {
 	RollOver.bothResources = new Set();
 };
 
+const COLUMN_WIDTH = 280;
+const MIN_FONT_SIZE = 0.6;
+
+/**
+ * This fixes "Tooltip too long" by applying a column style to any window that's a bit too tall.
+ * If the screen has no room for enough columns, the text is made smaller until everything is visible.
+ * @param {HTMLElement} popup
+ */
+function fitPopup(popup) {
+	const style = popup.style;
+	// The reason for the default setters, is that without them, the popup gets an incorrect size.
+	style.left = style.top = "0px";
+	style.fontSize = "";
+	style.columnCount = style.columnWidth = "auto";
+	style.maxWidth = COLUMN_WIDTH + "px";
+	if (popup.getBoundingClientRect().height < window.innerHeight * 0.85) return;
+
+	const maxCols = Math.max(1, Math.floor(window.innerWidth / (COLUMN_WIDTH + 20)));
+	const fits = () => popup.scrollHeight <= popup.clientHeight + 1 && popup.scrollWidth <= popup.clientWidth + 1;
+	for (let size = 1; size >= MIN_FONT_SIZE; size -= 0.1) {
+		style.fontSize = size + "em";
+		for (let cols = 1; cols <= maxCols; cols++) {
+			style.columnWidth = cols > 1 ? COLUMN_WIDTH + "px" : "auto";
+			style.columnCount = cols > 1 ? cols : "auto";
+			style.maxWidth = cols > 1 ? cols * (COLUMN_WIDTH + 20) + "px" : COLUMN_WIDTH + "px";
+			if (fits()) return;
+		}
+	}
+}
+
 /**
  * Box for displaying item information.
  */
@@ -175,23 +205,9 @@ export default {
 	updated() {
 		// waiting for width to change before reposition.
 		if (this.item || this.text) {
+			fitPopup(this.$el);
+			// the size is final only now, so the position must be calculated last.
 			positionAt(this.$el, this.elm);
-			//this fixes "Tooltip too long" by applying a column style to any window that's a bit too tall.
-			//The reason for the default setters, is that without them, iteminfo gets an incorrect height.
-			const popup = document.getElementsByClassName("item-popup")[0];
-			popup.style["column-count"] = "auto";
-			popup.style["column-width"] = "auto";
-			popup.style["max-width"] = "280px";
-			var positionInfo = popup.getBoundingClientRect();
-			var height = positionInfo.height;
-			if (height >= window.innerHeight * 0.85) {
-				let iteminfo = document.getElementsByClassName("popup-content")[0];
-				let colCount = Math.ceil(iteminfo.getBoundingClientRect().height / (window.innerHeight * 0.95));
-				let maxwidth = colCount * 300 + "px";
-				popup.style["column-width"] = 280 + "px";
-				popup.style["column-count"] = colCount;
-				popup.style["max-width"] = maxwidth;
-			}
 		}
 	},
 	components: { gdata: ItemView },

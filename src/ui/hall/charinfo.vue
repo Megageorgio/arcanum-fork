@@ -1,4 +1,5 @@
 <script>
+import { language } from "@/i18n/display";
 import { precise } from "@/util/format";
 
 /**
@@ -10,6 +11,7 @@ export default {
 	 */
 	props: ["char", "active"],
 	computed: {
+		isRussian: () => language.value === "ru",
 		/**
 		 * @property {object} rollOver - object to display on roll over.
 		 */
@@ -35,7 +37,7 @@ export default {
 <template>
 	<div :class="['char-info', empty ? 'empty' : '']">
 		<div class="char-stats" v-if="!empty">
-			<span class="fld-name">{{ char.name }} {{ char.name == " " ? "The" : "the" }} {{ $tr(char.title) }}</span>
+			<span class="fld-name">{{ char.name }} {{ char.name == " " ? (isRussian ? "" : "The") : $tr("hall.the", "the") }} {{ $tr(char.title) }}</span>
 			<span v-if="gclass">{{ $tr(gclass.toString().toTitleCase()) }}</span>
 			<span v-if="level > 0">{{ $tr("Level") }} {{ level }}</span>
 			<span v-if="char.fame > 0">{{ $tr("Notoriety:") }} {{ fame }}</span>

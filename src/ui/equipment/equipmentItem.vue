@@ -5,7 +5,7 @@ export default {
 	emits: ["action"],
 	computed: {
 		title() {
-			return `${this.item.name}${this.item.count > 1 ? " (" + Math.floor(this.item.count) + ")" : ""}`;
+			return `${this.$trName(this.item)}${this.item.count > 1 ? " (" + Math.floor(this.item.count) + ")" : ""}`;
 		},
 		enchantingSection() {
 			return Game.state.sections.find(s => s.id == "sect_enchant");
@@ -37,7 +37,7 @@ export default {
 
 <template>
 	<div class="item" @mouseenter.capture.stop="itemOver($event, item)">
-		<div class="item-name">{{ $tr(title) }}</div>
+		<div class="item-name">{{ title }}</div>
 		<div class="item-actions">
 			<template v-if="craft">
 				<button class="item-action" :disabled="!canCraft()" @click="$emit('action', 'craft')">{{ $tr("Craft") }}</button>
@@ -81,7 +81,8 @@ export default {
 <style scoped>
 .item {
 	width: 13.7rem;
-	height: 7rem;
+	max-width: 100%;
+	min-height: 7rem;
 
 	display: flex;
 	flex-direction: column;
@@ -102,11 +103,12 @@ export default {
 	gap: 5px;
 
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
 }
 
 .item-action {
-	width: 4rem;
+	min-width: 4rem;
 	margin: 0;
 }
 </style>

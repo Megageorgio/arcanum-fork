@@ -5,8 +5,9 @@ export default {
 	emits: ["action"],
 	computed: {
 		title() {
-			if (this.slot.done) return this.slot.target.name;
-			return `${this.slot.target.name} + ${this.slot.item.name}`;
+			const target = this.$trName(this.slot.target);
+			if (this.slot.done) return target;
+			return `${target} + ${this.$trName(this.slot.item)}`;
 		},
 	},
 	methods: {
@@ -25,10 +26,10 @@ export default {
 
 <template>
 	<div class="slot" @mouseenter.capture.stop="itemOver($event, this.slot.target)">
-		<div class="slot-name">{{ $tr(title) }}</div>
+		<div class="slot-name">{{ title }}</div>
 		<div class="slot-actions">
 			<span class="slot-action"> {{ $tr(slot.done ? "Done" : `${slot.percent()}%`) }}</span>
-			<button class="slot-action" :disabled="!canTake" @click="doTake">
+			<button class="slot-action" :disabled="!canTake()" @click="doTake">
 				{{ $tr(slot.done ? "Take" : "Cancel") }}
 			</button>
 		</div>
@@ -38,7 +39,8 @@ export default {
 <style scoped>
 .slot {
 	width: 13.7rem;
-	height: 7rem;
+	max-width: 100%;
+	min-height: 7rem;
 
 	display: flex;
 	flex-direction: column;
@@ -59,11 +61,12 @@ export default {
 	gap: 5px;
 
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
 }
 
 .slot-action {
-	width: 4rem;
+	min-width: 4rem;
 	margin: 0;
 }
 </style>

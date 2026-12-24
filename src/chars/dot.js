@@ -321,17 +321,8 @@ export default class Dot {
 	}
 
 	reviveAttack(attack) {
-		{
-			if (Array.isArray(attack)) {
-				let a = [];
-				for (let i = attack.length - 1; i >= 0; i--) {
-					attack.push(attack[i] instanceof Attack ? attack[i] : new Attack(attack[i]));
-				}
-
-				this.attack = a;
-			} else attack = attack instanceof Attack ? attack : new Attack(attack);
-		}
-		return attack;
+		if (Array.isArray(attack)) return attack.map(a => this.reviveAttack(a));
+		return attack instanceof Attack ? attack : new Attack(attack);
 	}
 	revive(gs) {
 		// @note uses GameState (player's context) and not the owner's state, which could be a npc's state.

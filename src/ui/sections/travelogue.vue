@@ -3,6 +3,7 @@ import Game from "@/game";
 import ItemBase from "@/ui/itemsBase";
 import FilterBox from "@/ui/components/filterbox.vue";
 import { alphasort } from "@/util/util";
+import { matchesDisplayName } from "@/util/search";
 import { ENCOUNTER, DUNGEON, LOCALE, CLASH } from "@/values/consts";
 import { formatNumber } from "@/util/format.js";
 import Mod from "@/values/mods/mod.js";
@@ -44,6 +45,7 @@ export default {
 			return false;
 
 			function oof(it) {
+				if (matchesDisplayName(it, t)) return true;
 				if (it.name.toLowerCase().includes(t.toLowerCase())) return true;
 				if (it.tags) {
 					let tags = it.tags;

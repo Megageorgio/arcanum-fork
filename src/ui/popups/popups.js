@@ -1,4 +1,8 @@
 const PADDING = 20;
+/**
+ * Smallest distance between a popup and the edge of the screen.
+ */
+const EDGE = 4;
 
 /**
  *
@@ -11,8 +15,22 @@ const getTop = (elm, targRect) => {
 	return y < PADDING
 		? PADDING
 		: y + elm.offsetHeight > window.innerHeight - PADDING
-			? window.innerHeight - PADDING - elm.offsetHeight
+			? Math.max(EDGE, window.innerHeight - PADDING - elm.offsetHeight)
 			: y;
+};
+
+/**
+ * Vertical position for an element that can't be placed at the side of its target:
+ * below or above it, or wherever it fits.
+ * @param {HTMLElement} elm
+ * @param {DOMRect} targRect
+ */
+const getTopBeside = (elm, targRect) => {
+	const last = window.innerHeight - EDGE - elm.offsetHeight;
+	const below = targRect.bottom + EDGE;
+	if (below >= EDGE && below <= last) return below;
+	const above = targRect.top - EDGE - elm.offsetHeight;
+	return above >= EDGE && above <= last ? above : getTop(elm, targRect);
 };
 
 export const centerX = elm => {
@@ -36,14 +54,15 @@ export const positionAt = (elm, target, pad = 32) => {
 	const rect = target.getBoundingClientRect();
 	//let myBox = this.$el.getBoundingClientRect();
 
-	const left = rect.left;
-	if (left < window.innerWidth / 2) {
-		style["left"] = left + target.offsetWidth + pad + "px";
-	} else {
-		style["left"] = left - elm.offsetWidth - pad + "px";
-	}
+	const width = elm.offsetWidth;
+	const right = rect.left + target.offsetWidth + pad;
+	const left = rect.left - width - pad;
+	const wanted = rect.left < window.innerWidth / 2 ? right : left;
+	// never leave the screen, even when neither side of the target is wide enough.
+	const x = Math.max(EDGE, Math.min(wanted, window.innerWidth - width - EDGE));
 
-	style.top = getTop(elm, rect) + "px";
+	style.left = x + "px";
+	style.top = (x === wanted ? getTop(elm, rect) : getTopBeside(elm, rect)) + "px";
 };
 
 export const getChild = targ => {

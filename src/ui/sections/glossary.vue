@@ -1,6 +1,7 @@
 <script>
 import Game from "@/game";
 import FilterBox from "@/ui/components/filterbox.vue";
+import { searchRegex } from "@/util/search";
 import { USE } from "@/events";
 import Settings from "modules/settings";
 import GlossaryEntries from "@/ui/panes/glossaryentries.vue";
@@ -47,7 +48,7 @@ export default {
 
 	methods: {
 		searchIt(it, t) {
-			const regex = new RegExp(t, "i");
+			const regex = searchRegex(t);
 			if (regex.test(it.name)) return true;
 			if (it.tags) {
 				let tags = it.tags;

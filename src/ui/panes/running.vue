@@ -138,12 +138,12 @@ export default {
 <style scoped>
 .separate-run {
 	display: flex;
-	flex-direction: row;
+	flex-flow: row wrap;
 	justify-content: space-between;
 }
 
 .separate-run .btn-sm {
-	width: 100%;
+	flex: 1 1 auto;
 }
 
 .compact .separate-run .btn-sm {
